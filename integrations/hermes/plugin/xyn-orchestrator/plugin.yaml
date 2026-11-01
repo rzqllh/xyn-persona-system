@@ -1,0 +1,5 @@
+name: xyn-orchestrator
+version: 0.3.4
+description: XYN 21-persona read-only gateway orchestration with independent Rinne QA
+provides_tools:
+  - xyn_delegate

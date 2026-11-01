@@ -1,0 +1,184 @@
+"""No external Hermes calls: deterministic contracts for XYN direct-profile bridge."""
+from __future__ import annotations
+import importlib.util
+import json
+import pathlib
+import subprocess
+import tempfile
+import threading
+import time
+import unittest
+from unittest.mock import patch
+
+FILE = pathlib.Path(__file__).resolve().parents[2] / "integrations" / "hermes" / "plugin" / "xyn-orchestrator" / "xyn_bridge.py"
+spec = importlib.util.spec_from_file_location("xyn_bridge", FILE)
+b = importlib.util.module_from_spec(spec)
+assert spec.loader
+spec.loader.exec_module(b)
+
+
+class MockHermes:
+    def __init__(self, planner=None, broken=None):
+        self.planner = planner
+        self.broken = broken or set()
+        self.calls = []
+        self.lock = threading.Lock()
+    def run(self, prompt, profile=None):
+        with self.lock:
+            self.calls.append((profile, prompt))
+        if profile in self.broken:
+            raise b.BridgeError("mock subprocess failed")
+        if profile in (b.QA, b.AUDITOR):
+            text = "VERDICT: PASS\nChecked the bounded response, limitation: no external data was consulted."
+        elif profile is None and "machine-parsed routing" in prompt:
+            text = self.planner or '{"specialists":[{"profile":"xyn-03-res","objective":"Assess methodology"}],"parallel":false}'
+        elif profile is None:
+            text = "Ritsuka: Fuyuka contributed the comparison, Rinne PASS. DIRECT_PROFILE, no native dispatch."
+        else:
+            text = "The reports need a matched population and sampling design; no reports were read."
+        return {"profile": profile or b.CONTROLLER, "mode": "DIRECT_PROFILE" if profile else "CONTROLLER_ONESHOT", "text": text, "seconds": 0.01, "exit_code": 0}
+
+
+class TestBridge(unittest.TestCase):
+    def test_roster(self):
+        self.assertEqual(len(b.ROSTER), 20)
+        self.assertNotIn(b.CONTROLLER, b.ROSTER)
+        self.assertIn(b.QA, b.ROSTER)
+
+    def test_json_strict_and_no_eval(self):
+        self.assertEqual(len(b.parse_json_object('{"specialists": [], "parallel": false}')), 2)
+        self.assertEqual(len(b.parse_json_object('```json\n{"specialists": [], "parallel": false}\n```')), 2)
+        for attack in ('intro\n{"specialists": [], "parallel": false}', '{"specialists": []}\nhello', '__import__("os")'):
+            with self.assertRaises(b.BridgeError):
+                b.parse_json_object(attack)
+
+    def test_routing_rejects_unknown_controller_and_duplicate(self):
+        bad = [
+            {"specialists":[{"profile":"xyn-01-xyn", "objective":"run"}],"parallel":False},
+            {"specialists":[{"profile":"xyn-03-res", "objective":"test"}, {"profile":"xyn-03-res", "objective":"same"}],"parallel":True},
+            {"specialists":[{"profile":"xyn-03-res", "objective":"x"}],"parallel":"yes"},
+            {"specialists":[{"profile":"xyn-03-res", "objective":"x"}],"parallel":False, "unknown":1},
+            {"specialists":[{"profile":"xyn-03-res", "objective":"x"}, {"profile":"xyn-04-des", "objective":"y"}],"parallel":False},
+            {"specialists":[{"profile":"xyn-03-res", "objective":"x"}]*4,"parallel":True},
+        ]
+        for x in bad:
+            with self.subTest(x=x), self.assertRaises(b.BridgeError):
+                b.validate_plan(x)
+
+    def test_qa_verdict_explicit_only(self):
+        for verdict in b.VERDICTS:
+            self.assertEqual(b.qa_verdict(f"VERDICT: {verdict}\nReasons"), verdict)
+        self.assertEqual(b.qa_verdict("Looks like PASS, yes"), "NOT_TESTED")
+        self.assertEqual(b.qa_verdict("Verdict: PASS\n"), "PASS")
+        self.assertEqual(b.qa_verdict(""), "NOT_TESTED")
+
+    def test_live_flow_mock(self):
+        runner = MockHermes()
+        trace = b.run_bridge(runner, "Compare the methodology of two sample surveys")
+        self.assertEqual(trace["state"], "COMPLETED")
+        self.assertFalse(trace["native_delegation"])
+        self.assertEqual([p for p, _ in runner.calls], [None, "xyn-03-res", b.QA, None])
+        self.assertEqual(trace["specialists"][0]["qa_verdict"], "PASS")
+        self.assertEqual(trace["specialists"][0]["mode"], "DIRECT_PROFILE")
+
+    def test_parallel_three_plus_qa_per_specialist(self):
+        planner = json.dumps({"specialists": [
+            {"profile":"xyn-04-des", "objective":"Design review"},
+            {"profile":"xyn-07-fe", "objective":"Frontend review"},
+            {"profile":"xyn-21-perf", "objective":"Performance review"},
+        ], "parallel":True})
+        runner = MockHermes(planner=planner)
+        trace = b.run_bridge(runner, "Read-only UX and performance assessment")
+        self.assertEqual(trace["state"], "COMPLETED")
+        self.assertEqual(len(trace["specialists"]), 3)
+        self.assertEqual(sum(1 for p, _ in runner.calls if p == b.QA), 3)
+        self.assertEqual(sum(1 for p, _ in runner.calls if p is None), 2)
+
+    def test_rinne_as_lead_reika_reviews(self):
+        runner = MockHermes()
+        trace = b.run_bridge(runner, "Test plan", manual_lead=b.QA)
+        self.assertEqual(trace["specialists"][0]["qa_profile"], b.AUDITOR)
+        self.assertEqual(trace["state"], "COMPLETED")
+
+    def test_subprocess_specialist_failed_is_not_claimed(self):
+        runner = MockHermes(broken={"xyn-03-res"})
+        trace = b.run_bridge(runner, "test", manual_lead="xyn-03-res")
+        self.assertEqual(trace["state"], "PARTIAL_NOT_VERIFIED")
+        self.assertEqual(trace["specialists"][0]["mode"], "UNAVAILABLE")
+        self.assertFalse(any(p == b.QA for p, _ in runner.calls))
+
+    def test_qa_failure_blocks_verification(self):
+        runner = MockHermes(broken={b.QA})
+        trace = b.run_bridge(runner, "test", manual_lead="xyn-03-res")
+        self.assertEqual(trace["state"], "PARTIAL_NOT_VERIFIED")
+        self.assertEqual(trace["specialists"][0]["qa_verdict"], "NOT_TESTED")
+
+    def test_ordinary_chat_remains_direct(self):
+        runner = MockHermes(planner='{"kind":"direct","specialists":[],"parallel":false}')
+        trace = b.run_bridge(runner, "Halo, apa kabar?")
+        self.assertEqual(trace["state"], "COMPLETED")
+        self.assertEqual(trace["mode"], "CONTROLLER_DIRECT")
+        self.assertEqual(len(trace["specialists"]), 0)
+        self.assertEqual([p for p, _ in runner.calls], [None, None])
+
+    def test_routing_failure_blocks_before_dispatch(self):
+        runner = MockHermes(planner="Let me route it differently")
+        trace = b.run_bridge(runner, "hello")
+        self.assertEqual(trace["state"], "BLOCKED")
+        self.assertEqual(len(runner.calls), 2)
+
+    def test_limits_and_secrets_not_passed_as_shell(self):
+        with self.assertRaises(b.BridgeError):
+            b.require_limited("x"*5000, "response", 4200)
+        with patch.object(b.subprocess, "run", return_value=subprocess.CompletedProcess([], 0, "valid text", "")) as mock:
+            runner = b.HermesRunner(exe="C:/stub/hermes.exe")
+            result = runner.run('foo "bar" $(danger)', profile="xyn-03-res")
+            self.assertEqual(result["text"], 'valid text')
+            cmd = mock.call_args.args[0]
+            self.assertFalse(mock.call_args.kwargs["shell"])
+            self.assertEqual(cmd, ["C:/stub/hermes.exe", "-p", "xyn-03-res", "-t", "search", "-z", 'foo "bar" $(danger)'])
+
+    def test_local_report_saved_private(self):
+        with tempfile.TemporaryDirectory() as d:
+            path = b.save_report({"run_id":"abc123", "state":"COMPLETED"}, pathlib.Path(d))
+            result = json.loads(path.read_text("utf-8"))
+            self.assertEqual(result["state"], "COMPLETED")
+            with self.assertRaises(FileExistsError):
+                b.save_report({"run_id":"abc123", "state":"BLOCKED"}, pathlib.Path(d))
+
+    @unittest.skipIf(__import__("os").name == "nt", "POSIX fake executable test; Windows live probe pending")
+    def test_end_to_end_fake_executable_and_json_trace(self):
+        import os
+        import sys
+        with tempfile.TemporaryDirectory() as d:
+            fake = pathlib.Path(d) / "hermes-fake"
+            fake.write_text("""#!/usr/bin/env python3
+import json, sys
+args=sys.argv[1:]
+profile=args[args.index('-p')+1] if '-p' in args else None
+prompt=args[args.index('-z')+1]
+if profile == 'xyn-03-res':
+    print('Samples are different; check response rates and timing.')
+elif profile == 'xyn-13-test':
+    print('VERDICT: PASS\\nText is adequate for a hypothetical question.')
+elif 'machine-parsed routing' in prompt:
+    print(json.dumps({'specialists':[{'profile':'xyn-03-res','objective':'Compare sample methods'}], 'parallel':False}))
+else:
+    print('Ritsuka reports Fuyuka comparison and Rinne QA PASS under DIRECT_PROFILE.')
+""", encoding="utf-8")
+            fake.chmod(0o700)
+            output = pathlib.Path(d) / "runs"
+            proc = subprocess.run([sys.executable, str(FILE), '--hermes', str(fake), '--task', 'Compare survey methods', '--output-dir', str(output)], capture_output=True, text=True)
+            self.assertEqual(proc.returncode, 0, proc.stderr)
+            self.assertIn('XYN_STATUS=COMPLETED', proc.stderr)
+            report = list(output.glob('xyn-*.json'))
+            self.assertEqual(len(report), 1)
+            trace = json.loads(report[0].read_text('utf-8'))
+            self.assertFalse(trace['native_delegation'])
+            self.assertEqual(trace['specialists'][0]['qa_profile'], b.QA)
+            self.assertEqual(trace['specialists'][0]['qa_verdict'], 'PASS')
+
+
+if __name__ == "__main__":
+    unittest.main()
+

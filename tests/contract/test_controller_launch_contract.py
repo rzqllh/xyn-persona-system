@@ -1,0 +1,103 @@
+"""Regression: XYN installer excludes main Hermes controller profile by design.
+
+Real expert profiles use -p <profile>, but controller uses owner-owned Hermes main
+SOUL. No tests here call external Hermes or connect to credentials.
+"""
+import importlib.util
+import pathlib
+import subprocess
+import unittest
+from unittest.mock import patch
+ROOT=pathlib.Path(__file__).resolve().parents[2]
+PATH=ROOT/'integrations'/'hermes'/'plugin'/'xyn-orchestrator'/'xyn_bridge.py'
+spec=importlib.util.spec_from_file_location('xyn_controller_contract',PATH)
+bridge=importlib.util.module_from_spec(spec)
+spec.loader.exec_module(bridge)
+
+class ControllerLaunchContract(unittest.TestCase):
+    def test_controller_argv_matches_successful_v02_runtime_without_profile(self):
+        with patch.object(bridge.subprocess,'run',return_value=subprocess.CompletedProcess([],0,'{}','')) as mocked:
+            runner=bridge.HermesRunner(exe='C:/Hermes/hermes.exe')
+            result=runner.run(bridge.routing_prompt('Compare two surveys'))
+        args=mocked.call_args.args[0]
+        self.assertEqual(args[:4],['C:/Hermes/hermes.exe','-t','search','-z'])
+        self.assertEqual(result['mode'],'CONTROLLER_ONESHOT')
+        self.assertEqual(result['profile'],'owner-main-controller')
+        self.assertIn('Ritsuka Xyn',args[-1])
+        self.assertIn('Quinella',args[-1])
+        self.assertNotIn('dedicated xyn-01-xyn profile',args[-1])
+    def test_specialist_and_reviewers_continue_using_real_profiles(self):
+        for name in ('xyn-03-res','xyn-13-test','xyn-14-aud'):
+            with self.subTest(profile=name),patch.object(bridge.subprocess,'run',return_value=subprocess.CompletedProcess([],0,'OK','')) as mocked:
+                runner=bridge.HermesRunner(exe='C:/Hermes/hermes.exe')
+                result=runner.run('Read only task',name)
+            self.assertEqual(mocked.call_args.args[0][:4],['C:/Hermes/hermes.exe','-p',name,'-t'])
+            self.assertEqual(result['mode'],'DIRECT_PROFILE')
+    def test_preexisting_xyn_profiles_are_not_required_for_controller(self):
+        self.assertNotIn(bridge.CONTROLLER,bridge.ROSTER)
+        with patch.object(bridge.subprocess,'run',return_value=subprocess.CompletedProcess([],0,'{}','')) as mocked:
+            bridge.HermesRunner(exe='hermes.exe').run('route')
+        self.assertNotIn('-p',mocked.call_args.args[0])
+    def test_nonzero_exit_is_sanitized_not_raw_stderr(self):
+        leak='Bearer secret-very-private-token'
+        with patch.object(bridge.subprocess,'run',return_value=subprocess.CompletedProcess([],1,'',leak)):
+            with self.assertRaises(bridge.BridgeError) as err:
+                bridge.HermesRunner(exe='hermes.exe').run('route')
+        self.assertIn('PROCESS_EXIT',str(err.exception))
+        self.assertNotIn(leak,str(err.exception))
+    def test_missing_profile_disclosed_as_category_not_raw_detail(self):
+        with patch.object(bridge.subprocess,'run',return_value=subprocess.CompletedProcess([],1,'','Error: profile not found at C:/Secret/path')):
+            with self.assertRaises(bridge.BridgeError) as err:
+                bridge.HermesRunner(exe='hermes.exe').run('read only','xyn-03-res')
+        self.assertIn('PROFILE_MISSING',str(err.exception))
+        self.assertNotIn('C:/Secret',str(err.exception))
+    def test_readonly_default_controller_context_in_all_messages(self):
+        obj={'profile':'xyn-03-res','role':'lead','objective':'Compare','output':'True conditional reasoning',
+             'qa_profile':'xyn-13-test','qa_verdict':'PASS','qa_detail':'VERDICT: PASS\nCorrect'}
+        self.assertIn('Ritsuka Xyn',bridge.routing_prompt('Survey'))
+        self.assertIn('Ritsuka Xyn',bridge.routing_format_repair_prompt('Survey','junk'))
+        self.assertIn('Ritsuka Xyn',bridge.synthesis_prompt('Survey',[obj]))
+
+if __name__=='__main__':unittest.main()
+
+class EndToEndMockCLITests(unittest.TestCase):
+    def test_full_readonly_bridge_from_default_controller_to_qa_to_synthesis(self):
+        """Mock process simulates real missing-controller-profile, refuses wrong argv."""
+        seen=[]
+        def fake_hermes(argv, **kwargs):
+            seen.append(argv)
+            # XYN v2 doesn't install xyn-01-xyn: reproduces failed v0.3.3 argv.
+            if argv[:3] == ['C:/Hermes/hermes.exe','-p','xyn-01-xyn']:
+                return subprocess.CompletedProcess(argv,1,'','Unknown profile xyn-01-xyn')
+            prompt=argv[-1]
+            if 'machine-parsed routing decision' in prompt:
+                return subprocess.CompletedProcess(argv,0,'{"kind":"specialist","specialists":[{"profile":"xyn-03-res","objective":"Survey sampling analysis"}],"parallel":false}','')
+            if argv[1:3]==['-p','xyn-03-res']:
+                return subprocess.CompletedProcess(argv,0,'With comparable designs, the larger sample has lower sampling error, not automatically lower selection bias.','')
+            if argv[1:3]==['-p','xyn-13-test']:
+                return subprocess.CompletedProcess(argv,0,'VERDICT: PASS_WITH_LIMITATIONS\nConditional reasoning is correct; real sampling methods remain unknown.','')
+            if 'EXECUTION TRACE:' in prompt and argv[1]=='-t':
+                return subprocess.CompletedProcess(argv,0,'Survei B lebih presisi secara sampling bila metodenya sebanding; bukan otomatis lebih tepercaya.','')
+            return subprocess.CompletedProcess(argv,1,'','Unexpected invocation')
+        with patch.object(bridge.subprocess,'run',side_effect=fake_hermes):
+            trace=bridge.run_bridge(bridge.HermesRunner(exe='C:/Hermes/hermes.exe'), 'Bandingkan dua survei hipotetis')
+        self.assertEqual(trace['state'],'COMPLETED',trace)
+        self.assertEqual(trace['mode'],'DIRECT_PROFILE')
+        self.assertEqual(trace['verification']['qa_accepted'],1)
+        self.assertEqual(trace['specialists'][0]['qa_profile'],bridge.QA)
+        self.assertEqual(trace['specialists'][0]['qa_verdict'],'PASS_WITH_LIMITATIONS')
+        self.assertEqual(len(seen),4)
+        self.assertEqual(seen[0][:3],['C:/Hermes/hermes.exe','-t','search'])
+        self.assertEqual(seen[1][1:3],['-p','xyn-03-res'])
+        self.assertEqual(seen[2][1:3],['-p','xyn-13-test'])
+        self.assertEqual(seen[3][:3],['C:/Hermes/hermes.exe','-t','search'])
+
+    def test_package_install_contract_has_034_exact_tag(self):
+        deploy=(ROOT/'integrations'/'hermes'/'installers'/'Deploy-XYN-Gateway.ps1').read_text('utf8')
+        audit=(ROOT/'integrations'/'hermes'/'installers'/'Audit-XYN-Gateway.ps1').read_text('utf8')
+        yaml=(ROOT/'integrations'/'hermes'/'plugin'/'xyn-orchestrator'/'plugin.yaml').read_text('utf8')
+        self.assertIn('0\\.3(?:\\.0|\\.1|\\.2|\\.3|\\.4)?',deploy)
+        self.assertIn('0\\.3\\.4',audit)
+        self.assertIn('version: 0.3.4',yaml)
+
+

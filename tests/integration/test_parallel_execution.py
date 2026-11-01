@@ -1,0 +1,97 @@
+"""v0.2 boundary: concurrency of authors, serialization of one reviewer, no data leaked."""
+from __future__ import annotations
+import importlib.util
+import json
+import pathlib
+import tempfile
+import threading
+import time
+import unittest
+
+FILE = pathlib.Path(__file__).resolve().parents[2] / "integrations" / "hermes" / "plugin" / "xyn-orchestrator" / "xyn_bridge.py"
+spec = importlib.util.spec_from_file_location("xyn_bridge_v02", FILE)
+b = importlib.util.module_from_spec(spec)
+assert spec.loader
+spec.loader.exec_module(b)
+
+
+class SerialReviewer:
+    def __init__(self):
+        self.authors_started = threading.Barrier(3, timeout=10)
+        self.review_lock = threading.Lock()
+        self.qa_parallel_violation = False
+        self.authors = []
+        self.reviewed = []
+
+    def run(self, prompt, profile=None):
+        if profile in {"xyn-04-des", "xyn-07-fe", "xyn-21-perf"}:
+            self.authors_started.wait()
+            self.authors.append(profile)
+            return {"text": f"Result from {profile}", "seconds": 0.01}
+        if profile == b.QA:
+            if not self.review_lock.acquire(blocking=False):
+                self.qa_parallel_violation = True
+                raise b.BridgeError("concurrent reviewer")
+            try:
+                time.sleep(0.01)
+                self.reviewed.append(prompt)
+            finally:
+                self.review_lock.release()
+            return {"text": "VERDICT: PASS_WITH_LIMITATIONS\nNo user data was inspected.", "seconds": 0.01}
+        assert profile is None
+        return {"text": "Ritsuka final synthesis", "seconds": 0.01}
+
+
+class TestV02(unittest.TestCase):
+    def test_three_authors_parallel_but_one_rinne_at_a_time(self):
+        r = SerialReviewer()
+        trace = b.run_bridge(r, "Hypothetical onboarding", manual_lead="xyn-04-des",
+                             manual_support=["xyn-07-fe", "xyn-21-perf"])
+        self.assertEqual(trace["state"], "COMPLETED")
+        self.assertEqual(len(r.authors), 3)
+        self.assertEqual(len(r.reviewed), 3)
+        self.assertFalse(r.qa_parallel_violation)
+        self.assertEqual(trace["verification"], {"specialists_completed": 3, "specialists_total": 3,
+                                                  "qa_accepted": 3, "qa_total": 3})
+
+    def test_diagnose_only_status_no_owner_content(self):
+        with tempfile.TemporaryDirectory() as d:
+            path = pathlib.Path(d) / "report.json"
+            path.write_text(json.dumps({
+                "run_id": "abcd", "state": "PARTIAL_NOT_VERIFIED", "mode": "DIRECT_PROFILE",
+                "native_delegation": False, "owner_task": "private-task",
+                "specialists": [
+                    {"profile": "xyn-04-des", "status": "COMPLETED", "mode": "DIRECT_PROFILE",
+                     "output": "SENSITIVE_SECRET", "qa_verdict": "PASS"},
+                    {"profile": "xyn-07-fe", "status": "COMPLETED", "mode": "DIRECT_PROFILE",
+                     "qa_profile": "xyn-13-test", "qa_verdict": "NOT_TESTED",
+                     "qa_error": "Hermes xyn-13-test returned exit 9; private details"},
+                    {"profile": "xyn-21-perf", "status": "COMPLETED", "mode": "DIRECT_PROFILE",
+                     "qa_profile": "xyn-13-test", "qa_verdict": "FAIL",
+                     "qa_detail": "VERDICT: FAIL\nSENSITIVE_REASON"}
+                ]}), encoding="utf-8")
+            out = b.report_diagnosis(path)
+            self.assertEqual(len(out["contributors"]), 3)
+            self.assertEqual(out["contributors"][1]["error_type"], "NONZERO_EXIT")
+            self.assertEqual(out["contributors"][2]["error_type"], "QA_REJECTED")
+            self.assertNotIn("SENSITIVE", json.dumps(out))
+            self.assertNotIn("private-task", json.dumps(out))
+            self.assertNotIn("private details", json.dumps(out))
+
+    def test_report_failure_says_which_profile_no_claim_of_pass(self):
+        class FailsOne:
+            def run(self, prompt, profile=None):
+                if profile == "xyn-07-fe":
+                    raise b.BridgeError("subprocess returned exit 1")
+                if profile == b.QA:
+                    return {"text":"VERDICT: PASS\nReviewed", "seconds":0}
+                return {"text":"Some response", "seconds":0}
+        trace = b.run_bridge(FailsOne(), "Scenario", manual_lead="xyn-04-des", manual_support=["xyn-07-fe"])
+        self.assertEqual(trace["state"], "PARTIAL_NOT_VERIFIED")
+        self.assertIn("xyn-07-fe", trace["controller"]["final"])
+        self.assertNotIn("PASS", trace["controller"]["final"])
+
+
+if __name__ == '__main__':
+    unittest.main()
+
