@@ -31,7 +31,7 @@
 | **9. Contracts** | Offline audit tool consistency | Report audit test | **PASSED** | `tests/integration/test_audit_evidence.py` (6 tests) |
 | **10. Native AGY** | Native subagent discovery & execution | Real live inference with Antigravity CLI 1.4.12 | **PASSED** | `tests/integration/test_antigravity_negative_suite.py` (12 tests); E2E test-01 & test-02 verified |
 | **11. AGY Skills** | Workspace skills discovery, trigger tests, IDE compatibility | Live subagent runs (Test A, B, C, D) + Negative Suite | **PASSED** | `tests/integration/test_antigravity_skill_negative_suite.py` (14 tests); `.agents/skills.json` verified |
-| **12. AGY IDE** | Antigravity IDE 2.6.0 discovery, workspace rules, native multi-agent execution | Live subagent runs (Test A, B, C, D, E) + audit evidence | **PASSED** | `docs/audits/antigravity-ide/FINAL-ACCEPTANCE.md`; 21 custom agents + workspace rules |
+| **12. AGY IDE** | Antigravity IDE 2.6.0 discovery, workspace rules, in-editor multi-agent execution | Static discovery audit + runtime boundary inspection | **PARTIAL** | Discovery & rules PASSED (`STATIC_PASS`); in-editor GUI E2E NOT_VERIFIED (CLI subagent IDs disqualified as IDE live evidence; IDE GUI pending direct user run); `docs/audits/antigravity-ide/FINAL-ACCEPTANCE.md` |
 | **13. Build** | Standard Python packaging & pytest discovery | `python -m pytest` from project root | **PASSED** | `pyproject.toml` verified; 171 passed, 1 skipped |
 
 ---

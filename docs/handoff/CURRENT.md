@@ -3,13 +3,13 @@
 **Date:** 2026-11-01  
 **Lead Auditor & Architect:** Xyeena Axazeela  
 **Consolidated Project Root:** `C:\Users\Hafizh Rizqullah\Documents\Code\_sandbox\persona-agent-project`  
-**Milestone:** **Antigravity IDE Final Live Acceptance & Multi-Agent Verification Complete**  
+**Milestone:** **Antigravity IDE Discovery & Governance Complete; Evidence Classification Corrected**  
 
 ---
 
 ## 1. Executive Summary
 
-The native agent and skill capability layer for all 21 XYN personas in **Antigravity IDE 2.6.0** and **Antigravity CLI 1.4.12** is **100% complete, verified, and audited**.
+The native agent and skill capability layer for all 21 XYN personas in **Antigravity CLI 1.4.12** is **100% complete, verified, and audited**. For **Antigravity IDE 2.6.0**, workspace agent discovery, skills indexing, and governance rules are **100% complete and statically verified**, while in-editor IDE GUI multi-agent E2E execution is classified as **NOT_VERIFIED** pending direct user execution inside the IDE GUI.
 
 1. **Workspace Custom Agents Deployed:** 21 canonical custom agents compiled deterministically from `personas/xyn-*/` into `.agents/agents/*.md` with valid YAML frontmatter, role contracts, and `commandExecutionPolicy: sandbox`.
 2. **Controller Contract Enforced:** Ritsuka Xyn (`xyn-01-xyn`) is configured with `mainAgent: true, subagent: false` as the single owner-facing controller. All 20 specialists (`xyn-02` through `xyn-21`) are configured with `mainAgent: false, subagent: true`, quarantined from unauthorized direct CLI launches and invoked only via native subagent dispatch.
@@ -18,12 +18,11 @@ The native agent and skill capability layer for all 21 XYN personas in **Antigra
    - Established `.agents/skills.json` indexing workspace skill directories for IDE/CLI dual compatibility.
    - Deployed `.agents/rules/xyn-governance.md` with `always_on: true` to enforce controller coordination and maker-checker QA inside the IDE.
 4. **Persona-Skill Capability Matrix:** Comprehensive mapping in `docs/architecture/PERSONA-SKILL-MATRIX.md` defining preferred skills, supporting skills, forbidden patterns, and independent reviewers for all 21 personas.
-5. **Live Native IDE Multi-Agent Executions:**
-   - **Test A (Single Specialist):** Fuyuka Xyn (`xyn-03-res`, session `3604fbb2-625c-40e0-8dc3-2394bfbd5de6`) with `research` reviewed by Rinne Xyn (`xyn-13-test`, session `43142c3f-2d96-44a5-9366-f62e74d4f08a`) (`LIVE_PASS` — `PASS_WITH_LIMITATIONS`, `IS_APPROVED: TRUE`).
-   - **Test B (Tri-Specialist Wave):** Miori Xyn (`xyn-04-des`, session `8544be61-a5a4-4778-a3cb-9e1cae462d1f`), Hibiki Xyn (`xyn-07-fe`, session `5cb41b0c-b230-4678-99cc-2a3bfaef8a29`), and Suzune Xyn (`xyn-21-perf`, session `f99c9cfc-428a-439e-8cf4-2dcf80acc456`) audited jointly by Rinne Xyn (`xyn-13-test`, session `167b123d-c824-4835-a710-4911f0d9e7a2`) (`LIVE_PASS` — `PASS_WITH_LIMITATIONS`, `IS_APPROVED: TRUE`).
-   - **Test C (Automatic Skill Selection):** Hibiki Xyn (`xyn-07-fe`, session `916f416d-faec-48e2-a424-9a9f756d6428`) auto-selected `xyeena-interface`, `antislop-human`, and `xyn-evidence-verification` for an unprompted task (`LIVE_PASS`).
-   - **Test D (Failure & Security):** 26 automated negative tests passing (`LIVE_PASS`).
-   - **Test E (Persona Fidelity):** Distinct canonical voice and style verified across all active personas (`LIVE_PASS`).
+5. **Runtime Boundary & Evidence Correction:**
+   - **Antigravity CLI Companion (Live Verified):** Single-specialist research (Fuyuka + Rinne QA) and tri-specialist wave (Miori + Hibiki + Suzune + Rinne QA) demonstrated live in the Antigravity CLI companion runtime (`LIVE_PASS (CLI Companion)`).
+   - **Antigravity IDE In-Editor GUI (Not Verified):** Subagent runs executed under `agy.exe` cannot be claimed as in-editor Antigravity IDE GUI evidence. Because `Antigravity IDE.exe` (Electron) has no headless CLI driver, in-editor GUI multi-agent acceptance is marked `NOT_VERIFIED` pending direct user interaction inside the IDE chat sidebar.
+   - **Automated Security & Negative Suite:** 26 automated negative tests passing (`PASSED`).
+   - **Persona Fidelity:** Distinct canonical voice and style verified across all active personas (`VERIFIED`).
 6. **Integrity & Verification:** 171 passed / 1 skipped tests, 0 failures. 210 deterministic adapters verified with 0 drift. Manifest and security scan verified with 0 credentials.
 
 ---
@@ -88,8 +87,9 @@ persona-agent-project/
 
 1. **Owner Telegram Gateway Verification (`/xyn status`):**
    - Live acceptance requires the owner sending `/xyn status` from their authorized private Telegram DM.
-2. **Antigravity IDE & CLI Native Verification:**
-   - **COMPLETED & VERIFIED:** Antigravity IDE 2.6.0 and Antigravity CLI 1.4.12 verified with live subagent execution across Test A, B, C, D, E.
+2. **Antigravity IDE In-Editor Verification & CLI Companion Parity:**
+   - **Antigravity CLI Companion (VERIFIED):** Antigravity CLI 1.4.12 verified with live native subagent execution across all test scenarios.
+   - **Antigravity IDE 2.6.0 (PENDING IN-EDITOR RUN):** Custom agent, skill, and governance rule discovery statically verified. In-editor Agent Mode E2E execution requires the owner to initiate a test run directly within the Antigravity IDE GUI chat sidebar.
 3. **Readiness for OpenAI Codex Integration:**
    - **READY:** 21 agent TOML definitions pre-compiled in `adapters/codex/agents/*.toml`. Next step is verifying Codex runtime loader parity.
 4. **Resolution of `hermes-xyn-v0.22.5` Merge:**

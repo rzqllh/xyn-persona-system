@@ -80,3 +80,23 @@ To guarantee that the IDE's background agent and sidebar chat always follow XYN 
 * **Global Directory:** `~/.gemini/config/skills/` and `~/.gemini/config/plugins/*/skills/`
 * **Effective Active Mounted:** 105 unique logical skills in active prompt context.
 * **Separation Verified:** Global user skills are discovered read-only without modifying machine configuration. Precedence rules ensure workspace `.agents/skills/` cleanly shadow any matching global names.
+
+---
+
+## 6. Runtime Boundary & Execution Environment Audit
+
+A forensic inspection of the active agent execution environment was performed:
+* **Current Shell Process:** `pwsh.exe` (PID 6224)
+* **Direct Parent Process:** `C:\Users\Hafizh Rizqullah\AppData\Local\agy\bin\agy.exe` (PID 24800)
+* **Grandparent Process:** `powershell.exe` (PID 13056, Windows PowerShell console)
+* **Active Runtime AppData:** `C:\Users\Hafizh Rizqullah\.gemini\antigravity-cli`
+* **Conversation ID:** `757d7f26-a86b-482d-9dcf-29d54739a93e`
+
+**Runtime Boundary Separation:**
+1. **Active Host is Antigravity CLI:** All subagent invocations spawned via `invoke_subagent` run within the Antigravity CLI runtime engine and persist to `.gemini\antigravity-cli\brain\<id>`.
+2. **Antigravity IDE Binary Boundary:** `Antigravity IDE.exe` (v2.6.0) is an Electron/VS Code desktop shell. Its internal Agent Mode runs inside the IDE GUI chat sidebar and extension host.
+3. **Absence of Headless IDE Driver:** The IDE binary does not expose a headless CLI or IPC bridge to programmatically inject prompts into the IDE GUI chat canvas or spawn IDE in-editor subagents from an external CLI session.
+4. **Evidence Qualification:** Subagents executed under `agy.exe` are valid evidence for Antigravity CLI companion execution (`LIVE_PASS (CLI Companion)`), but cannot be attributed to Antigravity IDE Agent Mode.
+5. **Epistemic Classification:**
+   * Antigravity IDE Custom Agent & Rule Discovery: **STATIC_PASS** / **CONFIG_VERIFIED**
+   * Antigravity IDE In-Editor Multi-Agent E2E: **NOT_VERIFIED** (Requires manual execution inside IDE GUI)
