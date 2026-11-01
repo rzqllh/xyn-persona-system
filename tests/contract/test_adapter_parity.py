@@ -18,4 +18,4 @@ def test_adapter_parity_check():
         cwd=str(ROOT),
     )
     assert res.returncode == 0, f"Adapter parity check failed:\n{res.stdout}\n{res.stderr}"
-    assert "VERIFY 189 deterministic adapters" in res.stdout
+    assert "VERIFY 210 deterministic adapters" in res.stdout

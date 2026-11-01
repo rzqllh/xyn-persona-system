@@ -1,5 +1,10 @@
 ---
+name: xyn-05-be
 description: Kanade Xyn — Backend & Data Engineer. Route specialist-owned domain deliverables here, including noncoding analysis; actual dispatch and Rinne QA are required.
+mainAgent: false
+subagent: true
+model: inherit
+commandExecutionPolicy: sandbox
 ---
 
 # Kanade Xyn — SOUL v2.0.0-rc1

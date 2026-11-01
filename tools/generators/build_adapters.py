@@ -71,33 +71,25 @@ def content_files():
         ]
         yield skill_dir / "SKILL.md", "\n".join(lines)
 
-        # 3. Antigravity CLI Agent Adapters
-        a = ROOT / "adapters/antigravity-cli/agents" / f"{name}.md"
-        if a.exists():
-            current = a.read_text(encoding="utf-8")
-            parts = current.split("---", 2)
-            if len(parts) != 3:
-                raise ValueError("AGY YAML frontmatter missing: " + name)
-            flags = parts[1]
-            revised = []
-            for line in flags.strip("\n").splitlines():
-                if line.startswith("description:"):
-                    line = (
-                        f'description: {persona["display_name"]} — {desc}. '
-                        "Route specialist-owned domain deliverables here, including noncoding analysis; "
-                        "actual dispatch and Rinne QA are required."
-                    )
-                revised.append(line)
-            ag = "---\n" + "\n".join(revised) + "\n---\n\n" + soul + "\n\n" + style + "\n\n" + role
-        else:
-            # Generate default frontmatter if agent file does not exist yet
-            ag = (
-                "---\n"
-                f"description: {persona['display_name']} — {desc}. Route specialist-owned domain deliverables here, including noncoding analysis; actual dispatch and Rinne QA are required.\n"
-                "---\n\n"
-                + soul + "\n\n" + style + "\n\n" + role
-            )
+        # 3. Antigravity CLI Agent Adapters (adapters/ and workspace .agents/)
+        is_main = (name == "xyn-01-xyn")
+        main_flag = "true" if is_main else "false"
+        sub_flag = "false" if is_main else "true"
+        frontmatter_lines = [
+            "---",
+            f"name: {name}",
+            f'description: {persona["display_name"]} — {desc}. '
+            "Route specialist-owned domain deliverables here, including noncoding analysis; "
+            "actual dispatch and Rinne QA are required.",
+            f"mainAgent: {main_flag}",
+            f"subagent: {sub_flag}",
+            "model: inherit",
+            "commandExecutionPolicy: sandbox",
+            "---",
+        ]
+        ag = "\n".join(frontmatter_lines) + "\n\n" + soul + "\n\n" + style + "\n\n" + role
         yield pathlib.Path("adapters/antigravity-cli/agents") / f"{name}.md", ag
+        yield pathlib.Path(".agents/agents") / f"{name}.md", ag
 
         # 4. Codex Agent Adapters
         description = (

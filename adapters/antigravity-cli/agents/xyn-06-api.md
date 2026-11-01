@@ -1,5 +1,10 @@
 ---
+name: xyn-06-api
 description: Kotone Xyn — API Engineer. Route specialist-owned domain deliverables here, including noncoding analysis; actual dispatch and Rinne QA are required.
+mainAgent: false
+subagent: true
+model: inherit
+commandExecutionPolicy: sandbox
 ---
 
 # Kotone Xyn — SOUL v2.0.0-rc1

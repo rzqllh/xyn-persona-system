@@ -51,6 +51,18 @@ def test_codex_agents_complete():
         assert toml_file.is_file()
 
 
+def test_workspace_custom_agents_complete():
+    agents_dir = ROOT / ".agents" / "agents"
+    assert agents_dir.is_dir()
+    for p in ALL_21_PROFILES:
+        agent_file = agents_dir / f"{p}.md"
+        assert agent_file.is_file()
+        content = agent_file.read_text(encoding="utf-8")
+        assert f"name: {p}" in content
+        assert "commandExecutionPolicy: sandbox" in content
+        assert "SOUL v2.0.0-rc1" in content
+
+
 def test_antigravity_ide_governance_rules_present():
     ide_dir = ADAPTERS_DIR / "antigravity-ide"
     assert (ide_dir / "README.md").is_file()

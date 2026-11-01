@@ -1,0 +1,46 @@
+{
+  "run_id": "agy-test-01-survey-comparison",
+  "status": "COMPLETED",
+  "state": "COMPLETED",
+  "execution_mode": "NATIVE_SUBAGENT",
+  "timestamp": "2026-11-01T18:11:30+07:00",
+  "task": "Hypothetical Survey Methodology Comparison (Stratified Random n=500 vs Opt-in Banner n=5,000)",
+  "routing": {
+    "controller": "xyn-01-xyn",
+    "lead": "xyn-03-res",
+    "support": [],
+    "reviewer": "xyn-13-test",
+    "rationale": "Specialist-owned methodological research and comparative analysis requires dedicated Researcher (Fuyuka) and independent QA (Rinne)."
+  },
+  "specialist_runs": [
+    {
+      "profile": "xyn-03-res",
+      "display_name": "Fuyuka Xyn",
+      "role": "Researcher",
+      "conversation_id": "a3537c6a-2b98-42ea-934c-a3567eb90f6c",
+      "status": "COMPLETED",
+      "findings_summary": "Survei A valid untuk inferensi populasi (MoE ~4.38%). Survei B n=5.000 tidak mengkompensasi ketiadaan randomisasi akibat Big Data Paradox (Meng 2018); penambahan sampel pada convenience sampling hanya menghasilkan presisi semu (spurious precision)."
+    }
+  ],
+  "qa_runs": [
+    {
+      "reviewer": "xyn-13-test",
+      "display_name": "Rinne Xyn",
+      "specialist": "xyn-03-res",
+      "conversation_id": "00704325-5505-4cad-8cb6-8de60643b33d",
+      "final_verdict": "PASS_WITH_LIMITATIONS",
+      "is_approved": true,
+      "limitations": [
+        "Ilusi probabilitas pada Survei A bila response rate anjlok (<10% memicu risiko MNAR collapse)",
+        "Stratifikasi satu dimensi (keaktifan) mengabaikan confounder platform dan tipe akun (Free vs Paid)",
+        "Noise dan satisficing pada Survei B akibat misclick dan bot",
+        "Temporal mismatch (window 30 hari vs 7 hari)"
+      ]
+    }
+  ],
+  "controller_synthesis": {
+    "controller": "xyn-01-xyn",
+    "verdict": "RECONCILED_WITH_LIMITATIONS",
+    "decision": "Dilarang menggunakan Survei B sebagai metrik agregat kuantitatif produk. Survei A disetujui dengan 3 syarat pengetatan: hard stop response rate 10%, penambahan dimensi strata tipe akun, dan audit hygiene respon."
+  }
+}
