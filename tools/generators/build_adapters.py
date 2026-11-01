@@ -109,6 +109,7 @@ def content_files():
             + "\n"
         )
         yield pathlib.Path("adapters/codex/agents") / f"{name}.toml", toml
+        yield pathlib.Path(".codex/agents") / f"{name}.toml", toml
 
 
 def main(argv=None):

@@ -67,3 +67,38 @@ def test_antigravity_ide_governance_rules_present():
     ide_dir = ADAPTERS_DIR / "antigravity-ide"
     assert (ide_dir / "README.md").is_file()
     assert (ide_dir / "rules" / "xyn-governance.md").is_file()
+
+
+def test_codex_workspace_agents_complete():
+    codex_agents_dir = ROOT / ".codex" / "agents"
+    assert codex_agents_dir.is_dir()
+    for p in ALL_21_PROFILES:
+        toml_file = codex_agents_dir / f"{p}.toml"
+        assert toml_file.is_file()
+        content = toml_file.read_text(encoding="utf-8")
+        assert f'name = "{p}"' in content
+        assert "developer_instructions" in content
+        assert "SOUL v2.0.0-rc1" in content
+
+
+def test_codex_workspace_config_and_skills_complete():
+    config_file = ROOT / ".codex" / "config.toml"
+    assert config_file.is_file()
+    cfg_text = config_file.read_text(encoding="utf-8")
+    assert "max_concurrent_threads_per_session = 3" in cfg_text
+    assert "max_depth = 2" in cfg_text
+
+    skills_dir = ROOT / ".codex" / "skills"
+    assert skills_dir.is_dir()
+    for skill in ["xyn-orchestrate", "xyn-qa-audit", "xyn-evidence-verification"]:
+        assert (skills_dir / skill / "SKILL.md").is_file()
+
+
+def test_codex_agents_md_governance_complete():
+    agents_md = ROOT / "AGENTS.md"
+    assert agents_md.is_file()
+    text = agents_md.read_text(encoding="utf-8")
+    assert "XYN Multi-Agent Governance & System Contract" in text
+    assert "Ritsuka Xyn (`xyn-01-xyn`)" in text
+    assert "Rinne Xyn (`xyn-13-test`)" in text
+    assert "Reika Xyn (`xyn-14-aud`)" in text
