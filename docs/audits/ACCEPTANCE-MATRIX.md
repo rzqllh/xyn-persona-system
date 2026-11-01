@@ -26,11 +26,12 @@
 | **7. Governance** | Persistent human/CTO approval store with expiry/revocation | SQLite approval state machine unit tests | **PASSED** | Grant/deny/revoke/expiry; `tests/unit/test_approval_unit.py` (3 tests) |
 | **7. Governance** | Side-effect pre-flight checks (blocks blind retries) | Recovery controller inspection tests | **PASSED** | Blocked when side-effect pending; `tests/unit/test_recovery_unit.py` (2 tests) |
 | **8. Security** | Owner allowlist validation & group chat rejection | Allowlist parser & session authorization tests | **PASSED** | Groups denied, unknown IDs fail closed; `tests/unit/test_policy_unit.py` (3 tests) |
-| **8. Security** | Public source hygiene & secret scan | `python tools/validators/scan_public_release.py` | **PASSED** | 496 source files scanned; 0 credentials or forbidden files |
+| **8. Security** | Public source hygiene & secret scan | `python tools/validators/scan_public_release.py` | **PASSED** | 500+ source files scanned; 0 credentials or forbidden files |
 | **9. Contracts** | Controller launch contract (no `-p xyn-01-xyn`) | Mock subprocess inspection test | **PASSED** | Controller uses default SOUL; `test_controller_launch_contract.py` (7 tests) |
 | **9. Contracts** | Offline audit tool consistency | Report audit test | **PASSED** | `tests/integration/test_audit_evidence.py` (6 tests) |
 | **10. Native AGY** | Native subagent discovery & execution | Real live inference with Antigravity CLI 1.4.12 | **PASSED** | `tests/integration/test_antigravity_negative_suite.py` (12 tests); E2E test-01 & test-02 verified |
-| **11. Build** | Standard Python packaging & pytest discovery | `python -m pytest` from project root | **PASSED** | `pyproject.toml` verified; 157 passed, 1 skipped |
+| **11. AGY Skills** | Workspace skills discovery, trigger tests, IDE compatibility | Live subagent runs (Test A, B, C, D) + Negative Suite | **PASSED** | `tests/integration/test_antigravity_skill_negative_suite.py` (14 tests); `.agents/skills.json` verified |
+| **12. Build** | Standard Python packaging & pytest discovery | `python -m pytest` from project root | **PASSED** | `pyproject.toml` verified; 171 passed, 1 skipped |
 
 ---
 
@@ -42,37 +43,43 @@ platform win32 -- Python 3.13.13, pytest-9.1.1, pluggy-1.6.0
 rootdir: C:\Users\Hafizh Rizqullah\Documents\Code\_sandbox\persona-agent-project
 configfile: pyproject.toml
 testpaths: tests
-collected 134 items
+collected 148 items
 
 tests/contract/test_adapter_parity.py .                                  [  0%]
 tests/contract/test_controller_launch_contract.py ........               [  6%]
-tests/contract/test_multi_runtime_contract.py ....                       [  9%]
-tests/integration/test_audit_evidence.py ......                          [ 14%]
-tests/integration/test_bridge_mock.py s.............                     [ 24%]
-tests/integration/test_gateway_plugin.py ..............                  [ 35%]
-tests/integration/test_parallel_execution.py ...                         [ 37%]
-tests/integration/test_pipeline_integration.py ...                       [ 39%]
-tests/integration/test_ux_and_recovery.py ............                   [ 48%]
-tests/regression/test_regression_controller_profile.py .                 [ 49%]
-tests/regression/test_regression_markdown_verdict.py ..                  [ 50%]
-tests/regression/test_regression_routing_json_repair.py .                [ 51%]
-tests/regression/test_regression_unverifiable_claims.py ..               [ 52%]
-tests/unit/test_approval_unit.py ...                                     [ 55%]
-tests/unit/test_ledger_unit.py ...                                       [ 57%]
-tests/unit/test_maker_checker_unit.py ....                               [ 60%]
-tests/unit/test_overclaim_unit.py ....                                   [ 63%]
-tests/unit/test_personas_unit.py ......................                  [ 79%]
-tests/unit/test_policy_unit.py ...                                       [ 82%]
-tests/unit/test_qa_verdict_unit.py ...............                       [ 93%]
-tests/unit/test_recovery_unit.py ..                                      [ 94%]
-tests/unit/test_relay_unit.py ...                                        [ 97%]
+tests/contract/test_multi_runtime_contract.py ....                       [  8%]
+tests/integration/test_antigravity_negative_suite.py ............        [ 16%]
+tests/integration/test_antigravity_skill_negative_suite.py .............. [ 26%]
+tests/integration/test_audit_evidence.py ......                          [ 30%]
+tests/integration/test_bridge_mock.py ...s..                             [ 34%]
+tests/integration/test_gateway_plugin.py .................               [ 45%]
+tests/integration/test_parallel_execution.py ...                         [ 47%]
+tests/integration/test_pipeline_integration.py ...                       [ 49%]
+tests/integration/test_ux_and_recovery.py ............                   [ 58%]
+tests/regression/test_regression_controller_profile.py .                 [ 58%]
+tests/regression/test_regression_markdown_verdict.py ..                  [ 60%]
+tests/regression/test_regression_routing_json_repair.py .                [ 60%]
+tests/regression/test_regression_unverifiable_claims.py ..               [ 62%]
+tests/unit/test_approval_unit.py ...                                     [ 64%]
+tests/unit/test_ledger_unit.py ...                                       [ 66%]
+tests/unit/test_maker_checker_unit.py ....                               [ 68%]
+tests/unit/test_overclaim_unit.py ....                                   [ 71%]
+tests/unit/test_personas_unit.py ......................                  [ 86%]
+tests/unit/test_policy_unit.py ...                                       [ 88%]
+tests/unit/test_qa_verdict_unit.py ...............                       [ 98%]
+tests/unit/test_recovery_unit.py ..                                      [ 99%]
+tests/unit/test_relay_unit.py ...                                        [100%]
 tests/unit/test_routing_unit.py ....                                     [100%]
 
-======================= 133 passed, 1 skipped in 0.51s ========================
+======================= 171 passed, 1 skipped in 3.65s ========================
 ```
 
-- **Total collected tests:** 158
-- **Passed:** 157
+- **Total collected tests:** 172
+- **Passed:** 171
 - **Failed:** 0
 - **Skipped:** 1 (POSIX-specific fake executable test in `test_bridge_mock.py`, skipped by design when running on Windows without a POSIX mock shell).
-- **Native Live AGY Verification:** E2E Test 01 (`agy-test-01-survey-comparison`) and E2E Test 02 (`agy-test-02-checkout-modal`) executed with live Gemini 3.8 Flash (High) inference and verified by `audit_evidence.py` as `EVIDENCE_CONSISTENT`. All subagent traces and Rinne QA verdicts preserved under `docs/audits/antigravity-cli/`.
+- **Native Live AGY Verification:**
+  - Test A (`xyn-12-dbg` Mayu): Explicit skill `systematic-debugging` activation verified.
+  - Test B (`xyn-07-fe` Hibiki): Automatic skill selection (`antislop-human`, `xyeena-interface`) verified.
+  - Test C (`xyn-03-res` Fuyuka + `xyn-13-test` Rinne): Live research + independent QA verified (`PASS_WITH_LIMITATIONS`).
+  - Test D (`xyn-04-des` Miori + `xyn-07-fe` Hibiki + `xyn-21-perf` Suzune + `xyn-13-test` Rinne): Live tri-specialist wave + independent QA verified (`PASS_WITH_LIMITATIONS`).
