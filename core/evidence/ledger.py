@@ -8,6 +8,7 @@ from __future__ import annotations
 import hashlib
 import json
 import sqlite3
+import threading
 import uuid
 from contextlib import contextmanager
 from datetime import datetime, timezone
@@ -155,7 +156,13 @@ class Ledger:
     def __init__(self, db_path: str | Path):
         self.db_path = Path(db_path)
         self.db_path.parent.mkdir(parents=True, exist_ok=True)
-        self.con = sqlite3.connect(str(self.db_path), timeout=15, isolation_level=None)
+        self._lock = threading.RLock()
+        self.con = sqlite3.connect(
+            str(self.db_path),
+            timeout=15,
+            isolation_level=None,
+            check_same_thread=False,
+        )
         self.con.row_factory = sqlite3.Row
         self.con.execute("PRAGMA busy_timeout=15000")
         self.con.execute("PRAGMA journal_mode=WAL")
@@ -164,20 +171,22 @@ class Ledger:
 
     def close(self) -> None:
         try:
-            self.con.close()
+            with self._lock:
+                self.con.close()
         except Exception:
             pass
 
     # -- transactions -----------------------------------------------------
     @contextmanager
     def tx(self):
-        self.con.execute("BEGIN IMMEDIATE")
-        try:
-            yield
-            self.con.execute("COMMIT")
-        except Exception:
-            self.con.execute("ROLLBACK")
-            raise
+        with self._lock:
+            self.con.execute("BEGIN IMMEDIATE")
+            try:
+                yield
+                self.con.execute("COMMIT")
+            except Exception:
+                self.con.execute("ROLLBACK")
+                raise
 
     # -- events -----------------------------------------------------------
     def record_event(
@@ -441,20 +450,22 @@ class Ledger:
         return dict(r) if r else None
 
     def list_tasks(self) -> List[Dict[str, Any]]:
-        return [
-            dict(r)
-            for r in self.con.execute(
-                "SELECT task_id, project_id, objective, owner_role, state, updated_at "
-                "FROM tasks ORDER BY updated_at DESC"
-            )
-        ]
+        with self._lock:
+            return [
+                dict(r)
+                for r in self.con.execute(
+                    "SELECT task_id, project_id, objective, owner_role, reviewer_role, state, updated_at "
+                    "FROM tasks ORDER BY updated_at DESC"
+                )
+            ]
 
     def list_events(self, task_id: str) -> List[Dict[str, Any]]:
-        return [
-            dict(r)
-            for r in self.con.execute(
-                "SELECT at, actor, event, detail, evidence_ref FROM ledger_events "
-                "WHERE task_id=? ORDER BY id",
-                (task_id,),
-            )
-        ]
+        with self._lock:
+            return [
+                dict(r)
+                for r in self.con.execute(
+                    "SELECT at, actor, event, detail, evidence_ref FROM ledger_events "
+                    "WHERE task_id=? ORDER BY id",
+                    (task_id,),
+                )
+            ]

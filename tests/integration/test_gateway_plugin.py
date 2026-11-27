@@ -41,7 +41,7 @@ class FakeRunner:
         if profile == p.xyn_bridge.QA:
             return {'text':'VERDICT: PASS\nScope matched; no external evidence claimed.', 'seconds':0.01}
         if profile is None and 'machine-parsed routing' in prompt:
-            return {'text':'{"kind":"specialist","specialists":[{"profile":"xyn-03-res","objective":"Assess methodology"}],"parallel":false}', 'seconds':0.01}
+            return {'text':'{"kind":"specialist","specialists":[{"profile":"03_xyn_fuyuka-researcher","objective":"Assess methodology"}],"parallel":false}', 'seconds':0.01}
         if profile is None:
             return {'text':'Fuyuka analyzed; Rinne PASS; DIRECT_PROFILE only.', 'seconds':0.01}
         return {'text':'Sample size alone cannot establish survey validity.', 'seconds':0.01}
@@ -100,7 +100,7 @@ class PluginTests(unittest.TestCase):
         class CorruptTrace(FakeRunner):
             pass
         trace = {'run_id':'0123456789abcdef','state':'COMPLETED','mode':'DIRECT_PROFILE',
-                 'specialists':[{'profile':'xyn-03-res','status':'COMPLETED','mode':'DIRECT_PROFILE',
+                 'specialists':[{'profile':'03_xyn_fuyuka-researcher','status':'COMPLETED','mode':'DIRECT_PROFILE',
                                   'qa_profile':'wrong-reviewer','qa_verdict':'PASS','qa_detail':'no'}],
                  'verification':{'qa_accepted':1,'qa_total':1,'specialists_total':1,'specialists_completed':1},
                  'controller':{'final':'Domain answer'}}
@@ -131,7 +131,7 @@ class PluginTests(unittest.TestCase):
                 return res
         trace = bridge.run_bridge(MisattributingRunner(), "Compare hypothetical survey designs")
         self.assertEqual(trace["state"], "COMPLETED")
-        self.assertIn("xyn-13-test (Rinne): PASS", _verified_provenance(trace))
+        self.assertIn("13_xyn_rinne-tester (Rinne): PASS", _verified_provenance(trace))
         trace["verification"]["qa_accepted"] = 0
         with self.assertRaises(p.BridgeError):
             _verified_provenance(trace)
@@ -146,7 +146,7 @@ class PluginTests(unittest.TestCase):
                 return super().run(prompt, profile)
         trace = bridge.run_bridge(ReikaReviewer(), "Draft test plan", manual_lead=bridge.QA)
         self.assertEqual(trace["state"], "COMPLETED")
-        self.assertIn("xyn-14-aud (Reika): PASS", _verified_provenance(trace))
+        self.assertIn("14_xyn_reika-auditor (Reika): PASS", _verified_provenance(trace))
 
     def test_ordinary_chat_remains_direct(self):
         class Direct(FakeRunner):
@@ -162,7 +162,7 @@ class PluginTests(unittest.TestCase):
     def test_fail_closed_and_safe_error(self):
         class BadRunner(FakeRunner):
             def run(self, prompt, profile=None):
-                if profile == 'xyn-03-res':
+                if profile == '03_xyn_fuyuka-researcher':
                     raise p.BridgeError('secret C:\\private-path')
                 return super().run(prompt, profile)
         with tempfile.TemporaryDirectory() as d, patch.dict(os.environ, {'LOCALAPPDATA':d}):

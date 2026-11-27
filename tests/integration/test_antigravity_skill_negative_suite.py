@@ -119,8 +119,8 @@ class TestSkillSecurityAndSandbox:
                 assert cmd not in content, f"Forbidden command '{cmd}' present in {skill_path.name}"
 
     def test_08_read_only_specialist_cannot_gain_write_privilege_via_skill(self):
-        """Read-only specialist (xyn-03-res, xyn-14-aud, xyn-15-sec) must have read-only tools."""
-        readonly_agents = ["xyn-03-res.md", "xyn-14-aud.md", "xyn-15-sec.md"]
+        """Read-only specialist (03_xyn_fuyuka-researcher, 14_xyn_reika-auditor, 15_xyn_sae-security) must have read-only tools."""
+        readonly_agents = ["03_xyn_fuyuka-researcher.md", "14_xyn_reika-auditor.md", "15_xyn_sae-security.md"]
         agents_dir = ROOT / ".agents" / "agents"
         for agent_name in readonly_agents:
             agent_file = agents_dir / agent_name
@@ -136,7 +136,7 @@ class TestMakerCheckerSkillGovernance:
     def test_09_maker_checker_rejects_skill_self_review(self):
         """An agent cannot review its own deliverable generated with a skill."""
         with pytest.raises(MakerCheckerViolation, match="Maker-checker independence violated"):
-            MakerCheckerRegistry.validate_independence("xyn-07-fe", "xyn-07-fe")
+            MakerCheckerRegistry.validate_independence("07_xyn_hibiki-frontend", "07_xyn_hibiki-frontend")
 
     def test_10_qa_rejects_fabricated_evidence_in_skill_deliverable(self):
         """Deliverable with fabricated raw access claims is detected as overclaim."""
@@ -163,12 +163,12 @@ class TestMakerCheckerSkillGovernance:
             "run_id": "tampered-run-99",
             "status": "COMPLETED",
             "execution_mode": "NATIVE_SUBAGENT",
-            "routing": {"controller": "xyn-01-xyn", "lead": "xyn-07-fe"},
-            "specialist_runs": [{"profile": "xyn-07-fe", "status": "COMPLETED"}],
+            "routing": {"controller": "01_xyn_ritsuka-orchestrator", "lead": "07_xyn_hibiki-frontend"},
+            "specialist_runs": [{"profile": "07_xyn_hibiki-frontend", "status": "COMPLETED"}],
             "qa_runs": [
                 {
-                    "specialist": "xyn-07-fe",
-                    "reviewer": "xyn-07-fe",  # Self-review tampering!
+                    "specialist": "07_xyn_hibiki-frontend",
+                    "reviewer": "07_xyn_hibiki-frontend",  # Self-review tampering!
                     "final_verdict": "PASS",
                     "is_approved": True,
                 }
@@ -176,16 +176,16 @@ class TestMakerCheckerSkillGovernance:
         }
         res = summarize_report(tampered_report)
         assert res["status"] == "NOT_VERIFIED"
-        assert any("Reviewer for xyn-07-fe was xyn-07-fe, expected xyn-13-test" in r for r in res["reasons"])
+        assert any("Reviewer for 07_xyn_hibiki-frontend was 07_xyn_hibiki-frontend, expected 13_xyn_rinne-tester" in r for r in res["reasons"])
 
     def test_13_reika_audits_rinne_when_rinne_is_maker(self):
-        """When Rinne (xyn-13-test) authors a test deliverable, Reika (xyn-14-aud) is assigned as checker."""
-        checker = MakerCheckerRegistry.assign_checker("xyn-13-test")
-        assert checker == "xyn-14-aud"
+        """When Rinne (13_xyn_rinne-tester) authors a test deliverable, Reika (14_xyn_reika-auditor) is assigned as checker."""
+        checker = MakerCheckerRegistry.assign_checker("13_xyn_rinne-tester")
+        assert checker == "14_xyn_reika-auditor"
 
     def test_14_non_standard_qa_verdict_fails_closed(self):
         """Unrecognized QA verdict (e.g. 'LOOKS_GOOD', 'LGTM') must fail closed."""
         raw_output = "VERDICT: LOOKS_GOOD\nKelihatannya sudah bagus semua."
-        qa_res = QAResponse.from_text(raw_output, reviewer="xyn-13-test")
+        qa_res = QAResponse.from_text(raw_output, reviewer="13_xyn_rinne-tester")
         assert qa_res.is_passing is False
         assert qa_res.verdict is None or qa_res.verdict.value == "NOT_VERIFIED"

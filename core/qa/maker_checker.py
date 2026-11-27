@@ -8,7 +8,13 @@ from __future__ import annotations
 
 from typing import Dict, List, Optional, Set, Tuple
 
-from ..routing.roster import QA_AUDITOR, QA_PRIMARY, ROSTER
+from ..routing.roster import (
+    QA_AUDITOR,
+    QA_PRIMARY,
+    ROSTER,
+    get_reviewer_for,
+    normalize_profile_id,
+)
 
 S0_CRITICAL = "S0"
 S1_HIGH = "S1"
@@ -30,23 +36,23 @@ class MakerCheckerRegistry:
         """Assign an independent reviewer for a given maker profile.
         
         Invariant:
-        - Rinne (xyn-13-test) reviews all specialists.
-        - Reika (xyn-14-aud) reviews Rinne.
+        - Rinne (xyn-13-test / 13_xyn_rinne-tester) reviews all specialists.
+        - Reika (xyn-14-aud / 14_xyn_reika-auditor) reviews Rinne.
         - Maker cannot be their own checker.
         """
-        if maker == QA_PRIMARY:
-            checker = QA_AUDITOR
-        else:
-            checker = QA_PRIMARY
-
-        if maker == checker:
+        checker = get_reviewer_for(maker)
+        norm_m = normalize_profile_id(maker) or maker
+        norm_c = normalize_profile_id(checker) or checker
+        if norm_m == norm_c:
             raise MakerCheckerViolation(f"Maker cannot be their own checker: {maker}")
         return checker
 
     @staticmethod
     def validate_independence(maker: str, checker: str) -> None:
         """Assert that maker and checker are distinct individuals."""
-        if maker == checker:
+        norm_m = normalize_profile_id(maker) or maker
+        norm_c = normalize_profile_id(checker) or checker
+        if norm_m == norm_c:
             raise MakerCheckerViolation(
                 f"Maker-checker independence violated: {maker} attempted self-review."
             )

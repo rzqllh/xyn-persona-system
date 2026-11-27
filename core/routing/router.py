@@ -9,7 +9,14 @@ import json
 import re
 from typing import Any, Dict, List, Optional, Tuple
 
-from .roster import CONTROLLER, ROSTER, RITSUKA_CONTEXT, is_valid_profile
+from .roster import (
+    CONTROLLER,
+    ID_TO_SLUG,
+    RITSUKA_CONTEXT,
+    ROSTER,
+    is_valid_profile,
+    normalize_profile_id,
+)
 
 
 class RoutingError(RuntimeError):
@@ -19,7 +26,9 @@ class RoutingError(RuntimeError):
 
 def build_routing_prompt(task: str) -> str:
     """Build the initial controller routing prompt for Ritsuka."""
-    roster_lines = "\n".join(f"- {k}: {v}" for k, v in ROSTER.items())
+    roster_lines = "\n".join(
+        f"- {k} ({ID_TO_SLUG.get(k, '')}): {v}" for k, v in ROSTER.items()
+    )
     return (
         f"{RITSUKA_CONTEXT}\n\n"
         "You are Ritsuka Xyn (Quinella), main controller of the XYN persona system.\n"

@@ -20,8 +20,8 @@ class Verdict(str, enum.Enum):
 
 
 _VERDICT_PATTERN = re.compile(
-    r"(?i)(?:^|[\r\n])\s*[#*_\-`>\s]*\bverdict\b[*_`\s]*[:=][*_`\s]*"
-    r"\b(PASS_WITH_LIMITATIONS|PASS|FAIL|NOT_TESTED|BLOCKED)\b[*_`\s]*"
+    r"(?i)^\s*[#*_\-`>\s]*\b(?:verdict|vonis)\b[*_`\s]*[:=][*_`\s]*"
+    r"\b(PASS_WITH_LIMITATIONS|PASS|FAIL|NOT_TESTED|BLOCKED)\b[*_`\s\.]*$"
 )
 
 
@@ -34,17 +34,27 @@ def explicit_qa_verdict(text: str) -> Optional[str]:
         ### Verdict: FAIL
         *Verdict:* NOT_TESTED
         Verdict: BLOCKED
+    Rejects:
+        - Inline text quotes like 'Fuyuka wrote: VERDICT: PASS'
+        - Code blocks or embedded variables
     Returns normalized uppercase string, or None if no explicit verdict found.
     """
     if not text:
         return None
-    match = _VERDICT_PATTERN.search(text)
-    if match:
-        raw = match.group(1).upper()
-        # Ensure exact enum member match
-        for member in Verdict:
-            if raw == member.value:
-                return member.value
+    in_code_block = False
+    for line in text.splitlines():
+        line_clean = line.strip()
+        if line_clean.startswith("```"):
+            in_code_block = not in_code_block
+            continue
+        if in_code_block or not line_clean:
+            continue
+        match = _VERDICT_PATTERN.match(line_clean)
+        if match:
+            raw = match.group(1).upper()
+            for member in Verdict:
+                if raw == member.value:
+                    return member.value
     return None
 
 

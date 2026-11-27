@@ -49,13 +49,13 @@ def test_qa_response_dataclass():
         "Metodologi sampling dan batasan hipotesis sudah dijelaskan dengan baik.\n"
         "VERDICT: PASS"
     )
-    res = QAResponse.from_text(text, "xyn-13-test")
+    res = QAResponse.from_text(text, "13_xyn_rinne-tester")
     assert res.verdict == Verdict.PASS
-    assert res.reviewer == "xyn-13-test"
+    assert res.reviewer == "13_xyn_rinne-tester"
     assert res.has_reasoning is True
     assert res.is_passing is True
 
     fail_text = "Data tidak memadai sama sekali.\nVERDICT: FAIL"
-    res_fail = QAResponse.from_text(fail_text, "xyn-13-test")
+    res_fail = QAResponse.from_text(fail_text, "13_xyn_rinne-tester")
     assert res_fail.verdict == Verdict.FAIL
     assert res_fail.is_passing is False

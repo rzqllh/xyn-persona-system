@@ -10,10 +10,10 @@ from core.qa.verifier import (
 
 
 def test_build_prompts():
-    qa_p = build_qa_prompt("Fix auth bug", "xyn-05-be", "def fix(): pass")
+    qa_p = build_qa_prompt("Fix auth bug", "05_xyn_kanade-backend", "def fix(): pass")
     assert "mandatory independent QA" in qa_p
     assert "Fix auth bug" in qa_p
-    assert "xyn-05-be" in qa_p
+    assert "05_xyn_kanade-backend" in qa_p
 
     clarify_p = build_qa_clarification_prompt(qa_p, "Looks fine to me")
     assert "CORRECTION NOTICE" in clarify_p
@@ -29,9 +29,9 @@ def test_qa_coordinator_immediate_pass():
         return 0, "The logic is sound and handles edge cases.\n\nVERDICT: PASS", ""
 
     coord = QACoordinator(mock_runner)
-    trace = coord.review_deliverable("Task 1", "xyn-05-be", "deliverable content")
+    trace = coord.review_deliverable("Task 1", "05_xyn_kanade-backend", "deliverable content")
 
-    assert trace["reviewer"] == "xyn-13-test"
+    assert trace["reviewer"] == "13_xyn_rinne-tester"
     assert trace["final_verdict"] == "PASS"
     assert trace["is_approved"] is True
     assert trace["clarification_done"] is False
@@ -39,15 +39,15 @@ def test_qa_coordinator_immediate_pass():
 
 
 def test_qa_coordinator_independent_auditor_for_tester():
-    # If the deliverable is authored by xyn-13-test (Rinne), maker-checker must assign xyn-14-aud (Reika)
+    # If the deliverable is authored by 13_xyn_rinne-tester (Rinne), maker-checker must assign 14_xyn_reika-auditor (Reika)
     def mock_runner(profile: str, prompt: str):
-        assert profile == "xyn-14-aud"
+        assert profile == "14_xyn_reika-auditor"
         return 0, "Test suite reviewed and verified.\n\nVERDICT: PASS", ""
 
     coord = QACoordinator(mock_runner)
-    trace = coord.review_deliverable("Test test suite", "xyn-13-test", "def test_all(): pass")
+    trace = coord.review_deliverable("Test test suite", "13_xyn_rinne-tester", "def test_all(): pass")
 
-    assert trace["reviewer"] == "xyn-14-aud"
+    assert trace["reviewer"] == "14_xyn_reika-auditor"
     assert trace["is_approved"] is True
 
 
@@ -63,7 +63,7 @@ def test_qa_coordinator_clarification_on_malformed_verdict():
         return 0, "After clarification, reasoning is verified.\n\nVERDICT: PASS", ""
 
     coord = QACoordinator(mock_runner)
-    trace = coord.review_deliverable("Task 2", "xyn-06-api", "API schema")
+    trace = coord.review_deliverable("Task 2", "06_xyn_kotone-api", "API schema")
 
     assert len(calls) == 2
     assert trace["clarification_done"] is True
@@ -81,16 +81,16 @@ def test_qa_coordinator_bounded_revision_on_fail():
             return 0, "Critique: Input validation is missing on email.\n\nVERDICT: FAIL", ""
         if len(calls) == 2:
             # Specialist revises deliverable
-            assert profile == "xyn-05-be"
+            assert profile == "05_xyn_kanade-backend"
             return 0, "def fix(): validate_email(email); pass", ""
         if len(calls) == 3:
             # Rinne re-reviews revised deliverable
-            assert profile == "xyn-13-test"
+            assert profile == "13_xyn_rinne-tester"
             return 0, "Validation is now properly handled.\n\nVERDICT: PASS", ""
         return 1, "", "Unexpected call"
 
     coord = QACoordinator(mock_runner)
-    trace = coord.review_deliverable("Task 3", "xyn-05-be", "initial broken code")
+    trace = coord.review_deliverable("Task 3", "05_xyn_kanade-backend", "initial broken code")
 
     assert len(calls) == 3
     assert trace["revision_done"] is True

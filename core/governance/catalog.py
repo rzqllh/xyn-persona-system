@@ -3,7 +3,14 @@ from __future__ import annotations
 
 from typing import Dict, List, Set
 
-from ..routing.roster import CONTROLLER, QA_AUDITOR, QA_PRIMARY, ROSTER
+from ..routing.roster import (
+    CONTROLLER,
+    ID_TO_SLUG,
+    QA_AUDITOR,
+    QA_PRIMARY,
+    ROSTER,
+    normalize_profile_id,
+)
 
 CORE_ROLES = (
     "xyn", "req", "res", "des", "be", "api", "fe", "db", "ai",
@@ -18,17 +25,17 @@ class RoleCatalog:
 
     @staticmethod
     def get_role_description(code: str) -> str:
-        code_clean = code.strip().lower()
-        if code_clean in (CONTROLLER, "01-xyn", "xyn", "xyn-xyn"):
+        stable_id = normalize_profile_id(code)
+        if stable_id == CONTROLLER:
             return "Ritsuka - Main Orchestrator and Controller"
-        if code_clean in ROSTER:
-            return ROSTER[code_clean]
-        # Match by suffix (e.g., 'be', '05-be') or partial key
-        for k, desc in ROSTER.items():
-            if k.endswith(f"-{code_clean}") or k == f"xyn-{code_clean}":
-                return desc
+        if stable_id and stable_id in ROSTER:
+            return ROSTER[stable_id]
         return "Unknown role"
 
     @staticmethod
     def all_profiles() -> List[str]:
+        return sorted(list(ID_TO_SLUG.values()))
+
+    @staticmethod
+    def all_stable_ids() -> List[str]:
         return [CONTROLLER] + sorted(list(ROSTER.keys()))

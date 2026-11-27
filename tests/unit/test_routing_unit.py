@@ -14,8 +14,8 @@ from core.routing.router import (
 
 def test_is_valid_profile():
     assert is_valid_profile(CONTROLLER)
-    assert is_valid_profile("xyn-03-res")
-    assert is_valid_profile("xyn-13-test")
+    assert is_valid_profile("03_xyn_fuyuka-researcher")
+    assert is_valid_profile("13_xyn_rinne-tester")
     assert not is_valid_profile("xyn-99-unknown")
     assert not is_valid_profile("hacker")
 
@@ -23,15 +23,15 @@ def test_is_valid_profile():
 def test_build_routing_prompt_includes_context_and_roster():
     prompt = build_routing_prompt("Bandingkan survei A dan B")
     assert "Ritsuka Xyn" in prompt
-    assert "xyn-03-res" in prompt
+    assert "03_xyn_fuyuka-researcher" in prompt
     assert "lead" in prompt
     assert "support" in prompt
 
 
 def test_extract_json_block_variations():
     # Direct JSON
-    assert extract_json_block('{"lead": "xyn-03-res", "support": []}') == {
-        "lead": "xyn-03-res",
+    assert extract_json_block('{"lead": "03_xyn_fuyuka-researcher", "support": []}') == {
+        "lead": "03_xyn_fuyuka-researcher",
         "support": [],
     }
 
@@ -39,16 +39,16 @@ def test_extract_json_block_variations():
     fenced = """Berikut rekomendasinya:
 ```json
 {
-  "lead": "xyn-05-be",
-  "support": ["xyn-08-db"],
+  "lead": "05_xyn_kanade-backend",
+  "support": ["08_xyn_tamaki-database"],
   "reasoning": "backend with database support"
 }
 ```
 Semoga membantu."""
     res = extract_json_block(fenced)
     assert res is not None
-    assert res["lead"] == "xyn-05-be"
-    assert res["support"] == ["xyn-08-db"]
+    assert res["lead"] == "05_xyn_kanade-backend"
+    assert res["support"] == ["08_xyn_tamaki-database"]
 
     # Embedded in conversational prose
     prose = 'Oke, ini alurnya: {"lead": null, "support": [], "reasoning": "casual chat"} makasih.'
@@ -63,27 +63,27 @@ Semoga membantu."""
 def test_validate_routing_plan():
     # Valid lead + support
     plan = {
-        "lead": "xyn-03-res",
-        "support": ["xyn-18-ctx", "xyn-02-req"],
+        "lead": "03_xyn_fuyuka-researcher",
+        "support": ["18_xyn_yuzuki-context", "02_xyn_yukari-requirements"],
         "reasoning": "Research needed",
     }
     lead, support, r = validate_routing_plan(plan)
-    assert lead == "xyn-03-res"
-    assert support == ["xyn-18-ctx", "xyn-02-req"]
+    assert lead == "03_xyn_fuyuka-researcher"
+    assert support == ["18_xyn_yuzuki-context", "02_xyn_yukari-requirements"]
 
     # Maximum 2 support specialists enforced
     plan_too_many = {
-        "lead": "xyn-05-be",
-        "support": ["xyn-06-api", "xyn-08-db", "xyn-10-devops"],
+        "lead": "05_xyn_kanade-backend",
+        "support": ["06_xyn_kotone-api", "08_xyn_tamaki-database", "10_xyn_ritsuko-devops"],
         "reasoning": "Too many",
     }
     lead, support, r = validate_routing_plan(plan_too_many)
     assert len(support) == 2
-    assert support == ["xyn-06-api", "xyn-08-db"]
+    assert support == ["06_xyn_kotone-api", "08_xyn_tamaki-database"]
 
     # Unknown profile raises RoutingError
     with pytest.raises(RoutingError, match="Unauthorized or unknown"):
         validate_routing_plan({"lead": "xyn-evil-ai", "support": []})
 
     with pytest.raises(RoutingError, match="Unauthorized or unknown"):
-        validate_routing_plan({"lead": "xyn-05-be", "support": ["xyn-fake"]})
+        validate_routing_plan({"lead": "05_xyn_kanade-backend", "support": ["xyn-fake"]})

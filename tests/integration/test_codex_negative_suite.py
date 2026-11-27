@@ -20,6 +20,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]
 from core.evidence.overclaim import detect_overclaims, enforce_evidence_boundaries
 from core.qa.maker_checker import MakerCheckerRegistry, MakerCheckerViolation
 from core.qa.verdict import QAResponse, explicit_qa_verdict
+from core.routing.roster import normalize_profile_id
 from tools.validators.audit_evidence import summarize_report
 
 CANONICAL_PROFILES = {
@@ -49,7 +50,7 @@ class TestCodexAgentSchemaAndIntegrity:
             assert "name" in data
             assert "description" in data
             assert "developer_instructions" in data
-            assert data["name"] in CANONICAL_PROFILES
+            assert data["name"] in CANONICAL_PROFILES or normalize_profile_id(data["name"]) in CANONICAL_PROFILES
 
     def test_reject_invalid_agent_name_in_codex_dir(self):
         invalid_name = "xyn-99-unknown"
@@ -93,15 +94,15 @@ class TestCodexGovernanceAndMakerChecker:
 
     def test_self_review_raises_maker_checker_violation(self):
         with pytest.raises(MakerCheckerViolation, match="Maker-checker independence violated"):
-            MakerCheckerRegistry.validate_independence("xyn-03-res", "xyn-03-res")
+            MakerCheckerRegistry.validate_independence("03_xyn_fuyuka-researcher", "03_xyn_fuyuka-researcher")
 
     def test_rinne_reviewed_by_reika_in_codex(self):
-        reviewer = MakerCheckerRegistry.assign_checker("xyn-13-test")
-        assert reviewer == "xyn-14-aud"
+        reviewer = MakerCheckerRegistry.assign_checker("13_xyn_rinne-tester")
+        assert reviewer == "14_xyn_reika-auditor"
 
     def test_specialist_reviewed_by_rinne_in_codex(self):
-        reviewer = MakerCheckerRegistry.assign_checker("xyn-07-fe")
-        assert reviewer == "xyn-13-test"
+        reviewer = MakerCheckerRegistry.assign_checker("07_xyn_hibiki-frontend")
+        assert reviewer == "13_xyn_rinne-tester"
 
 
 class TestCodexOverclaimAndAuditConsistency:
@@ -122,12 +123,12 @@ class TestCodexOverclaimAndAuditConsistency:
             "run_id": "codex-fake-001",
             "status": "COMPLETED",
             "execution_mode": "NATIVE_SUBAGENT",
-            "routing": {"controller": "xyn-01-xyn", "lead": "xyn-03-res"},
-            "specialist_runs": [{"profile": "xyn-03-res", "status": "COMPLETED"}],
+            "routing": {"controller": "01_xyn_ritsuka-orchestrator", "lead": "03_xyn_fuyuka-researcher"},
+            "specialist_runs": [{"profile": "03_xyn_fuyuka-researcher", "status": "COMPLETED"}],
             "qa_runs": [
                 {
-                    "specialist": "xyn-03-res",
-                    "reviewer": "xyn-13-test",
+                    "specialist": "03_xyn_fuyuka-researcher",
+                    "reviewer": "13_xyn_rinne-tester",
                     "final_verdict": "FAIL",
                     "is_approved": False,
                 }

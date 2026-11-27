@@ -23,7 +23,7 @@ class MockReviewer:
         if profile == bridge.QA:
             return {'text': self.outputs.pop(0), 'seconds': 0.01}
         if profile is None and 'machine-parsed routing' in prompt:
-            return {'text': json.dumps({'specialists':[{'profile':'xyn-03-res','objective':'Compare hypothetical survey methods'}], 'parallel':False}), 'seconds':0.01}
+            return {'text': json.dumps({'specialists':[{'profile':'03_xyn_fuyuka-researcher','objective':'Compare hypothetical survey methods'}], 'parallel':False}), 'seconds':0.01}
         if profile is None:
             return {'text':'With comparable design, the larger sample has less sampling variance, but not necessarily less bias.', 'seconds':0.01}
         return {'text':'Under simple random sampling, the standard error decreases as 1/sqrt(n). It cannot establish reliability without the methods.', 'seconds':0.01}
@@ -77,7 +77,7 @@ class TestQARecovery(unittest.TestCase):
         class Revision(MockReviewer):
             author_calls = 0
             def run(self, prompt, profile=None):
-                if profile == 'xyn-03-res':
+                if profile == '03_xyn_fuyuka-researcher':
                     self.profiles.append(profile)
                     self.author_calls += 1
                     if self.author_calls == 1:
@@ -98,7 +98,7 @@ class TestQARecovery(unittest.TestCase):
         class Revision(MockReviewer):
             author_calls = 0
             def run(self, prompt, profile=None):
-                if profile == 'xyn-03-res':
+                if profile == '03_xyn_fuyuka-researcher':
                     self.profiles.append(profile)
                     self.author_calls += 1
                     return {'text':'draft-1' if self.author_calls == 1 else 'draft-2', 'seconds':0.01}
@@ -126,7 +126,7 @@ class TestQARecovery(unittest.TestCase):
             runner.run('What is the plan?')
         cmd=mock.call_args.args[0]
         self.assertEqual(cmd[:3], ['C:/fake/hermes.exe','-t','search'])
-        self.assertNotIn('xyn-01-xyn', cmd[:4])
+        self.assertNotIn('01_xyn_ritsuka-orchestrator', cmd[:4])
 
 
 class TestOwnerChat(unittest.TestCase):

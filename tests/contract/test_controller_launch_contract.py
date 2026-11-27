@@ -25,9 +25,9 @@ class ControllerLaunchContract(unittest.TestCase):
         self.assertEqual(result['profile'],'owner-main-controller')
         self.assertIn('Ritsuka Xyn',args[-1])
         self.assertIn('Quinella',args[-1])
-        self.assertNotIn('dedicated xyn-01-xyn profile',args[-1])
+        self.assertNotIn('dedicated 01_xyn_ritsuka-orchestrator profile',args[-1])
     def test_specialist_and_reviewers_continue_using_real_profiles(self):
-        for name in ('xyn-03-res','xyn-13-test','xyn-14-aud'):
+        for name in ('03_xyn_fuyuka-researcher','13_xyn_rinne-tester','14_xyn_reika-auditor'):
             with self.subTest(profile=name),patch.object(bridge.subprocess,'run',return_value=subprocess.CompletedProcess([],0,'OK','')) as mocked:
                 runner=bridge.HermesRunner(exe='C:/Hermes/hermes.exe')
                 result=runner.run('Read only task',name)
@@ -48,12 +48,12 @@ class ControllerLaunchContract(unittest.TestCase):
     def test_missing_profile_disclosed_as_category_not_raw_detail(self):
         with patch.object(bridge.subprocess,'run',return_value=subprocess.CompletedProcess([],1,'','Error: profile not found at C:/Secret/path')):
             with self.assertRaises(bridge.BridgeError) as err:
-                bridge.HermesRunner(exe='hermes.exe').run('read only','xyn-03-res')
+                bridge.HermesRunner(exe='hermes.exe').run('read only','03_xyn_fuyuka-researcher')
         self.assertIn('PROFILE_MISSING',str(err.exception))
         self.assertNotIn('C:/Secret',str(err.exception))
     def test_readonly_default_controller_context_in_all_messages(self):
-        obj={'profile':'xyn-03-res','role':'lead','objective':'Compare','output':'True conditional reasoning',
-             'qa_profile':'xyn-13-test','qa_verdict':'PASS','qa_detail':'VERDICT: PASS\nCorrect'}
+        obj={'profile':'03_xyn_fuyuka-researcher','role':'lead','objective':'Compare','output':'True conditional reasoning',
+             'qa_profile':'13_xyn_rinne-tester','qa_verdict':'PASS','qa_detail':'VERDICT: PASS\nCorrect'}
         self.assertIn('Ritsuka Xyn',bridge.routing_prompt('Survey'))
         self.assertIn('Ritsuka Xyn',bridge.routing_format_repair_prompt('Survey','junk'))
         self.assertIn('Ritsuka Xyn',bridge.synthesis_prompt('Survey',[obj]))
@@ -66,15 +66,15 @@ class EndToEndMockCLITests(unittest.TestCase):
         seen=[]
         def fake_hermes(argv, **kwargs):
             seen.append(argv)
-            # XYN v2 doesn't install xyn-01-xyn: reproduces failed v0.3.3 argv.
-            if argv[:3] == ['C:/Hermes/hermes.exe','-p','xyn-01-xyn']:
-                return subprocess.CompletedProcess(argv,1,'','Unknown profile xyn-01-xyn')
+            # XYN v2 doesn't install 01_xyn_ritsuka-orchestrator: reproduces failed v0.3.3 argv.
+            if argv[:3] == ['C:/Hermes/hermes.exe','-p','01_xyn_ritsuka-orchestrator']:
+                return subprocess.CompletedProcess(argv,1,'','Unknown profile 01_xyn_ritsuka-orchestrator')
             prompt=argv[-1]
             if 'machine-parsed routing decision' in prompt:
-                return subprocess.CompletedProcess(argv,0,'{"kind":"specialist","specialists":[{"profile":"xyn-03-res","objective":"Survey sampling analysis"}],"parallel":false}','')
-            if argv[1:3]==['-p','xyn-03-res']:
+                return subprocess.CompletedProcess(argv,0,'{"kind":"specialist","specialists":[{"profile":"03_xyn_fuyuka-researcher","objective":"Survey sampling analysis"}],"parallel":false}','')
+            if argv[1:3]==['-p','03_xyn_fuyuka-researcher']:
                 return subprocess.CompletedProcess(argv,0,'With comparable designs, the larger sample has lower sampling error, not automatically lower selection bias.','')
-            if argv[1:3]==['-p','xyn-13-test']:
+            if argv[1:3]==['-p','13_xyn_rinne-tester']:
                 return subprocess.CompletedProcess(argv,0,'VERDICT: PASS_WITH_LIMITATIONS\nConditional reasoning is correct; real sampling methods remain unknown.','')
             if 'EXECUTION TRACE:' in prompt and argv[1]=='-t':
                 return subprocess.CompletedProcess(argv,0,'Survei B lebih presisi secara sampling bila metodenya sebanding; bukan otomatis lebih tepercaya.','')
@@ -88,8 +88,8 @@ class EndToEndMockCLITests(unittest.TestCase):
         self.assertEqual(trace['specialists'][0]['qa_verdict'],'PASS_WITH_LIMITATIONS')
         self.assertEqual(len(seen),4)
         self.assertEqual(seen[0][:3],['C:/Hermes/hermes.exe','-t','search'])
-        self.assertEqual(seen[1][1:3],['-p','xyn-03-res'])
-        self.assertEqual(seen[2][1:3],['-p','xyn-13-test'])
+        self.assertEqual(seen[1][1:3],['-p','03_xyn_fuyuka-researcher'])
+        self.assertEqual(seen[2][1:3],['-p','13_xyn_rinne-tester'])
         self.assertEqual(seen[3][:3],['C:/Hermes/hermes.exe','-t','search'])
 
     def test_package_install_contract_has_034_exact_tag(self):

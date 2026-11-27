@@ -10,7 +10,20 @@ import os
 import pathlib
 import threading
 
-from .xyn_bridge import AUDITOR, QA, ROSTER, BridgeError, HermesRunner, MAX_TASK, explicit_qa_verdict, qa_has_reasoning, run_bridge, save_report
+from .xyn_bridge import (
+    AUDITOR,
+    ID_TO_SLUG,
+    MAX_TASK,
+    QA,
+    ROSTER,
+    SLUG_TO_ID,
+    BridgeError,
+    HermesRunner,
+    explicit_qa_verdict,
+    qa_has_reasoning,
+    run_bridge,
+    save_report,
+)
 
 _LOCK = threading.Lock()
 _ROOT = pathlib.Path(__file__).resolve().parent
@@ -112,15 +125,16 @@ def _verified_provenance(trace: dict) -> str:
         profile = item.get("profile")
         reviewer = item.get("qa_profile")
         verdict = item.get("qa_verdict")
-        expected = AUDITOR if profile == QA else QA
+        expected = AUDITOR if profile in (QA, ID_TO_SLUG.get(QA)) else QA
         detail = str(item.get("qa_detail", ""))
         if (item.get("status") != "COMPLETED" or item.get("mode") != "DIRECT_PROFILE"
                 or item.get("qa_mode") != "DIRECT_PROFILE" or not str(item.get("output", "")).strip()
                 or reviewer != expected or verdict not in {"PASS", "PASS_WITH_LIMITATIONS"}
                 or explicit_qa_verdict(detail) != verdict or not qa_has_reasoning(detail)):
             raise BridgeError("Completed orchestration lacks actual independent QA evidence")
-        reviewer_name = "Reika" if reviewer == AUDITOR else "Rinne"
-        attested.append(f"{profile} -> {reviewer} ({reviewer_name}): {verdict}")
+        reviewer_name = "Reika" if reviewer in (AUDITOR, ID_TO_SLUG.get(AUDITOR)) else "Rinne"
+        reviewer_slug = ID_TO_SLUG.get(reviewer, reviewer)
+        attested.append(f"{profile} -> {reviewer_slug} ({reviewer_name}): {verdict}")
     if (verification.get("qa_accepted") != len(items)
             or verification.get("qa_total") != len(items)
             or verification.get("specialists_completed") != len(items)
@@ -133,7 +147,9 @@ def _human_attribution(trace: dict) -> str:
     """Factual, human-scale credits; detailed QA metadata remains in the JSON trace."""
     entries = []
     for item in trace.get("specialists", []):
-        name = ROSTER.get(item.get("profile"), item.get("profile", "Spesialis")).split(" — ")[0]
+        prof = item.get("profile", "")
+        stable = SLUG_TO_ID.get(prof, prof)
+        name = ROSTER.get(stable, prof).split(" — ")[0]
         reviewer = "Reika" if item.get("qa_profile") == AUDITOR else "Rinne"
         verdict = item.get("qa_verdict")
         quality = "lolos" if verdict == "PASS" else "lolos dengan catatan"
@@ -147,7 +163,9 @@ def _friendly_blocker(trace: dict) -> str:
     if not specialists:
         return "Gua belum berhasil menyiapkan pembagian tugasnya, jadi belum ada hasil yang layak gua kirim. Catatan kegagalannya gua simpan untuk diperiksa."
     for item in specialists:
-        name = ROSTER.get(item.get("profile"), item.get("profile", "Spesialis")).split(" — ")[0]
+        prof = item.get("profile", "")
+        stable = SLUG_TO_ID.get(prof, prof)
+        name = ROSTER.get(stable, prof).split(" — ")[0]
         if item.get("status") != "COMPLETED":
             return f"Bagian {name} belum berhasil dijalankan. Gua tahan kesimpulan akhir supaya nggak ada hasil yang cuma seolah-olah sudah dikerjakan. Detailnya tersimpan di catatan lokal."
         if item.get("qa_error"):

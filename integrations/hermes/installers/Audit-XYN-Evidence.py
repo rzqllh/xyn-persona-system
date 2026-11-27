@@ -8,7 +8,12 @@ import re
 import sys
 
 PASS = {'PASS', 'PASS_WITH_LIMITATIONS'}
-PROFILES = {'xyn-13-test': 'Rinne', 'xyn-14-aud': 'Reika'}
+PROFILES = {
+    'xyn-13-test': 'Rinne',
+    'xyn-14-aud': 'Reika',
+    '13_xyn_rinne-tester': 'Rinne',
+    '14_xyn_reika-auditor': 'Reika',
+}
 
 
 def summarize(data: dict) -> dict:
@@ -28,7 +33,9 @@ def summarize(data: dict) -> dict:
             result['reasons'].append('Malformed contributor.')
             continue
         profile = item.get('profile')
-        reviewer = 'xyn-14-aud' if profile == 'xyn-13-test' else 'xyn-13-test'
+        is_rinne_maker = profile in ('xyn-13-test', '13_xyn_rinne-tester')
+        expected_reviewers = {'xyn-14-aud', '14_xyn_reika-auditor'} if is_rinne_maker else {'xyn-13-test', '13_xyn_rinne-tester'}
+        qa_prof = item.get('qa_profile')
         verdict = item.get('qa_verdict')
         detail = str(item.get('qa_detail') or '').strip()
         normalized = None
@@ -43,11 +50,11 @@ def summarize(data: dict) -> dict:
             break
         if not (item.get('mode') == 'DIRECT_PROFILE' and item.get('status') == 'COMPLETED'
                 and str(item.get('output') or '').strip()
-                and item.get('qa_profile') == reviewer and item.get('qa_mode') == 'DIRECT_PROFILE'
+                and qa_prof in expected_reviewers and item.get('qa_mode') == 'DIRECT_PROFILE'
                 and verdict in PASS and normalized and normalized.group(1).upper() == verdict
                 and len(' '.join([ln.strip() for ln in detail.splitlines() if ln.strip() and not ln.strip().startswith('```')][1:])) >= 12):
             result['reasons'].append(f'Contribution {profile} lacks consistent author and independent QA evidence.')
-        result['reviewers'].append({'author': profile, 'reviewer': reviewer, 'reviewer_name': PROFILES[reviewer], 'verdict': verdict})
+        result['reviewers'].append({'author': profile, 'reviewer': qa_prof, 'reviewer_name': PROFILES.get(qa_prof, 'QA'), 'verdict': verdict})
     result['qa'] = f"{counts.get('qa_accepted',0)}/{counts.get('qa_total',0)}"
     if (counts.get('qa_accepted') != len(items) or counts.get('qa_total') != len(items)
             or counts.get('specialists_completed') != len(items)

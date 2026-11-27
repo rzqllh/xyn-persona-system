@@ -16,14 +16,14 @@ def test_pipeline_normal_specialist_workflow():
             if profile is None:
                 # Controller routing or synthesis
                 if "Available Specialists:" in prompt:
-                    return 0, '{"lead": "xyn-03-res", "support": ["xyn-18-ctx"], "reasoning": "Riset"}\n', ""
+                    return 0, '{"lead": "03_xyn_fuyuka-researcher", "support": ["18_xyn_yuzuki-context"], "reasoning": "Riset"}\n', ""
                 else:
                     return 0, "Berdasarkan analisis konseptual dengan asumsi metodologis, Survei B lebih luas.", ""
-            elif profile == "xyn-03-res":
+            elif profile == "03_xyn_fuyuka-researcher":
                 return 0, "Hasil riset metodologi sampling konseptual.", ""
-            elif profile == "xyn-18-ctx":
+            elif profile == "18_xyn_yuzuki-context":
                 return 0, "Konteks historis dan batasan observasi.", ""
-            elif profile == "xyn-13-test":
+            elif profile == "13_xyn_rinne-tester":
                 return 0, "Metodologi dan asumsi konseptual telah diverifikasi.\nVERDICT: PASS", ""
             return 0, "default", ""
 
@@ -32,7 +32,7 @@ def test_pipeline_normal_specialist_workflow():
 
         report = pipeline.run("Bandingkan survei A dan B secara konseptual")
         assert report["status"] == "SUCCESS"
-        assert report["routing"]["lead"] == "xyn-03-res"
+        assert report["routing"]["lead"] == "03_xyn_fuyuka-researcher"
         assert len(report["specialist_runs"]) == 2
         assert len(report["qa_runs"]) == 2
         assert "Alur: Ritsuka" in report["synthesis"]
@@ -72,10 +72,10 @@ def test_pipeline_qa_rejection():
 
         def mock_handler(profile, prompt):
             if profile is None:
-                return 0, '{"lead": "xyn-05-be", "support": [], "reasoning": "Backend"}\n', ""
-            elif profile == "xyn-05-be":
+                return 0, '{"lead": "05_xyn_kanade-backend", "support": [], "reasoning": "Backend"}\n', ""
+            elif profile == "05_xyn_kanade-backend":
                 return 0, "Draft kode bermasalah.", ""
-            elif profile == "xyn-13-test":
+            elif profile == "13_xyn_rinne-tester":
                 return 0, "Kode tidak aman dan berisiko kebocoran memori.\nVERDICT: FAIL", ""
             return 0, "", ""
 

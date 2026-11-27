@@ -6,25 +6,25 @@ from core.qa.maker_checker import MakerCheckerRegistry, MakerCheckerViolation
 
 
 def test_assign_checker_normal_specialists():
-    # Specialists are checked by Rinne (xyn-13-test)
-    assert MakerCheckerRegistry.assign_checker("xyn-03-res") == "xyn-13-test"
-    assert MakerCheckerRegistry.assign_checker("xyn-05-be") == "xyn-13-test"
-    assert MakerCheckerRegistry.assign_checker("xyn-15-sec") == "xyn-13-test"
+    # Specialists are checked by Rinne (13_xyn_rinne-tester)
+    assert MakerCheckerRegistry.assign_checker("03_xyn_fuyuka-researcher") == "13_xyn_rinne-tester"
+    assert MakerCheckerRegistry.assign_checker("05_xyn_kanade-backend") == "13_xyn_rinne-tester"
+    assert MakerCheckerRegistry.assign_checker("15_xyn_sae-security") == "13_xyn_rinne-tester"
 
 
 def test_assign_checker_for_rinne():
-    # When Rinne is the maker, Reika (xyn-14-aud) reviews Rinne
-    assert MakerCheckerRegistry.assign_checker("xyn-13-test") == "xyn-14-aud"
+    # When Rinne is the maker, Reika (14_xyn_reika-auditor) reviews Rinne
+    assert MakerCheckerRegistry.assign_checker("13_xyn_rinne-tester") == "14_xyn_reika-auditor"
 
 
 def test_validate_independence():
     # Independent passes
-    MakerCheckerRegistry.validate_independence("xyn-03-res", "xyn-13-test")
-    MakerCheckerRegistry.validate_independence("xyn-13-test", "xyn-14-aud")
+    MakerCheckerRegistry.validate_independence("03_xyn_fuyuka-researcher", "13_xyn_rinne-tester")
+    MakerCheckerRegistry.validate_independence("13_xyn_rinne-tester", "14_xyn_reika-auditor")
 
     # Self-review raises violation
     with pytest.raises(MakerCheckerViolation, match="self-review"):
-        MakerCheckerRegistry.validate_independence("xyn-13-test", "xyn-13-test")
+        MakerCheckerRegistry.validate_independence("13_xyn_rinne-tester", "13_xyn_rinne-tester")
 
 
 def test_severity_blocking():

@@ -18,7 +18,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]
 
 
 def content_files():
-    for fp in sorted((ROOT / "personas").glob("xyn-*/PERSONA.json")):
+    for fp in sorted((ROOT / "personas").glob("*_xyn_*/PERSONA.json")):
         d = fp.parent
         name = d.name
         persona = json.loads(fp.read_text(encoding="utf-8"))
@@ -72,7 +72,7 @@ def content_files():
         yield skill_dir / "SKILL.md", "\n".join(lines)
 
         # 3. Antigravity CLI Agent Adapters (adapters/ and workspace .agents/)
-        is_main = (name == "xyn-01-xyn")
+        is_main = (name == "01_xyn_ritsuka-orchestrator")
         main_flag = "true" if is_main else "false"
         sub_flag = "false" if is_main else "true"
         frontmatter_lines = [

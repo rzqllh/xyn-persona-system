@@ -31,7 +31,7 @@ class MockHermes:
         if profile in (b.QA, b.AUDITOR):
             text = "VERDICT: PASS\nChecked the bounded response, limitation: no external data was consulted."
         elif profile is None and "machine-parsed routing" in prompt:
-            text = self.planner or '{"specialists":[{"profile":"xyn-03-res","objective":"Assess methodology"}],"parallel":false}'
+            text = self.planner or '{"specialists":[{"profile":"03_xyn_fuyuka-researcher","objective":"Assess methodology"}],"parallel":false}'
         elif profile is None:
             text = "Ritsuka: Fuyuka contributed the comparison, Rinne PASS. DIRECT_PROFILE, no native dispatch."
         else:
@@ -54,12 +54,12 @@ class TestBridge(unittest.TestCase):
 
     def test_routing_rejects_unknown_controller_and_duplicate(self):
         bad = [
-            {"specialists":[{"profile":"xyn-01-xyn", "objective":"run"}],"parallel":False},
-            {"specialists":[{"profile":"xyn-03-res", "objective":"test"}, {"profile":"xyn-03-res", "objective":"same"}],"parallel":True},
-            {"specialists":[{"profile":"xyn-03-res", "objective":"x"}],"parallel":"yes"},
-            {"specialists":[{"profile":"xyn-03-res", "objective":"x"}],"parallel":False, "unknown":1},
-            {"specialists":[{"profile":"xyn-03-res", "objective":"x"}, {"profile":"xyn-04-des", "objective":"y"}],"parallel":False},
-            {"specialists":[{"profile":"xyn-03-res", "objective":"x"}]*4,"parallel":True},
+            {"specialists":[{"profile":"01_xyn_ritsuka-orchestrator", "objective":"run"}],"parallel":False},
+            {"specialists":[{"profile":"03_xyn_fuyuka-researcher", "objective":"test"}, {"profile":"03_xyn_fuyuka-researcher", "objective":"same"}],"parallel":True},
+            {"specialists":[{"profile":"03_xyn_fuyuka-researcher", "objective":"x"}],"parallel":"yes"},
+            {"specialists":[{"profile":"03_xyn_fuyuka-researcher", "objective":"x"}],"parallel":False, "unknown":1},
+            {"specialists":[{"profile":"03_xyn_fuyuka-researcher", "objective":"x"}, {"profile":"04_xyn_miori-designer", "objective":"y"}],"parallel":False},
+            {"specialists":[{"profile":"03_xyn_fuyuka-researcher", "objective":"x"}]*4,"parallel":True},
         ]
         for x in bad:
             with self.subTest(x=x), self.assertRaises(b.BridgeError):
@@ -77,15 +77,15 @@ class TestBridge(unittest.TestCase):
         trace = b.run_bridge(runner, "Compare the methodology of two sample surveys")
         self.assertEqual(trace["state"], "COMPLETED")
         self.assertFalse(trace["native_delegation"])
-        self.assertEqual([p for p, _ in runner.calls], [None, "xyn-03-res", b.QA, None])
+        self.assertEqual([p for p, _ in runner.calls], [None, "03_xyn_fuyuka-researcher", b.QA, None])
         self.assertEqual(trace["specialists"][0]["qa_verdict"], "PASS")
         self.assertEqual(trace["specialists"][0]["mode"], "DIRECT_PROFILE")
 
     def test_parallel_three_plus_qa_per_specialist(self):
         planner = json.dumps({"specialists": [
-            {"profile":"xyn-04-des", "objective":"Design review"},
-            {"profile":"xyn-07-fe", "objective":"Frontend review"},
-            {"profile":"xyn-21-perf", "objective":"Performance review"},
+            {"profile":"04_xyn_miori-designer", "objective":"Design review"},
+            {"profile":"07_xyn_hibiki-frontend", "objective":"Frontend review"},
+            {"profile":"21_xyn_suzune-performance", "objective":"Performance review"},
         ], "parallel":True})
         runner = MockHermes(planner=planner)
         trace = b.run_bridge(runner, "Read-only UX and performance assessment")
@@ -101,15 +101,15 @@ class TestBridge(unittest.TestCase):
         self.assertEqual(trace["state"], "COMPLETED")
 
     def test_subprocess_specialist_failed_is_not_claimed(self):
-        runner = MockHermes(broken={"xyn-03-res"})
-        trace = b.run_bridge(runner, "test", manual_lead="xyn-03-res")
+        runner = MockHermes(broken={"03_xyn_fuyuka-researcher"})
+        trace = b.run_bridge(runner, "test", manual_lead="03_xyn_fuyuka-researcher")
         self.assertEqual(trace["state"], "PARTIAL_NOT_VERIFIED")
         self.assertEqual(trace["specialists"][0]["mode"], "UNAVAILABLE")
         self.assertFalse(any(p == b.QA for p, _ in runner.calls))
 
     def test_qa_failure_blocks_verification(self):
         runner = MockHermes(broken={b.QA})
-        trace = b.run_bridge(runner, "test", manual_lead="xyn-03-res")
+        trace = b.run_bridge(runner, "test", manual_lead="03_xyn_fuyuka-researcher")
         self.assertEqual(trace["state"], "PARTIAL_NOT_VERIFIED")
         self.assertEqual(trace["specialists"][0]["qa_verdict"], "NOT_TESTED")
 
@@ -132,11 +132,11 @@ class TestBridge(unittest.TestCase):
             b.require_limited("x"*5000, "response", 4200)
         with patch.object(b.subprocess, "run", return_value=subprocess.CompletedProcess([], 0, "valid text", "")) as mock:
             runner = b.HermesRunner(exe="C:/stub/hermes.exe")
-            result = runner.run('foo "bar" $(danger)', profile="xyn-03-res")
+            result = runner.run('foo "bar" $(danger)', profile="03_xyn_fuyuka-researcher")
             self.assertEqual(result["text"], 'valid text')
             cmd = mock.call_args.args[0]
             self.assertFalse(mock.call_args.kwargs["shell"])
-            self.assertEqual(cmd, ["C:/stub/hermes.exe", "-p", "xyn-03-res", "-t", "search", "-z", 'foo "bar" $(danger)'])
+            self.assertEqual(cmd, ["C:/stub/hermes.exe", "-p", "03_xyn_fuyuka-researcher", "-t", "search", "-z", 'foo "bar" $(danger)'])
 
     def test_local_report_saved_private(self):
         with tempfile.TemporaryDirectory() as d:
@@ -157,12 +157,12 @@ import json, sys
 args=sys.argv[1:]
 profile=args[args.index('-p')+1] if '-p' in args else None
 prompt=args[args.index('-z')+1]
-if profile == 'xyn-03-res':
+if profile == '03_xyn_fuyuka-researcher':
     print('Samples are different; check response rates and timing.')
-elif profile == 'xyn-13-test':
+elif profile == '13_xyn_rinne-tester':
     print('VERDICT: PASS\\nText is adequate for a hypothetical question.')
 elif 'machine-parsed routing' in prompt:
-    print(json.dumps({'specialists':[{'profile':'xyn-03-res','objective':'Compare sample methods'}], 'parallel':False}))
+    print(json.dumps({'specialists':[{'profile':'03_xyn_fuyuka-researcher','objective':'Compare sample methods'}], 'parallel':False}))
 else:
     print('Ritsuka reports Fuyuka comparison and Rinne QA PASS under DIRECT_PROFILE.')
 """, encoding="utf-8")

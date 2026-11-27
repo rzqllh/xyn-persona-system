@@ -37,6 +37,40 @@ RITSUKA_CONTEXT = (
 
 QA = "xyn-13-test"
 AUDITOR = "xyn-14-aud"
+
+ID_TO_SLUG = {
+    "xyn-01-xyn": "01_xyn_ritsuka-orchestrator",
+    "xyn-02-req": "02_xyn_yukari-requirements",
+    "xyn-03-res": "03_xyn_fuyuka-researcher",
+    "xyn-04-des": "04_xyn_miori-designer",
+    "xyn-05-be": "05_xyn_kanade-backend",
+    "xyn-06-api": "06_xyn_kotone-api",
+    "xyn-07-fe": "07_xyn_hibiki-frontend",
+    "xyn-08-db": "08_xyn_tamaki-database",
+    "xyn-09-ai": "09_xyn_kotoha-ai",
+    "xyn-10-devops": "10_xyn_ritsuko-devops",
+    "xyn-11-int": "11_xyn_tsumugi-integrator",
+    "xyn-12-dbg": "12_xyn_mayu-debugger",
+    "xyn-13-test": "13_xyn_rinne-tester",
+    "xyn-14-aud": "14_xyn_reika-auditor",
+    "xyn-15-sec": "15_xyn_sae-security",
+    "xyn-16-rel": "16_xyn_kaname-release",
+    "xyn-17-doc": "17_xyn_fumika-documenter",
+    "xyn-18-ctx": "18_xyn_yuzuki-context",
+    "xyn-19-clean": "19_xyn_kiyora-cleanup",
+    "xyn-20-mob": "20_xyn_ayumi-mobile",
+    "xyn-21-perf": "21_xyn_suzune-performance",
+}
+SLUG_TO_ID = {v: k for k, v in ID_TO_SLUG.items()}
+
+
+def get_bridge_reviewer(profile: str) -> str:
+    is_slug = profile in SLUG_TO_ID or (profile and profile.startswith(("0", "1", "2")) and "_" in profile)
+    stable = SLUG_TO_ID.get(profile, profile)
+    rev = AUDITOR if stable == QA else QA
+    return ID_TO_SLUG.get(rev, rev) if is_slug else rev
+
+
 ROSTER = {
     "xyn-02-req": "Yukari — requirements and acceptance criteria",
     "xyn-03-res": "Fuyuka — research and source evaluation",
@@ -110,7 +144,8 @@ def validate_plan(obj: dict[str, Any]) -> list[dict[str, str]]:
         if not isinstance(job, dict) or set(job) != {"profile", "objective"}:
             raise BridgeError("Invalid specialist entry")
         profile, objective = job["profile"], job["objective"]
-        if profile not in ROSTER or profile in seen:
+        stable_id = SLUG_TO_ID.get(profile, profile)
+        if stable_id == CONTROLLER or stable_id not in ROSTER or profile in seen:
             raise BridgeError("Unknown, duplicate or unapproved profile")
         if not isinstance(objective, str) or not objective.strip() or len(objective) > 600:
             raise BridgeError("Invalid specialist objective")
@@ -175,7 +210,7 @@ class HermesRunner:
 
     def run(self, prompt: str, profile: str | None = None) -> dict[str, Any]:
         require_limited(prompt, "Prompt", MAX_PROMPT)
-        if profile is not None and profile not in ROSTER:
+        if profile is not None and profile not in ROSTER and profile not in SLUG_TO_ID:
             raise BridgeError("Profile not in XYN allowlist")
         # The official XYN v2 installer deliberately skips xyn-01-xyn in Hermes
         # profiles (main controller SOUL is owner-owned). Using -p xyn-01-xyn
@@ -184,7 +219,8 @@ class HermesRunner:
         # use RITSUKA_CONTEXT to express v2 orchestration style without editing it.
         command = [self.exe]
         if profile is not None:
-            command.extend(["-p", profile])
+            cli_profile = ID_TO_SLUG.get(profile, profile)
+            command.extend(["-p", cli_profile])
         command.extend(["-t", self.toolsets, "-z", prompt])
         start = time.monotonic()
         try:
@@ -328,7 +364,7 @@ def _one_specialist(runner: HermesRunner, task: str, job: dict[str, str]) -> dic
 def _one_qa(runner: HermesRunner, task: str, item: dict[str, Any]) -> dict[str, Any]:
     if item["status"] != "COMPLETED":
         return item
-    reviewer = AUDITOR if item["profile"] == QA else QA
+    reviewer = AUDITOR if item["profile"] in (QA, ID_TO_SLUG.get(QA)) else QA
     item["qa_profile"] = reviewer
     try:
         out = runner.run(review_prompt(task, item, item["output"], reviewer), reviewer)

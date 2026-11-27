@@ -24,7 +24,7 @@ class SerialReviewer:
         self.reviewed = []
 
     def run(self, prompt, profile=None):
-        if profile in {"xyn-04-des", "xyn-07-fe", "xyn-21-perf"}:
+        if profile in {"04_xyn_miori-designer", "07_xyn_hibiki-frontend", "21_xyn_suzune-performance"}:
             self.authors_started.wait()
             self.authors.append(profile)
             return {"text": f"Result from {profile}", "seconds": 0.01}
@@ -45,8 +45,8 @@ class SerialReviewer:
 class TestV02(unittest.TestCase):
     def test_three_authors_parallel_but_one_rinne_at_a_time(self):
         r = SerialReviewer()
-        trace = b.run_bridge(r, "Hypothetical onboarding", manual_lead="xyn-04-des",
-                             manual_support=["xyn-07-fe", "xyn-21-perf"])
+        trace = b.run_bridge(r, "Hypothetical onboarding", manual_lead="04_xyn_miori-designer",
+                             manual_support=["07_xyn_hibiki-frontend", "21_xyn_suzune-performance"])
         self.assertEqual(trace["state"], "COMPLETED")
         self.assertEqual(len(r.authors), 3)
         self.assertEqual(len(r.reviewed), 3)
@@ -61,13 +61,13 @@ class TestV02(unittest.TestCase):
                 "run_id": "abcd", "state": "PARTIAL_NOT_VERIFIED", "mode": "DIRECT_PROFILE",
                 "native_delegation": False, "owner_task": "private-task",
                 "specialists": [
-                    {"profile": "xyn-04-des", "status": "COMPLETED", "mode": "DIRECT_PROFILE",
+                    {"profile": "04_xyn_miori-designer", "status": "COMPLETED", "mode": "DIRECT_PROFILE",
                      "output": "SENSITIVE_SECRET", "qa_verdict": "PASS"},
-                    {"profile": "xyn-07-fe", "status": "COMPLETED", "mode": "DIRECT_PROFILE",
-                     "qa_profile": "xyn-13-test", "qa_verdict": "NOT_TESTED",
-                     "qa_error": "Hermes xyn-13-test returned exit 9; private details"},
-                    {"profile": "xyn-21-perf", "status": "COMPLETED", "mode": "DIRECT_PROFILE",
-                     "qa_profile": "xyn-13-test", "qa_verdict": "FAIL",
+                    {"profile": "07_xyn_hibiki-frontend", "status": "COMPLETED", "mode": "DIRECT_PROFILE",
+                     "qa_profile": "13_xyn_rinne-tester", "qa_verdict": "NOT_TESTED",
+                     "qa_error": "Hermes 13_xyn_rinne-tester returned exit 9; private details"},
+                    {"profile": "21_xyn_suzune-performance", "status": "COMPLETED", "mode": "DIRECT_PROFILE",
+                     "qa_profile": "13_xyn_rinne-tester", "qa_verdict": "FAIL",
                      "qa_detail": "VERDICT: FAIL\nSENSITIVE_REASON"}
                 ]}), encoding="utf-8")
             out = b.report_diagnosis(path)
@@ -81,14 +81,14 @@ class TestV02(unittest.TestCase):
     def test_report_failure_says_which_profile_no_claim_of_pass(self):
         class FailsOne:
             def run(self, prompt, profile=None):
-                if profile == "xyn-07-fe":
+                if profile == "07_xyn_hibiki-frontend":
                     raise b.BridgeError("subprocess returned exit 1")
                 if profile == b.QA:
                     return {"text":"VERDICT: PASS\nReviewed", "seconds":0}
                 return {"text":"Some response", "seconds":0}
-        trace = b.run_bridge(FailsOne(), "Scenario", manual_lead="xyn-04-des", manual_support=["xyn-07-fe"])
+        trace = b.run_bridge(FailsOne(), "Scenario", manual_lead="04_xyn_miori-designer", manual_support=["07_xyn_hibiki-frontend"])
         self.assertEqual(trace["state"], "PARTIAL_NOT_VERIFIED")
-        self.assertIn("xyn-07-fe", trace["controller"]["final"])
+        self.assertIn("07_xyn_hibiki-frontend", trace["controller"]["final"])
         self.assertNotIn("PASS", trace["controller"]["final"])
 
 

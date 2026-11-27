@@ -6,11 +6,12 @@ bounded revision/clarification recovery, overclaim prevention, and evidence gene
 from __future__ import annotations
 
 import concurrent.futures
+import re
 from typing import Any, Dict, List, Optional, Tuple
 
 from ..evidence.overclaim import enforce_evidence_boundaries
 from ..evidence.report import create_run_report, save_run_report
-from ..governance.policy import ExecutionMode
+from ..governance.policy import ExecutionMode, SIDE_EFFECT_KINDS
 from ..qa.verifier import QACoordinator
 from ..routing.roster import CONTROLLER, RITSUKA_CONTEXT, ROSTER
 from ..routing.router import (
@@ -21,6 +22,16 @@ from ..routing.router import (
     validate_routing_plan,
 )
 from .runner import Runner, classify_failure
+
+
+def detect_side_effects(task: str) -> List[str]:
+    """Detect keywords indicating high-risk operations requiring explicit human approval."""
+    task_lower = task.lower()
+    found = []
+    for kind in SIDE_EFFECT_KINDS:
+        if re.search(r"\b" + re.escape(kind) + r"\b", task_lower):
+            found.append(kind)
+    return found
 
 
 def build_specialist_prompt(task: str, specialist: str) -> str:
@@ -70,12 +81,44 @@ def build_synthesis_prompt(
 class OrchestrationPipeline:
     """Main orchestration controller for multi-agent workflows."""
 
-    def __init__(self, runner: Runner, runs_dir: Optional[Any] = None):
+    def __init__(
+        self,
+        runner: Runner,
+        runs_dir: Optional[Any] = None,
+        approval_store: Optional[Any] = None,
+    ):
         self.runner = runner
         self.runs_dir = runs_dir
+        self.approval_store = approval_store
 
-    def run(self, task: str, execution_mode: str = ExecutionMode.DIRECT_PROFILE.value) -> Dict[str, Any]:
+    def run(
+        self,
+        task: str,
+        execution_mode: str = ExecutionMode.DIRECT_PROFILE.value,
+        approval_id: Optional[str] = None,
+    ) -> Dict[str, Any]:
         """Execute the full multi-agent pipeline."""
+        # 0. High-risk side-effect authorization gate (GOV-01)
+        side_effects = detect_side_effects(task)
+        if side_effects:
+            is_approved = False
+            if self.approval_store and approval_id:
+                is_approved = self.approval_store.is_approved(approval_id)
+            if not is_approved:
+                report = create_run_report(
+                    task=task,
+                    controller=CONTROLLER,
+                    execution_mode=execution_mode,
+                    routing={"lead": None, "support": [], "reasoning": f"Blocked by governance: {side_effects} requires active approval"},
+                    specialist_runs=[],
+                    qa_runs=[],
+                    synthesis=f"Operasi berisiko tinggi ({', '.join(side_effects)}) diblokir oleh governance gate karena belum disetujui (memerlukan persetujuan aktif di ApprovalStore).",
+                    status="BLOCKED",
+                    error="APPROVAL_REQUIRED",
+                )
+                save_run_report(report, self.runs_dir)
+                return report
+
         # 1. Routing phase
         routing_prompt = build_routing_prompt(task)
         code, out, err = self.runner.run(None, routing_prompt, timeout=60)

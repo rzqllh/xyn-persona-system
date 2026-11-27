@@ -8,11 +8,11 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]
 ADAPTERS_DIR = ROOT / "adapters"
 
 ALL_21_PROFILES = [
-    "xyn-01-xyn", "xyn-02-req", "xyn-03-res", "xyn-04-des", "xyn-05-be",
-    "xyn-06-api", "xyn-07-fe", "xyn-08-db", "xyn-09-ai", "xyn-10-devops",
-    "xyn-11-int", "xyn-12-dbg", "xyn-13-test", "xyn-14-aud", "xyn-15-sec",
-    "xyn-16-rel", "xyn-17-doc", "xyn-18-ctx", "xyn-19-clean", "xyn-20-mob",
-    "xyn-21-perf",
+    "01_xyn_ritsuka-orchestrator", "02_xyn_yukari-requirements", "03_xyn_fuyuka-researcher", "04_xyn_miori-designer", "05_xyn_kanade-backend",
+    "06_xyn_kotone-api", "07_xyn_hibiki-frontend", "08_xyn_tamaki-database", "09_xyn_kotoha-ai", "10_xyn_ritsuko-devops",
+    "11_xyn_tsumugi-integrator", "12_xyn_mayu-debugger", "13_xyn_rinne-tester", "14_xyn_reika-auditor", "15_xyn_sae-security",
+    "16_xyn_kaname-release", "17_xyn_fumika-documenter", "18_xyn_yuzuki-context", "19_xyn_kiyora-cleanup", "20_xyn_ayumi-mobile",
+    "21_xyn_suzune-performance",
 ]
 
 
@@ -99,6 +99,6 @@ def test_codex_agents_md_governance_complete():
     assert agents_md.is_file()
     text = agents_md.read_text(encoding="utf-8")
     assert "XYN Multi-Agent Governance & System Contract" in text
-    assert "Ritsuka Xyn (`xyn-01-xyn`)" in text
-    assert "Rinne Xyn (`xyn-13-test`)" in text
-    assert "Reika Xyn (`xyn-14-aud`)" in text
+    assert "Ritsuka Xyn (`xyn-01-xyn`)" in text or "Ritsuka Xyn (`01_xyn_ritsuka-orchestrator`)" in text
+    assert "Rinne Xyn (`xyn-13-test`)" in text or "Rinne Xyn (`13_xyn_rinne-tester`)" in text
+    assert "Reika Xyn (`xyn-14-aud`)" in text or "Reika Xyn (`14_xyn_reika-auditor`)" in text

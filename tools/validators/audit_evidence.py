@@ -48,7 +48,11 @@ def summarize_report(data: dict) -> dict:
             result["reasons"].append("Malformed specialist entry")
             continue
         profile = item.get("profile")
-        expected_reviewer = "xyn-14-aud" if profile == "xyn-13-test" else "xyn-13-test"
+        is_slug = bool(profile and profile.startswith(("0", "1", "2")) and "_" in profile)
+        if profile in ("xyn-13-test", "13_xyn_rinne-tester"):
+            expected_reviewer = "14_xyn_reika-auditor" if is_slug else "xyn-14-aud"
+        else:
+            expected_reviewer = "13_xyn_rinne-tester" if is_slug else "xyn-13-test"
 
         # Find matching QA run
         matching_qa = next((q for q in qa_runs if q.get("specialist") == profile), None)

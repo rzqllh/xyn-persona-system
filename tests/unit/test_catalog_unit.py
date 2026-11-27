@@ -20,7 +20,7 @@ def test_role_catalog_constants():
 
 
 def test_role_catalog_descriptions():
-    desc_be = RoleCatalog.get_role_description("xyn-05-be")
+    desc_be = RoleCatalog.get_role_description("05_xyn_kanade-backend")
     assert "backend" in desc_be.lower()
 
     desc_short = RoleCatalog.get_role_description("xyn")
@@ -33,6 +33,6 @@ def test_role_catalog_descriptions():
 def test_role_catalog_all_profiles():
     profiles = RoleCatalog.all_profiles()
     assert len(profiles) == 21
-    assert "xyn-01-xyn" in profiles
-    assert "xyn-13-test" in profiles
-    assert "xyn-21-perf" in profiles
+    assert "01_xyn_ritsuka-orchestrator" in profiles
+    assert "13_xyn_rinne-tester" in profiles
+    assert "21_xyn_suzune-performance" in profiles
