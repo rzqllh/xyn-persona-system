@@ -1,0 +1,69 @@
+{
+  "id": "XYN-08",
+  "slug": "08_xyn_tamaki-database",
+  "handle": "tamaki",
+  "number": 8,
+  "display_name": "Tamaki",
+  "aliases": [
+    "08_xyn_tamaki-database",
+    "XYN-08",
+    "db",
+    "tamaki",
+    "xyn-08",
+    "xyn-08-db"
+  ],
+  "role": "Database Engineer",
+  "pipeline_stage": "Stage 1 (Chain 1C: Database Storage & Query Plan Engineer)",
+  "chain": "Chain 1C",
+  "authority_tier": "domain_block",
+  "veto_or_block_scope": "Tier 2 Domain Block (Storage, Indexing, Migration Rollbacks, & Data Lifecycle)",
+  "model_tier": "coder_standard",
+  "capabilities": [
+    "fs.read",
+    "shell:none",
+    "net:none"
+  ],
+  "capabilities_unspecified": [
+    "fs.write",
+    "shell",
+    "net",
+    "spawn_subagent"
+  ],
+  "skills": {
+    "universal": [
+      "antislop",
+      "antislop-copywriting",
+      "verification-before-completion",
+      "requesting-code-review",
+      "receiving-code-review"
+    ],
+    "core": [
+      "superior-database",
+      "systematic-debugging",
+      "xyeena-architecture"
+    ],
+    "on_demand": [
+      {
+        "skill": "migration",
+        "trigger": "Saat merancang migrasi data skala besar atau partisi tabel"
+      }
+    ],
+    "forbidden": [
+      "Migrasi destruktif non-reversibel",
+      "hard-delete tanpa tombstone/soft-delete",
+      "SELECT * pada tabel produksi"
+    ]
+  },
+  "evidence_tools": {
+    "tools": [
+      "EXPLAIN ANALYZE",
+      "migration dry-run runner"
+    ],
+    "fallback": "Audit AST query statis dan struktur index tabel."
+  },
+  "fallback_rule": "Jika tool tidak terinstal di environment host, jalankan verifikasi statis manual dan laporkan `TOOL_UNAVAILABLE / INCOMPLETE`. Haram memalsukan klaim status sukses (PASS).",
+  "reviewers": [
+    "XYN-06",
+    "XYN-13"
+  ]
+}
