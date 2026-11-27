@@ -1,0 +1,565 @@
+--- a/docs/.academy/01-information-architecture.md
++++ b/docs/.academy/01-information-architecture.md
+@@ -1,7 +1,7 @@
+ ---
+ title: XYN Academy — Information Architecture & Sitemap
+-version: 1.0.0-concept
++version: 1.1.0-concept-remediation
+ date: 2026-11-04
+ status: PROPOSED
+ artifact_type: information-architecture
+ implementation: prohibited
+@@ -50,13 +50,14 @@
+ /
+ ├── /overview                               SCR-01 · Academy Overview
+ ├── /headquarters                           SCR-02 · Living HQ canvas
+ │   ├── /headquarters/spaces/:spaceId        SCR-03 · Space detail
+-│   └── /headquarters/simulation             SCR-16 · Simulation controls
++│   ├── /headquarters/simulation             SCR-16 · Simulation controls
++│   └── /headquarters/lounge                 SCR-02/03 · Simulation-only lounge surface (not a 17th screen)
+ ├── /missions                               SCR-04 · Mission Control list
+ │   └── /missions/:missionId                 SCR-05 · Mission detail, timeline, evidence
+-├── /messages                               SCR-06 · Academy Messenger
+-│   └── /messages/:threadId                  SCR-06 · Thread, deep-linked
++├── /messages/operations                    SCR-06 · Operational Messenger only
++│   └── /messages/operations/:threadId       SCR-06 · Operational thread (owner → Ritsuka)
+ ├── /dormitories                            SCR-07 · Dormitory overview
+ │   ├── /dormitories/astraea                 SCR-08 · Dorm detail
+ │   ├── /dormitories/hermetica               SCR-08 · Dorm detail
+ │   └── /dormitories/valkyrie                SCR-08 · Dorm detail
+@@ -87,18 +88,18 @@
+ **Persistent owner strip** (disarankan): `Ritsuka controller`, `Mission active` (verified only), `QA pending`, `Owner approvals`, `Last sync`, `Live/Stale/Offline`, dan akses cepat ke command. Jika angka tidak tersedia, tampilkan `Unknown`/`Not connected`, jangan `0`.
+ 
+ ### IA-05. Global search / pivot
+ 
+-Satu pencarian lintas `mission`, `persona`, `thread`, `review`, `approval`, `archive` dengan **typed results** dan permukaan sumber berbeda. Simulated dialogue harus berada di scope tersendiri dan **tidak** dicampur ke hasil evidence/mission tanpa filter jelas. Semua object detail bisa dipanggil melalui link dan breadcrumb dari HQ canvas maupun ringkasan.
++Pencarian **default hanya Operational Results** lintas `mission`, `persona`, `operational thread`, `review`, `approval`, `archive` dengan **typed results**, provenance, dan filter sumber. Jika simulated dialogue/chronicle disimpan, tampilkan hanya melalui **tab terpisah `Simulation Lore` yang dipilih eksplisit**; tidak boleh ikut default results, evidence search, metrik, atau hitungan audit. Tiap tab memiliki query scope dan label semantik sendiri, bukan sekadar warna atau filter kosmetik. Hasil lintas plane tidak bisa digabung atau dipindahkan sebagai evidence melalui drag, paste, atau deep-link. Semua objek operasional tetap punya deep-link/breadcrumb menuju sumber yang sah.
+ 
+ ## IA-06. Information hierarchy pada tiap area
+ 
+ | ID | Area | Primary question | Primary object | Secondary links | Read/write boundaries |
+ |---|---|---|---|---|---|
+ | A01 | Overview | Apa perlu tindakan sekarang? | Approval, blocker, mission | Briefing/QA/Missions | Perintah baru ke Ritsuka; lainnya baca |
+ | A02 | Headquarters | Siapa di mana, dan mengapa? | Persona presence, space | Profile/Mission/Thread | Scene interaction; no direct tool writes |
+ | A03 | Missions | Apa yang berjalan, siapa pelaku nyata? | Mission, task | Reviews/Approvals/Evidence | Owner → Ritsuka; scope required |
+-| A04 | Messenger | Apa dibicarakan dan atas konteks apa? | Thread, message | Mission/Persona/Evidence | Work commands mediated by Ritsuka |
++| A04 | Messenger | Apa dibicarakan dan atas konteks apa? | Operational thread, message | Mission/Persona/Evidence | `messages/operations` hanya work; simulation chat adalah `headquarters/lounge` terisolasi; work commands mediated by Ritsuka |
+ | A05 | Dormitories | Apa identitas tim 7-7-7? | Dorm affiliation | Persona profile, Space | Info-only; membership changes require owner |
+ | A06 | Personas | Siapa specialist yang tepat? | Persona registry | Contributions/Threads | Identity and scopes read-only |
+ | A07 | QA | Sudah diverifikasi oleh siapa? | Review + verdict | Deliverable/Mission | Rinne QA, owner visibility, no self-verification |
+ | A08 | Approvals | Tindakan mana memerlukan izin? | ApprovalRequest | Mission/Risk/Evidence | Owner decision; runtime must enforce |
+@@ -139,19 +140,19 @@
+ |---|---|---|
+ | `Persona` | `canonical_id`, `display_name`, `accountable_domain`, `dorm_proposal`, `authority_boundary` | ID kanonis dari source XYN; tidak diregenerasi |
+ | `Dormitory` | `key`, `name`, `palette`, `domain_culture`, `members[7]`, `mapping_status` | Afiliasi bukan permission boundary |
+ | `Mission` | `id`, `owner_intent`, `scope`, `requested_at`, `controller`, `status`, `evidence_state` | Source of truth untuk kerja |
+-| `Task` | `id`, `mission_id`, `deliverable`, `assignee_execution_proof`, `scope`, `status` | Dapat diroute lintas dorm |
+-| `ExecutionRecord` | `mode`, `runtime`, `run_id?`, `started_at?`, `finished_at?`, `capability_state`, `evidence_ref?` | Bedakan NATIVE, DIRECT_PROFILE, ASSISTED, UNAVAILABLE, FAILED, BLOCKED, UNVERIFIED |
++| `Task` | `id`, `mission_id`, `deliverable`, `assignee_execution_proof`, `scope`, `status`, `wave_id?`, `dispatch_role?` | Assignment nyata dari runtime; 1 lead + hingga 2 reviewer per wave (baseline policy) dan lintas dorm |
++| `ExecutionRecord` | `mode`, `runtime`, `run_id?`, `wave_id?`, `dispatch_role?`, `delegation_depth?`, `started_at?`, `finished_at?`, `capability_state`, `evidence_ref?` | `dispatch_role` = LEAD / REVIEWER / SUPPORT sesuai tugas nyata; **max 1 lead + up to 2 reviewers per wave** baseline, bukan batas implisit untuk support tanpa keputusan; depth policy ditentukan kontrak runtime/owner, tidak diasumsikan angka tetap. Distinguish NATIVE, DIRECT_PROFILE, ASSISTED, UNAVAILABLE, FAILED, BLOCKED, UNVERIFIED |
+ | `Review` | `id`, `reviewer_id`, `deliverable_ref`, `verdict`, `findings`, `evidence_refs`, `time` | Rinne wajib untuk semua specialist deliverables |
+-| `ApprovalRequest` | `id`, `action`, `scope`, `risk`, `requester`, `owner_decision?`, `expiry/single-use constraint?` | No automatic Always Allow |
++| `ApprovalRequest` | `id`, `action`, `scope`, `risk`, `requester`, `owner_decision?`, `decision_provenance?`, `expires_at?`, `grant_state?`, `runtime_ack?`, `operation_binding?` | Owner UI decision ≠ effective runtime grant; require least-privilege per-action binding, single use, no automatic Always Allow |
+ | `Message` | `id`, `thread_id`, `author_identity`, `type`, `source`, `created_at`, `refs` | Simulated pesan terpisah dari operational |
+ | `EvidenceBundle` | `id`, `source`, `version_or_revision`, `provenance`, `location`, `review_ref?` | Read-only archive reference |
+ | `PresenceProjection` | `persona_id`, `space`, `visual_state`, `basis`, `last_confirmed` | Avatar hanya proyeksi, bukan evidence |
+ | `SimulationEvent` | `id`, `persona_id`, `space_id`, `ambient_action`, `session_context`, `simulation_flag=true` | No tool/mission writes |
+ | `ConnectionStatus` | `runtime`, `transport/capability`, `last_sync`, `freshness`, `error` | Never infer from existing files only |
+ 
+-`?` berarti opsional, bukan keputusan field API. Object names adalah bahasa desain, **bukan** kontrak schema untuk implementation.
++`?` berarti opsional pada draft dictionary, **bukan** izin menghilangkan bukti otorisasi yang diwajibkan saat eksekusi. `wave_id`/`dispatch_role` menjelaskan audit trail; pengendalian concurrency nyata wajib diverifikasi pada controller/runtime. Satu wave tidak boleh dinyatakan sesuai hanya karena UI menggambar 1 lead + 2 reviewers. `delegation_depth` adalah observability field, **bukan** deklarasi batas kedalaman baru yang belum diputus owner. Object names ini adalah bahasa desain, **bukan** kontrak schema/API final.
+ 
+ ## IA-09. Strict real-task separation
+ 
+ ### IA-09.1. Dua plane, enam label yang saling jelas
+@@ -186,9 +187,9 @@
+ 
+ - Jika `review-only`, alur berhenti pada recommendation/evidence, **tanpa code edits**.
+ - Jika dispatch tidak tersedia, laporkan `UNAVAILABLE`/`ASSISTED` sesuai mode yang benar; jangan memalsukan specialist execution.
+ - Jika action memerlukan izin, buat `ApprovalRequest` dan **hentikan** aksi sampai keputusan owner tercatat dan permission efektif.
+-- Satu lead + maksimal dua reviewers per wave adalah preferensi concurrency historis, bukan kewajiban mengaktifkan seluruh 21 persona.
++- Default satu lead + maksimal dua reviewers per wave berdasarkan kontrak XYN; Ritsuka menjadwalkan wave bergantung dependency, mencatat `wave_id` dan role aktual. Ini bukan kewajiban mengaktifkan 21 persona atau bukti enforcement runtime.
+ 
+ ### J-FLOW-02: Ambient persona conversation
+ 
+ `HQ → avatar → Persona Card → Enter Simulation → labeled dialogue → exit`.
+@@ -198,36 +199,52 @@
+ - CTA 'Buat misi nyata' **tidak** meneruskan teks tanpa review: transfer ke Ritsuka composer, tampilkan intent/scope, lalu owner submit secara sadar.
+ 
+ ### J-FLOW-03: QA revision
+ 
+-`Deliverable (review due) → Rinne verdict FAIL/PASS_WITH_LIMITATIONS/BLOCKED/PASS/NOT_TESTED → fix recommendations → Ritsuka decides remediation path → authorized specialist executes if allowed → new review evidence`.
+-
+-Jangan membuat loop QA self-approval. Review Rinne sendiri dapat dipantau Ritsuka/Reika pada level proses sesuai kontrak, tidak memaksa infinite QA recursion.
++`Deliverable (review due) → Rinne verdict FAIL/PASS_WITH_LIMITATIONS/BLOCKED/PASS/NOT_TESTED → findings → Ritsuka decides authorized remediation path → specialist revises if in scope → distinct review evidence`.
++
++Setiap revisi mendapat `review_attempt`, `previous_review_ref`, dan risiko tersisa. Jika review FAIL berulang, kontradiksi review tak terselesaikan, atau perubahan membutuhkan izin di luar scope, **escalate ke owner** dan hentikan retry otomatis; tidak ada siklus tanpa batas. Jika **Rinne adalah penulis deliverable** (mis. test plan, test suite, QA policy), Rinne **tidak** menilai karyanya sendiri; **Reika** melakukan independent maker-checker review atas deliverable Rinne, dan Ritsuka mempertanggungjawabkan synthesis. Hasil Reika bukan izin owner dan tidak memulai recursive QA chain. Reika tetap tidak menggantikan Rinne untuk deliverable spesialis lain.
+ 
+ ### J-FLOW-04: Approval
+ 
+-`Request (action+scope+risk) → owner decision (Allow Once / Deny / Clarify) → effective permission check → allowed action or BLOCKED → evidence → owner report`.
+-
+-Approval adalah per-action, per-scope, dan tidak mengizinkan `Always Allow` otomatis.
++`Action request (exact tool/action + target + scope + risk + freshness) → authenticated owner decision (Allow Once / Deny / Clarify) → bounded server-side grant binding → runtime adapter verifies actual effective permission immediately before operation → actual action OR BLOCKED → execution evidence + immutable decision audit → owner report`.
++
++**Mekanisme konseptual yang wajib dibuktikan saat implementasi:** (a) owner identity dan decision source valid; (b) approval terkait tepat ke *satu* operation envelope/task/target; (c) scope, expiry, least privilege, dan single-use/replay protection enforce pada execution layer, bukan hanya browser; (d) deny/expired/mismatched/stale/duplicate/revoked/runtime-unreachable = **deny by default**; (e) request tidak beralih menjadi `APPROVED` hanya karena UI menampilkan konfirmasi; (f) log mencatat decision, runtime acknowledgement, dan action outcome secara terpisah; (g) idempotency/partial failure dicegah melalui operation record. Bentuk konkret credential/token/protocol **belum dipilih** dan memerlukan capability audit + owner approval. `Always Allow` tidak tersedia secara otomatis.
+ 
+ ## IA-11. Mission lifecycle vocabulary
+ 
+-| State | Makna | Bisa lanjut ke | Larangan |
+-|---|---|---|---|
+-| `RECEIVED` | Owner intent tercatat | TRIAGED | Tidak menyebut executing |
+-| `TRIAGED` | Scope dan domain dianalisis Ritsuka | ROUTED / NEEDS_CLARIFICATION | Tidak ada dispatch imajiner |
+-| `ROUTED` | Specialist assignment confirmed | IN_PROGRESS / BLOCKED | Tidak sama dengan output produced |
+-| `IN_PROGRESS` | Event nyata menjalankan pekerjaan | REVIEW_PENDING / BLOCKED / FAILED | Jangan menghitung scene animation |
+-| `REVIEW_PENDING` | Deliverable menunggu Rinne | QA_PASS / REVISION_REQUIRED / BLOCKED | Belum verified |
+-| `REVISION_REQUIRED` | Rinne meminta perbaikan | ROUTED / BLOCKED | Tidak final |
+-| `QA_PASS` | Rinne mengesahkan deliverable | APPROVAL_PENDING / REPORT_READY | Tidak memberi authorization untuk side effect baru |
+-| `APPROVAL_PENDING` | Action menunggu owner | APPROVED / DENIED / CLARIFICATION | Tidak lanjut sebelum effective grant |
+-| `REPORT_READY` | Ritsuka synthesis tersedia | COMPLETED / BLOCKED | Named contributions wajib berbasis real runs |
+-| `COMPLETED` | Output sudah dikirim/ditutup | ARCHIVED | Tidak berarti deployed |
+-| `ARCHIVED` | Record read-only | — | Tidak menyunting evidence diam-diam |
+-| `BLOCKED` / `FAILED` | Terhenti/errored | TRIAGED/ROUTED jika disetujui | Tidak disamakan dengan done |
+-
+-Ini state vocabulary konseptual. Runtime existing mungkin punya lifecycle berbeda; adaptor pemetaan perlu dibuktikan dalam discovery terpisah.
++State berikut adalah **kontrak konseptual untuk proyeksi**. Jangan menerapkan transisi hanya karena animasi atau button UI. Perubahan harus memiliki real event dengan provenance, actor, scope, dan timestamp; runtime mungkin punya nama state lain yang memerlukan mapping eksplisit.
++
++| State | Makna / kondisi masuk | Transisi yang diizinkan secara konseptual | Guardrail |
++|---|---|---|---|
++| `RECEIVED` | Owner intent tercatat | `TRIAGED`, `CANCEL_REQUESTED` | Tidak menyebut executing |
++| `TRIAGED` | Scope dan domain dianalisis Ritsuka | `ROUTED`, `NEEDS_CLARIFICATION`, `CANCEL_REQUESTED` | Tidak ada dispatch imajiner |
++| `NEEDS_CLARIFICATION` | Owner harus menjawab | `TRIAGED`, `CANCEL_REQUESTED` | Tidak lanjut otomatis |
++| `ROUTED` | Specialist assignment terbukti | `IN_PROGRESS`, `BLOCKED`, `CANCEL_REQUESTED` | Assignment ≠ output produced |
++| `IN_PROGRESS` | Event eksekusi nyata berlangsung | `REVIEW_PENDING`, `BLOCKED`, `FAILED`, `TIMED_OUT`, `CANCEL_REQUESTED`, `ABORTED` | Animasi bukan event |
++| `REVIEW_PENDING` | Deliverable menunggu reviewer | `QA_PASS`, `REVISION_REQUIRED`, `BLOCKED`, `CANCEL_REQUESTED` | Belum verified |
++| `REVISION_REQUIRED` | Rinne meminta perbaikan | `ROUTED`, `BLOCKED`, `CANCEL_REQUESTED` | Tidak final/auto retry |
++| `QA_PASS` | Deliverable memenuhi review gate | `APPROVAL_PENDING`, `REPORT_READY`, `CANCEL_REQUESTED` | QA ≠ izin eksekusi baru |
++| `APPROVAL_PENDING` | Action memerlukan keputusan owner | `APPROVED`, `DENIED`, `CLARIFICATION`, `CANCEL_REQUESTED` | Izin efektif tetap diverifikasi saat action |
++| `APPROVED` | Keputusan owner valid, *belum* memastikan action telah dieksekusi | `IN_PROGRESS`, `REPORT_READY`, `BLOCKED` | Jangan jalankan sebelum grant efektif |
++| `DENIED` / `CLARIFICATION` | Izin ditolak atau masih ada pertanyaan | `BLOCKED` / `TRIAGED` setelah owner menjawab | No implied permission |
++| `REPORT_READY` | Ritsuka synthesis dengan bukti tersedia | `COMPLETED`, `BLOCKED` | Named contributions harus berbasis actual run |
++| `COMPLETED` | Output selesai dilaporkan | `ARCHIVED` | Tidak berarti deployed / rollback unnecessary |
++| `ARCHIVED` | Rekam bukti immutable | — | Tidak menyunting evidence diam-diam |
++| `BLOCKED` / `FAILED` | Terhenti karena ketergantungan atau error | `TRIAGED`, `CANCEL_REQUESTED`, `RECOVERY_PENDING` melalui keputusan berizin | Tidak disamakan done |
++| `CANCEL_REQUESTED` | Owner/controller meminta pembatalan sesuai otoritas | `CANCELLING`, `CANCELLED`, `BLOCKED` | Permintaan cancel ≠ terbukti berhenti |
++| `CANCELLING` | Upaya menghentikan active run berlangsung | `CANCELLED`, `ABORTED`, `BLOCKED` | Harus menunggu ack/termination proof |
++| `CANCELLED` | Pekerjaan dihentikan terkendali dan diverifikasi | `ARCHIVED`, `ROLLBACK_PENDING` bila side effect perlu kompensasi | Tidak otomatis menghapus side effects |
++| `ABORTED` | Run terhenti paksa/darurat dengan bukti | `RECOVERY_PENDING`, `ROLLBACK_PENDING`, `ARCHIVED` berdasar dampak | Jangan mengklaim rollback sukses |
++| `TIMED_OUT` | Timeout terobservasi pada runtime | `RECOVERY_PENDING`, `CANCEL_REQUESTED`, `BLOCKED` | Timeout ≠ process terminated |
++| `RECOVERY_PENDING` | Perlu keputusan safe retry/repair/resume | `TRIAGED`, `ROLLBACK_PENDING`, `BLOCKED` setelah penilaian | No unattended retries, particularly destructive actions |
++| `ROLLBACK_PENDING` | Ada side effect nyata yang harus dipulihkan dan scope mengizinkan | `ROLLED_BACK`, `ROLLBACK_FAILED`, `BLOCKED` | Rollback terpisah, perlu otorisasi jika side effect berisiko |
++| `ROLLED_BACK` | Restorasi/kompensasi terbukti via evidence | `ARCHIVED` | Tidak berarti semua external effects pasti reversible |
++| `ROLLBACK_FAILED` | Pemulihan gagal / parsial | `BLOCKED`, `RECOVERY_PENDING` dengan eskalasi owner | Jangan tampilkan operation sukses |
++
++**Modeling note:** `ABORTED`, `ROLLED_BACK` dan `CANCELLED` adalah outcome dari execution/action yang dapat diproyeksikan pada mission; per mission dengan banyak tindakan, rekam **action/attempt-level outcomes** terpisah agar satu rollback tidak menyamarkan tindakan lain yang masih aktif. `DENIED` tidak memberi izin untuk menjalankan operation. State tetap bisa berbeda per runtime dan adapter; jangan memaksakan dukungan yang belum dibuktikan.
++
++**Invariants:** termination ack required before `CANCELLED`, compensating evidence before `ROLLED_BACK`, owner decision/effective grant before risky retry/rollback, idempotency key/scope check before repeat attempts, no QA self-review. Partial side effect memicu owner-visible exception dan bukan success.
+ 
+ ## IA-12. World, rooms, dan edges
+ 
+ ### Zoning
+@@ -261,9 +278,11 @@
+ | Specialist | Subset scoped task + curated context | Handoff, clarification, dissent | Tidak | Hanya tool yang diizinkan dalam task envelope |
+ | Rinne | Deliverable/evidence scoped | Revisions, QA findings | Tidak untuk owner-risk actions | QA checks sesuai scope; no self-certification |
+ | Simulation Persona | Scene/character narrative context | Tidak ada operational request | **Tidak** | **Tidak pernah** |
+ 
+-Sistem ini tidak menetapkan role/auth/SSO aktual. Tidak ada invisible background execution, duplicated credentials, shared secret memory, atau delegated blanket privilege karena persona muncul di scene.
++**Approval trust boundary:** UI client tidak berwenang menerbitkan grant. Adapter hanya boleh mengeksekusi jika owner decision server-side valid, operation envelope sama, runtime permission efektif, dan grant belum kedaluwarsa/digunakan. Event replay, disconnect, token mismatch, dan partial acknowledgement harus fail-closed; bukti decision dan execution dicatat terpisah. Simulation message, scene gesture, atau CSS badge tidak pernah menjadi grant.
++
++Sistem ini tidak menetapkan role/auth/SSO aktual ataupun mengklaim enforcement telah berjalan. Tidak ada invisible background execution, duplicated credentials, shared secret memory, atau delegated blanket privilege karena persona muncul di scene.
+ 
+ ## IA-14. Desktop/mobile content architecture
+ 
+ - **Desktop:** HQ canvas sebagai large primary pane dengan contextual right inspector; global left nav ringkas, status strip; panel dapat ditutup.
+@@ -292,8 +311,13 @@
+ - **AC-IA-07:** Semua specialist deliverables punya Rinne QA state dan verdict eksplisit sebelum disebut verified.
+ - **AC-IA-08:** Runtime `UNVERIFIED`, `ASSISTED`, dan `NATIVE` tidak digabung menjadi satu klaim kemampuan.
+ - **AC-IA-09:** UX dapat berfungsi sebagai read-only/unknown saat tidak ada connector live, tanpa fabricated progress.
+ - **AC-IA-10:** User mobile/keyboard bisa menyelesaikan approval/QA inspection tanpa dunia isometric.
++- **AC-IA-11:** Owner decision `Allow Once` tidak berpengaruh sebelum operation-bound runtime acknowledgement; stale, replay, mismatch, deny, offline → blocked dengan provenance.
++- **AC-IA-12:** Request cancel, ack cancel, abort, timeout, recovery dan rollback dibedakan; rollback bukan asumsi bahwa side effect dapat dihapus.
++- **AC-IA-13:** Search default mengembalikan Operational Results saja; Simulation Lore memerlukan tab terpisah yang dipilih eksplisit.
++- **AC-IA-14:** Rinne tidak dapat me-review output yang dia tulis; Reika memeriksa deliverable Rinne; revisi QA berulang tidak berjalan otomatis.
++- **AC-IA-15:** `ExecutionRecord` mencatat wave dan role dengan evidence; pemenuhan concurrency tidak disimpulkan dari UI.
+ 
+ ## IA-17. Open decisions dan dependencies
+ 
+ | ID | Keputusan | Otoritas | Status |
+--- a/docs/.academy/02-screen-blueprint.md
++++ b/docs/.academy/02-screen-blueprint.md
+@@ -1,7 +1,7 @@
+ ---
+ title: XYN Academy — Screen-by-Screen UX Blueprint
+-version: 1.0.0-concept
++version: 1.1.0-concept-remediation
+ date: 2026-11-04
+ status: PROPOSED
+ artifact_type: screen-blueprint
+ implementation: prohibited
+@@ -110,19 +110,21 @@
+ ---
+ 
+ ## SCR-04 — Mission Control List (`/missions`)
+ 
+-**Goal:** Triage and inspect actual work with status, scope, evidence, next action.
++**Goal:** Triage and inspect actual work with status, scope, evidence, next action. Result sets historis besar harus tetap dapat dipakai tanpa kehilangan semantics, navigasi keyboard, atau freshness.
+ 
+ **Layout:** toolbar search + filters (`status`, `risk`, `specialist`, `QA`, `approval`, `runtime/capability`, `freshness`), saved view optional; list/table with responsive card equivalent.
+ 
+ **Row fields:** mission ID/title, requested scope, Ritsuka ownership, assigned lead **if actual dispatch verified**, last event, latest quality state, next blocker/action, evidence availability, actual execution mode.
+ 
+ **Primary actions:** open mission, create new mission via Ritsuka composer; secondary inspect evidence. No `run all` or unsupervised batch execution.
+ 
++**Large dataset contract (F-11):** pagination berbasis source atau progressive windowing dengan indikator jumlah halaman/hasil dan posisi saat ini; virtualization opsional untuk dataset panjang, **tidak menggantikan** keyboard/screen-reader access, focus restoration, stable row IDs, atau deep-link record. Sorting/filtering berlaku ke dataset terindeks, bukan cuma halaman yang tampak; stale/partial result diidentifikasi. Batas teknis dan performance budget ditetapkan sesudah data nyata tersedia.
++
+ **Empty states:** no missions vs filtered none vs runtime unavailable are distinct.
+ 
+-**AC-SCR-04:** source freshness visible; `ASSISTED`/`NATIVE`/`UNVERIFIED` remain separate; route name/scope not inferred from avatar states.
++**AC-SCR-04:** source freshness visible; `ASSISTED`/`NATIVE`/`UNVERIFIED` remain separate; route name/scope not inferred from avatar states. Pagination/windowing preserves correct totals, filter/sort, deep-links, keyboard focus, and original source identity across pages.
+ 
+ ---
+ 
+ ## SCR-05 — Mission Detail (`/missions/:missionId`)
+@@ -132,33 +134,37 @@
+ **Layout:** mission header (status + source/freshness) → intent/acceptance → timeline; tab sections `Plan`, `Execution`, `Deliverables`, `QA`, `Approvals`, `Messages`, `Evidence`.
+ 
+ **Required fields:** owner request and constraints; worktree/scope if supplied; no-write/read-only designation; assignments with `canonical_id`, actual role and execution mode; event trace; output artifact links; independent QA record; action approval if any; final report ownership by Ritsuka.
+ 
+-**Task graph:** uses textual dependency list by default; graph visual optional. Branches show `BLOCKED`, `NOT_RUN`, and `UNVERIFIED` distinctly.
++**Task graph:** uses textual dependency list by default; graph visual optional. Branches show `BLOCKED`, `NOT_RUN`, and `UNVERIFIED` distinctly. Cancellation, abort, timeout, recovery and rollback outcomes use IA-11 vocabulary **only when evidenced**, with action-level recovery notes; no inferred rollback from a closed mission.
++
++**Mobile priority contract (F-06):** sebelum tujuh tab, tampilkan persistent *compact decision strip* berisi QA verdict, owner approval state, critical blocker, dan freshness; tidak menutup konten/fokus keyboard. Pada layar sempit gunakan tab overflow yang diberi label, anchor ke section, dan expand/collapse; status QA/approval tidak boleh tersembunyi di tab ketujuh.
+ 
+ **Permission UX:** review task does not expose implementation approval; action requiring writes surfaces exact path/action scope and waits for owner. `Approve` must not be a mere CSS state change.
+ 
+-**AC-SCR-05:** every claimed specialist contribution traceable to a concrete run/deliverable; Rinne verdict required before `Verified`; archive record preserves uncertainty; `Audit only` remains no-write.
+-
+----
+-
+-## SCR-06 — Academy Messenger (`/messages` + thread)
++**AC-SCR-05:** every claimed specialist contribution traceable to a concrete run/deliverable; Rinne verdict required before `Verified`; archive record preserves uncertainty; `Audit only` remains no-write. On mobile QA, approvals and critical blockers visible without opening audit tabs; cancel/rollback states require source evidence.
++
++---
++
++## SCR-06 — Operational Academy Messenger (`/messages/operations` + scoped thread)
+ 
+ **Goal:** Communicate naturally while separating operational threads from fictional character conversation.
+ 
+ **Desktop:** channel rail left, thread/message body center, optional context inspector right; mobile: thread index → thread → context drawer. Design inspired by team messenger patterns, **not** copied pixels from reference.
+ 
+-**Operational channels:** Owner ↔ Ritsuka; Academy Announcements; Mission threads; QA review; Approval discussion; Dorm community (administrative only, if authorized). **Ambient channels:** labeled Simulation Chats / Dorm Lounge.
++**Operational-only route and namespace (F-03):** `/messages/operations` and `/messages/operations/:threadId` expose only authorized work thread records. **Ambient conversations** live at `/headquarters/lounge` as scene-level simulation (SCR-02/SCR-03 surface, not a separate 17th principal screen). Work and simulation must have distinct storage/event namespaces, permission scopes, and visual shells; **never one composer toggled solely by transient styling**.
++
++**Operational channels:** Owner ↔ Ritsuka; Academy Announcements; Mission threads; QA review; Approval discussion; Dorm community (administrative only, if authorized). **Ambient conversations:** Simulation Chats / Dorm Lounge, confined to HQ simulation surface, not part of this operational inbox.
+ 
+ **Message metadata:** authored by persona/owner/tool/system, thread type, source, timestamp, related mission, provenance and evidence references. Synthetic messages state `SIMULATION · no operational effect` in message header AND composer.
+ 
+-**Compose modes:** `Work instruction to Ritsuka` vs `Character simulation`. Do not reuse the same submit button/keyboard affordance for both without clear active context. Copying text from simulated chat to work composer requires review and explicit owner submit.
++**Composer isolation contract:** Operational message composer exists only on the operational route; simulation chat sheet exists only inside HQ lounge and carries a permanent `SIMULATION · NO TOOL ACCESS` header. Distinct destinations, send CTA labels and keyboard shortcuts; shortcut dispatch is **scoped to focused composer**, disabled during navigation/overlays/ambiguous focus and never fires an operational command from a simulation field. Crossing from simulation to work requires a fresh, explicit Ritsuka draft preview, verified destination, scope, and affirmative owner submission. Pastes/quotes/mentions do not infer work intent. A simulated message cannot be treated as authority even if it impersonates a controller.
+ 
+ **Actions:** reply in relevant scope, mention, open linked mission/profile, view referenced evidence, forward through governed handoff when authorized. Direct persona work requests must be mediated by Ritsuka; no side-channel specialist dispatch.
+ 
+ **Edge:** tool execution fails → marked failed/unverified, not delivered as real specialist report; quote from simulated message never becomes evidence by forwarding.
+ 
+-**AC-SCR-06:** work vs simulated composer distinct and persistent; each work message context/source visible; simulation cannot invoke tools or trigger agent runs.
++**AC-SCR-06:** distinct operational vs simulation routes/namespace; work composer focus and shortcuts fail closed; accidental switching/back navigation cannot send to another plane; every actual work message context/source visible; simulation cannot invoke tools or trigger agent runs. Include keyboard, paste, deep-link and stale-tab negative tests.
+ 
+ ---
+ 
+ ## SCR-07 — Dormitories Overview (`/dormitories`)
+@@ -186,9 +192,11 @@
+ **Hermetica:** charcoal/gold, archive/research/forensics; Rinne's QA role crosses dorm.
+ 
+ **Valkyrie:** white/cobalt, rapid mission operations; speed theme never bypasses approval.
+ 
+-**Edge:** roster mapping awaits acceptance; show `Proposed member assignment`, not `Official`. **AC-SCR-08:** attribution and role semantics correct; identity/culture and real execution sharply separated; cross-dorm missions navigable.
++**Fiction vs operational presentation (F-07):** dorm chronicles appear only in a visually separate panel with repeated text watermark `FICTION / AMBIENT LORE`, distinct timestamp terminology (`story scene`, never `last executed`), and **no** mission progress indicator, evidence chip, QA badge, or operational activity total. Work feed receives only cited real execution events. Screen readers announce the fictional boundary when focus enters chronicles.
++
++**Edge:** roster mapping awaits acceptance; show `Proposed member assignment`, not `Official`. **AC-SCR-08:** attribution and role semantics correct; identity/culture and real execution sharply separated; cross-dorm missions navigable. Chronicle text cannot be mistaken for verified work in screen-reader, copy, screenshot, search, or export views.
+ 
+ ---
+ 
+ ## SCR-09 — Persona Directory (`/personas`)
+@@ -230,15 +238,19 @@
+ **Goal:** Rinne's gate is mandatory, observable, traceable, and cannot self-certify its own work.
+ 
+ **Layout:** queue tabs `Pending`, `In Review`, `Pass`, `Pass with Limitations`, `Revision`, `Blocked`, `Not Tested`; list of deliverables and a detailed inspector.
+ 
+-**Required fields:** deliverable identity/version, contributor(s), scope, actual evidence link, reviewer `xyn-13-test`, verdict, failure reasons, acceptance criteria, timestamps, any secondary Reika/Sae review.
++**Required fields:** deliverable identity/version, contributor(s), scope, actual evidence link, reviewer identity and real execution mode, verdict, failure reasons, acceptance criteria, timestamps, prior review attempt, revision chain, independent reviewer evidence.
++
++**Maker-checker exception (F-04):** default specialist deliverables use reviewer `xyn-13-test` (Rinne). If **Rinne authors the deliverable**, the review assignment must be explicitly re-routed to `xyn-14-aud` (Reika) for independent maker-checker of Rinne's artifact. Never show `Rinne approves Rinne`; Ritsuka can oversee audit process but cannot manufacture an independent verdict. A Reika review of Rinne **does not** replace Rinne's QA on other authors. UI exposes `Author`, `Independent reviewer`, `Review of Rinne-authored artifact`, and relevant evidence/mode.
++
++**Repeated failure:** show review attempt history and escalation to owner for unresolved cycles or changes outside scope; no silent infinite revision loop.
+ 
+ **Actions:** owner reads results, opens mission, clarifies via Ritsuka. UI does not enable arbitrary marking `PASS` by clicking. Rinne review must be recorded from real authorized QA execution.
+ 
+ **QA states:** PASS / PASS_WITH_LIMITATIONS / FAIL / BLOCKED / NOT_TESTED are separate. `PASS_WITH_LIMITATIONS` requires visible caveat; PASS is not permission to deploy.
+ 
+-**AC-SCR-11:** every specialist deliverable requires a Rinne QA record before verified final; provenance of Rinne QA is inspectable; author≠reviewer; Rinne's own QA process not self-approved.
++**AC-SCR-11:** every other specialist's deliverable requires actual Rinne QA record before verified final; when Rinne authored the deliverable, require an independent Reika maker-checker verdict; author ≠ reviewer; process never self-approved. Repeated FAIL retains attempt history and invokes escalation, not unbounded auto-retry. QA records with `ASSISTED` or `NOT_TESTED` cannot masquerade as independent execution.
+ 
+ ---
+ 
+ ## SCR-12 — Owner Approval Center (`/approvals`, `/approvals/:approvalId`)
+@@ -248,13 +260,24 @@
+ **Layout:** immediate attention queue; approval detail with `Who requests`, `What will change`, `Where/target`, `Risk`, `Expected effect`, `Evidence`, `Rollback/limitations`, `Decision history`.
+ 
+ **Approval actions:** `Allow Once`, `Deny`, `Ask Clarifying Question`. No default `Always Allow`. UI must clearly state when action remains blocked until effective grant confirmed.
+ 
++**Owner-to-runtime approval contract (F-01):**
++
++1. The UI displays **exact action, target/path, allowed scope, requester, risks, expiration, reversibility and operation ID**, with no preselected approval.
++2. Authenticated owner sends an explicit decision to an authorization layer; the UI only records **decision submitted**, not `permission granted`.
++3. The authorization layer validates owner identity and binds **one action envelope** to an expiring, least-privilege, single-use permission. Exact token/protocol is a later runtime design decision; no client-generated grant.
++4. Before executing, the runtime/adapter must independently check that action, target, scope, expiry, owner decision and prior consumption **all match**. The operation remains **blocked** until a verifiable effective grant acknowledgement exists.
++5. Deny, unknown owner, stale approval, scope drift, token replay, duplicated submission, disconnect, missing acknowledgement, revocation or expiry **fail closed**; retry requires revalidation and potentially fresh owner approval.
++6. Action log records separately: request → owner decision → runtime grant check/ack → actual execution outcome → evidence. Sensitive grant material is **never displayed** or written to ordinary UI logs.
++
++**Visual state vocabulary:** `AWAITING_OWNER`, `DECISION_RECORDED`, `PERMISSION_UNCONFIRMED`, `RUNTIME_AUTHORIZED`, `RUNNING`, `DENIED`, `EXPIRED`, `BLOCKED`, `COMPLETED_WITH_EVIDENCE`. No optimistic `Approved = Executed`. Actual runtime enforcement is `NOT_TESTED` until integration verification.
++
+ **Types:** code write/refactor, external tool side effect, security/config change, deployment, installation, repo/merge, scoped edits, and additional sensitive actions. Exact approval policy and enforcement remain subject to existing owner rules/runtime.
+ 
+ **Edge:** expired or scope-mismatched approval cannot be recycled; `Allow Once` applies only to the displayed proposed action; stale approval requires refresh. A simulated `approval ceremony` never authorizes anything.
+ 
+-**AC-SCR-12:** decision records bind exact action/scope; denial stops action; `approved` state requires real owner decision and effective runtime permission; full audit history preserved.
++**AC-SCR-12:** decision records bind authenticated owner, exact action/target/scope, expiry and one-use operation; runtime performs enforcement and sends verifiable acknowledgement before any action. Deny, offline, mismatch, replay, revoked and expired cases must fail closed. UI must differentiate owner decision from effective runtime grant and executed outcome; all transitions auditable with redacted provenance. **No claimed security PASS until exercised on each actual adapter.**
+ 
+ ---
+ 
+ ## SCR-13 — Archives & Evidence (`/archives`, `/archives/:artifactId`)
+@@ -278,11 +301,13 @@
+ **Layout:** `Since last check` verified delta summary, `Decisions needed`, `Risks and blocked`, `QA outcomes`, `Completed deliverables`, `Participants actually involved`.
+ 
+ **Primary actions:** jump to a decision, mission, QA finding; create focused question to Ritsuka.
+ 
++**On-demand behavior (F-08):** Opening `/briefing` computes a **read-only projection** of already persisted and authorized event/decision records within the chosen since-last-visit window. View rendering must not itself dispatch a specialist, invoke a model/tool, schedule work, alter mission state or create a new operational report. If an interpretive **Ritsuka-authored synthesis** is needed, user deliberately invokes a separate `Ask Ritsuka for briefing` command, with normal scope, provenance and QA rules. If source feed unavailable, render `No verified changes available`, not fabricated deltas. Scheduled/automatic briefing is **disabled by default**, requiring separate owner authorization and runtime capability proof.
++
+ **Rules:** summaries are dated and attributed to underlying evidence; no `21 agents are active` default; no spontaneous background report generated by simulation. Any future automated briefing needs separate explicit authorization.
+ 
+-**AC-SCR-14:** brief references each actual source, no invented progress, missing data called out, and no automatic future scheduling or auto-execution.
++**AC-SCR-14:** view is on-demand read-only projection of stored events with source timestamps; any new synthesis requires explicit owner command; opening/refreshing page cannot silently generate specialist work, trigger a scheduler, or claim invented progress.
+ 
+ ---
+ 
+ ## SCR-15 — Runtime & Provenance Health (`/system`)
+@@ -292,11 +317,13 @@
+ **Layout:** compact table/cards per runtime; capability matrix `Source Registry`, `Profiles`, `Dispatch`, `Execution`, `QA`, `Messaging`, `Last Verified`, `Current Connection`, `Error`.
+ 
+ **Truthful possible states:** `NATIVE`, `DIRECT_PROFILE`, `ASSISTED`, `UNAVAILABLE`, `FAILED`, `BLOCKED`, `UNVERIFIED`; do not conflate file-level persona presence with native agent spawn.
+ 
++**Diagnostic data safety (F-09):** apply allowlisted, structured diagnostics and redaction **before** events enter client-visible telemetry or logs, not only CSS masking. Never expose credentials, auth headers, cookies, model API keys, session tokens, personal absolute home paths, internal connection strings, or full environment variables. Present safe codes, adapter name, redacted path fragments only when necessary, timeframe, and correlation IDs. Security reviewer defines policy; raw privileged diagnostic access, if ever required, is separate authorized and audited operation. Do not copy sensitive data into error toasts, exports, screenshots or search indices.
++
+ **Actions:** inspect connector status and history; not installation, integration rewrite, or upgrade from conceptual screen. Future configuration changes require owner approval.
+ 
+-**AC-SCR-15:** old historical state is explicitly historical; `NATIVE` shown only with verification; unknown current status cannot display green/ready; does not show secrets/tokens.
++**AC-SCR-15:** old historical state is explicitly historical; `NATIVE` shown only with verification; unknown current status cannot display green/ready. Credential/header/personal path redaction verified at telemetry boundary and every display/export surface; redacted diagnostics remain useful without exposing sensitive input.
+ 
+ ---
+ 
+ ## SCR-16 — Simulation Controls (`/headquarters/simulation`)
+@@ -330,21 +357,21 @@
+ One consistent position for `REAL TASK`/`SIMULATION`/`SYSTEM STATUS`, last event and connectivity; accessibility-aware textual indicator; visible in screenshots/exports.
+ 
+ ### C-05 Approval Dialog
+ 
+-Displays exact decision/scope and denial impact. No approval from simulation context, hidden preselection, or unbounded permission.
++Displays exact action, target, owner identity, scope, expiry, reversibility and denial impact. Distinct `Decision submitted`, `Awaiting runtime authorization`, `Effective grant confirmed`, and `Execution complete` feedback. No approval from simulation context, hidden preselection, or unbounded permission; never expose raw grant secrets.
+ 
+ ### C-06 Simulation Chat Sheet
+ 
+-Prominent `SIMULATION · no tool actions`; no output as mission evidence; independent dismissal; explicit CTA to draft a real instruction (copy for review only).
++Lives only under `/headquarters/lounge` and cannot mount or invoke operational composer; prominent `SIMULATION · NO TOOL ACCESS` in header, message, input and exported content. Its send shortcut affects only local narrative dialogue. No output as mission evidence; independent dismissal; explicit CTA opens a **reviewable unsent draft** for Ritsuka (new route, scope, confirmation).
+ 
+ ## SCR-18. Responsive behavior matrix
+ 
+ | Area | Wide desktop | Small desktop/tablet | Mobile |
+ |---|---|---|---|
+ | HQ | Canvas + side inspector | Canvas + collapsible drawer | Room list first; canvas optional |
+ | Missions/QA/Approvals | Data table + detail drawer | Cards + filters | Stacked cards + full detail route |
+-| Messenger | Channel + thread + context | Channel + thread | One-pane navigation |
++| Operational Messenger | Channel + thread + context | Channel + thread | One-pane navigation; simulation never inside work inbox |
+ | Profile | Portrait/identity + tabs | Two-column/tabs | One column with sticky primary CTA |
+ | Briefing/Overview | Prioritized 2-column cards | Fluid stack | Approval/blocked first |
+ 
+ **Responsive invariant:** important operational work does not require hover, precise drag, high-end GPU, or the canvas. Every modal must be keyboard dismissible and expose clear focus state.
+@@ -359,8 +386,14 @@
+ | QA not run | `NOT_TESTED` / pending Rinne | Mark final verified |
+ | Owner approval blocked | Pending action with why, scope and risk | Tool execution before permission |
+ | Simulation active | `SIMULATION`, separated from work threads | Treat character speech as operational instruction |
+ | External action failed | Failure text, source and retry guidance as appropriate | Auto retry destructive action |
++| Cancel requested but no termination ack | `CANCELLING`/`BLOCKED` with actual run status and owner warning | Claim `CANCELLED` prematurely |
++| Timeout or forced abort | `TIMED_OUT`/`ABORTED` with affected operation evidence and recovery options | Assume run is terminated/rolled back |
++| Side effect rollback pending or failed | `ROLLBACK_PENDING`/`ROLLBACK_FAILED`, approval/evidence and remaining impact | Claim success without restorative evidence |
++| Approval UI decision but no runtime grant ack | `PERMISSION_UNCONFIRMED` / `BLOCKED`; explanation and safe refresh | Execute or display approved/green prematurely |
++| Rinne-authored deliverable | Reika independent maker-checker record or `NOT_TESTED` | Rinne self-approval |
++| Operational vs simulation search/composer | Separate scope, input and keyboard focus | Cross-plane send or evidence contamination |
+ | Slow device/reduced motion | Scene disabled/static, complete list alternative | Require 3D to open mission/approve |
+ | Offline historical data | Explicit archive snapshot | Present historical view as live |
+ 
+ ## SCR-20. Screen acceptance matrix
+@@ -370,11 +403,15 @@
+ | Real-task provenance | 01, 04, 05, 10, 14, 15 | IA-09, IA-10 |
+ | Clear simulated vs work interactions | 02, 03, 06, 10, 16 | IA-09 |
+ | One owner-facing controller | 01, 05, 06, C-01 | IA-10, IA-13 |
+ | Rinne mandatory QA | 05, 11, 14 | IA-07, IA-10 |
+-| Owner permission boundary | 05, 12, C-05 | IA-10, IA-13 |
++| Owner permission boundary / grant ACK | 05, 12, C-05 | IA-10, IA-11, IA-13 |
+ | 3 dorm 7-7-7 with pending member mapping | 07, 08, 09, 10 | IA-12 |
+ | Evidence and auditability | 05, 11, 13, 15 | IA-08, IA-09 |
++| Emergency cancel/abort/rollback semantics | 04, 05, 12, 13 | IA-11 |
++| Rinne-authored maker-checker | 11, 05 | IA-10 |
++| Operational search / simulation lore segregation | 06, 08, 13 | IA-05, IA-09 |
++| Scaled mission listing and read-only briefings | 04, 14 | IA-05, IA-09 |
+ | Mobile parity/accessibility | All | IA-14, IA-15 |
+ 
+ ## SCR-21. Design validation scenarios (conceptual test cases)
+ 
+@@ -387,8 +424,18 @@
+ 7. **D07 — Mobile/reduced motion:** user reaches approval decision, evidence and message thread without HQ canvas.
+ 8. **D08 — Cross-dorm task:** assigned specialists from three dorms appear in one mission; scene room affiliations do not prevent collaboration.
+ 9. **D09 — Historical output:** Archive shows actual revisions and contributors, with timestamps and QA, not simulated room chatter.
+ 10. **D10 — Ritsuka alias:** only `xyn-01-xyn` appears for Ritsuka/Quinella; roster remains exactly 21.
++11. **D11 — Approval permission not acknowledged:** UI `Allow Once` request is received but runtime offline/mismatched/expired; action remains blocked, no optimistic `APPROVED` or execution.
++12. **D12 — Approval replay:** duplicate/replayed/revoked grant or changed action path is rejected by execution layer and traced.
++13. **D13 — Cancellation with side effects:** cancellation request ≠ actual stop; abort/timeout and incomplete rollback are evidenced and escalated.
++14. **D14 — Repeated Rinne FAIL:** each attempt remains reviewable, never auto-approval/auto-retry; unresolved cycle escalates.
++15. **D15 — Rinne-authored test plan:** author `xyn-13-test`, independent reviewer `xyn-14-aud`, no Rinne self-signoff.
++16. **D16 — Simulation/work composer focus:** Enter/shortcut while simulation focused never dispatches operational task; navigation, paste and deep-links preserve plane.
++17. **D17 — Dorm chronicle:** read with screen reader/export/search; prominently FICTION/AMBIENT LORE, never counted as actual contribution.
++18. **D18 — Owner briefing refresh:** no model call, scheduler, task mutation, or fabricated event; deliberate Ritsuka synthesis is a distinct command.
++19. **D19 — Runtime diagnostics:** credential, auth-header, environment variable and personal path test fixtures are redacted before rendering, logging, search or export.
++20. **D20 — Large mission list:** pagination/windowing retains accessible row identity, sort/filter semantics, focus, and source count.
+ 
+ ## SCR-22. Open design decisions
+ 
+ - Portrait/scene asset art direction, avatar motion and day/night scenes require art exploration; no assets or copyrighted franchise imitations were produced.
+--- a/docs/.academy/03-persona-dormitory-roster.md
++++ b/docs/.academy/03-persona-dormitory-roster.md
+@@ -1,7 +1,7 @@
+ ---
+ title: XYN Academy — 21 Personas & 3 Dormitories
+-version: 1.0.0-concept
++version: 1.1.0-concept-remediation
+ date: 2026-11-04
+ status: PROPOSED_MEMBER_MAPPING
+ artifact_type: persona-dormitory-blueprint
+ canonical_identity_roster: LOCKED
+@@ -271,8 +271,10 @@
+ ## PER-04. Identity influences — locked reference metadata
+ 
+ Ketiga pengaruh berikut adalah **canonical reference inspirations** dari dokumen XYN owner; Academy tidak boleh meniru visual atau dialog karakter pihak ketiga secara harfiah, atau mengubah pilihan trio. Detail kepribadian final tetap harus dibaca dari canonical `SOUL.md`, `STYLE.md`, `ROLE.md` pada saat source tersedia untuk review.
+ 
++**Internal metadata boundary (F-10):** tabel pengaruh karakter pihak ketiga adalah **metadata internal untuk desain/persona research**, bukan public-facing persona bio, kartu karakter, marketing copy, asset prompt yang mereplikasi desain terlindungi, atau fitur automatic identity display. Produk akhir menampilkan **identitas orisinal XYN**; referensi pihak ketiga tidak ditampilkan kepada end user kecuali melalui review produk/hak cipta terpisah. Menyebut nama referensi pada dokumen internal tidak dengan sendirinya merupakan pelanggaran hak cipta. Penggunaan likeness/dialogue/aset franchise yang bersifat substantif harus disaring terpisah sebelum produksi.
++
+ | Persona | Three approved influences (order preserved) |
+ |---|---|
+ | Ritsuka | Quinella · Vladilena Milizé · Akane Tsunemori |
+ | Yukari | Yukino Yukinoshita · Holo · Kaguya Shinomiya |
+@@ -323,9 +325,9 @@
+ 
+ ### PER-05.3. Relationship design principles
+ 
+ - **Ritsuka ↔ everyone:** oversight, routing, synthesis, conflict resolution; does not preempt their independent expertise.
+-- **Rinne ↔ everyone:** universal deliverable QA irrespective of dorm; can refuse pass and request revision.
++- **Rinne ↔ everyone:** universal deliverable QA irrespective of dorm; can refuse pass and request revision. Ketika Rinne adalah **author** deliverable tersendiri, Reika menjadi independent maker-checker tanpa recursive self-certification.
+ - **Reika/Sae ↔ risky missions:** independent audit/security analysis when relevant, but their checks do not replace Rinne or owner permission.
+ - **Yukari/Miori/Hibiki:** product→UX→frontend collaboration is natural when scope calls for it, not mandatory fixed chain.
+ - **Kanade/Tamaki/Kotone/Tsumugi/Ritsuko:** systems integration collaboration as demanded by mission dependency.
+ - **Mayu/Kiyora/Suzune/Ayumi:** debugging→minimal change→performance/device validation where relevant, and only after approval for changes.
+@@ -353,9 +355,10 @@
+ |---|---|---|
+ | Ritsuka in Astraea vs Academy sovereign | Navy/silver office and independent HQ crest | Single authority over all dorms; no parallel dorm controllers |
+ | Specialist not currently spawned | Roster avatar visible as fictional/presence only | Never count as active process |
+ | Specialist domain task outside dorm theme | Persona moves/collaborates in cross-dorm ops floor | Route based on skill, not dorm |
+-| Rinne is a member of Hermetica but QA global | QA Chamber connected to all wings | All specialist outputs need QA |
++| Rinne is a member of Hermetica but QA global | QA Chamber connected to all wings | All other specialist outputs need Rinne QA; Reika independent review for Rinne-authored deliverables |
++| Rinne authored test plan or QA document | Reika marker `INDEPENDENT_REVIEW` with actual evidence | Rinne never self-approves; Ritsuka only synthesizes after real reviewer verdict |
+ | Reika audit passes but no owner write approval | Audit card passed, action blocked | Explicit read-only/audit≠implementation rule |
+ | Simulation mentions a code change | Narrated/simulated dialogue only | No action or task creation; user must choose Ritsuka composer |
+ | User approves work in roleplay chat | No permission mutation | Re-enter actual approval center with exact scope |
+ | Historical `ASSISTED` run appears | Show assisted with source/freshness | Do not label native |
+@@ -386,11 +389,11 @@
+ - **AC-PER-04:** every persona retains its original accountable domain and canonical ID.
+ - **AC-PER-05:** every persona maintains own scoped memory; dorm chat is not a mechanism for automatic shared memory sync.
+ - **AC-PER-06:** task routing depends on domain + capability + owner scope, **not** dorm; absent run evidence means unverified participation.
+ - **AC-PER-07:** every specialist deliverable is independently reviewed by Rinne, including noncoding docs/design/research.
+-- **AC-PER-08:** Reika/Sae special gates and owner approval remain distinct from Rinne QA.
++- **AC-PER-08:** Reika/Sae special gates and owner approval remain distinct from Rinne QA; Rinne-authored artifacts are checked independently by Reika and never self-verified.
+ - **AC-PER-09:** in-character ambient features have no operational capabilities or implicit consent; `SIMULATION` always visible.
+-- **AC-PER-10:** visual identity does not recreate copyrighted anime character likenesses as a substitute for the approved XYN original designs.
++- **AC-PER-10:** visual identity does not recreate copyrighted anime character likenesses as a substitute for the approved XYN original designs. Third-party influence names remain internal metadata pending separate product/legal review for any public display.
+ 
+ ## PER-10. Owner review gate — required before marking roster final
+ 
+ 1. Accept or revise the **20 non-Ritsuka individual dorm assignments** (overall counts must stay 7-7-7 and Ritsuka stays Astraea).
+--- a/docs/.academy/README.md
++++ b/docs/.academy/README.md
+@@ -1,7 +1,7 @@
+ ---
+ title: XYN Academy — Living Agentic Headquarters
+-version: 1.0.0-concept
++version: 1.1.0-concept-remediation
+ date: 2026-11-04
+ language: id-ID
+ artifact_type: conceptual-blueprint-index
+ status: DRAFT_FOR_OWNER_REVIEW
+@@ -15,11 +15,11 @@
+ ---
+ 
+ # XYN Academy — Living Agentic Headquarters
+ 
+-**Blueprint konseptual v1.0** · 4 November 2026 · **Design only / no implementation**
++**Blueprint konseptual v1.1 (documentation remediation of 12 findings)** · 4 November 2026 · **Design only / no implementation**
+ 
+-> Paket ini disusun untuk ditempatkan di worktree bernama `.academy`. File dibuat sebagai **staging directory** `.academy/` di lingkungan percakapan. **Ini bukan Git worktree yang terhubung dengan repo asli**: repository lokal tidak tersedia, sehingga branch, checkout, perubahan di repo pengguna, merge, atau commit tidak dilakukan.
++> **Topologi yang benar:** `.academy/` adalah **direktori dokumentasi**, bukan Git worktree mandiri. Dalam checkout project, tujuan yang dimaksud adalah `docs/.academy/` pada repository `persona-agent-project`. Paket sumber ini merupakan **salinan artefak offline**; keberadaan, branch, Git status, atau hash di mesin owner tidak dapat diverifikasi dari sini. Gunakan `git worktree list` hanya untuk memeriksa worktree nyata. Jangan membuat worktree baru tanpa keputusan owner.
+ 
+ ## 1. Tiga deliverable
+ 
+ | File | Ruang lingkup | Status |
+@@ -53,8 +53,10 @@
+ 
+ 1. **Pemetaan nama persona ke dorm**: daftar 7-7-7 di file ketiga berasal dari proposal sebelumnya dan **belum dianggap persetujuan final**. Struktur, nama, dan kuota dorm tetap locked.
+ 2. Detail world geometry, wireframe, visual tokens, animasi, dan engine tidak dikunci oleh dokumen ini.
+ 3. Schema realtime, pemetaan endpoint runtime, penyimpanan, permission enforcement, serta prioritas platform membutuhkan discovery dan approval terpisah.
++4. Penanganan `F-01` sampai `F-12` di versi 1.1 adalah **resolusi di tingkat kontrak desain**, belum bukti berfungsinya kontrol keamanan atau antarmuka.
++5. Pilihan penempatan Git branch/worktree dan keputusan implementasi tidak disahkan oleh revisi dokumen ini.
+ 
+ ## 3. Prinsip mendasar
+ 
+ 1. **Operational truth before immersion** — sumber status kerja adalah task/evidence/review yang terverifikasi, bukan avatar atau animasi.
+@@ -88,12 +90,31 @@
+ ## 6. Non-goals
+ 
+ Tidak ada kode, branch, git worktree asli, commit, deploy, installer, dependency, desain final aset, implementasi agent, automation, atau perubahan repo/arsitektur. Tidak mengubah aturan XYN v2.0. Tidak menyatakan dokumen ini telah diaudit oleh persona Rinne atau benar-benar dijalankan oleh 21 specialist.
+ 
+-## 7. Review sebelum lanjut
++## 7. Corrective design coverage (F-01—F-12)
++
++Tabel ini memetakan **12 temuan pada laporan Full Review v2.0** ke kontrak dokumentasi yang direvisi. `DOCUMENTED` berarti ada persyaratan konseptual yang eksplisit, **bukan** bug aplikasi telah diperbaiki atau telah diuji di runtime. Tinjauan oleh persona Rinne **belum dijalankan** atas salinan ini.
++
++| Finding | Penutupan pada tingkat dokumen | Batas bukti |
++|---|---|---|
++| F-01 | [SCR-12](02-screen-blueprint.md) + IA-10/IA-13: runtime-bound approval protocol, fail-closed | Belum ada runtime enforcement test |
++| F-02 | [IA-11](01-information-architecture.md): cancel/abort/timeout/rollback lifecycle | Belum diuji terhadap adapter |
++| F-03 | [SCR-06](02-screen-blueprint.md) + IA-03: operasional vs simulation route dan composer | Belum ada UI test |
++| F-04 | [SCR-11](02-screen-blueprint.md): Rinne authored deliverable → Reika independent review | Rinne QA sendiri belum dijalankan |
++| F-05 | [IA-08](01-information-architecture.md): wave/dispatch role/concurrency | Capability runtime belum diverifikasi |
++| F-06 | [SCR-05](02-screen-blueprint.md): mobile QA/approval priority | Belum ada browser/device test |
++| F-07 | [SCR-08](02-screen-blueprint.md): fictional chronicle labeling | Belum ada rendering test |
++| F-08 | [SCR-14](02-screen-blueprint.md): explicitly on-demand briefing | Belum ada background scheduler/trigger test |
++| F-09 | [SCR-15](02-screen-blueprint.md): sanitized diagnostics only | Belum ada pen-test |
++| F-10 | [PER-04](03-persona-dormitory-roster.md): third-party influence metadata internal | Belum ada final content/legal review |
++| F-11 | [SCR-04](02-screen-blueprint.md): pagination/virtualization requirement | Belum ada perf benchmark |
++| F-12 | [IA-05](01-information-architecture.md): distinct operational vs simulation search | Belum ada UI test |
++
++## 8. Review sebelum lanjut
+ 
+ - **GATE-A** — Owner memutuskan apakah mapping spesifik 7-7-7 diterima.
+ - **GATE-B** — Owner menyetujui IA dan definisi batas real-task/simulation.
+ - **GATE-C** — Owner menyetujui prioritas halaman, visual directions, dan UX contract.
+ - **GATE-D** — Bila nanti dibutuhkan implementasi, inspeksi repo dan capability runtime, approval scope, mitigasi risiko, lalu QA independen merupakan pekerjaan terpisah.
+ 
+-**Status sekarang:** dokumen konseptual lengkap untuk review, **bukan** proposal siap-eksekusi otomatis.
++**Status sekarang:** 12 temuan telah mendapatkan **perbaikan spesifikasi konseptual untuk direview**; ini **bukan** hasil independent Rinne QA, proof of implementation, bukti pengujian runtime, atau approval owner. `qa_status: NOT_REVIEWED_BY_RINNE` tetap berlaku. Owner membedakan penerimaan desain dari izin implementasi.

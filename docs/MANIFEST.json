@@ -1,0 +1,32 @@
+{
+  "version": "1.1.0-concept-remediation",
+  "date": "2026-11-04",
+  "scope": "docs-only",
+  "rinne_qa": "NOT_RUN",
+  "files": [
+    {
+      "path": ".academy/01-information-architecture.md",
+      "bytes": 29796,
+      "sha256": "3bd18ce11243a7418d641207c1f1eff257d5a6ac531690e58a481c93967401cb",
+      "lines": 332
+    },
+    {
+      "path": ".academy/02-screen-blueprint.md",
+      "bytes": 38549,
+      "sha256": "edcc5e8338f92fec8291c37b4ed48e360f37ef3fffcf15857f7d63530a1bdbd9",
+      "lines": 447
+    },
+    {
+      "path": ".academy/03-persona-dormitory-roster.md",
+      "bytes": 28142,
+      "sha256": "4f62cc0b911d8d9611357e97548b23954d42fce18cca3da63244ce1656b34c3a",
+      "lines": 403
+    },
+    {
+      "path": ".academy/README.md",
+      "bytes": 9670,
+      "sha256": "52aa61de640831ff85545c29bf2d2356788f1bee62dd483e27c45ca20cf5e603",
+      "lines": 120
+    }
+  ]
+}
