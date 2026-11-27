@@ -6,29 +6,42 @@
 
 ---
 
-## 1. `UNSPECIFIED` Capabilities (Least Privilege Defaults — B2 / C1)
+## 1. `OWNER-DECIDED` Capabilities (Amendment v1.3 D-3)
 
-The Character Bibles and `xyn_governance.md` define operational responsibilities, evidence tools, and forbidden behaviors, **but do not define filesystem write scopes, shell execution levels, or network access policies** in machine-enforceable terms. Per B2 ("If the bible is silent on a capability, set it to least privilege (read-only) and list it in `docs/audits/RUNTIME-DECISIONS.md` as `UNSPECIFIED`. Do not invent permissions"):
+**Status:** `OWNER-DECIDED` (supersedes the Phase B least-privilege read-only default).
 
-| Persona Scope | Capabilities Emitted | Marked `UNSPECIFIED` (Not Invented) | Basis in Bible |
+Per **Amendment v1.3 D-3**, all 21 personas are workspace executors (not read-only reviewers), bounded to `<project-root>/**` with `shell:test_only`, `spawn_subagent` restricted to `XYN-01`, and `net:docs_only` granted ONLY where bible Module 9 explicitly names web/doc lookup tools (`XYN-03` Fuyuka):
+
+| Persona Scope | Capabilities Emitted | `capabilities_unspecified` | Basis (Owner D-3 + Bible Module 9) |
 |---|---|---|---|
-| **XYN-01 (Ritsuka)** | `["fs.read", "shell:none", "net:none", "spawn_subagent"]` | `fs.write`, `shell`, `net` | `spawn_subagent` is explicitly grounded in `xyn_governance.md` §2 & §5 DAG dispatch. File write, shell, and network access are silent in bible → defaulted to `shell:none`, `net:none` (read-only). |
-| **XYN-02 through XYN-21 (All 20 Specialists)** | `["fs.read", "shell:none", "net:none"]` | `fs.write`, `shell`, `net`, `spawn_subagent` | Bible lists evidence tools (`git diff`, `pytest`, `@playwright/test`, `gitleaks`, etc.) and fallback rules, without formal tool capability/glob grants. Defaulted to least privilege read-only (`fs.read`, `shell:none`, `net:none`). |
+| **XYN-01 (Ritsuka)** | `["fs.read", "fs.write:<project-root>/**", "shell:test_only", "net:none", "spawn_subagent"]` | `[]` | Workspace executor + `spawn_subagent` (`xyn_governance.md` §2 & §5 DAG dispatch). Module 9 Evidence Tools (`git log, git diff, test runner internal`) silent on network → `net:none`. |
+| **XYN-03 (Fuyuka)** | `["fs.read", "fs.write:<project-root>/**", "shell:test_only", "net:docs_only"]` | `[]` | Workspace executor; Module 9 Evidence Tools explicitly cite `curl, web search API, RFC/Doc reader` → `net:docs_only`. |
+| **All Other 19 Specialists (`XYN-02`, `04`–`21`)** | `["fs.read", "fs.write:<project-root>/**", "shell:test_only", "net:none"]` | `[]` | Workspace executor (`fs.write:<project-root>/**`, `shell:test_only`); no `spawn_subagent`; Module 9 Evidence Tools do not explicitly require external web lookup → `net:none`. |
 
-*(Note: Phase C adapters and owner review must explicitly approve any non-read-only `fs.write:<glob>`, `shell:test_only|full`, or `net:docs_only|full` promotions per specialist.)*
+### Borderline Network Tools Where Bible Module 9 Is Silent (Kept `net:none` Pending Owner Confirmation)
+
+Per D-3 ("Kalau bible diam: tetap `none` + jadikan pertanyaan owner, jangan ngarang"), the following 5 specialists name tools in Module 9 that *can* optionally query external registries/endpoints or fetch assets/pages depending on workflow, without Module 9 stating network permission:
+
+1. **`XYN-15` (Sae):** `osv-scanner` (OSV database query in online mode vs local lockfile audit).
+2. **`XYN-17` (Fumika):** `Markdown link-checker` (external HTTP link checks vs relative repo link checks).
+3. **`XYN-04` (Miori):** `Pencil MCP, Figma schema parser` (remote Figma API / MCP server vs local schema files).
+4. **`XYN-10` (Ritsuko):** `Terraform/Tofu plan, Cost calculator CLI` (provider/pricing lookup vs offline IaC lint).
+5. **`XYN-13` (Rinne):** `K6 / Artillery load tester` and Fallback `curl/CLI` (local test target loopback vs external HTTP; fallback note says `curl/CLI`, not web search/docs).
+
+All 5 remain `net:none` (`OWNER-DECIDED` baseline) unless owner grants `net:docs_only` / `net:full` at a later gate.
 
 ---
 
-## 2. `model_tier` Assignments (Addendum v1.1 #5)
+## 2. `model_tier` Assignments (Addendum v1.1 #5 & Amendment v1.3 D-2)
 
-Per Addendum v1.1 §5, `"model_tier"` prepares `runtime.json` for future hybrid (local + cloud) routing without vendor lock-in:
+Per Addendum v1.1 §5 and **Owner Decision D-2** (`XYN-01`, `XYN-03`, `XYN-04` remain `UNSPECIFIED`):
 
 | `model_tier` | Assigned Personas | Basis |
 |---|---|---|
 | `reasoning_high` | `XYN-02` (Yukari), `XYN-14` (Reika), `XYN-15` (Sae), `XYN-16` (Kaname) | Explicitly required for all 4 Tier 1 `hard_veto` holders. |
 | `coder_standard` | `XYN-05` (Kanade), `XYN-06` (Kotone), `XYN-07` (Hibiki), `XYN-08` (Tamaki), `XYN-09` (Kotoha), `XYN-10` (Ritsuko), `XYN-11` (Tsumugi), `XYN-12` (Mayu), `XYN-13` (Rinne), `XYN-20` (Ayumi), `XYN-21` (Suzune) | Engineering builders, debuggers, integration, QA/chaos, and perf/a11y specialists. |
 | `fast_local` | `XYN-17` (Fumika), `XYN-18` (Yuzuki), `XYN-19` (Kiyora) | Documentation, context/ADR ledger, and dead-code cleanup/refactoring roles. |
-| **`UNSPECIFIED`** | **`XYN-01` (Ritsuka), `XYN-03` (Fuyuka), `XYN-04` (Miori)** | Addendum v1.1 §5 did not explicitly assign orchestrator, primary-source researcher, or design-system architect. Logged as `UNSPECIFIED` awaiting owner decision (see open questions). |
+| **`UNSPECIFIED` (`OWNER-DECIDED D-2`)** | **`XYN-01` (Ritsuka), `XYN-03` (Fuyuka), `XYN-04` (Miori)** | Explicitly preserved as `UNSPECIFIED` per Owner Decision D-2. |
 
 ---
 
@@ -47,19 +60,24 @@ Per Addendum v1.1 §5, `"model_tier"` prepares `runtime.json` for future hybrid 
 
 ---
 
-## 4. `authority_tier` & `reviewers` Mapping Decisions
+## 4. `authority_tier` & `reviewers` Mapping Decisions (D-1 & D-5)
 
-1. **Strict 3-Value `authority_tier` (`hard_veto` | `domain_block` | `none`):**
+1. **Strict 3-Value `authority_tier` (`OWNER-DECIDED D-1`):**
    - `hard_veto`: `XYN-02`, `XYN-14`, `XYN-15`, `XYN-16` (`xyn_governance.md` §3.1).
    - `domain_block`: `XYN-05`, `XYN-06`, `XYN-08`, `XYN-10`, `XYN-21` (`xyn_governance.md` §3.2).
-   - `none`: remaining 12 personas (`XYN-01`, `XYN-03`, `XYN-04`, `XYN-07`, `XYN-09`, `XYN-11`, `XYN-12`, `XYN-13`, `XYN-17`, `XYN-18`, `XYN-19`, `XYN-20`). Note that `XYN-01` (Final Gatekeeper / Tie-Breaker), `XYN-13` (QA Certificate Authority), and `XYN-18` (Ledger Gatekeeper) hold gate powers in `xyn_governance.md` §2.3 without being classified in §3.1/§3.2; their exact bible scopes remain intact in `veto_or_block_scope` (also logged in `docs/audits/BIBLE-ISSUES.md`).
-2. **DAG Reviewers (`reviewers[]`):** Mapped from `xyn_governance.md` §2 & §5.2 instead of the legacy "Rinne reviews all" table. Because §5.2 assigns Reika (`XYN-14`) to audit Ritsuka/Rinne/Sae/Kaname without naming who checks Reika herself, `XYN-14.reviewers` is temporarily mapped to `["XYN-15", "XYN-16"]` (Sae & Kaname, peer Stage 2/3 Hard Veto holders) to prevent self-review until Phase E / owner sign-off.
-3. **Skill Normalization (`runtime.json`):** Stripped trailing parenthetical prose from `XYN-01` universal skill `antislop-copywriting (khusus deliverable/laporan/verdict)` → `"antislop-copywriting"` for uniform tool lookup; full wording remains in `persona.runtime.md` and `xyn-orchestrate.contract.md`.
+   - `none`: remaining 12 personas (`XYN-01`, `XYN-03`, `XYN-04`, `XYN-07`, `XYN-09`, `XYN-11`, `XYN-12`, `XYN-13`, `XYN-17`, `XYN-18`, `XYN-19`, `XYN-20`). Per **Owner Decision D-1**, `XYN-13` (Rinne) and `XYN-18` (Yuzuki) stay `authority_tier = "none"` and will enter `core/governance/governance.json` in Phase E as Admission Gate checkers (can issue `BOUNCE`). `B-ISSUE-04` remains `OPEN`; bible untouched.
+2. **DAG Reviewers (`reviewers[]`) — `PROVISIONAL` on `XYN-14` (D-5):** Mapped from `xyn_governance.md` §2 & §5.2 instead of the legacy "Rinne reviews all" table. Because §5.2 is silent on who reviews Reika (`XYN-14`) when Reika acts as maker, `XYN-14` carries `"reviewers": ["XYN-15", "XYN-16"]` and **`"reviewers_status": "PROVISIONAL"`** (`CANONICAL` for all other 20 personas) per **Owner Decision D-5**. Re-raise for final owner confirmation at the Phase E gate.
+3. **Skill Normalization (`runtime.json` & D-4):** Stripped trailing parenthetical prose from `XYN-01` universal skill `antislop-copywriting (khusus deliverable/laporan/verdict)` → `"antislop-copywriting"` for uniform tool lookup; full wording remains in `persona.runtime.md` and `xyn-orchestrate.contract.md`. Per **Owner Decision D-4**, Character Bible precedence applies: `XYN-03` keeps `["research", "deep-research", "research-synthesis"]` and `XYN-17` keeps `Export Docx/PDF` in `on_demand`.
 
 ---
 
-## 5. Open Decisions Requiring Owner Input
+## 5. Open Decisions & Phase Gates Requiring Owner Input
 
-1. **`authority_tier` for `XYN-13` (Rinne) and `XYN-18` (Yuzuki):** Should they stay `"none"` with mandatory Admission Gate status in Phase E's `governance.json`, or be promoted to `"domain_block"` / `"hard_veto"`?
-2. **`model_tier` for `UNSPECIFIED` roles (`XYN-01`, `XYN-03`, `XYN-04`):** Recommended: `XYN-01` = `"reasoning_high"`, `XYN-03` = `"coder_standard"`, `XYN-04` = `"coder_standard"`.
-3. **Least-privilege capabilities promotion:** Currently all 21 personas default to `fs.read`, `shell:none`, `net:none` (`+ spawn_subagent` for `XYN-01`). Owner approval needed before Phase C adapter enforcement grants `fs.write:<glob>` / `shell:test_only` to build specialists (`04`–`13`, `17`, `19`, `20`).
+1. **Resolved in Amendment v1.3 (`D-1`..`D-5`):**
+   - `D-1`: `XYN-13` & `XYN-18` stay `"none"`; Admission Gate checker in Phase E.
+   - `D-2`: `XYN-01`, `XYN-03`, `XYN-04` stay `model_tier = "UNSPECIFIED"`.
+   - `D-3`: All 21 personas are workspace executors (`fs.write:<project-root>/**`, `shell:test_only`, `net:docs_only` only on `XYN-03`, `spawn_subagent` only on `XYN-01`).
+   - `D-4`: Character Bible wins over `xyn_skills_matrix.md`; divergencies logged in `BIBLE-ISSUES.md`.
+   - `D-5`: `XYN-14.reviewers = ["XYN-15", "XYN-16"]` marked `PROVISIONAL` until Phase E.
+2. **Open Question (from D-3):** Whether any of the 5 borderline `net:` tools (`XYN-15` `osv-scanner`, `XYN-17` `Markdown link-checker`, `XYN-04` `Figma/Pencil MCP`, `XYN-10` `Terraform/Cost CLI`, `XYN-13` `K6/curl` loopback) should receive `net:docs_only` / `net:local` or remain `net:none`.
+3. **Deferred to Phase E Owner Gate (from D-5):** Confirm permanent reviewer assignment when `XYN-14` (Reika) is maker (`["XYN-15", "XYN-16"]` vs `["XYN-13", "XYN-15"]` vs another peer).

@@ -18,17 +18,15 @@
   "authority_tier": "none",
   "veto_or_block_scope": "Central Orchestrator / Final Gatekeeper (Wewenang Tie-Breaker Tier 2 Domain Block; Strict 3-Output Contract: PASS-to-Handler, BOUNCE, DECISION-REQUEST)",
   "model_tier": "UNSPECIFIED",
+  "capabilities_decision": "OWNER-DECIDED (Amendment v1.3 D-3)",
   "capabilities": [
     "fs.read",
-    "shell:none",
+    "fs.write:<project-root>/**",
+    "shell:test_only",
     "net:none",
     "spawn_subagent"
   ],
-  "capabilities_unspecified": [
-    "fs.write",
-    "shell",
-    "net"
-  ],
+  "capabilities_unspecified": [],
   "skills": {
     "universal": [
       "antislop",
@@ -65,5 +63,6 @@
   "reviewers": [
     "XYN-02",
     "XYN-14"
-  ]
+  ],
+  "reviewers_status": "CANONICAL"
 }

@@ -40,6 +40,37 @@ def test_all_21_runtime_files_and_schema_complete():
         assert data["model_tier"] in {"reasoning_high", "coder_standard", "fast_local", "UNSPECIFIED"}
         assert data["id"] not in data["reviewers"]
 
+        # D-1, D-2, D-3, D-4, D-5 (Amendment v1.3)
+        assert data["capabilities_decision"] == "OWNER-DECIDED (Amendment v1.3 D-3)"
+        assert data["capabilities_unspecified"] == []
+        caps = set(data["capabilities"])
+        assert {"fs.read", "fs.write:<project-root>/**", "shell:test_only"}.issubset(caps)
+        if entry["id"] == "XYN-01":
+            assert "spawn_subagent" in caps
+            assert data["model_tier"] == "UNSPECIFIED"
+        else:
+            assert "spawn_subagent" not in caps
+        if entry["id"] == "XYN-03":
+            assert "net:docs_only" in caps
+            assert "net:none" not in caps
+            assert data["model_tier"] == "UNSPECIFIED"
+            assert data["skills"]["core"] == ["research", "deep-research", "research-synthesis"]
+        else:
+            assert "net:none" in caps
+            assert "net:docs_only" not in caps
+        if entry["id"] == "XYN-04":
+            assert data["model_tier"] == "UNSPECIFIED"
+        if entry["id"] in {"XYN-13", "XYN-18"}:
+            assert data["authority_tier"] == "none"
+        if entry["id"] == "XYN-17":
+            on_demand_skills = [item["skill"] for item in data["skills"]["on_demand"]]
+            assert "Export Docx/PDF" in on_demand_skills
+        if entry["id"] == "XYN-14":
+            assert data["reviewers"] == ["XYN-15", "XYN-16"]
+            assert data["reviewers_status"] == "PROVISIONAL"
+        else:
+            assert data["reviewers_status"] == "CANONICAL"
+
 
 def test_ritsuka_split_isolated_from_hermes_and_within_budget():
     rdir = ROOT / "personas" / "01_xyn_ritsuka-orchestrator"

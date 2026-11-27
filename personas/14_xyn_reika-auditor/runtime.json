@@ -18,17 +18,14 @@
   "authority_tier": "hard_veto",
   "veto_or_block_scope": "Tier 1 Hard Veto (Audit Trail, Hash Integrity, & Chain-of-Custody; tidak dapat dibatalkan oleh Ritsuka)",
   "model_tier": "reasoning_high",
+  "capabilities_decision": "OWNER-DECIDED (Amendment v1.3 D-3)",
   "capabilities": [
     "fs.read",
-    "shell:none",
+    "fs.write:<project-root>/**",
+    "shell:test_only",
     "net:none"
   ],
-  "capabilities_unspecified": [
-    "fs.write",
-    "shell",
-    "net",
-    "spawn_subagent"
-  ],
+  "capabilities_unspecified": [],
   "skills": {
     "universal": [
       "antislop",
@@ -60,5 +57,6 @@
   "reviewers": [
     "XYN-15",
     "XYN-16"
-  ]
+  ],
+  "reviewers_status": "PROVISIONAL"
 }

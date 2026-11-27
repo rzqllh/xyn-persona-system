@@ -18,17 +18,14 @@
   "authority_tier": "domain_block",
   "veto_or_block_scope": "Tier 2 Domain Block (API Contracts, Schema Versioning, & SemVer Compliance)",
   "model_tier": "coder_standard",
+  "capabilities_decision": "OWNER-DECIDED (Amendment v1.3 D-3)",
   "capabilities": [
     "fs.read",
-    "shell:none",
+    "fs.write:<project-root>/**",
+    "shell:test_only",
     "net:none"
   ],
-  "capabilities_unspecified": [
-    "fs.write",
-    "shell",
-    "net",
-    "spawn_subagent"
-  ],
+  "capabilities_unspecified": [],
   "skills": {
     "universal": [
       "antislop",
@@ -66,5 +63,6 @@
   "reviewers": [
     "XYN-05",
     "XYN-13"
-  ]
+  ],
+  "reviewers_status": "CANONICAL"
 }

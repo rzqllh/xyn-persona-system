@@ -300,13 +300,22 @@ def build_runtime_json(
     ev_tools = _parse_evidence_tools(_extract_field(m9_filtered, "Evidence Tools"))
     fallback_rule = _extract_field(m9_filtered, "Fallback Rule") + "."
 
-    # C1 least-privilege capabilities (bible silent on write/shell/net)
+    # D-3 (Amendment v1.3): All 21 personas are workspace executors; net:docs_only only when Module 9 explicitly names web/doc tools
+    tools_joined = " ".join(ev_tools["tools"]).lower()
+    net_cap = (
+        "net:docs_only"
+        if any(tok in tools_joined for tok in ("web search", "rfc/doc reader"))
+        else "net:none"
+    )
+    capabilities = [
+        "fs.read",
+        "fs.write:<project-root>/**",
+        "shell:test_only",
+        net_cap,
+    ]
     if pid == "XYN-01":
-        capabilities = ["fs.read", "shell:none", "net:none", "spawn_subagent"]
-        unspecified = ["fs.write", "shell", "net"]
-    else:
-        capabilities = ["fs.read", "shell:none", "net:none"]
-        unspecified = ["fs.write", "shell", "net", "spawn_subagent"]
+        capabilities.append("spawn_subagent")
+    unspecified: list[str] = []
 
     return {
         "id": pid,
@@ -321,6 +330,7 @@ def build_runtime_json(
         "authority_tier": auth_tier,
         "veto_or_block_scope": auth_scope,
         "model_tier": MODEL_TIERS[pid],
+        "capabilities_decision": "OWNER-DECIDED (Amendment v1.3 D-3)",
         "capabilities": capabilities,
         "capabilities_unspecified": unspecified,
         "skills": {
@@ -332,6 +342,7 @@ def build_runtime_json(
         "evidence_tools": ev_tools,
         "fallback_rule": fallback_rule,
         "reviewers": list(DAG_REVIEWERS[pid]),
+        "reviewers_status": "PROVISIONAL" if pid == "XYN-14" else "CANONICAL",
     }
 
 

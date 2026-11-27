@@ -18,17 +18,14 @@
   "authority_tier": "hard_veto",
   "veto_or_block_scope": "Tier 1 Hard Veto (Zero-Trust Security, Secret Protection, & Vulnerability Gating; tidak dapat dibatalkan oleh Ritsuka)",
   "model_tier": "reasoning_high",
+  "capabilities_decision": "OWNER-DECIDED (Amendment v1.3 D-3)",
   "capabilities": [
     "fs.read",
-    "shell:none",
+    "fs.write:<project-root>/**",
+    "shell:test_only",
     "net:none"
   ],
-  "capabilities_unspecified": [
-    "fs.write",
-    "shell",
-    "net",
-    "spawn_subagent"
-  ],
+  "capabilities_unspecified": [],
   "skills": {
     "universal": [
       "antislop",
@@ -59,5 +56,6 @@
   "fallback_rule": "Jika tool tidak terinstal di environment host, jalankan verifikasi statis manual dan laporkan `TOOL_UNAVAILABLE / INCOMPLETE`. Haram memalsukan klaim status sukses (PASS).",
   "reviewers": [
     "XYN-14"
-  ]
+  ],
+  "reviewers_status": "CANONICAL"
 }

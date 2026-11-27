@@ -50,12 +50,14 @@ REQUIRED_RUNTIME_JSON_KEYS = {
     "authority_tier",
     "veto_or_block_scope",
     "model_tier",
+    "capabilities_decision",
     "capabilities",
     "capabilities_unspecified",
     "skills",
     "evidence_tools",
     "fallback_rule",
     "reviewers",
+    "reviewers_status",
 }
 
 
@@ -136,6 +138,24 @@ def validate_runtime(
             errors.append(f"{slug}/runtime.json invalid model_tier: {rj.get('model_tier')}")
         if pid in rj.get("reviewers", []):
             errors.append(f"{slug}/runtime.json self-review violation: {pid} in reviewers")
+        if rj.get("reviewers_status") not in {"CANONICAL", "PROVISIONAL"}:
+            errors.append(f"{slug}/runtime.json invalid reviewers_status: {rj.get('reviewers_status')}")
+        if pid == "XYN-14" and rj.get("reviewers_status") != "PROVISIONAL":
+            errors.append(f"{slug}/runtime.json XYN-14 reviewers_status must be PROVISIONAL (D-5)")
+
+        # D-3 executor capability contract validation
+        caps = rj.get("capabilities", [])
+        expected_net = "net:docs_only" if pid == "XYN-03" else "net:none"
+        for req_cap in ("fs.read", "fs.write:<project-root>/**", "shell:test_only", expected_net):
+            if req_cap not in caps:
+                errors.append(f"{slug}/runtime.json missing required capability: {req_cap}")
+        forbidden_net = "net:none" if pid == "XYN-03" else "net:docs_only"
+        if forbidden_net in caps:
+            errors.append(f"{slug}/runtime.json unexpected net capability: {forbidden_net}")
+        if pid == "XYN-01" and "spawn_subagent" not in caps:
+            errors.append(f"{slug}/runtime.json missing spawn_subagent for XYN-01")
+        if pid != "XYN-01" and "spawn_subagent" in caps:
+            errors.append(f"{slug}/runtime.json unexpected spawn_subagent on {pid}")
 
         # Skill fallback check: every named external skill must have a non-empty Layer 2 rubric section
         skills_obj = rj.get("skills", {})

@@ -9,18 +9,20 @@
 ## 1. Internal Discrepancies Within the Bible Pack
 
 ### B-ISSUE-01: `XYN-03` Fuyuka `Core External Skills` mismatch (`xyn-03_fuyuka_bible.md` vs `xyn_skills_matrix.md`)
+- **Status:** `RESOLVED_IN_RUNTIME` (Owner D-4: Character Bible wins; `xyn_skills_matrix.md` untouched; divergence logged here).
 - **Observed in `docs/bible/xyn-03_fuyuka_bible.md` (Module 9):**
   `*Core External Skills:* \`research, deep-research, research-synthesis\``
 - **Observed in `docs/bible/xyn_skills_matrix.md` (§2 row XYN-03):**
   `• research • research-synthesis • superior-logic`
-- **Impact:** `deep-research` vs `superior-logic`. `compile_runtime.py` follows the precedence order (`Character Bible` > `External Skills` table) and emits `xyn-03_fuyuka_bible.md`'s list, pending owner decision on whether `xyn_skills_matrix.md` or the character file should win.
+- **Impact:** `deep-research` vs `superior-logic`. `compile_runtime.py` follows Owner D-4 / authority order (`Character Bible` > `External Skills` matrix) and emits `["research", "deep-research", "research-synthesis"]`.
 
 ### B-ISSUE-02: `XYN-17` Fumika `On-Demand Skills` includes non-skill prose (`Export Docx/PDF`)
+- **Status:** `RESOLVED_IN_RUNTIME` (Owner D-4: Character Bible wins; `Export Docx/PDF` remains in `on_demand`; `xyn_skills_matrix.md` untouched; divergence logged here).
 - **Observed in `docs/bible/xyn-17_fumika_bible.md` (Module 9):**
   `*On-Demand Skills:* \`cardigan, Export Docx/PDF (Trigger: Saat memproduksi panduan pengguna resmi atau dokumentasi formal arsitektur)\``
 - **Observed in `docs/bible/xyn_skills_matrix.md` (§2 row XYN-17):**
   `• cardigan` (no `Export Docx/PDF`).
-- **Impact:** `Export Docx/PDF` is an output-format task description rather than a skill identifier. Kept verbatim in `runtime.json` pending cleanup decision.
+- **Impact:** `Export Docx/PDF` is kept in `17_xyn_fumika-documenter/runtime.json` `skills.on_demand` per Owner D-4.
 
 ### B-ISSUE-03: `XYN-04` Miori Layer 2 Rubric #4 embeds Visual Bible Loadout wording
 - **Observed in `docs/bible/xyn-04_miori_bible.md` (Module 9 L115):**
@@ -29,16 +31,18 @@
 - **Handling:** Logged in `RUNTIME-DECISIONS.md` §3.4; `compile_runtime.py` filters the reference phrase to `"sistem token desain kanonikal"` in Miori's runtime output without touching the bible.
 
 ### B-ISSUE-04: `xyn_governance.md` §3.1/§3.2 vs §2.3 Blocking Authority Ambiguity for `XYN-13` (Rinne) and `XYN-18` (Yuzuki)
+- **Status:** `OPEN` (Owner D-1: `authority_tier` stays `"none"`; Admission Gate will enter Phase E `core/governance/governance.json` as gate checker capable of `BOUNCE`; bible untouched).
 - **Observed in `xyn_governance.md` §3.1 & §3.2:**
   - Tier 1 Hard Veto lists 4 holders: `Yukari (02)`, `Sae (15)`, `Reika (14)`, `Kaname (16)`.
   - Tier 2 Domain Block lists 5 holders: `Tamaki (08)`, `Kanade (05)`, `Kotone (06)`, `Ritsuko (10)`, `Suzune (21)`.
 - **Observed in `xyn_governance.md` §2.3 & Module 9:**
   - §2.3 Admission Gate requires Rinne's (`XYN-13`) QA & Chaos Certificate and Yuzuki's (`XYN-18`) ADR Ledger Confirmation before `PASS-to-Handler`, and `xyn-13_rinne_bible.md` Module 9 lists `Authority Tier: Verification Gatekeeper (QA Certificate Authority)` (`BOUNCE`). `xyn-18_yuzuki_bible.md` lists `Domain Ledger Gatekeeper`.
-- **Impact:** Under a strict 3-value `authority_tier` enum (`hard_veto | domain_block | none`), Rinne and Yuzuki are neither listed under §3.1 nor §3.2 despite wielding Admission Gate blocks in §2.3. Mapped to `"none"` in `runtime.json` with exact gatekeeper scope preserved; requires owner ruling before Phase E `governance.json`.
+- **Impact:** Kept as `"none"` in `runtime.json` with exact gatekeeper scope preserved in `veto_or_block_scope`; Admission Gate enforcement will be encoded in Phase E `governance.json`.
 
 ### B-ISSUE-05: `xyn_governance.md` §5.2 lacks an explicit reviewer for `XYN-14` (Reika)
+- **Status:** `OPEN / PROVISIONAL` (Owner D-5: `XYN-14.reviewers = ["XYN-15", "XYN-16"]` marked `PROVISIONAL` in `runtime.json` and `RUNTIME-DECISIONS.md`; raise at Phase E owner gate).
 - **Observed:** §5.2 assigns Reika (`XYN-14`) to audit Stage 2, Ritsuka's Stage 4 Gate, and Stage 6 post-audit, and `xyn_governance.md` §2 forbids self-review. However, no checker is explicitly named when Reika herself produces a deliverable (unlike legacy `AGENTS.md` which assigned `xyn-13-test`, or peer Hard Veto cross-checks).
-- **Handling:** Temporarily mapped `XYN-14.reviewers = ["XYN-15", "XYN-16"]` in `compile_runtime.py` and flagged for owner confirmation in Phase E.
+- **Handling:** Marked `"reviewers": ["XYN-15", "XYN-16"]` with `"reviewers_status": "PROVISIONAL"` in `14_xyn_reika-auditor/runtime.json` until Phase E owner decision.
 
 ### B-ISSUE-06: Module 9 Boilerplate Mixes Level 3 Visual Loadout Pointers Into All 21 Runtime Sections
 - **Observed:** All 21 `xyn-NN_*_bible.md` files include lines L101 (`Visual Bible v0.4 (3 Loadouts & 4 Camera Presets)`) and L102 (`Pemetaan Otomatis Visual Loadout: CAMPUS_DUTY -> LOADOUT_1...`) inside Module 9 (`AGENT RUNTIME`).
