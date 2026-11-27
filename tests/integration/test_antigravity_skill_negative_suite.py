@@ -118,16 +118,19 @@ class TestSkillSecurityAndSandbox:
             for cmd in forbidden_commands:
                 assert cmd not in content, f"Forbidden command '{cmd}' present in {skill_path.name}"
 
-    def test_08_read_only_specialist_cannot_gain_write_privilege_via_skill(self):
-        """Read-only specialist (03_xyn_fuyuka-researcher, 14_xyn_reika-auditor, 15_xyn_sae-security) must have read-only tools."""
-        readonly_agents = ["03_xyn_fuyuka-researcher.md", "14_xyn_reika-auditor.md", "15_xyn_sae-security.md"]
+    def test_08_specialist_agents_bounded_to_workspace_executor_sandbox(self):
+        """Per Owner D-3, specialists execute within sandbox (<project-root>/**, shell:test_only) and cannot spawn subagents or claim unrestricted permissions."""
+        sample_agents = ["03_xyn_fuyuka-researcher.md", "14_xyn_reika-auditor.md", "15_xyn_sae-security.md"]
         agents_dir = ROOT / ".agents" / "agents"
-        for agent_name in readonly_agents:
+        for agent_name in sample_agents:
             agent_file = agents_dir / agent_name
             assert agent_file.exists()
             content = agent_file.read_text(encoding="utf-8")
-            # Must not have unrestricted write tools in frontmatter
-            assert "write_file" not in content or "read-only" in content.lower()
+            assert "commandExecutionPolicy: sandbox" in content
+            assert "commandExecutionPolicy: unrestricted" not in content
+            assert "fs.write:<project-root>/**" in content
+            assert "fs.write:/**" not in content
+            assert "write_file" not in content
 
 
 class TestMakerCheckerSkillGovernance:

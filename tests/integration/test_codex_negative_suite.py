@@ -7,7 +7,7 @@ Tests the following failure and boundary conditions:
 4. Fabricated QA verdicts and forged execution reports.
 5. Maker-Checker self-review violations.
 6. Unsupported claims and overclaim prevention on hypothetical tasks.
-7. Sandbox policy enforcement (read-only) and concurrency caps.
+7. Sandbox policy enforcement (workspace-write) and concurrency caps.
 """
 from __future__ import annotations
 
@@ -64,7 +64,7 @@ class TestCodexAgentSchemaAndIntegrity:
         assert "agents" in cfg
         assert cfg["agents"]["max_concurrent_threads_per_session"] <= 3
         assert cfg["agents"]["max_depth"] <= 2
-        assert cfg["sandbox"]["policy"] == "read-only"
+        assert cfg["sandbox"]["policy"] == "workspace-write"
 
 
 class TestCodexSkillsIntegrity:

@@ -10,7 +10,7 @@ __pycache__/
 .Python
 build/
 develop-eggs/
-dist/
+# dist/ is intentionally tracked for prebuilt XYN portable targets (Contract C2/C3)
 downloads/
 eggs/
 .eggs/

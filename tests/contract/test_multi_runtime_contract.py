@@ -35,9 +35,10 @@ def test_antigravity_cli_skills_and_agents_complete():
     for p in ALL_21_PROFILES:
         sd = skills_dir / f"persona-{p}"
         assert (sd / "SKILL.md").is_file()
-        assert (sd / "SOUL.md").is_file()
-        assert (sd / "STYLE.md").is_file()
-        assert (sd / "ROLE.md").is_file()
+        assert (sd / "RUNTIME.md").is_file()
+        assert (sd / "runtime.json").is_file()
+        for stale in ("SOUL.md", "STYLE.md", "ROLE.md"):
+            assert not (sd / stale).exists(), f"Stale legacy file {stale} in {sd}"
 
         agent_file = agents_dir / f"{p}.md"
         assert agent_file.is_file()
@@ -60,7 +61,8 @@ def test_workspace_custom_agents_complete():
         content = agent_file.read_text(encoding="utf-8")
         assert f"name: {p}" in content
         assert "commandExecutionPolicy: sandbox" in content
-        assert "SOUL v2.0.0-rc1" in content
+        assert "<!-- xyn-generated:" in content
+        assert "## MODULE 2: PSYCHOLOGY ENGINE" in content
 
 
 def test_antigravity_ide_governance_rules_present():
@@ -78,7 +80,8 @@ def test_codex_workspace_agents_complete():
         content = toml_file.read_text(encoding="utf-8")
         assert f'name = "{p}"' in content
         assert "developer_instructions" in content
-        assert "SOUL v2.0.0-rc1" in content
+        assert "<!-- xyn-generated:" in content
+        assert "## MODULE 2: PSYCHOLOGY ENGINE" in content
 
 
 def test_codex_workspace_config_and_skills_complete():
