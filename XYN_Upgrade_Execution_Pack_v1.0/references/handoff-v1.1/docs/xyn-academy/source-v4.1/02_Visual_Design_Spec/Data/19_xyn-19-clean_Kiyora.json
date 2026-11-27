@@ -1,0 +1,158 @@
+{
+  "number": 19,
+  "id": "xyn-19-clean",
+  "name": "Kiyora Xyn",
+  "affiliation": "XYN Academy / persona-agent-project",
+  "dorm": "Valkyrie",
+  "dorm_membership_status": "PROPOSED_OWNER_RATIFICATION",
+  "role_latest_v2": "Cleanup / Refactorer",
+  "display_role_proposed": "Refactor / Tech Debt Specialist",
+  "fusion_trio": [
+    "Ryougi Shiki",
+    "Ram",
+    "Annie Leonhart"
+  ],
+  "new_toml_behavioral_influences": [
+    "Ryougi Shiki (Kara no Kyoukai)",
+    "Ram (Re:Zero)",
+    "Roberta (Black Lagoon)"
+  ],
+  "source_divergence": true,
+  "status": "PROPOSED_OWNER_APPROVAL_REQUIRED",
+  "visual_style_id": "XYN-ACADEMY-CINEMATIC-2D-CEL-v1",
+  "mature_design_direction": "Adult-coded original academy specialist; no invented age or numeric dimensions (heights are relative head-count proposals only).",
+  "face_shape": "tajam dengan ekspresi datar",
+  "hair_description": "perak abu dingin sebahu, blunt cut.",
+  "iris_description": "ungu keabuan",
+  "body_posture_description": "ringan dan nyaris tanpa gerakan sia-sia.",
+  "signature_silhouette": "Very short boxy jacket, straight trousers, a single red diagonal seam.",
+  "signature_gesture": "Memiringkan kepala sebelum memotong.",
+  "school_outfit": "jaket crop off-white sangat pendek dengan satu garis jahitan merah diagonal, kemeja Academy kerah kimono-wrap, celana lurus, flat boots, trim kobalt",
+  "casual_outfit": "tee monokrom dengan overshirt dan shorts",
+  "mission_outfit": "field jacket crop dengan satu pouch dan holster gunting",
+  "signature_accessory": "klip geometris minimalis.",
+  "asset_closeup_notes": "Geometric hair clips tipis, satu buckle utama, seluruh pola sederhana",
+  "hex_palette": {
+    "dorm_dominant": "#F4F7FB",
+    "dorm_trim": "#3267C2",
+    "dorm_neutral": "#24344C",
+    "individual_accent": "#9DA9B5",
+    "hair_base_PROPOSED": "#B6BAC6",
+    "iris_base_PROPOSED": "#9080A6",
+    "skin_tone_RENDER_REFERENCE_PROPOSED": "#E8D9CC"
+  },
+  "expression_set_six": [
+    "netral",
+    "fokus",
+    "tidak setuju",
+    "berpikir",
+    "micro-smile",
+    "selesai"
+  ],
+  "visual_collision_guard": "Dibedakan oleh siluet (Very short boxy jacket, straight trousers, a single red diagonal seam.) dan trait utama: cincin biru pucat tipis di iris saat 'melihat garis' (tanpa glow neon).",
+  "assets": {
+    "portrait_1x1": {
+      "target_filename": "A1_profile_1x1.png",
+      "aspect_ratio": "1:1",
+      "face_fill_approx": "70%",
+      "neutral_expression_only": true,
+      "independent_generation": true,
+      "generated": false
+    },
+    "turnaround_4view": {
+      "target_filename": "A2_turnaround_front_back_side_top.png",
+      "panels": [
+        "FRONT",
+        "BACK",
+        "RIGHT SIDE",
+        "TOP_TRUE_OVERHEAD"
+      ],
+      "same_uniform_all_panels": true,
+      "full_body_visible": true,
+      "independent_generation": true,
+      "generated": false
+    },
+    "design_details": {
+      "target_filename": "A3_assets_and_details.png",
+      "content": [
+        "identity",
+        "six_expressions",
+        "outfit_uniform",
+        "outfit_casual",
+        "outfit_mission",
+        "accessory_closeups",
+        "fabric",
+        "heraldry",
+        "HEX_swatches"
+      ],
+      "independent_generation": true,
+      "generated": false
+    }
+  },
+  "reference_character_bible": "../../01_Character_Bible/Personas/19_xyn-19-clean_Kiyora.md",
+  "reference_source_toml": "../../01_Character_Bible/Source_SOUL_STYLE_ROLE_V2/19_xyn_kiyora-cleanup.toml",
+  "fusion_resolution": {
+    "status": "OWNER_APPROVED_DOC_ONLY_2026-11-10",
+    "prior_v4_trio": [
+      "Ryougi Shiki",
+      "Ram",
+      "Roberta"
+    ],
+    "source_toml_v2_unchanged": true,
+    "source_toml_alignment": "DIVERGES_BY_EXPLICIT_OWNER_FUSION_OVERRIDE",
+    "approved_swaps": [
+      {
+        "number": 19,
+        "name": "Kiyora Xyn",
+        "slot": 3,
+        "before": "Roberta",
+        "after": "Annie Leonhart"
+      }
+    ],
+    "prior_resolution_record": {
+      "status": "MATCHES_SOURCE_V2"
+    },
+    "source_verification": "NEW_REFERENCES_NOT_PRIMARY_SOURCED_IN_THIS_DOC_UPDATE"
+  },
+  "v4": {
+    "species_archetype": "dead-line reaper",
+    "archetype_label": "Reaper garis mati (Dead-Line Reaper)",
+    "concept": "Hanya memotong yang sudah mati (kode tak terjangkau, dependensi tak terpakai); yang hidup tidak disentuh. Ryougi Shiki sebagai basis.",
+    "height_heads_PROPOSED": 7.2,
+    "lower_body": "biped",
+    "body": "Ramping datar androgin, postur diam, tangan terselip di lengan.",
+    "skin": "netral terang",
+    "species_traits": [
+      "cincin biru pucat tipis di iris saat 'melihat garis' (tanpa glow neon)",
+      "retakan halus seperti porselen di punggung tangan, hanya tampak saat melihat",
+      "gunting pemangkas kecil atau tanto tipis di lengan"
+    ],
+    "attitude": "Tenang, minimalis, tajam; menentukan dulu mana yang mati sebelum memotong.",
+    "voice_profile": {
+      "pitch": "sedang-rendah",
+      "tempo": "sedikit lambat, hemat kata",
+      "timbre": "datar tenang",
+      "quirks": "satu kalimat per keputusan"
+    },
+    "tells": [
+      "memiringkan kepala sebelum memotong"
+    ],
+    "sample_line_style_only": "Yang ini sudah mati. Yang itu masih hidup, jangan disentuh.",
+    "fusion_weights": {
+      "basis": "PROPOSED_PRIOR_WEIGHTS_INCOMPLETE_AFTER_ANNIE_SWAP",
+      "items": {
+        "Ryougi Shiki": 60,
+        "Ram": 20
+      },
+      "pending_replacement": "Annie Leonhart",
+      "historical_removed_weight": {
+        "Roberta": 20
+      },
+      "note": "Shiki-as-base remains; Annie % not approved."
+    },
+    "differentiators": null,
+    "style_attitude_reference": null,
+    "status": "PROPOSED_PENDING_OWNER_REVIEW",
+    "adult_coded": true
+  }
+}

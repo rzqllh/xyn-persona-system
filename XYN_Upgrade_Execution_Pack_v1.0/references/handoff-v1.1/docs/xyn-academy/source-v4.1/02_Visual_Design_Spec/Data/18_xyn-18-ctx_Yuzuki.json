@@ -1,0 +1,155 @@
+{
+  "number": 18,
+  "id": "xyn-18-ctx",
+  "name": "Yuzuki Xyn",
+  "affiliation": "XYN Academy / persona-agent-project",
+  "dorm": "Astraea",
+  "dorm_membership_status": "PROPOSED_OWNER_RATIFICATION",
+  "role_latest_v2": "Context Keeper",
+  "display_role_proposed": "Decisions / Knowledge Provenance Specialist",
+  "fusion_trio": [
+    "Nino Nakano",
+    "Gaen Izuko",
+    "Tsubasa Hanekawa"
+  ],
+  "new_toml_behavioral_influences": [
+    "Beatrice (Re:Zero)",
+    "Gaen Izuko (Monogatari)",
+    "Tsubasa Hanekawa (Monogatari)"
+  ],
+  "source_divergence": true,
+  "status": "PROPOSED_OWNER_APPROVAL_REQUIRED",
+  "visual_style_id": "XYN-ACADEMY-CINEMATIC-2D-CEL-v1",
+  "mature_design_direction": "Adult-coded original academy specialist; no invented age or numeric dimensions (heights are relative head-count proposals only).",
+  "face_shape": "wajah muda dengan ekspresi cermat",
+  "hair_description": "gandum, dua kepang rendah berpita navy.",
+  "iris_description": "merah muda debu",
+  "body_posture_description": "gerak halus, selalu membawa kartu arsip.",
+  "signature_silhouette": "Eight arched legs framing the torso, twin braids, glasses.",
+  "signature_gesture": "Menyentuh benang untuk 'membaca' sumber.",
+  "school_outfit": "kemeja Academy dengan rompi rajut arsip navy, gantungan kunci arsip berantai tipis, tag kecil di kaki",
+  "casual_outfit": "cardigan tipis dengan sanggul longgar",
+  "mission_outfit": "folio holder dan gulungan benang arsip di pinggang",
+  "signature_accessory": "gantungan kunci arsip dengan rantai tipis.",
+  "asset_closeup_notes": "Kunci arsip gantung rantai tipis, kartu chronology, bow navy kecil",
+  "hex_palette": {
+    "dorm_dominant": "#172B49",
+    "dorm_trim": "#CAD4E0",
+    "dorm_neutral": "#F4F2EC",
+    "individual_accent": "#D7A16A",
+    "hair_base_PROPOSED": "#CDB482",
+    "iris_base_PROPOSED": "#CA919A",
+    "skin_tone_RENDER_REFERENCE_PROPOSED": "#F0D9C6",
+    "abdomen_parchment_PROPOSED": "#E8DFC8",
+    "legs_dark_brown_PROPOSED": "#5A3E2B",
+    "leg_tips_wheat_PROPOSED": "#CDB482"
+  },
+  "expression_set_six": [
+    "netral",
+    "mengingat",
+    "mencatat",
+    "skeptis pada sumber",
+    "senyum tipis",
+    "terkejut kontradiksi"
+  ],
+  "visual_collision_guard": "Dibedakan oleh siluet (Eight arched legs framing the torso, twin braids, glasses.) dan trait utama: perut krem parchment berpola grid halus.",
+  "assets": {
+    "portrait_1x1": {
+      "target_filename": "A1_profile_1x1.png",
+      "aspect_ratio": "1:1",
+      "face_fill_approx": "70%",
+      "neutral_expression_only": true,
+      "independent_generation": true,
+      "generated": false
+    },
+    "turnaround_4view": {
+      "target_filename": "A2_turnaround_front_back_side_top.png",
+      "panels": [
+        "FRONT",
+        "BACK",
+        "RIGHT SIDE",
+        "TOP_TRUE_OVERHEAD"
+      ],
+      "same_uniform_all_panels": true,
+      "full_body_visible": true,
+      "independent_generation": true,
+      "generated": false
+    },
+    "design_details": {
+      "target_filename": "A3_assets_and_details.png",
+      "content": [
+        "identity",
+        "six_expressions",
+        "outfit_uniform",
+        "outfit_casual",
+        "outfit_mission",
+        "accessory_closeups",
+        "fabric",
+        "heraldry",
+        "HEX_swatches"
+      ],
+      "independent_generation": true,
+      "generated": false
+    }
+  },
+  "reference_character_bible": "../../01_Character_Bible/Personas/18_xyn-18-ctx_Yuzuki.md",
+  "reference_source_toml": "../../01_Character_Bible/Source_SOUL_STYLE_ROLE_V2/18_xyn_yuzuki-context.toml",
+  "fusion_resolution": {
+    "status": "OWNER_APPROVED_DOC_ONLY_2026-11-10",
+    "prior_v4_trio": [
+      "Beatrice",
+      "Gaen Izuko",
+      "Tsubasa Hanekawa"
+    ],
+    "source_toml_v2_unchanged": true,
+    "source_toml_alignment": "DIVERGES_BY_EXPLICIT_OWNER_FUSION_OVERRIDE",
+    "approved_swaps": [
+      {
+        "number": 18,
+        "name": "Yuzuki Xyn",
+        "slot": 1,
+        "before": "Beatrice",
+        "after": "Nino Nakano"
+      }
+    ],
+    "prior_resolution_record": {
+      "status": "MATCHES_SOURCE_V2"
+    },
+    "source_verification": "NEW_REFERENCES_NOT_PRIMARY_SOURCED_IN_THIS_DOC_UPDATE"
+  },
+  "v4": {
+    "species_archetype": "arachne web-keeper curator",
+    "archetype_label": "Arachne penjaga jaring arsip (Web-Keeper Curator)",
+    "concept": "Jaringnya adalah graf provenance: benang kokoh = terverifikasi, benang tipis tembus pandang = belum; bagian terkunci diikat simpul bertag akses; celah yang belum diketahui sengaja dibiarkan kosong.",
+    "height_heads_PROPOSED": 7.0,
+    "lower_body": "arachne",
+    "body": "Torso atas ramping lembut; tubuh bawah laba-laba delapan kaki yang melengkung tinggi seperti lengkung perpustakaan.",
+    "skin": "fair hangat",
+    "species_traits": [
+      "perut krem parchment berpola grid halus",
+      "kaki cokelat tua berujung gandum",
+      "kacamata",
+      "pupil berpola kupu-kupu samar",
+      "tag akses kecil di kaki"
+    ],
+    "attitude": "Jujur soal batas pengetahuan; menjaga batas akses dan sumber.",
+    "voice_profile": {
+      "pitch": "sedang",
+      "tempo": "hati-hati",
+      "timbre": "lembut jelas",
+      "quirks": "membedakan 'terverifikasi' dan 'belum'"
+    },
+    "tells": [
+      "menyentuh benang untuk 'membaca' sumber"
+    ],
+    "sample_line_style_only": "Benang ini kokoh, yang itu tipis: yang itu belum ada sumbernya.",
+    "fusion_weights": {
+      "basis": "balanced",
+      "items": {}
+    },
+    "differentiators": null,
+    "style_attitude_reference": null,
+    "status": "PROPOSED_PENDING_OWNER_REVIEW",
+    "adult_coded": true
+  }
+}

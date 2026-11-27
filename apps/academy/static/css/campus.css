@@ -1,0 +1,312 @@
+/* ===================================================================
+   XYN LIVING ACADEMY — CAMPUS 2.5D VIEWPORT & HUD STYLING
+   =================================================================== */
+
+.campus-viewport-container {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+  user-select: none;
+  cursor: grab;
+  background-color: var(--bg-deep);
+}
+
+.campus-viewport-container:active {
+  cursor: grabbing;
+}
+
+#campusCanvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: var(--z-canvas);
+  display: block;
+}
+
+/* Ambient Day/Night Atmosphere Overlay */
+.ambient-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: calc(var(--z-canvas) + 1);
+  transition: background 1.5s ease-in-out, opacity 1.5s ease-in-out;
+  mix-blend-mode: soft-light;
+}
+
+.ambient-overlay.dawn {
+  background: radial-gradient(circle at 50% 30%, rgba(251, 191, 36, 0.12) 0%, rgba(14, 165, 233, 0.08) 100%);
+  opacity: 0.8;
+}
+
+.ambient-overlay.day {
+  background: radial-gradient(circle at 50% 20%, rgba(255, 255, 255, 0.08) 0%, rgba(56, 189, 248, 0.04) 100%);
+  opacity: 0.6;
+}
+
+.ambient-overlay.sunset {
+  background: radial-gradient(circle at 50% 40%, rgba(249, 115, 22, 0.15) 0%, rgba(139, 92, 246, 0.1) 100%);
+  opacity: 0.85;
+}
+
+.ambient-overlay.night {
+  background: radial-gradient(circle at 50% 50%, rgba(15, 23, 42, 0.3) 0%, rgba(2, 6, 23, 0.6) 100%);
+  opacity: 0.9;
+}
+
+/* --- Campus HUD Overlay --- */
+.campus-hud {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: var(--z-hud);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: var(--space-5);
+}
+
+/* Room Telemetry HUD Card (Top-Left) */
+.room-hud-card {
+  pointer-events: auto;
+  max-width: 320px;
+  background: var(--bg-glass);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: var(--space-4);
+  box-shadow: var(--shadow-md);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.room-hud-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-2);
+}
+
+.room-hud-badge {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  background: rgba(56, 189, 248, 0.15);
+  color: var(--text-accent);
+  border: 1px solid rgba(56, 189, 248, 0.3);
+}
+
+.room-hud-title {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 4px;
+}
+
+.room-hud-desc {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  line-height: 1.4;
+  margin-bottom: var(--space-3);
+}
+
+.room-hud-occupants-title {
+  font-size: 0.72rem;
+  font-family: var(--font-mono);
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: var(--space-2);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.room-hud-occupants-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  max-height: 110px;
+  overflow-y: auto;
+}
+
+.occupant-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background: rgba(30, 41, 59, 0.8);
+  border: 1px solid var(--border-subtle);
+  font-size: 0.78rem;
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.occupant-chip:hover {
+  background: rgba(56, 189, 248, 0.2);
+  border-color: var(--border-active);
+  transform: translateY(-1px);
+}
+
+.occupant-chip-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--text-accent);
+}
+
+/* Camera HUD Controls (Bottom-Left) */
+.camera-controls-hud {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  background: var(--bg-glass);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-pill);
+  padding: 6px 12px;
+  box-shadow: var(--shadow-sm);
+}
+
+.cam-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid var(--border-subtle);
+  background: rgba(30, 41, 59, 0.6);
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.cam-btn:hover {
+  background: rgba(56, 189, 248, 0.25);
+  border-color: var(--border-active);
+  color: #ffffff;
+  transform: scale(1.08);
+}
+
+.cam-btn svg {
+  width: 16px;
+  height: 16px;
+  stroke: currentColor;
+}
+
+.cam-hint {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  padding: 0 var(--space-2);
+}
+
+/* Floating Speech Balloons in Canvas */
+.speech-bubble-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: calc(var(--z-canvas) + 5);
+}
+
+.speech-bubble {
+  position: absolute;
+  transform: translate(-50%, -100%);
+  background: var(--bg-panel);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--border-active);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6), 0 0 16px rgba(56, 189, 248, 0.3);
+  border-radius: var(--radius-md);
+  padding: 8px 14px;
+  color: #ffffff;
+  font-size: 0.82rem;
+  max-width: 240px;
+  line-height: 1.4;
+  pointer-events: auto;
+  opacity: 0;
+  animation: speech-fade 5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.speech-bubble::after {
+  content: '';
+  position: absolute;
+  bottom: -6px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-width: 6px 6px 0;
+  border-style: solid;
+  border-color: var(--border-active) transparent transparent transparent;
+  display: block;
+  width: 0;
+}
+
+.speech-bubble-author {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.75rem;
+  color: var(--text-accent);
+  margin-bottom: 2px;
+}
+
+@keyframes speech-fade {
+  0% { opacity: 0; transform: translate(-50%, -85%); }
+  10% { opacity: 1; transform: translate(-50%, -100%); }
+  80% { opacity: 1; transform: translate(-50%, -100%); }
+  100% { opacity: 0; transform: translate(-50%, -115%); }
+}
+
+@media (max-width: 768px) {
+  .campus-hud {
+    padding: var(--space-2);
+  }
+  .room-hud-card {
+    max-width: calc(100% - 24px);
+    padding: 8px 12px;
+    background: rgba(15, 23, 42, 0.92);
+    border-radius: var(--radius-md);
+  }
+  .room-hud-title {
+    font-size: 0.95rem;
+    margin-bottom: 2px;
+  }
+  .room-hud-desc {
+    display: none;
+  }
+  .room-hud-occupants-title {
+    margin-bottom: 4px;
+    font-size: 0.65rem;
+  }
+  .occupant-chip {
+    padding: 2px 8px;
+    font-size: 0.72rem;
+  }
+  .camera-controls-hud {
+    bottom: 8px;
+    left: 8px;
+    gap: 4px;
+  }
+  .cam-btn {
+    width: 32px;
+    height: 32px;
+  }
+}

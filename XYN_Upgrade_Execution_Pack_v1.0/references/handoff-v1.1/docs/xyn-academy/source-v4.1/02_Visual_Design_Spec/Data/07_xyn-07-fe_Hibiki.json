@@ -1,0 +1,152 @@
+{
+  "number": 7,
+  "id": "xyn-07-fe",
+  "name": "Hibiki Xyn",
+  "affiliation": "XYN Academy / persona-agent-project",
+  "dorm": "Valkyrie",
+  "dorm_membership_status": "PROPOSED_OWNER_RATIFICATION",
+  "role_latest_v2": "Frontend Engineer",
+  "display_role_proposed": "Frontend & Interaction Engineer",
+  "fusion_trio": [
+    "Misaka Mikoto",
+    "Nobara Kugisaki",
+    "Chisato Nishikigi"
+  ],
+  "new_toml_behavioral_influences": [
+    "Misaka Mikoto (Railgun)",
+    "Tsubame Mizusaki (Eizouken)",
+    "Chisato Nishikigi (Lycoris Recoil)"
+  ],
+  "source_divergence": true,
+  "status": "PROPOSED_OWNER_APPROVAL_REQUIRED",
+  "visual_style_id": "XYN-ACADEMY-CINEMATIC-2D-CEL-v1",
+  "mature_design_direction": "Adult-coded original academy specialist; no invented age or numeric dimensions (heights are relative head-count proposals only).",
+  "face_shape": "ekspresi cerah dan penuh fokus",
+  "hair_description": "golden-amber pendek berlapis dan bergerigi.",
+  "iris_description": "hijau laut",
+  "body_posture_description": "atletis ringan dan energik, mudah berpindah panel.",
+  "signature_silhouette": "Compact triangle: broad shoulders, jagged short hair, big S-curve tail.",
+  "signature_gesture": "Ujung rambut dan ekor berdesir saat respons instan.",
+  "school_outfit": "kemeja Academy berkerah terbuka lengan digulung, jaket crop jersey, shorts, legging pendek, sneakers",
+  "casual_outfit": "kemeja diikat di pinggang dengan tee dan shorts",
+  "mission_outfit": "crop utility jacket dengan technical shorts",
+  "signature_accessory": "headset kecil dan gelang prototyping.",
+  "asset_closeup_notes": "Jepit cobalt di rambut pendek dan gelang prototyping; shirt-waist tie hanya casual",
+  "hex_palette": {
+    "dorm_dominant": "#F4F7FB",
+    "dorm_trim": "#3267C2",
+    "dorm_neutral": "#24344C",
+    "individual_accent": "#D1876D",
+    "hair_base_PROPOSED": "#D9A03F",
+    "iris_base_PROPOSED": "#579D92",
+    "skin_tone_RENDER_REFERENCE_PROPOSED": "#B98760"
+  },
+  "expression_set_six": [
+    "netral",
+    "antusias",
+    "memikirkan UI",
+    "frustrasi ringan",
+    "senyum lebar",
+    "fokus mendalam"
+  ],
+  "visual_collision_guard": "Dibedakan oleh siluet (Compact triangle: broad shoulders, jagged short hair, big S-curve tail.) dan trait utama: telinga bulat kecil ala musang di sisi atas kepala.",
+  "assets": {
+    "portrait_1x1": {
+      "target_filename": "A1_profile_1x1.png",
+      "aspect_ratio": "1:1",
+      "face_fill_approx": "70%",
+      "neutral_expression_only": true,
+      "independent_generation": true,
+      "generated": false
+    },
+    "turnaround_4view": {
+      "target_filename": "A2_turnaround_front_back_side_top.png",
+      "panels": [
+        "FRONT",
+        "BACK",
+        "RIGHT SIDE",
+        "TOP_TRUE_OVERHEAD"
+      ],
+      "same_uniform_all_panels": true,
+      "full_body_visible": true,
+      "independent_generation": true,
+      "generated": false
+    },
+    "design_details": {
+      "target_filename": "A3_assets_and_details.png",
+      "content": [
+        "identity",
+        "six_expressions",
+        "outfit_uniform",
+        "outfit_casual",
+        "outfit_mission",
+        "accessory_closeups",
+        "fabric",
+        "heraldry",
+        "HEX_swatches"
+      ],
+      "independent_generation": true,
+      "generated": false
+    }
+  },
+  "reference_character_bible": "../../01_Character_Bible/Personas/07_xyn-07-fe_Hibiki.md",
+  "reference_source_toml": "../../01_Character_Bible/Source_SOUL_STYLE_ROLE_V2/07_xyn_hibiki-frontend.toml",
+  "fusion_resolution": {
+    "status": "OWNER_APPROVED_DOC_ONLY_2026-11-10",
+    "prior_v4_trio": [
+      "Misaka Mikoto",
+      "Tsubame Mizusaki",
+      "Chisato Nishikigi"
+    ],
+    "source_toml_v2_unchanged": true,
+    "source_toml_alignment": "DIVERGES_BY_EXPLICIT_OWNER_FUSION_OVERRIDE",
+    "approved_swaps": [
+      {
+        "number": 7,
+        "name": "Hibiki Xyn",
+        "slot": 2,
+        "before": "Tsubame Mizusaki",
+        "after": "Nobara Kugisaki"
+      }
+    ],
+    "prior_resolution_record": {
+      "status": "MATCHES_SOURCE_V2"
+    },
+    "source_verification": "NEW_REFERENCES_NOT_PRIMARY_SOURCED_IN_THIS_DOC_UPDATE"
+  },
+  "v4": {
+    "species_archetype": "raijū beastkin athlete",
+    "archetype_label": "Atlet raijū (Static Sprinter)",
+    "concept": "Frontend dan interaksi secepat kilat: refleks seketika, energik, ngotot.",
+    "height_heads_PROPOSED": 7.0,
+    "lower_body": "biped",
+    "body": "Atletis kompak, bahu dan paha kuat, pinggang jelas.",
+    "skin": "tan hangat",
+    "species_traits": [
+      "telinga bulat kecil ala musang di sisi atas kepala",
+      "ekor tebal meliuk berujung kuning",
+      "ujung rambut berdiri statis",
+      "pola mirip petir samar di bahu (tanpa neon)",
+      "tanlines dari top olahraga dan bike shorts"
+    ],
+    "attitude": "Refleks cepat, energik, ngotot; menyukai respons seketika.",
+    "voice_profile": {
+      "pitch": "sedang-tinggi",
+      "tempo": "cepat",
+      "timbre": "cerah",
+      "quirks": "nada naik saat semangat; onomatope pendek"
+    },
+    "tells": [
+      "ujung rambut dan ekor berdesir saat respons instan"
+    ],
+    "sample_line_style_only": "Beres! Klik, langsung gerak, nggak pakai nunggu!",
+    "fusion_weights": {
+      "basis": "balanced",
+      "items": {}
+    },
+    "differentiators": null,
+    "style_attitude_reference": null,
+    "status": "PROPOSED_PENDING_OWNER_REVIEW",
+    "adult_coded": true
+  }
+}

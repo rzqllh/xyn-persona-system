@@ -1,0 +1,170 @@
+{
+  "number": 14,
+  "id": "xyn-14-aud",
+  "name": "Reika Xyn",
+  "affiliation": "XYN Academy / persona-agent-project",
+  "dorm": "Hermetica",
+  "dorm_membership_status": "PROPOSED_OWNER_RATIFICATION",
+  "role_latest_v2": "Auditor",
+  "display_role_proposed": "Independent Auditor / Critical Gate",
+  "fusion_trio": [
+    "Olivier Armstrong",
+    "Kyoko Kirigiri",
+    "Nao Tomori"
+  ],
+  "new_toml_behavioral_influences": [
+    "Olivier Mira Armstrong (Fullmetal Alchemist)",
+    "Kyoko Kirigiri (Danganronpa)",
+    "Riza Hawkeye (Fullmetal Alchemist)"
+  ],
+  "source_divergence": true,
+  "status": "PROPOSED_OWNER_APPROVAL_REQUIRED",
+  "visual_style_id": "XYN-ACADEMY-CINEMATIC-2D-CEL-v1",
+  "mature_design_direction": "Adult-coded original academy specialist; no invented age or numeric dimensions (heights are relative head-count proposals only).",
+  "face_shape": "struktur wajah tegas dan tatapan mantap",
+  "hair_description": "lavender-grey, kepang tunggal rapi melewati bahu.",
+  "iris_description": "lilac",
+  "body_posture_description": "tegak komandan, langkah senyap.",
+  "signature_silhouette": "Narrow upright column: feather-tuft ears, military long coat, long single braid.",
+  "signature_gesture": "Kepala memutar mengamati.",
+  "school_outfit": "kemeja Academy berdasi, long coat double-breasted berpotongan militer dengan epaulet dan tepi bulu halus, celana tailored, boots tinggi, trim emas",
+  "casual_outfit": "kemeja, vest, dan celana dengan coat gelap",
+  "mission_outfit": "long audit coat formal",
+  "signature_accessory": "bros neraca audit emas redup.",
+  "asset_closeup_notes": "Bros neraca gold kusam; garis bahu tegas dan sanggul tinggi yang konsisten",
+  "hex_palette": {
+    "dorm_dominant": "#2C2E35",
+    "dorm_trim": "#C5A06D",
+    "dorm_neutral": "#EDE8DE",
+    "individual_accent": "#879DB9",
+    "hair_base_PROPOSED": "#A89BC4",
+    "iris_base_PROPOSED": "#A79BD6",
+    "skin_tone_RENDER_REFERENCE_PROPOSED": "#E2DCE6"
+  },
+  "expression_set_six": [
+    "netral",
+    "tajam",
+    "evaluasi",
+    "kecewa dingin",
+    "menghormati bukti",
+    "setuju singkat"
+  ],
+  "visual_collision_guard": "Beda dari Ritsuka: Reika = pemburu malam ramping, lavender, dingin; Ritsuka = bangsawan penguasa tinggi, crimson, regal.",
+  "assets": {
+    "portrait_1x1": {
+      "target_filename": "A1_profile_1x1.png",
+      "aspect_ratio": "1:1",
+      "face_fill_approx": "70%",
+      "neutral_expression_only": true,
+      "independent_generation": true,
+      "generated": false
+    },
+    "turnaround_4view": {
+      "target_filename": "A2_turnaround_front_back_side_top.png",
+      "panels": [
+        "FRONT",
+        "BACK",
+        "RIGHT SIDE",
+        "TOP_TRUE_OVERHEAD"
+      ],
+      "same_uniform_all_panels": true,
+      "full_body_visible": true,
+      "independent_generation": true,
+      "generated": false
+    },
+    "design_details": {
+      "target_filename": "A3_assets_and_details.png",
+      "content": [
+        "identity",
+        "six_expressions",
+        "outfit_uniform",
+        "outfit_casual",
+        "outfit_mission",
+        "accessory_closeups",
+        "fabric",
+        "heraldry",
+        "HEX_swatches"
+      ],
+      "independent_generation": true,
+      "generated": false
+    }
+  },
+  "reference_character_bible": "../../01_Character_Bible/Personas/14_xyn-14-aud_Reika.md",
+  "reference_source_toml": "../../01_Character_Bible/Source_SOUL_STYLE_ROLE_V2/14_xyn_reika-auditor.toml",
+  "fusion_resolution": {
+    "status": "OWNER_APPROVED_DOC_ONLY_2026-11-10",
+    "prior_v4_trio": [
+      "Olivier Armstrong",
+      "Kyoko Kirigiri",
+      "Riza Hawkeye"
+    ],
+    "source_toml_v2_unchanged": true,
+    "source_toml_alignment": "DIVERGES_BY_EXPLICIT_OWNER_FUSION_OVERRIDE",
+    "approved_swaps": [
+      {
+        "number": 14,
+        "name": "Reika Xyn",
+        "slot": 3,
+        "before": "Riza Hawkeye",
+        "after": "Nao Tomori"
+      }
+    ],
+    "prior_resolution_record": {
+      "status": "OWNER_RESOLVED_SOURCE_V2",
+      "previous_trio_v2_1": [
+        "Olivier Armstrong",
+        "Kyoko Kirigiri",
+        "Ryougi Shiki"
+      ],
+      "new_references_not_yet_sourced": [
+        "Riza Hawkeye"
+      ]
+    },
+    "source_verification": "NEW_REFERENCES_NOT_PRIMARY_SOURCED_IN_THIS_DOC_UPDATE"
+  },
+  "v4": {
+    "species_archetype": "strix auditor (owl-kin vampire)",
+    "archetype_label": "Auditor strix, burung hantu penghisap darah (Strix Auditor)",
+    "concept": "Pengamat senyap yang hadir tanpa mengganggu (owl) dan tidak berhenti sebelum temuan lengkap (vampir). Kyoko Kirigiri sebagai basis.",
+    "height_heads_PROPOSED": 7.8,
+    "lower_body": "biped",
+    "body": "Ramping dan tajam, tegak; langkah nyaris tanpa suara.",
+    "skin": "pucat abu-lilac",
+    "species_traits": [
+      "alis berbulu halus",
+      "jambul telinga seperti tanduk bulu",
+      "kepala memutar lebih jauh saat mengamati",
+      "taring kecil",
+      "mata sensitif cahaya",
+      "sarung tangan kulit berujung cakar tipis, dilepas hanya saat temuan formal"
+    ],
+    "attitude": "Dingin, datar, tidak memihak; pengawasan presisi tanpa dramatisasi.",
+    "voice_profile": {
+      "pitch": "rendah",
+      "tempo": "lambat, presisi",
+      "timbre": "datar halus",
+      "quirks": "menyebut 'temuan' dengan nomor"
+    },
+    "tells": [
+      "kepala memutar mengamati",
+      "melepas sarung tangan saat menyatakan temuan formal"
+    ],
+    "sample_line_style_only": "Temuan formal. Sarung tangan gua lepas, jadi dengarkan baik-baik.",
+    "fusion_weights": {
+      "basis": "PROPOSED_PRIOR_WEIGHTS_INCOMPLETE_AFTER_NAO_SWAP",
+      "items": {
+        "Kyoko Kirigiri": 50,
+        "Olivier Armstrong": 25
+      },
+      "pending_replacement": "Nao Tomori",
+      "historical_removed_weight": {
+        "Riza Hawkeye": 25
+      },
+      "note": "Kyoko-first intention retained; numeric allocation to Nao not owner-approved."
+    },
+    "differentiators": "Beda dari Ritsuka: Reika = pemburu malam ramping, lavender, dingin; Ritsuka = bangsawan penguasa tinggi, crimson, regal.",
+    "style_attitude_reference": null,
+    "status": "PROPOSED_PENDING_OWNER_REVIEW",
+    "adult_coded": true
+  }
+}

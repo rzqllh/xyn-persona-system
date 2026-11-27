@@ -1,0 +1,154 @@
+{
+  "number": 15,
+  "id": "xyn-15-sec",
+  "name": "Sae Xyn",
+  "affiliation": "XYN Academy / persona-agent-project",
+  "dorm": "Hermetica",
+  "dorm_membership_status": "PROPOSED_OWNER_RATIFICATION",
+  "role_latest_v2": "Security Reviewer",
+  "display_role_proposed": "Security & Trust Boundary Specialist",
+  "fusion_trio": [
+    "Sinon",
+    "Yor Forger",
+    "Lucy (Cyberpunk: Edgerunners)"
+  ],
+  "new_toml_behavioral_influences": [
+    "Sinon / Shino Asada (SAO)",
+    "Yor Forger (Spy x Family)",
+    "Motoko Kusanagi (Ghost in the Shell)"
+  ],
+  "source_divergence": true,
+  "status": "PROPOSED_OWNER_APPROVAL_REQUIRED",
+  "visual_style_id": "XYN-ACADEMY-CINEMATIC-2D-CEL-v1",
+  "mature_design_direction": "Adult-coded original academy specialist; no invented age or numeric dimensions (heights are relative head-count proposals only).",
+  "face_shape": "wajah lembut dengan tatapan sangat waspada",
+  "hair_description": "black-cherry panjang diikat rendah.",
+  "iris_description": "emas (kiri) dan merah (kanan)",
+  "body_posture_description": "gerak senyap dan siap siaga.",
+  "signature_silhouette": "Narrow flexible silhouette: tapered high-collar jacket, thin tail, black-tipped ears, living shadow.",
+  "signature_gesture": "Mata kanan terlihat lebih terang saat mode malam.",
+  "school_outfit": "top high-collar fitted, overshirt taktis crop berlapis merah, celana slim atau skort, ekor lewat belahan, sepatu bersol lembut",
+  "casual_outfit": "overshirt gelap dengan skort utilitas",
+  "mission_outfit": "security jacket ramping tanpa armor",
+  "signature_accessory": "pin kunci segitiga berlapis.",
+  "asset_closeup_notes": "Pin kunci segitiga berlapis, simpul rambut rendah, lengan tertutup saat mission",
+  "hex_palette": {
+    "dorm_dominant": "#2C2E35",
+    "dorm_trim": "#C5A06D",
+    "dorm_neutral": "#EDE8DE",
+    "individual_accent": "#60978E",
+    "hair_base_PROPOSED": "#5A1F33",
+    "iris_base_PROPOSED": "#D4A93C",
+    "skin_tone_RENDER_REFERENCE_PROPOSED": "#D6B692",
+    "iris_base_second_eye_PROPOSED": "#B0283A"
+  },
+  "expression_set_six": [
+    "netral",
+    "mengamati ancaman",
+    "alert",
+    "khawatir",
+    "tegas",
+    "lega hati-hati"
+  ],
+  "visual_collision_guard": "Beda dari Suzune: Sae = kucing kecil ramping, telinga runcing, ekor tipis, olive terang, mata dua warna; Suzune = kucing besar ala macan kumbang, telinga bulat, ekor tebal, kulit gelap.",
+  "assets": {
+    "portrait_1x1": {
+      "target_filename": "A1_profile_1x1.png",
+      "aspect_ratio": "1:1",
+      "face_fill_approx": "70%",
+      "neutral_expression_only": true,
+      "independent_generation": true,
+      "generated": false
+    },
+    "turnaround_4view": {
+      "target_filename": "A2_turnaround_front_back_side_top.png",
+      "panels": [
+        "FRONT",
+        "BACK",
+        "RIGHT SIDE",
+        "TOP_TRUE_OVERHEAD"
+      ],
+      "same_uniform_all_panels": true,
+      "full_body_visible": true,
+      "independent_generation": true,
+      "generated": false
+    },
+    "design_details": {
+      "target_filename": "A3_assets_and_details.png",
+      "content": [
+        "identity",
+        "six_expressions",
+        "outfit_uniform",
+        "outfit_casual",
+        "outfit_mission",
+        "accessory_closeups",
+        "fabric",
+        "heraldry",
+        "HEX_swatches"
+      ],
+      "independent_generation": true,
+      "generated": false
+    }
+  },
+  "reference_character_bible": "../../01_Character_Bible/Personas/15_xyn-15-sec_Sae.md",
+  "reference_source_toml": "../../01_Character_Bible/Source_SOUL_STYLE_ROLE_V2/15_xyn_sae-security.toml",
+  "fusion_resolution": {
+    "status": "OWNER_APPROVED_DOC_ONLY_2026-11-10",
+    "prior_v4_trio": [
+      "Sinon",
+      "Yor Forger",
+      "Motoko Kusanagi"
+    ],
+    "source_toml_v2_unchanged": true,
+    "source_toml_alignment": "DIVERGES_BY_EXPLICIT_OWNER_FUSION_OVERRIDE",
+    "approved_swaps": [
+      {
+        "number": 15,
+        "name": "Sae Xyn",
+        "slot": 3,
+        "before": "Motoko Kusanagi",
+        "after": "Lucy (Cyberpunk: Edgerunners)"
+      }
+    ],
+    "prior_resolution_record": {
+      "status": "MATCHES_SOURCE_V2"
+    },
+    "source_verification": "NEW_REFERENCES_NOT_PRIMARY_SOURCED_IN_THIS_DOC_UPDATE"
+  },
+  "v4": {
+    "species_archetype": "Cait Sith doppelganger assassin",
+    "archetype_label": "Asasin Cait Sith berbayangan kembar (Mirror-Paws)",
+    "concept": "Reviewer keamanan yang berpikir seperti penyerang; wajah publik ramah (gaya Yor), wajah malam dingin dan presisi.",
+    "height_heads_PROPOSED": 7.4,
+    "lower_body": "biped",
+    "body": "Ramping lentur ala kucing; beda dari Reika yang kaku.",
+    "skin": "olive hangat terang",
+    "species_traits": [
+      "telinga kucing runcing berujung hitam",
+      "ekor ramping",
+      "pupil celah",
+      "heterochromia: mata kiri emas (wajah publik), mata kanan merah (wajah malam)",
+      "bayangan satu langkah beda dari gerakannya"
+    ],
+    "attitude": "Ramah sopan di depan, dingin presisi di belakang; selalu mencari pintu yang lupa dikunci.",
+    "voice_profile": {
+      "pitch": "sedang-rendah",
+      "tempo": "halus lalu menurun datar di 'mode malam'",
+      "timbre": "lembut sopan",
+      "quirks": "menyapa dulu, baru menyebut celah"
+    },
+    "tells": [
+      "mata kanan terlihat lebih terang saat mode malam",
+      "bayangan bergerak satu langkah mendahului"
+    ],
+    "sample_line_style_only": "Pintu depannya rapi. Sekarang gua cari pintu yang lu lupa kunci.",
+    "fusion_weights": {
+      "basis": "balanced",
+      "items": {}
+    },
+    "differentiators": "Beda dari Suzune: Sae = kucing kecil ramping, telinga runcing, ekor tipis, olive terang, mata dua warna; Suzune = kucing besar ala macan kumbang, telinga bulat, ekor tebal, kulit gelap.",
+    "style_attitude_reference": null,
+    "status": "PROPOSED_PENDING_OWNER_REVIEW",
+    "adult_coded": true
+  }
+}

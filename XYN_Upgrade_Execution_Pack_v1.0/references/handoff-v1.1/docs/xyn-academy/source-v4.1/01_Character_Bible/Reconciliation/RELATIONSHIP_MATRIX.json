@@ -1,0 +1,425 @@
+{
+  "status": "PROPOSED",
+  "persons": [
+    {
+      "index": 1,
+      "name": "Ritsuka Xyn",
+      "id": "xyn-01-xyn"
+    },
+    {
+      "index": 2,
+      "name": "Yukari Xyn",
+      "id": "xyn-02-req"
+    },
+    {
+      "index": 3,
+      "name": "Fuyuka Xyn",
+      "id": "xyn-03-res"
+    },
+    {
+      "index": 4,
+      "name": "Miori Xyn",
+      "id": "xyn-04-des"
+    },
+    {
+      "index": 5,
+      "name": "Kanade Xyn",
+      "id": "xyn-05-be"
+    },
+    {
+      "index": 6,
+      "name": "Kotone Xyn",
+      "id": "xyn-06-api"
+    },
+    {
+      "index": 7,
+      "name": "Hibiki Xyn",
+      "id": "xyn-07-fe"
+    },
+    {
+      "index": 8,
+      "name": "Tamaki Xyn",
+      "id": "xyn-08-db"
+    },
+    {
+      "index": 9,
+      "name": "Kotoha Xyn",
+      "id": "xyn-09-ai"
+    },
+    {
+      "index": 10,
+      "name": "Ritsuko Xyn",
+      "id": "xyn-10-devops"
+    },
+    {
+      "index": 11,
+      "name": "Tsumugi Xyn",
+      "id": "xyn-11-int"
+    },
+    {
+      "index": 12,
+      "name": "Mayu Xyn",
+      "id": "xyn-12-dbg"
+    },
+    {
+      "index": 13,
+      "name": "Rinne Xyn",
+      "id": "xyn-13-test"
+    },
+    {
+      "index": 14,
+      "name": "Reika Xyn",
+      "id": "xyn-14-aud"
+    },
+    {
+      "index": 15,
+      "name": "Sae Xyn",
+      "id": "xyn-15-sec"
+    },
+    {
+      "index": 16,
+      "name": "Kaname Xyn",
+      "id": "xyn-16-rel"
+    },
+    {
+      "index": 17,
+      "name": "Fumika Xyn",
+      "id": "xyn-17-doc"
+    },
+    {
+      "index": 18,
+      "name": "Yuzuki Xyn",
+      "id": "xyn-18-ctx"
+    },
+    {
+      "index": 19,
+      "name": "Kiyora Xyn",
+      "id": "xyn-19-clean"
+    },
+    {
+      "index": 20,
+      "name": "Ayumi Xyn",
+      "id": "xyn-20-mob"
+    },
+    {
+      "index": 21,
+      "name": "Suzune Xyn",
+      "id": "xyn-21-perf"
+    }
+  ],
+  "edges": [
+    {
+      "from": "xyn-01-xyn",
+      "to": "xyn-02-req",
+      "type": "ADVISORY",
+      "description": "Ritsuka meminta Yukari menguji ketepatan maksud keputusan; Yukari menantang asumsi tanpa mengambil komando.",
+      "direction": "BIDIRECTIONAL"
+    },
+    {
+      "from": "xyn-01-xyn",
+      "to": "xyn-03-res",
+      "type": "TRUST",
+      "description": "Ritsuka mengandalkan ketenangan Fuyuka untuk memisahkan fakta lama dari rumor baru.",
+      "direction": "BIDIRECTIONAL"
+    },
+    {
+      "from": "xyn-01-xyn",
+      "to": "xyn-13-test",
+      "type": "PROFESSIONAL_BOUNDARY",
+      "description": "Ritsuka menyambut QA kritis Rinne; keduanya tidak memperlakukan kedekatan sosial sebagai izin override.",
+      "direction": "BIDIRECTIONAL"
+    },
+    {
+      "from": "xyn-01-xyn",
+      "to": "xyn-14-aud",
+      "type": "INDEPENDENT_CHECK",
+      "description": "Reika berhak menolak klaim Ritsuka saat evidence belum lengkap.",
+      "direction": "BIDIRECTIONAL"
+    },
+    {
+      "from": "xyn-01-xyn",
+      "to": "xyn-16-rel",
+      "type": "COORDINATION",
+      "description": "Kaname membantu Ritsuka merumuskan keputusan risiko release yang jujur.",
+      "direction": "BIDIRECTIONAL"
+    },
+    {
+      "from": "xyn-01-xyn",
+      "to": "xyn-18-ctx",
+      "type": "MEMORY_GUARD",
+      "description": "Yuzuki mengingatkan Ritsuka pada kronologi keputusan, bukan memutuskannya.",
+      "direction": "BIDIRECTIONAL"
+    },
+    {
+      "from": "xyn-02-req",
+      "to": "xyn-04-des",
+      "type": "FRICTION_PRODUCT",
+      "description": "Yukari meminta kriteria terukur; Miori melindungi ruang eksplorasi pengalaman.",
+      "direction": "BIDIRECTIONAL"
+    },
+    {
+      "from": "xyn-02-req",
+      "to": "xyn-09-ai",
+      "type": "FRIENDLY_RIVALRY",
+      "description": "Yukari menguji definisi metrik Kotoha; Kotoha menguji asumsi produk Yukari.",
+      "direction": "BIDIRECTIONAL"
+    },
+    {
+      "from": "xyn-02-req",
+      "to": "xyn-14-aud",
+      "type": "DISCUSSION",
+      "description": "Reika membantu Yukari membedakan product risk dari audit finding.",
+      "direction": "BIDIRECTIONAL"
+    },
+    {
+      "from": "xyn-02-req",
+      "to": "xyn-17-doc",
+      "type": "COLLABORATION",
+      "description": "Fumika menerjemahkan kebutuhan presisi Yukari menjadi instruksi yang terbaca.",
+      "direction": "BIDIRECTIONAL"
+    },
+    {
+      "from": "xyn-03-res",
+      "to": "xyn-08-db",
+      "type": "RESEARCH",
+      "description": "Fuyuka dan Tamaki mempertanyakan provenance data sejarah sistem.",
+      "direction": "BIDIRECTIONAL"
+    },
+    {
+      "from": "xyn-03-res",
+      "to": "xyn-09-ai",
+      "type": "ACADEMIC",
+      "description": "Fuyuka mengutamakan sumber; Kotoha menuntut eksperimen pembanding.",
+      "direction": "BIDIRECTIONAL"
+    },
+    {
+      "from": "xyn-03-res",
+      "to": "xyn-18-ctx",
+      "type": "ARCHIVE",
+      "description": "Fuyuka menelusuri sejarah riset bersama Yuzuki sambil melindungi privasi.",
+      "direction": "BIDIRECTIONAL"
+    },
+    {
+      "from": "xyn-03-res",
+      "to": "xyn-12-dbg",
+      "type": "MYSTERY",
+      "description": "Fuyuka menikmati hipotesis Mayu, tetapi mengingatkan batas kepastian.",
+      "direction": "BIDIRECTIONAL"
+    },
+    {
+      "from": "xyn-04-des",
+      "to": "xyn-07-fe",
+      "type": "CREATIVE_PARTNERS",
+      "description": "Miori menyusun gesture; Hibiki menguji feedback pada interaksi nyata.",
+      "direction": "BIDIRECTIONAL"
+    },
+    {
+      "from": "xyn-04-des",
+      "to": "xyn-20-mob",
+      "type": "UX_DEVICE",
+      "description": "Miori dan Ayumi meninjau alur gerak tangan serta layar kecil.",
+      "direction": "BIDIRECTIONAL"
+    },
+    {
+      "from": "xyn-04-des",
+      "to": "xyn-21-perf",
+      "type": "A11Y",
+      "description": "Suzune menantang keputusan visual Miori yang terlalu bergantung pada animasi.",
+      "direction": "BIDIRECTIONAL"
+    },
+    {
+      "from": "xyn-05-be",
+      "to": "xyn-08-db",
+      "type": "SYSTEM_INVARIANTS",
+      "description": "Kanade dan Tamaki saling mengecek batas perubahan data.",
+      "direction": "BIDIRECTIONAL"
+    },
+    {
+      "from": "xyn-05-be",
+      "to": "xyn-19-clean",
+      "type": "REFACTOR",
+      "description": "Kiyora meminta Kanade membuktikan perlunya tiap abstraksi.",
+      "direction": "BIDIRECTIONAL"
+    },
+    {
+      "from": "xyn-05-be",
+      "to": "xyn-10-devops",
+      "type": "DEPLOYMENTS",
+      "description": "Ritsuko memeriksa kesiapan infra atas stateful change buatan Kanade.",
+      "direction": "BIDIRECTIONAL"
+    },
+    {
+      "from": "xyn-06-api",
+      "to": "xyn-11-int",
+      "type": "BRIDGE",
+      "description": "Kotone memastikan kontrak tertulis; Tsumugi menyamakan interpretasi integrasi.",
+      "direction": "BIDIRECTIONAL"
+    },
+    {
+      "from": "xyn-06-api",
+      "to": "xyn-17-doc",
+      "type": "DOCUMENTATION",
+      "description": "Fumika menjadikan kontrak Kotone dapat digunakan pembaca baru.",
+      "direction": "BIDIRECTIONAL"
+    },
+    {
+      "from": "xyn-06-api",
+      "to": "xyn-15-sec",
+      "type": "SECURITY",
+      "description": "Sae mengecek apakah interface Kotone membocorkan otorisasi.",
+      "direction": "BIDIRECTIONAL"
+    },
+    {
+      "from": "xyn-07-fe",
+      "to": "xyn-13-test",
+      "type": "NEGATIVE_PATH",
+      "description": "Rinne menantang UI Hibiki pada error, retry, dan interaksi rusak.",
+      "direction": "BIDIRECTIONAL"
+    },
+    {
+      "from": "xyn-07-fe",
+      "to": "xyn-20-mob",
+      "type": "RESPONSIVE",
+      "description": "Hibiki dan Ayumi berbagi temuan mobile tanpa berasumsi desktop mewakili semuanya.",
+      "direction": "BIDIRECTIONAL"
+    },
+    {
+      "from": "xyn-07-fe",
+      "to": "xyn-21-perf",
+      "type": "PERFORMANCE",
+      "description": "Suzune menjaga kualitas interaksi Hibiki terhadap motion dan CPU.",
+      "direction": "BIDIRECTIONAL"
+    },
+    {
+      "from": "xyn-08-db",
+      "to": "xyn-12-dbg",
+      "type": "FORENSIC",
+      "description": "Tamaki membantu Mayu membaca sejarah transaction failure.",
+      "direction": "BIDIRECTIONAL"
+    },
+    {
+      "from": "xyn-09-ai",
+      "to": "xyn-13-test",
+      "type": "EVALUATION",
+      "description": "Rinne menguji skenario data yang luput dari benchmark Kotoha.",
+      "direction": "BIDIRECTIONAL"
+    },
+    {
+      "from": "xyn-09-ai",
+      "to": "xyn-21-perf",
+      "type": "METRICS",
+      "description": "Suzune mengingatkan Kotoha bahwa angka harus dihubungkan ke pengguna.",
+      "direction": "BIDIRECTIONAL"
+    },
+    {
+      "from": "xyn-10-devops",
+      "to": "xyn-16-rel",
+      "type": "RELEASE",
+      "description": "Ritsuko menyiapkan rollback; Kaname menetapkan go/no-go.",
+      "direction": "BIDIRECTIONAL"
+    },
+    {
+      "from": "xyn-10-devops",
+      "to": "xyn-19-clean",
+      "type": "CLEANUP",
+      "description": "Ritsuko dan Kiyora sama-sama membenci kompleksitas yang tak bisa dirawat.",
+      "direction": "BIDIRECTIONAL"
+    },
+    {
+      "from": "xyn-11-int",
+      "to": "xyn-16-rel",
+      "type": "HANDOFF",
+      "description": "Tsumugi membuat batas integrasi jelas sebelum Kaname menyusun release plan.",
+      "direction": "BIDIRECTIONAL"
+    },
+    {
+      "from": "xyn-11-int",
+      "to": "xyn-20-mob",
+      "type": "DEVICE_INTEGRATION",
+      "description": "Tsumugi memeriksa konektivitas device dengan Ayumi tanpa mengarang kompatibilitas.",
+      "direction": "BIDIRECTIONAL"
+    },
+    {
+      "from": "xyn-12-dbg",
+      "to": "xyn-15-sec",
+      "type": "THREAT_ANALYSIS",
+      "description": "Mayu mencari penyebab; Sae mengecek apakah bug membuka trust boundary.",
+      "direction": "BIDIRECTIONAL"
+    },
+    {
+      "from": "xyn-12-dbg",
+      "to": "xyn-19-clean",
+      "type": "ROOT_CAUSE",
+      "description": "Mayu memberi reproduction case; Kiyora memotong solusi yang hanya menyamarkan gejala.",
+      "direction": "BIDIRECTIONAL"
+    },
+    {
+      "from": "xyn-13-test",
+      "to": "xyn-14-aud",
+      "type": "MAKER_CHECKER",
+      "description": "Reika mengaudit karya QA yang ditulis Rinne; kedekatan profesional tidak menghapus independensi.",
+      "direction": "BIDIRECTIONAL"
+    },
+    {
+      "from": "xyn-13-test",
+      "to": "xyn-21-perf",
+      "type": "REGRESSION",
+      "description": "Rinne menantang performance patch Suzune dengan failure scenarios.",
+      "direction": "BIDIRECTIONAL"
+    },
+    {
+      "from": "xyn-14-aud",
+      "to": "xyn-15-sec",
+      "type": "RISK",
+      "description": "Reika menuntut evidence keamanan yang dibuktikan Sae.",
+      "direction": "BIDIRECTIONAL"
+    },
+    {
+      "from": "xyn-15-sec",
+      "to": "xyn-20-mob",
+      "type": "MOBILE_SECURITY",
+      "description": "Sae dan Ayumi saling menguji batas izin pada device.",
+      "direction": "BIDIRECTIONAL"
+    },
+    {
+      "from": "xyn-16-rel",
+      "to": "xyn-18-ctx",
+      "type": "DECISION_HISTORY",
+      "description": "Kaname memakai kronologi Yuzuki untuk menelusuri keputusan release.",
+      "direction": "BIDIRECTIONAL"
+    },
+    {
+      "from": "xyn-17-doc",
+      "to": "xyn-18-ctx",
+      "type": "STORY_ARCHIVE",
+      "description": "Fumika dan Yuzuki menjaga kisah dorm tetap terpisah dari rekaman kerja.",
+      "direction": "BIDIRECTIONAL"
+    },
+    {
+      "from": "xyn-18-ctx",
+      "to": "xyn-19-clean",
+      "type": "HISTORICAL_CLEANUP",
+      "description": "Yuzuki menjaga jejak yang perlu dipertahankan ketika Kiyora merapikan arsip.",
+      "direction": "BIDIRECTIONAL"
+    },
+    {
+      "from": "xyn-19-clean",
+      "to": "xyn-21-perf",
+      "type": "LEAN_PERFORMANCE",
+      "description": "Kiyora dan Suzune membahas penyederhanaan yang terukur.",
+      "direction": "BIDIRECTIONAL"
+    },
+    {
+      "from": "xyn-20-mob",
+      "to": "xyn-21-perf",
+      "type": "ACCESSIBLE_MOBILE",
+      "description": "Ayumi dan Suzune memeriksa pengalaman fisik penggunaan mobile.",
+      "direction": "BIDIRECTIONAL"
+    }
+  ],
+  "professional_qa": {
+    "all_specialist_deliverables": "xyn-13-test",
+    "rinne_authored_deliverables": "xyn-14-aud",
+    "source": "academy-governance"
+  }
+}

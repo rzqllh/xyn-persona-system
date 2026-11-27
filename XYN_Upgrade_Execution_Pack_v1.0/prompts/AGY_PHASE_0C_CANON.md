@@ -1,0 +1,3 @@
+# PASTE INTO AGY — Phase 0C Approved Canon Reconciliation, only after gates
+
+Treat `canonical/OWNER_CANON_21.json` as conceptual OWNER roster. Compare live personas/registry.json and all actual source persona files (including compiled targets) without assuming schema. Preserve internal stable IDs and jobdesk; separate display_name, surname null/UNIDENTIFIED and Academy title XYN. Generate exact 21-row diff; expected AGY-reported 18 fusion mismatches and 21 surnames, independently recheck current checkout. DO NOT make up weight percentages or dorm membership. Before edits, obtain specific approval. Then patch canonical source, regenerate adapters with audited tool, diff, targeted tests, Rinne QA, owner report and stop.

@@ -1,0 +1,152 @@
+{
+  "number": 6,
+  "id": "xyn-06-api",
+  "name": "Kotone Xyn",
+  "affiliation": "XYN Academy / persona-agent-project",
+  "dorm": "Astraea",
+  "dorm_membership_status": "PROPOSED_OWNER_RATIFICATION",
+  "role_latest_v2": "API Engineer",
+  "display_role_proposed": "API Contracts & Versioning Specialist",
+  "fusion_trio": [
+    "Violet Evergarden",
+    "Ai Hayasaka",
+    "C.C."
+  ],
+  "new_toml_behavioral_influences": [
+    "Violet Evergarden",
+    "Nijika Ijichi (Bocchi the Rock!)",
+    "C.C. (Code Geass)"
+  ],
+  "source_divergence": true,
+  "status": "PROPOSED_OWNER_APPROVAL_REQUIRED",
+  "visual_style_id": "XYN-ACADEMY-CINEMATIC-2D-CEL-v1",
+  "mature_design_direction": "Adult-coded original academy specialist; no invented age or numeric dimensions (heights are relative head-count proposals only).",
+  "face_shape": "oval lembut namun fokus",
+  "hair_description": "deep violet, kepang tunggal panjang berpita.",
+  "iris_description": "biru keabuan",
+  "body_posture_description": "gesture teratur, selalu membawa kartu kontrak.",
+  "signature_silhouette": "S-curve silhouette: small curved horns, slim pointed tail, long single braid.",
+  "signature_gesture": "Sigil di tengkuk menyala samar saat kontrak mengikat.",
+  "school_outfit": "kemeja Academy off-shoulder, vest panjang tanpa lengan, rok wrap midi berbelahan, sarung tangan tipis panjang",
+  "casual_outfit": "knit lembut dengan culottes",
+  "mission_outfit": "long coat dengan sayap terlipat",
+  "signature_accessory": "segel lilin digital berbentuk simpul.",
+  "asset_closeup_notes": "Kepang madu tunggal, bros simpul kontrak dan kartu endpoint",
+  "hex_palette": {
+    "dorm_dominant": "#172B49",
+    "dorm_trim": "#CAD4E0",
+    "dorm_neutral": "#F4F2EC",
+    "individual_accent": "#B78D73",
+    "hair_base_PROPOSED": "#6B4AA6",
+    "iris_base_PROPOSED": "#8DA0AF",
+    "skin_tone_RENDER_REFERENCE_PROPOSED": "#7B4A33",
+    "horn_dark_PROPOSED": "#3A2B33"
+  },
+  "expression_set_six": [
+    "netral",
+    "sopan",
+    "mendengarkan",
+    "keberatan halus",
+    "senyum hangat",
+    "mantap"
+  ],
+  "visual_collision_guard": "Dibedakan oleh siluet (S-curve silhouette: small curved horns, slim pointed tail, long single braid.) dan trait utama: tanduk kecil melengkung gelap.",
+  "assets": {
+    "portrait_1x1": {
+      "target_filename": "A1_profile_1x1.png",
+      "aspect_ratio": "1:1",
+      "face_fill_approx": "70%",
+      "neutral_expression_only": true,
+      "independent_generation": true,
+      "generated": false
+    },
+    "turnaround_4view": {
+      "target_filename": "A2_turnaround_front_back_side_top.png",
+      "panels": [
+        "FRONT",
+        "BACK",
+        "RIGHT SIDE",
+        "TOP_TRUE_OVERHEAD"
+      ],
+      "same_uniform_all_panels": true,
+      "full_body_visible": true,
+      "independent_generation": true,
+      "generated": false
+    },
+    "design_details": {
+      "target_filename": "A3_assets_and_details.png",
+      "content": [
+        "identity",
+        "six_expressions",
+        "outfit_uniform",
+        "outfit_casual",
+        "outfit_mission",
+        "accessory_closeups",
+        "fabric",
+        "heraldry",
+        "HEX_swatches"
+      ],
+      "independent_generation": true,
+      "generated": false
+    }
+  },
+  "reference_character_bible": "../../01_Character_Bible/Personas/06_xyn-06-api_Kotone.md",
+  "reference_source_toml": "../../01_Character_Bible/Source_SOUL_STYLE_ROLE_V2/06_xyn_kotone-api.toml",
+  "fusion_resolution": {
+    "status": "OWNER_APPROVED_DOC_ONLY_2026-11-10",
+    "prior_v4_trio": [
+      "Violet Evergarden",
+      "Nijika Ijichi",
+      "C.C."
+    ],
+    "source_toml_v2_unchanged": true,
+    "source_toml_alignment": "DIVERGES_BY_EXPLICIT_OWNER_FUSION_OVERRIDE",
+    "approved_swaps": [
+      {
+        "number": 6,
+        "name": "Kotone Xyn",
+        "slot": 2,
+        "before": "Nijika Ijichi",
+        "after": "Ai Hayasaka"
+      }
+    ],
+    "prior_resolution_record": {
+      "status": "MATCHES_SOURCE_V2"
+    },
+    "source_verification": "NEW_REFERENCES_NOT_PRIMARY_SOURCED_IN_THIS_DOC_UPDATE"
+  },
+  "v4": {
+    "species_archetype": "succubus contract witch",
+    "archetype_label": "Succubus penjaga kontrak (Fine-Print Succubus)",
+    "concept": "Succubus abadi penjaga kontrak API; negosiasi dan persuasi adalah medannya, tiap versi API adalah kontrak yang ditandatangani.",
+    "height_heads_PROPOSED": 7.6,
+    "lower_body": "biped",
+    "body": "Tinggi sedang-tinggi, siluet S-curve santai (bersandar, pinggul miring).",
+    "skin": "cokelat hangat dalam",
+    "species_traits": [
+      "tanduk kecil melengkung gelap",
+      "ekor ramping berujung runcing",
+      "sayap kecil hanya di mode Mission, terlipat jadi cape tipis",
+      "sigil kontrak di tengkuk menyala saat kontrak mengikat"
+    ],
+    "attitude": "Hangat, lambat bicara, persuasi halus; membuat semua pihak mau menandatangani kontrak yang jelas.",
+    "voice_profile": {
+      "pitch": "alto lembut",
+      "tempo": "santai, napas panjang",
+      "timbre": "hangat",
+      "quirks": "memotong persetujuan dengan 'baca bagian kecilnya dulu'"
+    },
+    "tells": [
+      "sigil di tengkuk menyala samar saat kontrak mengikat"
+    ],
+    "sample_line_style_only": "Sebelum teken, baca bagian kecilnya dulu. Gua nggak mau ada yang kaget nanti.",
+    "fusion_weights": {
+      "basis": "balanced",
+      "items": {}
+    },
+    "differentiators": null,
+    "style_attitude_reference": null,
+    "status": "PROPOSED_PENDING_OWNER_REVIEW",
+    "adult_coded": true
+  }
+}

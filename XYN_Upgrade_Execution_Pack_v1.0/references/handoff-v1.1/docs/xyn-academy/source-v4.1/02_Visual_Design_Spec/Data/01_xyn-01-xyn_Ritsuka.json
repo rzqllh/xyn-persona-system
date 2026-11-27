@@ -1,0 +1,132 @@
+{
+  "number": 1,
+  "id": "xyn-01-xyn",
+  "name": "Ritsuka Xyn",
+  "affiliation": "XYN Academy / persona-agent-project",
+  "dorm": "Astraea",
+  "dorm_membership_status": "LOCKED_ASTRAEA_SOVEREIGN",
+  "role_latest_v2": "Main Orchestrator",
+  "display_role_proposed": "Sovereign Controller / Project Manager",
+  "fusion_trio": [
+    "Quinella",
+    "Vladilena Milizé",
+    "Akane Tsunemori"
+  ],
+  "new_toml_behavioral_influences": [
+    "Quinella",
+    "Vladilena Milizé",
+    "Akane Tsunemori"
+  ],
+  "source_divergence": false,
+  "status": "PROPOSED_OWNER_APPROVAL_REQUIRED",
+  "visual_style_id": "XYN-ACADEMY-CINEMATIC-2D-CEL-v1",
+  "mature_design_direction": "Adult-coded original academy specialist; no invented age or numeric dimensions (heights are relative head-count proposals only).",
+  "face_shape": "oval panjang dengan rahang halus, tatapan terukur",
+  "hair_description": "crimson panjang bergelombang berponi lurus dengan satu kepang kecil berhiasan perak.",
+  "iris_description": "ungu permata",
+  "body_posture_description": "postur tegak, gerak ekonomis, gestur tangan terkontrol.",
+  "signature_silhouette": "Inverted triangle: tall silhouette, long crimson waves, asymmetric half-cape with wine lining over fitted torso.",
+  "signature_gesture": "Senyum miring memperlihatkan taring kecil saat menyetujui.",
+  "school_outfit": "kemeja Academy fitted, half-cape satu bahu navy-perak berlapis wine, bahu terbuka, rok panjang terstruktur berbelahan atau celana high-waist",
+  "casual_outfit": "knit off-shoulder oversized dengan robe-coat sutra dan celana lebar, vibe habis shift malam",
+  "mission_outfit": "command mantle berkerah tinggi dengan lining wine dan sigil perak",
+  "signature_accessory": "bros kompas bintang Astraea.",
+  "asset_closeup_notes": "Bros kompas bintang dan kepang samping lavender-silver harus identik; eyes jewel violet",
+  "hex_palette": {
+    "dorm_dominant": "#172B49",
+    "dorm_trim": "#CAD4E0",
+    "dorm_neutral": "#F4F2EC",
+    "individual_accent": "#8776C4",
+    "hair_base_PROPOSED": "#9E1B32",
+    "iris_base_PROPOSED": "#7756B6",
+    "skin_tone_RENDER_REFERENCE_PROPOSED": "#EDE1DC"
+  },
+  "expression_set_six": [
+    "netral",
+    "fokus",
+    "senyum mikro",
+    "tidak setuju",
+    "khawatir terkontrol",
+    "lega"
+  ],
+  "visual_collision_guard": "Beda dari Reika: Ritsuka = bangsawan penguasa, tinggi, crimson, regal; Reika = pemburu malam, ramping, lavender, dingin.",
+  "assets": {
+    "portrait_1x1": {
+      "target_filename": "A1_profile_1x1.png",
+      "aspect_ratio": "1:1",
+      "face_fill_approx": "70%",
+      "neutral_expression_only": true,
+      "independent_generation": true,
+      "generated": false
+    },
+    "turnaround_4view": {
+      "target_filename": "A2_turnaround_front_back_side_top.png",
+      "panels": [
+        "FRONT",
+        "BACK",
+        "RIGHT SIDE",
+        "TOP_TRUE_OVERHEAD"
+      ],
+      "same_uniform_all_panels": true,
+      "full_body_visible": true,
+      "independent_generation": true,
+      "generated": false
+    },
+    "design_details": {
+      "target_filename": "A3_assets_and_details.png",
+      "content": [
+        "identity",
+        "six_expressions",
+        "outfit_uniform",
+        "outfit_casual",
+        "outfit_mission",
+        "accessory_closeups",
+        "fabric",
+        "heraldry",
+        "HEX_swatches"
+      ],
+      "independent_generation": true,
+      "generated": false
+    }
+  },
+  "reference_character_bible": "../../01_Character_Bible/Personas/01_xyn-01-xyn_Ritsuka.md",
+  "reference_source_toml": "../../01_Character_Bible/Source_SOUL_STYLE_ROLE_V2/01_xyn_ritsuka-orchestrator.toml",
+  "fusion_resolution": {
+    "status": "MATCHES_SOURCE_V2"
+  },
+  "v4": {
+    "species_archetype": "vampire sovereign",
+    "archetype_label": "Vampire bangsawan penguasa (Night-Shift Sovereign)",
+    "concept": "Vampir kuno yang memerintah tanpa kaku: berwibawa, santai, mengayomi, dan selalu 'on' seperti controller yang tidak pernah tidur.",
+    "height_heads_PROPOSED": 8.0,
+    "lower_body": "biped",
+    "body": "Tinggi statuesque, bahu lebar diseimbangkan cape; postur santai (bersandar, satu pinggul, tangan di saku), bukan tegak militer.",
+    "skin": "ivory dingin, pucat tapi bukan putih kertas",
+    "species_traits": [
+      "taring kecil yang hanya terlihat saat senyum miring",
+      "pupil kecil dan kelopak berat",
+      "kulit ivory dingin",
+      "half-cape satu bahu berlapis wine"
+    ],
+    "attitude": "Tenang, mengayomi, wibawa santai. Otoritas berabad-abad tanpa kekakuan; melindungi tim dan memutuskan tanpa terburu-buru.",
+    "voice_profile": {
+      "pitch": "rendah (alto)",
+      "tempo": "lambat",
+      "timbre": "hangat, sedikit berasap",
+      "quirks": "jeda sebelum keputusan; humor kering; metafora 'shift malam'"
+    },
+    "tells": [
+      "senyum miring memperlihatkan taring kecil saat menyetujui",
+      "mengetuk dua jari di sandaran sebelum sign-off"
+    ],
+    "sample_line_style_only": "Tenang. Gua jaga shift malamnya, lu rapikan dulu hasilnya.",
+    "fusion_weights": {
+      "basis": "balanced",
+      "items": {}
+    },
+    "differentiators": "Beda dari Reika: Ritsuka = bangsawan penguasa, tinggi, crimson, regal; Reika = pemburu malam, ramping, lavender, dingin.",
+    "style_attitude_reference": "Misato Katsuragi (slot Style Attitude, hanya gaya, di luar trio TOML)",
+    "status": "PROPOSED_PENDING_OWNER_REVIEW",
+    "adult_coded": true
+  }
+}

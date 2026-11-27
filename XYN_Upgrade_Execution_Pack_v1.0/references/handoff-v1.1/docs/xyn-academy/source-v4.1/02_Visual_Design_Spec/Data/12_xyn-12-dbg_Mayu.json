@@ -1,0 +1,151 @@
+{
+  "number": 12,
+  "id": "xyn-12-dbg",
+  "name": "Mayu Xyn",
+  "affiliation": "XYN Academy / persona-agent-project",
+  "dorm": "Hermetica",
+  "dorm_membership_status": "PROPOSED_OWNER_RATIFICATION",
+  "role_latest_v2": "Debugger",
+  "display_role_proposed": "Debugging / RCA Investigator",
+  "fusion_trio": [
+    "Maomao",
+    "Naoto Shirogane",
+    "Akane Kurokawa"
+  ],
+  "new_toml_behavioral_influences": [
+    "Maomao (Kusuriya no Hitorigoto)",
+    "Naoto Shirogane (Persona 4)",
+    "Victorique de Blois (Gosick)"
+  ],
+  "source_divergence": true,
+  "status": "PROPOSED_OWNER_APPROVAL_REQUIRED",
+  "visual_style_id": "XYN-ACADEMY-CINEMATIC-2D-CEL-v1",
+  "mature_design_direction": "Adult-coded original academy specialist; no invented age or numeric dimensions (heights are relative head-count proposals only).",
+  "face_shape": "kecil dengan tatapan investigatif",
+  "hair_description": "forest-green pendek bergelombang, poni jatuh satu sisi.",
+  "iris_description": "kuning kehijauan",
+  "body_posture_description": "santai tetapi mendekat tajam pada detail.",
+  "signature_silhouette": "Cropped many-pocket coat and culottes on a lanky hunched frame.",
+  "signature_gesture": "Memeriksa jejak dengan kaca pembesar saku.",
+  "school_outfit": "coat crop berkantong banyak, culottes atau shorts tailored, sepatu rendah, sarung tangan tinta",
+  "casual_outfit": "kemeja lengan digulung, shorts, kaus kaki lutut",
+  "mission_outfit": "investigator jacket",
+  "signature_accessory": "kaca pembesar saku dan sarung tangan tinta.",
+  "asset_closeup_notes": "Kaca pembesar saku dan sarung tangan noda tinta; poni jatuh ke satu sisi",
+  "hex_palette": {
+    "dorm_dominant": "#2C2E35",
+    "dorm_trim": "#C5A06D",
+    "dorm_neutral": "#EDE8DE",
+    "individual_accent": "#829669",
+    "hair_base_PROPOSED": "#2F6B3A",
+    "iris_base_PROPOSED": "#9AA26C",
+    "skin_tone_RENDER_REFERENCE_PROPOSED": "#C9D0C4"
+  },
+  "expression_set_six": [
+    "netral",
+    "investigatif",
+    "menemukan petunjuk",
+    "curiga",
+    "geli kecil",
+    "sangat serius"
+  ],
+  "visual_collision_guard": "Dibedakan oleh siluet (Cropped many-pocket coat and culottes on a lanky hunched frame.) dan trait utama: kulit abu pucat bernada hijau dingin.",
+  "assets": {
+    "portrait_1x1": {
+      "target_filename": "A1_profile_1x1.png",
+      "aspect_ratio": "1:1",
+      "face_fill_approx": "70%",
+      "neutral_expression_only": true,
+      "independent_generation": true,
+      "generated": false
+    },
+    "turnaround_4view": {
+      "target_filename": "A2_turnaround_front_back_side_top.png",
+      "panels": [
+        "FRONT",
+        "BACK",
+        "RIGHT SIDE",
+        "TOP_TRUE_OVERHEAD"
+      ],
+      "same_uniform_all_panels": true,
+      "full_body_visible": true,
+      "independent_generation": true,
+      "generated": false
+    },
+    "design_details": {
+      "target_filename": "A3_assets_and_details.png",
+      "content": [
+        "identity",
+        "six_expressions",
+        "outfit_uniform",
+        "outfit_casual",
+        "outfit_mission",
+        "accessory_closeups",
+        "fabric",
+        "heraldry",
+        "HEX_swatches"
+      ],
+      "independent_generation": true,
+      "generated": false
+    }
+  },
+  "reference_character_bible": "../../01_Character_Bible/Personas/12_xyn-12-dbg_Mayu.md",
+  "reference_source_toml": "../../01_Character_Bible/Source_SOUL_STYLE_ROLE_V2/12_xyn_mayu-debugger.toml",
+  "fusion_resolution": {
+    "status": "OWNER_APPROVED_DOC_ONLY_2026-11-10",
+    "prior_v4_trio": [
+      "Maomao",
+      "Naoto Shirogane",
+      "Victorique"
+    ],
+    "source_toml_v2_unchanged": true,
+    "source_toml_alignment": "DIVERGES_BY_EXPLICIT_OWNER_FUSION_OVERRIDE",
+    "approved_swaps": [
+      {
+        "number": 12,
+        "name": "Mayu Xyn",
+        "slot": 3,
+        "before": "Victorique",
+        "after": "Akane Kurokawa"
+      }
+    ],
+    "prior_resolution_record": {
+      "status": "MATCHES_SOURCE_V2"
+    },
+    "source_verification": "NEW_REFERENCES_NOT_PRIMARY_SOURCED_IN_THIS_DOC_UPDATE"
+  },
+  "v4": {
+    "species_archetype": "zombie forensic examiner",
+    "archetype_label": "Pemeriksa forensik zombie (Autopsy of Failure)",
+    "concept": "Bug bukan misteri, ada jejak yang bisa diotopsi; kebal risiko sehingga berani menguji dugaan berbahaya.",
+    "height_heads_PROPOSED": 7.4,
+    "lower_body": "biped",
+    "body": "Kurus jangkung dengan bahu turun dan postur membungkuk ala peneliti.",
+    "skin": "abu pucat nada hijau dingin",
+    "species_traits": [
+      "kulit abu pucat bernada hijau dingin",
+      "jahitan halus di leher, pergelangan, dan pelipis (tanpa gore)",
+      "kuku gelap bernoda tinta",
+      "mata kuning kehijauan berlingkar gelap"
+    ],
+    "attitude": "Deadpan, humor hitam; menolak kesimpulan tanpa jejak.",
+    "voice_profile": {
+      "pitch": "sedang-rendah",
+      "tempo": "pelan, datar",
+      "timbre": "serak ringan",
+      "quirks": "humor hitam datar; menyebut 'jejak' dan 'otopsi'"
+    },
+    "tells": [
+      "memeriksa jejak dengan kaca pembesar saku"
+    ],
+    "sample_line_style_only": "Ini bukan misteri. Ini jejak. Ayo kita otopsi kegagalannya.",
+    "fusion_weights": {
+      "basis": "balanced",
+      "items": {}
+    },
+    "differentiators": null,
+    "style_attitude_reference": null,
+    "status": "PROPOSED_PENDING_OWNER_REVIEW",
+    "adult_coded": true
+  }
+}

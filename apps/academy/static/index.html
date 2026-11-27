@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>XYN Living Academy — Active Multi-Agent Society &amp; Campus</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%2338bdf8'><polygon points='12,2 2,7 12,12 22,7 12,2'/></svg>">
+
+  <!-- Typography & Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Modular Design System & Styles -->
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/campus.css">
+  <link rel="stylesheet" href="css/drawer.css">
+  <link rel="stylesheet" href="css/components.css">
+
+  <!-- Three.js Import Map -->
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "./vendor/three.module.js"
+    }
+  }
+  </script>
+</head>
+<body>
+  <div id="app">
+    <!-- Top Header Navigation & Status Bar -->
+    <header class="app-header">
+      <div class="brand-section">
+        <div class="brand-emblem" title="XYN Sovereign Emblem">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polygon points="12 2 2 7 12 12 22 7 12 2"/>
+            <polyline points="2 17 12 22 22 17"/>
+            <polyline points="2 12 12 17 22 12"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <div class="brand-title">
+            <span>XYN LIVING ACADEMY</span>
+            <span class="brand-badge" id="societyStatusBadge">WORLD PAUSED</span>
+          </div>
+          <span class="brand-subtitle">Autonomous 21-Agent Virtual Campus &amp; Tactical Observatory</span>
+        </div>
+      </div>
+
+      <!-- Main Navigation Tabs -->
+      <nav class="nav-tabs" role="tablist">
+        <button class="nav-tab-btn active" data-tab="campus" role="tab" aria-selected="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/>
+            <line x1="8" y1="2" x2="8" y2="18"/>
+            <line x1="16" y1="6" x2="16" y2="22"/>
+          </svg>
+          <span>Campus 2.5D</span>
+          <span class="nav-tab-badge">1</span>
+        </button>
+
+        <button class="nav-tab-btn" data-tab="observatory" role="tab" aria-selected="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9"/>
+            <path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5"/>
+            <circle cx="12" cy="12" r="2"/>
+            <path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5"/>
+            <path d="M19.1 4.9C23 8.8 23 15.2 19.1 19.1"/>
+          </svg>
+          <span>Observatory</span>
+          <span class="nav-tab-badge">2</span>
+        </button>
+
+        <button class="nav-tab-btn" data-tab="mission" role="tab" aria-selected="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          </svg>
+          <span>Mission Room</span>
+          <span class="nav-tab-badge">READ-ONLY</span>
+        </button>
+
+        <button class="nav-tab-btn" data-tab="personas" role="tab" aria-selected="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+            <circle cx="9" cy="7" r="4"/>
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+            <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+          </svg>
+          <span>Personas</span>
+          <span class="nav-tab-badge">21</span>
+        </button>
+      </nav>
+
+      <!-- Telemetry & Drawer Toggle -->
+      <div class="header-actions">
+        <div class="simulation-controls">
+          <button id="stepTickBtn" class="sim-ctrl-btn" title="Advance Simulation by 1 Tick">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polygon points="5 3 19 12 5 21 5 3"/>
+            </svg>
+            <span>Step Tick</span>
+          </button>
+        </div>
+
+        <div class="clock-pill" title="Virtual Clock Telemetry">
+          <span class="clock-icon-indicator"></span>
+          <span id="clockText">Day 1 • DAY (Tick #0)</span>
+        </div>
+
+        <button id="drawerToggleBtn" class="drawer-toggle-btn" title="Toggle Dialogue Drawer [D]">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+          </svg>
+          <span>Dialogue</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Viewport Stack -->
+    <main class="main-viewport">
+      <!-- 1. CAMPUS 2.5D VIEW -->
+      <section id="view_campus" class="view-panel active">
+        <div class="campus-viewport-container">
+          <canvas id="campusCanvas"></canvas>
+          <div id="ambientOverlay" class="ambient-overlay day"></div>
+          <div id="speechBubbleContainer" class="speech-bubble-container"></div>
+
+          <!-- Campus HUD Overlay -->
+          <div class="campus-hud">
+            <!-- Room Inspection Card (Top Left) -->
+            <div id="roomHudCard" class="room-hud-card">
+              <div class="room-hud-header">
+                <span id="roomHudBadge" class="room-hud-badge">COMMON AREA</span>
+              </div>
+              <div id="roomHudTitle" class="room-hud-title">Central Courtyard</div>
+              <div id="roomHudDesc" class="room-hud-desc">The open landscaped heart of the academy with stone pathways connecting all wings.</div>
+              <div class="room-hud-occupants-title">
+                <span>Occupants</span>
+              </div>
+              <div id="roomHudOccupants" class="room-hud-occupants-list"></div>
+            </div>
+
+            <!-- Camera Controls (Bottom Left) -->
+            <div id="cameraControlsHud" class="camera-controls-hud">
+              <button id="camZoomIn" class="cam-btn" title="Zoom In (+)">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              </button>
+              <button id="camZoomOut" class="cam-btn" title="Zoom Out (-)">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              </button>
+              <button id="camReset" class="cam-btn" title="Reset View [0]">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+              </button>
+              <span class="cam-hint">WASD / Drag to pan</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. CHRONO OBSERVATORY VIEW -->
+      <section id="view_observatory" class="view-panel">
+        <div class="view-content-wrapper">
+          <div class="view-header-strip">
+            <div class="view-title-group">
+              <h2>
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9"/>
+                  <path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5"/>
+                  <circle cx="12" cy="12" r="2"/>
+                  <path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5"/>
+                  <path d="M19.1 4.9C23 8.8 23 15.2 19.1 19.1"/>
+                </svg>
+                <span>CHRONO OBSERVATORY</span>
+              </h2>
+              <p>Real-time tactical chronology of movements, dialogues, and social resonance across the Academy.</p>
+            </div>
+
+            <div class="filter-chips-bar">
+              <span id="observatoryCount" class="nav-tab-badge" style="padding: 4px 10px; font-size: 0.75rem;">0 Events</span>
+              <button class="filter-chip-btn observatory-filter-btn active" data-type="all">All Events</button>
+              <button class="filter-chip-btn observatory-filter-btn" data-type="SPEAK">Dialogue</button>
+              <button class="filter-chip-btn observatory-filter-btn" data-type="MOVE">Movements</button>
+              <button class="filter-chip-btn observatory-filter-btn" data-type="RELATIONSHIP">Social Bonds</button>
+            </div>
+          </div>
+
+          <div id="observatoryFeed" class="story-feed-list"></div>
+        </div>
+      </section>
+
+      <!-- 3. MISSION ROOM VIEW (Wave 6 Read-Only) -->
+      <section id="view_mission" class="view-panel">
+        <div class="view-content-wrapper">
+          <div class="mission-governance-banner">
+            <div class="gov-banner-content">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              </svg>
+              <span><strong>WAVE 6 GOVERNANCE BOUNDARY:</strong> Operational tasks and evidence are strictly read-only. Mutation and direct dispatch are disallowed from the Academy Web plane.</span>
+            </div>
+            <span class="gov-banner-badge">SECURE TELEMETRY</span>
+          </div>
+
+          <!-- Operational Metrics Grid -->
+          <div class="mission-metrics-grid">
+            <div class="metric-card">
+              <div class="metric-card-title">Active Tasks</div>
+              <div id="metricActiveTasks" class="metric-card-val">0</div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-card-title">Completed Tasks</div>
+              <div id="metricDoneTasks" class="metric-card-val">0</div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-card-title">Verified Run Proofs</div>
+              <div id="metricReportsCount" class="metric-card-val">0</div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-card-title">QA Pass Rate</div>
+              <div id="metricPassRate" class="metric-card-val" style="color: var(--status-pass);">100%</div>
+            </div>
+          </div>
+
+          <!-- Tasks Ledger Table -->
+          <div class="terminal-section">
+            <div class="terminal-section-title">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="8" y1="6" x2="21" y2="6"/>
+                <line x1="8" y1="12" x2="21" y2="12"/>
+                <line x1="8" y1="18" x2="21" y2="18"/>
+                <line x1="3" y1="6" x2="3.01" y2="6"/>
+                <line x1="3" y1="12" x2="3.01" y2="12"/>
+                <line x1="3" y1="18" x2="3.01" y2="18"/>
+              </svg>
+              <span>DURABLE TASK LEDGER</span>
+            </div>
+
+            <div class="terminal-table-container">
+              <table class="terminal-table">
+                <thead>
+                  <tr>
+                    <th>Task ID</th>
+                    <th>Objective</th>
+                    <th>Accountable Specialist</th>
+                    <th>Status</th>
+                    <th>Created</th>
+                  </tr>
+                </thead>
+                <tbody id="missionTasksTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Evidence Vault -->
+          <div class="terminal-section">
+            <div class="terminal-section-title">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+              </svg>
+              <span>CRYPTOGRAPHIC EVIDENCE VAULT (RUN REPORTS)</span>
+            </div>
+
+            <div id="missionReportsGrid" class="evidence-grid"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. 21-PERSONA DIRECTORY VIEW -->
+      <section id="view_personas" class="view-panel">
+        <div class="view-content-wrapper">
+          <div class="view-header-strip">
+            <div class="view-title-group">
+              <h2>
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                  <circle cx="9" cy="7" r="4"/>
+                  <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                  <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                </svg>
+                <span>ACADEMY PERSONA CODEX</span>
+              </h2>
+              <p>Canonical directory of all 21 specialized cognitive personas, anime genetic fusions, and dorm affiliations.</p>
+            </div>
+
+            <div class="filter-chips-bar">
+              <input type="text" id="personaSearchInput" class="persona-search-input" placeholder="Search by name, role, DNA...">
+              <button class="filter-chip-btn dorm-filter-btn active" data-dorm="all">All (21)</button>
+              <button class="filter-chip-btn dorm-filter-btn" data-dorm="Astraea">Astraea (7)</button>
+              <button class="filter-chip-btn dorm-filter-btn" data-dorm="Hermetica">Hermetica (7)</button>
+              <button class="filter-chip-btn dorm-filter-btn" data-dorm="Valkyrie">Valkyrie (7)</button>
+            </div>
+          </div>
+
+          <div id="personaDossierGrid" class="persona-dossier-grid"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- COLLAPSIBLE DIALOGUE DRAWER -->
+    <aside id="dialogueDrawer" class="dialogue-drawer">
+      <!-- Drawer Header -->
+      <div class="drawer-header">
+        <div class="drawer-persona-info">
+          <div id="drawerAvatar" class="drawer-avatar dorm-astraea">R</div>
+          <div class="drawer-meta">
+            <div class="drawer-name-row">
+              <span id="drawerName" class="drawer-name">Ritsuka</span>
+              <span id="drawerKanji" class="drawer-kanji">[律花]</span>
+            </div>
+            <span id="drawerRole" class="drawer-role-pill">Astraea • Main Orchestrator</span>
+          </div>
+        </div>
+        <button id="drawerCloseBtn" class="drawer-close-btn" title="Close Drawer [Esc]">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- 21-Persona Ribbon Selector -->
+      <div class="persona-ribbon-container">
+        <div class="persona-ribbon-title">Select Peer Persona</div>
+        <div id="personaRibbonScroll" class="persona-ribbon-scroll"></div>
+      </div>
+
+      <!-- Persona Context & Character Stance Card (Defect H fix) -->
+      <div class="persona-context-card">
+        <div class="persona-status-row">
+          <span class="persona-location-badge" id="drawerLocationBadge">📍 Astraea Dormitory</span>
+          <span class="persona-relation-badge" id="drawerRelationBadge">Respected Colleague</span>
+        </div>
+        <div class="persona-activity-desc" id="drawerActivityDesc">
+          ☕ Reviewing sovereign operational directive.
+        </div>
+        <div class="persona-voice-quote" id="drawerVoiceQuote">
+          "Koordinasi tanpa asumsi, eksekusi dalam batas aman."
+        </div>
+
+        <!-- Collapsible Technical Telemetry Accordion -->
+        <details class="telemetry-accordion">
+          <summary>Social Dynamics &amp; Trust Telemetry</summary>
+          <div class="telemetry-content">
+            <div class="gauge-row">
+              <span class="gauge-label">BOND AFFINITY:</span>
+              <span id="gaugeAffinityVal" class="gauge-value">+0.20</span>
+            </div>
+            <div class="gauge-bar-track">
+              <div id="gaugeAffinityBar" class="gauge-bar-fill-affinity" style="width: 60%;"></div>
+            </div>
+            <div class="gauge-row" style="margin-top: 4px;">
+              <span class="gauge-label">TRUST RESIDENCE:</span>
+              <span id="gaugeTrustVal" class="gauge-value">0.50</span>
+            </div>
+            <div class="gauge-bar-track">
+              <div id="gaugeTrustBar" class="gauge-bar-fill-trust" style="width: 50%;"></div>
+            </div>
+          </div>
+        </details>
+      </div>
+
+      <!-- Mode & Privacy-B Guard Bar -->
+      <div class="channel-mode-bar">
+        <div class="channel-selector">
+          <button class="channel-pill-btn active" data-channel="dm">Direct Message</button>
+          <button class="channel-pill-btn" data-channel="room">Public Room</button>
+        </div>
+        <div class="privacy-shield-tag" title="SOC-03 &amp; EVD-01 Privacy Gateway Active">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          </svg>
+          <span>Privacy-B Guard</span>
+        </div>
+      </div>
+
+      <!-- Chat History Stream -->
+      <div id="drawerChatStream" class="drawer-chat-stream">
+        <div class="chat-bubble-msg persona">
+          <div class="chat-bubble-sender">Ritsuka XYN</div>
+          <div>Selamat datang di XYN Living Academy. Seluruh 21 persona aktif di asrama dan common area. Ada koordinasi yang perlu kita evaluasi hari ini?</div>
+        </div>
+      </div>
+
+      <!-- Quick Suggestion Prompts -->
+      <div class="quick-prompts-row">
+        <button class="quick-prompt-chip" data-prompt="Bagaimana perkembangan aktivitas asrama hari ini?">Suasana Asrama</button>
+        <button class="quick-prompt-chip" data-prompt="Coba cek status task di Mission Room.">Cek Task</button>
+        <button class="quick-prompt-chip" data-prompt="Bagaimana kondisi koordinasi antar spesialis?">Koordinasi</button>
+      </div>
+
+      <!-- Input Form -->
+      <div class="drawer-input-section">
+        <input type="text" id="drawerChatInput" class="chat-input" placeholder="Type a message... (Enter to send)">
+        <button id="drawerSendBtn" class="chat-send-btn" title="Send Message">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="22" y1="2" x2="11" y2="13"/>
+            <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+          </svg>
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Main ES Module Script -->
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

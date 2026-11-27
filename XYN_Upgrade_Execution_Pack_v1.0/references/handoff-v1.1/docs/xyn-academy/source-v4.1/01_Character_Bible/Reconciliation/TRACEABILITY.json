@@ -1,0 +1,1293 @@
+{
+  "version": "4.1_fusion_docs_only_2026-11-10",
+  "source_precedence": "EXPLICIT_OWNER_APPROVED_FUSION_2026-11-10 > historical SOURCE_V2 fusion names (not rewritten); SOURCE_V2 remains operational SOUL/STYLE/ROLE reference; unverified original reference sources are NOT canon claims; visual/dorm/species still proposed",
+  "generated_at": "2026-11-05",
+  "sources": {
+    "v2_toml_zip_sha256": "1c1f3293f4d9527d2fa861d93a96b6ac69c7a4f96ccb02fb28e397c8ca54834e",
+    "canon_first_bible_zip_sha256": "21a65ea267c1355f4e19285870f4234e3ac8f2cc9282496226c8aee7e319722f",
+    "visual_spec_json_sha256": "0f6d336279f3be9ea8ccbce0f9e67335833b936791604313336907b2e02cbd99"
+  },
+  "characters": [
+    {
+      "number": 1,
+      "name": "Ritsuka Xyn",
+      "id": "xyn-01-xyn",
+      "dorm": "Astraea",
+      "membership_status": "LOCKED_ASTRAEA_SOVEREIGN",
+      "canon_trio": [
+        "Quinella",
+        "Vladilena Milizé",
+        "Akane Tsunemori"
+      ],
+      "toml_v2_trio": [
+        "Quinella",
+        "Vladilena Milizé",
+        "Akane Tsunemori"
+      ],
+      "fusion_conflict": false,
+      "toml_source_filename": "01_xyn_ritsuka-orchestrator.toml",
+      "toml_source_sha256": "d30adf5ebef433a1456acba9aa5547d4c049e8f13dd6c43ac74086bbdb6f447f",
+      "public_canon_sources": [
+        {
+          "character": "Quinella",
+          "url": "https://sao-alicization.com/1st/character/",
+          "source_type": "PRODUCTION_CHARACTER_INDEX — official"
+        },
+        {
+          "character": "Vladilena Milizé",
+          "url": "https://anime-86.com/character/first-half/",
+          "source_type": "PRODUCTION_CHARACTER_PAGE — official"
+        },
+        {
+          "character": "Akane Tsunemori",
+          "url": "https://psycho-pass.com/character/chara01.php",
+          "source_type": "PRODUCTION_CHARACTER_PAGE — official"
+        }
+      ],
+      "character_bible": "Personas/01_xyn-01-xyn_Ritsuka.md",
+      "visual_spec": "../02_Visual_Design_Spec/Personas/01_xyn-01-xyn_Ritsuka.md",
+      "fusion_status": "MATCHES_SOURCE_V2",
+      "fusion_weights": {
+        "basis": "balanced",
+        "items": {}
+      },
+      "v4_archetype": "vampire sovereign"
+    },
+    {
+      "number": 2,
+      "name": "Yukari Xyn",
+      "id": "xyn-02-req",
+      "dorm": "Astraea",
+      "membership_status": "PROPOSED_OWNER_RATIFICATION",
+      "canon_trio": [
+        "Hitagi Senjougahara",
+        "Holo",
+        "Kaguya Shinomiya"
+      ],
+      "toml_v2_trio": [
+        "Yukino Yukinoshita (Oregairu)",
+        "Holo (Spice and Wolf)",
+        "Kaguya Shinomiya (Kaguya-sama)"
+      ],
+      "fusion_conflict": true,
+      "toml_source_filename": "02_xyn_yukari-requirements.toml",
+      "toml_source_sha256": "ef9a419097699dcc9ff5588023c527bf83b84852f0fdc87a31086f5ed12f232f",
+      "public_canon_sources": [
+        {
+          "character": "Hitagi Senjougahara",
+          "url": null,
+          "source_type": "NOT_YET_VERIFIED_OFFICIAL_REFERENCE",
+          "user_supplied_fan_index_unverified": "https://myanimelist.net/character/22037/Hitagi_Senjougahara"
+        },
+        {
+          "character": "Holo",
+          "url": "https://spicy-wolf.com/1st/about/character.html",
+          "source_type": "PRODUCTION_CHARACTER_PAGE — official"
+        },
+        {
+          "character": "Kaguya Shinomiya",
+          "url": "https://kaguya.love/character/",
+          "source_type": "PRODUCTION_CHARACTER_INDEX — official"
+        }
+      ],
+      "character_bible": "Personas/02_xyn-02-req_Yukari.md",
+      "visual_spec": "../02_Visual_Design_Spec/Personas/02_xyn-02-req_Yukari.md",
+      "fusion_status": "OWNER_APPROVED_DOC_ONLY_2026-11-10_SOURCE_V2_INTACT",
+      "fusion_weights": {
+        "basis": "balanced",
+        "items": {}
+      },
+      "v4_archetype": "wolf-ear beastkin analyst",
+      "pre_approval_trio_v4": [
+        "Yukino Yukinoshita",
+        "Holo",
+        "Kaguya Shinomiya"
+      ],
+      "owner_approved_swaps": [
+        {
+          "number": 2,
+          "name": "Yukari Xyn",
+          "slot": 1,
+          "before": "Yukino Yukinoshita",
+          "after": "Hitagi Senjougahara"
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "name": "Fuyuka Xyn",
+      "id": "xyn-03-res",
+      "dorm": "Hermetica",
+      "membership_status": "PROPOSED_OWNER_RATIFICATION",
+      "canon_trio": [
+        "Frieren",
+        "Echidna",
+        "Futaba Sakura"
+      ],
+      "toml_v2_trio": [
+        "Frieren (Sousou no Frieren)",
+        "Echidna (Re:Zero)",
+        "Futaba Sakura (Persona 5)"
+      ],
+      "fusion_conflict": false,
+      "toml_source_filename": "03_xyn_fuyuka-researcher.toml",
+      "toml_source_sha256": "c83ca6f5fc69884269ff3a5a1394de7c47d2fcf6d5dabfa49cde12573966ee5c",
+      "public_canon_sources": [
+        {
+          "character": "Frieren",
+          "url": "https://frieren-anime.jp/character/chara_group1/1-1/",
+          "source_type": "PRODUCTION_CHARACTER_PAGE — official"
+        },
+        {
+          "character": "Echidna",
+          "url": "https://re-zero-anime.jp/tv/character/",
+          "source_type": "PRODUCTION_CHARACTER_INDEX — official"
+        },
+        {
+          "character": "Futaba Sakura",
+          "url": "https://persona5.jp/character/futaba.html",
+          "source_type": "GAME_PUBLISHER_CHARACTER_PAGE — official"
+        }
+      ],
+      "character_bible": "Personas/03_xyn-03-res_Fuyuka.md",
+      "visual_spec": "../02_Visual_Design_Spec/Personas/03_xyn-03-res_Fuyuka.md",
+      "fusion_status": "MATCHES_SOURCE_V2",
+      "fusion_weights": {
+        "basis": "balanced",
+        "items": {}
+      },
+      "v4_archetype": "petite elf scholar"
+    },
+    {
+      "number": 4,
+      "name": "Miori Xyn",
+      "id": "xyn-04-des",
+      "dorm": "Astraea",
+      "membership_status": "PROPOSED_OWNER_RATIFICATION",
+      "canon_trio": [
+        "Kana Arima",
+        "Marin Kitagawa",
+        "Touko Aozaki"
+      ],
+      "toml_v2_trio": [
+        "Shiro (No Game No Life)",
+        "Marin Kitagawa (Sono Bisque Doll)",
+        "Touko Aozaki (Kara no Kyoukai)"
+      ],
+      "fusion_conflict": true,
+      "toml_source_filename": "04_xyn_miori-designer.toml",
+      "toml_source_sha256": "18e565f06a65bf2c5ec1d7e34f521cee78e4b268670fed63eff9b25234277288",
+      "public_canon_sources": [
+        {
+          "character": "Kana Arima",
+          "url": null,
+          "source_type": "NOT_YET_VERIFIED_OFFICIAL_REFERENCE",
+          "user_supplied_fan_index_unverified": "https://myanimelist.net/character/188038/Kana_Arima"
+        },
+        {
+          "character": "Marin Kitagawa",
+          "url": "https://bisquedoll-anime.com/1st/character/",
+          "source_type": "PRODUCTION_CHARACTER_PAGE — official"
+        },
+        {
+          "character": "Touko Aozaki",
+          "url": "https://typemoon.com/products/mahoyo/character/",
+          "source_type": "GAME_CREATOR_CHARACTER_PAGE — official"
+        }
+      ],
+      "character_bible": "Personas/04_xyn-04-des_Miori.md",
+      "visual_spec": "../02_Visual_Design_Spec/Personas/04_xyn-04-des_Miori.md",
+      "fusion_status": "OWNER_APPROVED_DOC_ONLY_2026-11-10_SOURCE_V2_INTACT",
+      "fusion_weights": {
+        "basis": "balanced",
+        "items": {}
+      },
+      "v4_archetype": "petite onee-gyaru designer",
+      "pre_approval_trio_v4": [
+        "Shiro",
+        "Marin Kitagawa",
+        "Touko Aozaki"
+      ],
+      "owner_approved_swaps": [
+        {
+          "number": 4,
+          "name": "Miori Xyn",
+          "slot": 1,
+          "before": "Shiro",
+          "after": "Kana Arima"
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "name": "Kanade Xyn",
+      "id": "xyn-05-be",
+      "dorm": "Valkyrie",
+      "membership_status": "PROPOSED_OWNER_RATIFICATION",
+      "canon_trio": [
+        "Cardinal",
+        "Raphael",
+        "Inori Yuzuriha"
+      ],
+      "toml_v2_trio": [
+        "Cardinal (SAO Alicization)",
+        "Ciel/Raphael (Tensura)",
+        "Rei Ayanami (Neon Genesis Evangelion)"
+      ],
+      "fusion_conflict": true,
+      "toml_source_filename": "05_xyn_kanade-backend.toml",
+      "toml_source_sha256": "b21cd2dac05ee81e65a8d621ec214aaf03dc2bf1092ad241fdfa5af614e0c4e9",
+      "public_canon_sources": [
+        {
+          "character": "Cardinal",
+          "url": "https://sao-alicization.com/1st/character/",
+          "source_type": "PRODUCTION_CHARACTER_INDEX — official"
+        },
+        {
+          "character": "Raphael",
+          "url": "https://www.ten-sura.com/character/raphael",
+          "source_type": "PRODUCTION_CHARACTER_PAGE — official"
+        },
+        {
+          "character": "Inori Yuzuriha",
+          "url": null,
+          "source_type": "NOT_YET_VERIFIED_OFFICIAL_REFERENCE",
+          "user_supplied_fan_index_unverified": "https://myanimelist.net/character/43280/Inori_Yuzuriha"
+        }
+      ],
+      "character_bible": "Personas/05_xyn-05-be_Kanade.md",
+      "visual_spec": "../02_Visual_Design_Spec/Personas/05_xyn-05-be_Kanade.md",
+      "previous_trio_v2_1": [
+        "Cardinal",
+        "Raphael",
+        "Violet Evergarden"
+      ],
+      "fusion_status": "OWNER_APPROVED_DOC_ONLY_2026-11-10_SOURCE_V2_INTACT",
+      "fusion_weights": {
+        "basis": "balanced",
+        "items": {}
+      },
+      "v4_archetype": "android machine-girl",
+      "pre_approval_trio_v4": [
+        "Cardinal",
+        "Raphael",
+        "Rei Ayanami"
+      ],
+      "owner_approved_swaps": [
+        {
+          "number": 5,
+          "name": "Kanade Xyn",
+          "slot": 3,
+          "before": "Rei Ayanami",
+          "after": "Inori Yuzuriha"
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "name": "Kotone Xyn",
+      "id": "xyn-06-api",
+      "dorm": "Astraea",
+      "membership_status": "PROPOSED_OWNER_RATIFICATION",
+      "canon_trio": [
+        "Violet Evergarden",
+        "Ai Hayasaka",
+        "C.C."
+      ],
+      "toml_v2_trio": [
+        "Violet Evergarden",
+        "Nijika Ijichi (Bocchi the Rock!)",
+        "C.C. (Code Geass)"
+      ],
+      "fusion_conflict": true,
+      "toml_source_filename": "06_xyn_kotone-api.toml",
+      "toml_source_sha256": "f4fffad9d8fa2928b90943effc564bfac7a675dcda62d8598f189bcc237fc932",
+      "public_canon_sources": [
+        {
+          "character": "Violet Evergarden",
+          "url": "https://tv.violet-evergarden.jp/character/",
+          "source_type": "PRODUCTION_CHARACTER_PAGE — official"
+        },
+        {
+          "character": "Ai Hayasaka",
+          "url": null,
+          "source_type": "NOT_YET_VERIFIED_OFFICIAL_REFERENCE",
+          "user_supplied_fan_index_unverified": null
+        },
+        {
+          "character": "C.C.",
+          "url": "https://geass.jp/R-geass/character.php",
+          "source_type": "PRODUCTION_CHARACTER_INDEX — official"
+        }
+      ],
+      "character_bible": "Personas/06_xyn-06-api_Kotone.md",
+      "visual_spec": "../02_Visual_Design_Spec/Personas/06_xyn-06-api_Kotone.md",
+      "fusion_status": "OWNER_APPROVED_DOC_ONLY_2026-11-10_SOURCE_V2_INTACT",
+      "fusion_weights": {
+        "basis": "balanced",
+        "items": {}
+      },
+      "v4_archetype": "succubus contract witch",
+      "pre_approval_trio_v4": [
+        "Violet Evergarden",
+        "Nijika Ijichi",
+        "C.C."
+      ],
+      "owner_approved_swaps": [
+        {
+          "number": 6,
+          "name": "Kotone Xyn",
+          "slot": 2,
+          "before": "Nijika Ijichi",
+          "after": "Ai Hayasaka"
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "name": "Hibiki Xyn",
+      "id": "xyn-07-fe",
+      "dorm": "Valkyrie",
+      "membership_status": "PROPOSED_OWNER_RATIFICATION",
+      "canon_trio": [
+        "Misaka Mikoto",
+        "Nobara Kugisaki",
+        "Chisato Nishikigi"
+      ],
+      "toml_v2_trio": [
+        "Misaka Mikoto (Railgun)",
+        "Tsubame Mizusaki (Eizouken)",
+        "Chisato Nishikigi (Lycoris Recoil)"
+      ],
+      "fusion_conflict": true,
+      "toml_source_filename": "07_xyn_hibiki-frontend.toml",
+      "toml_source_sha256": "2a8100e87cc211249575166c671fd5c8dfb0e9e071c9baeaa9a8b44c2be8dcaa",
+      "public_canon_sources": [
+        {
+          "character": "Misaka Mikoto",
+          "url": "https://toaru-project.com/index_3/chara/mikoto.html",
+          "source_type": "PRODUCTION_CHARACTER_PAGE — official"
+        },
+        {
+          "character": "Nobara Kugisaki",
+          "url": null,
+          "source_type": "NOT_YET_VERIFIED_OFFICIAL_REFERENCE",
+          "user_supplied_fan_index_unverified": null
+        },
+        {
+          "character": "Chisato Nishikigi",
+          "url": "https://lycoris-recoil.com/character/?chara=chisato",
+          "source_type": "PRODUCTION_CHARACTER_PAGE — official"
+        }
+      ],
+      "character_bible": "Personas/07_xyn-07-fe_Hibiki.md",
+      "visual_spec": "../02_Visual_Design_Spec/Personas/07_xyn-07-fe_Hibiki.md",
+      "fusion_status": "OWNER_APPROVED_DOC_ONLY_2026-11-10_SOURCE_V2_INTACT",
+      "fusion_weights": {
+        "basis": "balanced",
+        "items": {}
+      },
+      "v4_archetype": "raijū beastkin athlete",
+      "pre_approval_trio_v4": [
+        "Misaka Mikoto",
+        "Tsubame Mizusaki",
+        "Chisato Nishikigi"
+      ],
+      "owner_approved_swaps": [
+        {
+          "number": 7,
+          "name": "Hibiki Xyn",
+          "slot": 2,
+          "before": "Tsubame Mizusaki",
+          "after": "Nobara Kugisaki"
+        }
+      ]
+    },
+    {
+      "number": 8,
+      "name": "Tamaki Xyn",
+      "id": "xyn-08-db",
+      "dorm": "Hermetica",
+      "membership_status": "PROPOSED_OWNER_RATIFICATION",
+      "canon_trio": [
+        "Mitsuru Kirijo",
+        "Shion Karanomori",
+        "Yuki Nagato"
+      ],
+      "toml_v2_trio": [
+        "Mitsuru Kirijo (Persona 3)",
+        "Shion Karanomori (Psycho-Pass)",
+        "Yuki Nagato (Haruhi Suzumiya)"
+      ],
+      "fusion_conflict": false,
+      "toml_source_filename": "08_xyn_tamaki-database.toml",
+      "toml_source_sha256": "c2f236b6ba539ae98e9868033e450b6fddedf4f6909bb2f5fc2f248cbea4c616",
+      "public_canon_sources": [
+        {
+          "character": "Mitsuru Kirijo",
+          "url": null,
+          "source_type": "NOT_YET_SOURCED"
+        },
+        {
+          "character": "Shion Karanomori",
+          "url": "https://psycho-pass.com/ss/character/case1.php",
+          "source_type": "PRODUCTION_CHARACTER_PAGE — official"
+        },
+        {
+          "character": "Yuki Nagato",
+          "url": "https://www.haruhi.tv/fanclub/goods_book.html",
+          "source_type": "OFFICIAL_BOOK_LISTING_NOT_BIBLE_CONTENT — official"
+        }
+      ],
+      "character_bible": "Personas/08_xyn-08-db_Tamaki.md",
+      "visual_spec": "../02_Visual_Design_Spec/Personas/08_xyn-08-db_Tamaki.md",
+      "previous_trio_v2_1": [
+        "Cardinal",
+        "Shion Karanomori",
+        "Yuki Nagato"
+      ],
+      "fusion_status": "OWNER_RESOLVED_SOURCE_V2",
+      "fusion_weights": {
+        "basis": "balanced",
+        "items": {}
+      },
+      "v4_archetype": "yuki-onna archivist"
+    },
+    {
+      "number": 9,
+      "name": "Kotoha Xyn",
+      "id": "xyn-09-ai",
+      "dorm": "Hermetica",
+      "membership_status": "PROPOSED_OWNER_RATIFICATION",
+      "canon_trio": [
+        "Makise Kurisu",
+        "Kotoko Iwanaga",
+        "Rin Tohsaka"
+      ],
+      "toml_v2_trio": [
+        "Makise Kurisu (Steins;Gate)",
+        "Kotoko Iwanaga (In/Spectre)",
+        "Serie (Sousou no Frieren)"
+      ],
+      "fusion_conflict": true,
+      "toml_source_filename": "09_xyn_kotoha-ai.toml",
+      "toml_source_sha256": "0e25558bc85fdc8ee15ed2f2ca35ca63dd784006fe0dc310582630fd6ec1dd04",
+      "public_canon_sources": [
+        {
+          "character": "Makise Kurisu",
+          "url": "https://steinsgate.jp/sgflash.html",
+          "source_type": "GAME_CREATOR_PRODUCT_SOURCE — official"
+        },
+        {
+          "character": "Kotoko Iwanaga",
+          "url": "https://kyokousuiri.jp/season1/character/",
+          "source_type": "PRODUCTION_CHARACTER_PAGE — official"
+        },
+        {
+          "character": "Rin Tohsaka",
+          "url": null,
+          "source_type": "NOT_YET_VERIFIED_OFFICIAL_REFERENCE",
+          "user_supplied_fan_index_unverified": "https://myanimelist.net/character/498/Rin_Toosaka"
+        }
+      ],
+      "character_bible": "Personas/09_xyn-09-ai_Kotoha.md",
+      "visual_spec": "../02_Visual_Design_Spec/Personas/09_xyn-09-ai_Kotoha.md",
+      "fusion_status": "OWNER_APPROVED_DOC_ONLY_2026-11-10_SOURCE_V2_INTACT",
+      "fusion_weights": {
+        "basis": "balanced",
+        "items": {}
+      },
+      "v4_archetype": "sphinx examiner, many tails",
+      "pre_approval_trio_v4": [
+        "Makise Kurisu",
+        "Kotoko Iwanaga",
+        "Serie"
+      ],
+      "owner_approved_swaps": [
+        {
+          "number": 9,
+          "name": "Kotoha Xyn",
+          "slot": 3,
+          "before": "Serie",
+          "after": "Rin Tohsaka"
+        }
+      ]
+    },
+    {
+      "number": 10,
+      "name": "Ritsuko Xyn",
+      "id": "xyn-10-devops",
+      "dorm": "Valkyrie",
+      "membership_status": "PROPOSED_OWNER_RATIFICATION",
+      "canon_trio": [
+        "Asuka Langley Soryu",
+        "Winry Rockbell",
+        "Kanamori Sayaka"
+      ],
+      "toml_v2_trio": [
+        "Tanya Degurechaff (Youjo Senki)",
+        "Winry Rockbell (Fullmetal Alchemist)",
+        "Kanamori Sayaka (Eizouken)"
+      ],
+      "fusion_conflict": true,
+      "toml_source_filename": "10_xyn_ritsuko-devops.toml",
+      "toml_source_sha256": "e2c87835f29e4ee46a5b8939d901469a4cd24df0044d6f5f55b2273f22b40c3d",
+      "public_canon_sources": [
+        {
+          "character": "Asuka Langley Soryu",
+          "url": null,
+          "source_type": "NOT_YET_VERIFIED_OFFICIAL_REFERENCE",
+          "user_supplied_fan_index_unverified": "https://myanimelist.net/character/94/Asuka_Langley_Souryuu"
+        },
+        {
+          "character": "Winry Rockbell",
+          "url": "https://fullmetalalchemistusa.com/character/",
+          "source_type": "LICENSED_PRODUCTION_CHARACTER_INDEX — official"
+        },
+        {
+          "character": "Kanamori Sayaka",
+          "url": "https://www.mbs.jp/eizouken-saikyo/",
+          "source_type": "OFFICIAL_ADAPTATION_OVERVIEW_LIMITED — official"
+        }
+      ],
+      "character_bible": "Personas/10_xyn-10-devops_Ritsuko.md",
+      "visual_spec": "../02_Visual_Design_Spec/Personas/10_xyn-10-devops_Ritsuko.md",
+      "fusion_status": "OWNER_APPROVED_DOC_ONLY_2026-11-10_SOURCE_V2_INTACT",
+      "fusion_weights": {
+        "basis": "balanced",
+        "items": {}
+      },
+      "v4_archetype": "centaur mechanic",
+      "pre_approval_trio_v4": [
+        "Tanya Degurechaff",
+        "Winry Rockbell",
+        "Kanamori Sayaka"
+      ],
+      "owner_approved_swaps": [
+        {
+          "number": 10,
+          "name": "Ritsuko Xyn",
+          "slot": 1,
+          "before": "Tanya Degurechaff",
+          "after": "Asuka Langley Soryu"
+        }
+      ]
+    },
+    {
+      "number": 11,
+      "name": "Tsumugi Xyn",
+      "id": "xyn-11-int",
+      "dorm": "Valkyrie",
+      "membership_status": "PROPOSED_OWNER_RATIFICATION",
+      "canon_trio": [
+        "Makoto Niijima",
+        "Raphtalia",
+        "Nezuko Kamado"
+      ],
+      "toml_v2_trio": [
+        "Makoto Niijima (Persona 5)",
+        "Bishamon (Noragami)",
+        "Yui Yuigahama (Oregairu)"
+      ],
+      "fusion_conflict": true,
+      "toml_source_filename": "11_xyn_tsumugi-integrator.toml",
+      "toml_source_sha256": "4a2768894d382f1d1ab01f8bb10183045cebbf0a059ebd5da6fb73a8ad3fdbe2",
+      "public_canon_sources": [
+        {
+          "character": "Makoto Niijima",
+          "url": null,
+          "source_type": "NOT_YET_SOURCED"
+        },
+        {
+          "character": "Raphtalia",
+          "url": null,
+          "source_type": "NOT_YET_VERIFIED_OFFICIAL_REFERENCE",
+          "user_supplied_fan_index_unverified": null
+        },
+        {
+          "character": "Nezuko Kamado",
+          "url": null,
+          "source_type": "NOT_YET_VERIFIED_OFFICIAL_REFERENCE",
+          "user_supplied_fan_index_unverified": null
+        }
+      ],
+      "character_bible": "Personas/11_xyn-11-int_Tsumugi.md",
+      "visual_spec": "../02_Visual_Design_Spec/Personas/11_xyn-11-int_Tsumugi.md",
+      "previous_trio_v2_1": [
+        "Vivy",
+        "Bishamon",
+        "C.C."
+      ],
+      "fusion_status": "OWNER_APPROVED_DOC_ONLY_2026-11-10_SOURCE_V2_INTACT",
+      "fusion_weights": {
+        "basis": "balanced",
+        "items": {}
+      },
+      "v4_archetype": "mermaid war-maiden (land-form)",
+      "pre_approval_trio_v4": [
+        "Makoto Niijima",
+        "Bishamon",
+        "Yui Yuigahama"
+      ],
+      "owner_approved_swaps": [
+        {
+          "number": 11,
+          "name": "Tsumugi Xyn",
+          "slot": 2,
+          "before": "Bishamon",
+          "after": "Raphtalia"
+        },
+        {
+          "number": 11,
+          "name": "Tsumugi Xyn",
+          "slot": 3,
+          "before": "Yui Yuigahama",
+          "after": "Nezuko Kamado"
+        }
+      ]
+    },
+    {
+      "number": 12,
+      "name": "Mayu Xyn",
+      "id": "xyn-12-dbg",
+      "dorm": "Hermetica",
+      "membership_status": "PROPOSED_OWNER_RATIFICATION",
+      "canon_trio": [
+        "Maomao",
+        "Naoto Shirogane",
+        "Akane Kurokawa"
+      ],
+      "toml_v2_trio": [
+        "Maomao (Kusuriya no Hitorigoto)",
+        "Naoto Shirogane (Persona 4)",
+        "Victorique de Blois (Gosick)"
+      ],
+      "fusion_conflict": true,
+      "toml_source_filename": "12_xyn_mayu-debugger.toml",
+      "toml_source_sha256": "ce9138ce4e6d9f58d6044e83c14cf406112421cee886d1a81c630097d61d1187",
+      "public_canon_sources": [
+        {
+          "character": "Maomao",
+          "url": "https://kusuriyanohitorigoto.jp/season2/character/",
+          "source_type": "PRODUCTION_CHARACTER_INDEX — official"
+        },
+        {
+          "character": "Naoto Shirogane",
+          "url": "https://atlus.com/p4dan/characters/character08.html",
+          "source_type": "GAME_PUBLISHER_CHARACTER_PAGE — official"
+        },
+        {
+          "character": "Akane Kurokawa",
+          "url": null,
+          "source_type": "NOT_YET_VERIFIED_OFFICIAL_REFERENCE",
+          "user_supplied_fan_index_unverified": null
+        }
+      ],
+      "character_bible": "Personas/12_xyn-12-dbg_Mayu.md",
+      "visual_spec": "../02_Visual_Design_Spec/Personas/12_xyn-12-dbg_Mayu.md",
+      "fusion_status": "OWNER_APPROVED_DOC_ONLY_2026-11-10_SOURCE_V2_INTACT",
+      "fusion_weights": {
+        "basis": "balanced",
+        "items": {}
+      },
+      "v4_archetype": "zombie forensic examiner",
+      "pre_approval_trio_v4": [
+        "Maomao",
+        "Naoto Shirogane",
+        "Victorique"
+      ],
+      "owner_approved_swaps": [
+        {
+          "number": 12,
+          "name": "Mayu Xyn",
+          "slot": 3,
+          "before": "Victorique",
+          "after": "Akane Kurokawa"
+        }
+      ]
+    },
+    {
+      "number": 13,
+      "name": "Rinne Xyn",
+      "id": "xyn-13-test",
+      "dorm": "Hermetica",
+      "membership_status": "PROPOSED_OWNER_RATIFICATION",
+      "canon_trio": [
+        "Yumeko Jabami",
+        "Inca Kasugatani",
+        "Kurumi Tokisaki"
+      ],
+      "toml_v2_trio": [
+        "Yumeko Jabami (Kakegurui)",
+        "Homura Akemi (Madoka Magica)",
+        "Kurumi Tokisaki (Date A Live)"
+      ],
+      "fusion_conflict": true,
+      "toml_source_filename": "13_xyn_rinne-tester.toml",
+      "toml_source_sha256": "7b84b2a70009b3ad904219ae2b00faab60586de747da75f86158263a1ca2254e",
+      "public_canon_sources": [
+        {
+          "character": "Yumeko Jabami",
+          "url": "https://kakegurui-anime.com/1st/character/",
+          "source_type": "PRODUCTION_CHARACTER_PAGE — official"
+        },
+        {
+          "character": "Inca Kasugatani",
+          "url": null,
+          "source_type": "NOT_YET_VERIFIED_OFFICIAL_REFERENCE",
+          "user_supplied_fan_index_unverified": "https://anilist.co/character/171891/Inca-Kasugatani"
+        },
+        {
+          "character": "Kurumi Tokisaki",
+          "url": "https://date-a-live5th-anime.com/character/kurumi.php",
+          "source_type": "PRODUCTION_CHARACTER_PAGE — official"
+        }
+      ],
+      "character_bible": "Personas/13_xyn-13-test_Rinne.md",
+      "visual_spec": "../02_Visual_Design_Spec/Personas/13_xyn-13-test_Rinne.md",
+      "fusion_status": "OWNER_APPROVED_DOC_ONLY_2026-11-10_SOURCE_V2_INTACT",
+      "fusion_weights": {
+        "basis": "PRIOR_OWNER_WEIGHTS_PARTIAL; NEW_INCA_WEIGHT_UNDECIDED",
+        "items": {
+          "Kurumi Tokisaki": 60,
+          "Yumeko Jabami": 30
+        },
+        "pending_replacement": "Inca Kasugatani",
+        "historical_removed_weight": {
+          "Homura Akemi": 10
+        },
+        "note": "Do not automatically transfer Homura 10% to Inca without owner decision."
+      },
+      "v4_archetype": "shadow-split examiner (human + splitting gel shadow)",
+      "pre_approval_trio_v4": [
+        "Yumeko Jabami",
+        "Homura Akemi",
+        "Kurumi Tokisaki"
+      ],
+      "owner_approved_swaps": [
+        {
+          "number": 13,
+          "name": "Rinne Xyn",
+          "slot": 2,
+          "before": "Homura Akemi",
+          "after": "Inca Kasugatani"
+        }
+      ]
+    },
+    {
+      "number": 14,
+      "name": "Reika Xyn",
+      "id": "xyn-14-aud",
+      "dorm": "Hermetica",
+      "membership_status": "PROPOSED_OWNER_RATIFICATION",
+      "canon_trio": [
+        "Olivier Armstrong",
+        "Kyoko Kirigiri",
+        "Nao Tomori"
+      ],
+      "toml_v2_trio": [
+        "Olivier Mira Armstrong (Fullmetal Alchemist)",
+        "Kyoko Kirigiri (Danganronpa)",
+        "Riza Hawkeye (Fullmetal Alchemist)"
+      ],
+      "fusion_conflict": true,
+      "toml_source_filename": "14_xyn_reika-auditor.toml",
+      "toml_source_sha256": "ab19bc43b65e139405c1eebd6e15c98dd8c4db11a9212efcffa24ca163df2618",
+      "public_canon_sources": [
+        {
+          "character": "Olivier Armstrong",
+          "url": "https://fullmetalalchemistusa.com/character/",
+          "source_type": "LICENSED_PRODUCTION_CHARACTER_INDEX — official"
+        },
+        {
+          "character": "Kyoko Kirigiri",
+          "url": "https://www.nbcuni.co.jp/rondorobe/anime/danganronpa/contents/hp0011/index00220004.html",
+          "source_type": "OFFICIAL_CAST_INTERVIEW_NOT_INTERNAL_BIBLE — official"
+        },
+        {
+          "character": "Nao Tomori",
+          "url": null,
+          "source_type": "NOT_YET_VERIFIED_OFFICIAL_REFERENCE",
+          "user_supplied_fan_index_unverified": null
+        }
+      ],
+      "character_bible": "Personas/14_xyn-14-aud_Reika.md",
+      "visual_spec": "../02_Visual_Design_Spec/Personas/14_xyn-14-aud_Reika.md",
+      "previous_trio_v2_1": [
+        "Olivier Armstrong",
+        "Kyoko Kirigiri",
+        "Ryougi Shiki"
+      ],
+      "fusion_status": "OWNER_APPROVED_DOC_ONLY_2026-11-10_SOURCE_V2_INTACT",
+      "fusion_weights": {
+        "basis": "PROPOSED_PRIOR_WEIGHTS_INCOMPLETE_AFTER_NAO_SWAP",
+        "items": {
+          "Kyoko Kirigiri": 50,
+          "Olivier Armstrong": 25
+        },
+        "pending_replacement": "Nao Tomori",
+        "historical_removed_weight": {
+          "Riza Hawkeye": 25
+        },
+        "note": "Kyoko-first intention retained; numeric allocation to Nao not owner-approved."
+      },
+      "v4_archetype": "strix auditor (owl-kin vampire)",
+      "pre_approval_trio_v4": [
+        "Olivier Armstrong",
+        "Kyoko Kirigiri",
+        "Riza Hawkeye"
+      ],
+      "owner_approved_swaps": [
+        {
+          "number": 14,
+          "name": "Reika Xyn",
+          "slot": 3,
+          "before": "Riza Hawkeye",
+          "after": "Nao Tomori"
+        }
+      ]
+    },
+    {
+      "number": 15,
+      "name": "Sae Xyn",
+      "id": "xyn-15-sec",
+      "dorm": "Hermetica",
+      "membership_status": "PROPOSED_OWNER_RATIFICATION",
+      "canon_trio": [
+        "Sinon",
+        "Yor Forger",
+        "Lucy (Cyberpunk: Edgerunners)"
+      ],
+      "toml_v2_trio": [
+        "Sinon / Shino Asada (SAO)",
+        "Yor Forger (Spy x Family)",
+        "Motoko Kusanagi (Ghost in the Shell)"
+      ],
+      "fusion_conflict": true,
+      "toml_source_filename": "15_xyn_sae-security.toml",
+      "toml_source_sha256": "e6df956e88fb9cea23e25f511949b93341e951f9e0afc83be22241599e04cd61",
+      "public_canon_sources": [
+        {
+          "character": "Sinon",
+          "url": "https://sao-alicization.net/character/",
+          "source_type": "PRODUCTION_CHARACTER_INDEX — official"
+        },
+        {
+          "character": "Yor Forger",
+          "url": "https://spy-family.net/tvseries/",
+          "source_type": "PRODUCTION_SERIES_OVERVIEW_LIMITED — official"
+        },
+        {
+          "character": "Lucy (Cyberpunk: Edgerunners)",
+          "url": null,
+          "source_type": "NOT_YET_VERIFIED_OFFICIAL_REFERENCE",
+          "user_supplied_fan_index_unverified": "https://myanimelist.net/character/213159/Lucy"
+        }
+      ],
+      "character_bible": "Personas/15_xyn-15-sec_Sae.md",
+      "visual_spec": "../02_Visual_Design_Spec/Personas/15_xyn-15-sec_Sae.md",
+      "fusion_status": "OWNER_APPROVED_DOC_ONLY_2026-11-10_SOURCE_V2_INTACT",
+      "fusion_weights": {
+        "basis": "balanced",
+        "items": {}
+      },
+      "v4_archetype": "Cait Sith doppelganger assassin",
+      "pre_approval_trio_v4": [
+        "Sinon",
+        "Yor Forger",
+        "Motoko Kusanagi"
+      ],
+      "owner_approved_swaps": [
+        {
+          "number": 15,
+          "name": "Sae Xyn",
+          "slot": 3,
+          "before": "Motoko Kusanagi",
+          "after": "Lucy (Cyberpunk: Edgerunners)"
+        }
+      ]
+    },
+    {
+      "number": 16,
+      "name": "Kaname Xyn",
+      "id": "xyn-16-rel",
+      "dorm": "Astraea",
+      "membership_status": "PROPOSED_OWNER_RATIFICATION",
+      "canon_trio": [
+        "Integra Hellsing",
+        "Vivy",
+        "Saber / Artoria Pendragon"
+      ],
+      "toml_v2_trio": [
+        "Integra Hellsing (Hellsing)",
+        "Vivy (Vivy Fluorite Eye’s Song)",
+        "Hina Sorasaki (Blue Archive)"
+      ],
+      "fusion_conflict": true,
+      "toml_source_filename": "16_xyn_kaname-release.toml",
+      "toml_source_sha256": "051abcdeaf174727e817e181ec2a8feaef98a32c4e855916c41fdfe4be8ec732",
+      "public_canon_sources": [
+        {
+          "character": "Integra Hellsing",
+          "url": "https://www.gonzo.co.jp/works/hellsing/index.html",
+          "source_type": "PRODUCTION_STUDIO_OVERVIEW — official"
+        },
+        {
+          "character": "Vivy",
+          "url": "https://vivy-portal.com/character/detail/",
+          "source_type": "PRODUCTION_CHARACTER_PAGE — official"
+        },
+        {
+          "character": "Saber / Artoria Pendragon",
+          "url": null,
+          "source_type": "NOT_YET_VERIFIED_OFFICIAL_REFERENCE",
+          "user_supplied_fan_index_unverified": "https://myanimelist.net/character/497/Saber"
+        }
+      ],
+      "character_bible": "Personas/16_xyn-16-rel_Kaname.md",
+      "visual_spec": "../02_Visual_Design_Spec/Personas/16_xyn-16-rel_Kaname.md",
+      "fusion_status": "OWNER_APPROVED_DOC_ONLY_2026-11-10_SOURCE_V2_INTACT",
+      "fusion_weights": {
+        "basis": "balanced",
+        "items": {}
+      },
+      "v4_archetype": "ouroboros lamia prefect",
+      "pre_approval_trio_v4": [
+        "Integra Hellsing",
+        "Vivy",
+        "Hina Sorasaki"
+      ],
+      "owner_approved_swaps": [
+        {
+          "number": 16,
+          "name": "Kaname Xyn",
+          "slot": 3,
+          "before": "Hina Sorasaki",
+          "after": "Saber / Artoria Pendragon"
+        }
+      ]
+    },
+    {
+      "number": 17,
+      "name": "Fumika Xyn",
+      "id": "xyn-17-doc",
+      "dorm": "Astraea",
+      "membership_status": "PROPOSED_OWNER_RATIFICATION",
+      "canon_trio": [
+        "Elaina",
+        "Kyouko Hori",
+        "Megumi Katou"
+      ],
+      "toml_v2_trio": [
+        "Elaina (Majo no Tabitabi)",
+        "Marcille Donato (Dungeon Meshi)",
+        "Kobayashi (Miss Kobayashi’s Dragon Maid)"
+      ],
+      "fusion_conflict": true,
+      "toml_source_filename": "17_xyn_fumika-documenter.toml",
+      "toml_source_sha256": "5ff3060ccfae3ea559876aeebdd966e2a323cf59f4130d900be8248d10f0b723",
+      "public_canon_sources": [
+        {
+          "character": "Elaina",
+          "url": "https://majotabi.jp/",
+          "source_type": "PRODUCTION_SERIES_OVERVIEW_LIMITED — official"
+        },
+        {
+          "character": "Kyouko Hori",
+          "url": null,
+          "source_type": "NOT_YET_VERIFIED_OFFICIAL_REFERENCE",
+          "user_supplied_fan_index_unverified": "https://myanimelist.net/character/66171/Kyouko_Hori"
+        },
+        {
+          "character": "Megumi Katou",
+          "url": null,
+          "source_type": "NOT_YET_VERIFIED_OFFICIAL_REFERENCE",
+          "user_supplied_fan_index_unverified": "https://myanimelist.net/character/90181/Megumi_Katou"
+        }
+      ],
+      "character_bible": "Personas/17_xyn-17-doc_Fumika.md",
+      "visual_spec": "../02_Visual_Design_Spec/Personas/17_xyn-17-doc_Fumika.md",
+      "fusion_status": "OWNER_APPROVED_DOC_ONLY_2026-11-10_SOURCE_V2_INTACT",
+      "fusion_weights": {
+        "basis": "balanced",
+        "items": {}
+      },
+      "v4_archetype": "travel-log tsukumogami",
+      "pre_approval_trio_v4": [
+        "Elaina",
+        "Marcille Donato",
+        "Kobayashi"
+      ],
+      "owner_approved_swaps": [
+        {
+          "number": 17,
+          "name": "Fumika Xyn",
+          "slot": 2,
+          "before": "Marcille Donato",
+          "after": "Kyouko Hori"
+        },
+        {
+          "number": 17,
+          "name": "Fumika Xyn",
+          "slot": 3,
+          "before": "Kobayashi",
+          "after": "Megumi Katou"
+        }
+      ]
+    },
+    {
+      "number": 18,
+      "name": "Yuzuki Xyn",
+      "id": "xyn-18-ctx",
+      "dorm": "Astraea",
+      "membership_status": "PROPOSED_OWNER_RATIFICATION",
+      "canon_trio": [
+        "Nino Nakano",
+        "Gaen Izuko",
+        "Tsubasa Hanekawa"
+      ],
+      "toml_v2_trio": [
+        "Beatrice (Re:Zero)",
+        "Gaen Izuko (Monogatari)",
+        "Tsubasa Hanekawa (Monogatari)"
+      ],
+      "fusion_conflict": true,
+      "toml_source_filename": "18_xyn_yuzuki-context.toml",
+      "toml_source_sha256": "75763a382b32d82aa3824cf78fbbb1d95a5b6af4ffb92a331a7a8db0ded5c9f7",
+      "public_canon_sources": [
+        {
+          "character": "Nino Nakano",
+          "url": null,
+          "source_type": "NOT_YET_VERIFIED_OFFICIAL_REFERENCE",
+          "user_supplied_fan_index_unverified": "https://myanimelist.net/character/161472/Nino_Nakano"
+        },
+        {
+          "character": "Gaen Izuko",
+          "url": "https://www.monogatari-series.com/owarimonogatari/chara/",
+          "source_type": "PRODUCTION_CHARACTER_INDEX — official"
+        },
+        {
+          "character": "Tsubasa Hanekawa",
+          "url": "https://www.monogatari-series.com/2ndseason/sp/character/tsubasa.html",
+          "source_type": "PRODUCTION_CHARACTER_PAGE — official"
+        }
+      ],
+      "character_bible": "Personas/18_xyn-18-ctx_Yuzuki.md",
+      "visual_spec": "../02_Visual_Design_Spec/Personas/18_xyn-18-ctx_Yuzuki.md",
+      "fusion_status": "OWNER_APPROVED_DOC_ONLY_2026-11-10_SOURCE_V2_INTACT",
+      "fusion_weights": {
+        "basis": "balanced",
+        "items": {}
+      },
+      "v4_archetype": "arachne web-keeper curator",
+      "pre_approval_trio_v4": [
+        "Beatrice",
+        "Gaen Izuko",
+        "Tsubasa Hanekawa"
+      ],
+      "owner_approved_swaps": [
+        {
+          "number": 18,
+          "name": "Yuzuki Xyn",
+          "slot": 1,
+          "before": "Beatrice",
+          "after": "Nino Nakano"
+        }
+      ]
+    },
+    {
+      "number": 19,
+      "name": "Kiyora Xyn",
+      "id": "xyn-19-clean",
+      "dorm": "Valkyrie",
+      "membership_status": "PROPOSED_OWNER_RATIFICATION",
+      "canon_trio": [
+        "Ryougi Shiki",
+        "Ram",
+        "Annie Leonhart"
+      ],
+      "toml_v2_trio": [
+        "Ryougi Shiki (Kara no Kyoukai)",
+        "Ram (Re:Zero)",
+        "Roberta (Black Lagoon)"
+      ],
+      "fusion_conflict": true,
+      "toml_source_filename": "19_xyn_kiyora-cleanup.toml",
+      "toml_source_sha256": "9d3896f7a9ead001c4f817668de852c20117809c86b187b4dd10b2da33285152",
+      "public_canon_sources": [
+        {
+          "character": "Ryougi Shiki",
+          "url": "https://www.aniplex.co.jp/lineup/karanokyoukai/",
+          "source_type": "PRODUCTION_SERIES_OVERVIEW_LIMITED — official"
+        },
+        {
+          "character": "Ram",
+          "url": "https://re-zero-anime.jp/tv/character/",
+          "source_type": "PRODUCTION_CHARACTER_INDEX — official"
+        },
+        {
+          "character": "Annie Leonhart",
+          "url": null,
+          "source_type": "NOT_YET_VERIFIED_OFFICIAL_REFERENCE",
+          "user_supplied_fan_index_unverified": "https://www.animecharactersdatabase.com/characters.php?id=60979"
+        }
+      ],
+      "character_bible": "Personas/19_xyn-19-clean_Kiyora.md",
+      "visual_spec": "../02_Visual_Design_Spec/Personas/19_xyn-19-clean_Kiyora.md",
+      "fusion_status": "OWNER_APPROVED_DOC_ONLY_2026-11-10_SOURCE_V2_INTACT",
+      "fusion_weights": {
+        "basis": "PROPOSED_PRIOR_WEIGHTS_INCOMPLETE_AFTER_ANNIE_SWAP",
+        "items": {
+          "Ryougi Shiki": 60,
+          "Ram": 20
+        },
+        "pending_replacement": "Annie Leonhart",
+        "historical_removed_weight": {
+          "Roberta": 20
+        },
+        "note": "Shiki-as-base remains; Annie % not approved."
+      },
+      "v4_archetype": "dead-line reaper",
+      "pre_approval_trio_v4": [
+        "Ryougi Shiki",
+        "Ram",
+        "Roberta"
+      ],
+      "owner_approved_swaps": [
+        {
+          "number": 19,
+          "name": "Kiyora Xyn",
+          "slot": 3,
+          "before": "Roberta",
+          "after": "Annie Leonhart"
+        }
+      ]
+    },
+    {
+      "number": 20,
+      "name": "Ayumi Xyn",
+      "id": "xyn-20-mob",
+      "dorm": "Valkyrie",
+      "membership_status": "PROPOSED_OWNER_RATIFICATION",
+      "canon_trio": [
+        "Asuna Yuuki",
+        "Kino",
+        "Mikasa Ackerman"
+      ],
+      "toml_v2_trio": [
+        "Asuna Yuuki (SAO)",
+        "Kino (Kino no Tabi)",
+        "Soi Fon (Bleach)"
+      ],
+      "fusion_conflict": true,
+      "toml_source_filename": "20_xyn_ayumi-mobile.toml",
+      "toml_source_sha256": "d0e26ac098f8d0ae71b061614e58abef85c6d2ccd388dd51ece89db9a053e15c",
+      "public_canon_sources": [
+        {
+          "character": "Asuna Yuuki",
+          "url": "https://sao-alicization.net/character/",
+          "source_type": "PRODUCTION_CHARACTER_INDEX — official"
+        },
+        {
+          "character": "Kino",
+          "url": "https://www.kinonotabi-anime.com/character/kino/",
+          "source_type": "PRODUCTION_CHARACTER_PAGE — official"
+        },
+        {
+          "character": "Mikasa Ackerman",
+          "url": null,
+          "source_type": "NOT_YET_VERIFIED_OFFICIAL_REFERENCE",
+          "user_supplied_fan_index_unverified": "https://myanimelist.net/character/40881/Mikasa_Ackerman"
+        }
+      ],
+      "character_bible": "Personas/20_xyn-20-mob_Ayumi.md",
+      "visual_spec": "../02_Visual_Design_Spec/Personas/20_xyn-20-mob_Ayumi.md",
+      "fusion_status": "OWNER_APPROVED_DOC_ONLY_2026-11-10_SOURCE_V2_INTACT",
+      "fusion_weights": {
+        "basis": "PROPOSED_PRIOR_WEIGHTS_INCOMPLETE_AFTER_MIKASA_SWAP",
+        "items": {
+          "Asuna Yuuki": 45,
+          "Kino": 25
+        },
+        "pending_replacement": "Mikasa Ackerman",
+        "historical_removed_weight": {
+          "Soi Fon": 30
+        },
+        "note": "Soi Fon 30% owner-stated for removed ref; no automatic 30% transfer to Mikasa."
+      },
+      "v4_archetype": "undine fencer courier",
+      "pre_approval_trio_v4": [
+        "Asuna Yuuki",
+        "Kino",
+        "Soi Fon"
+      ],
+      "owner_approved_swaps": [
+        {
+          "number": 20,
+          "name": "Ayumi Xyn",
+          "slot": 3,
+          "before": "Soi Fon",
+          "after": "Mikasa Ackerman"
+        }
+      ]
+    },
+    {
+      "number": 21,
+      "name": "Suzune Xyn",
+      "id": "xyn-21-perf",
+      "dorm": "Valkyrie",
+      "membership_status": "PROPOSED_OWNER_RATIFICATION",
+      "canon_trio": [
+        "Maki Zenin",
+        "Yoruichi",
+        "Komugi"
+      ],
+      "toml_v2_trio": [
+        "Maki Zenin (Jujutsu Kaisen)",
+        "Yoruichi Shihouin (Bleach)",
+        "Komugi (Hunter x Hunter)"
+      ],
+      "fusion_conflict": false,
+      "toml_source_filename": "21_xyn_suzune-performance.toml",
+      "toml_source_sha256": "9636c9b2c556f8c194922823abfd52d22160ff2de682877e4b5fb021bf778a2b",
+      "public_canon_sources": [
+        {
+          "character": "Maki Zenin",
+          "url": "https://jujutsukaisen.jp/character/index_1st.php",
+          "source_type": "PRODUCTION_CHARACTER_INDEX — official"
+        },
+        {
+          "character": "Yoruichi",
+          "url": "https://bleach-anime.com/character/",
+          "source_type": "PRODUCTION_CHARACTER_INDEX — official"
+        },
+        {
+          "character": "Komugi",
+          "url": "https://www.ntv.co.jp/hunterhunter/story/103.html",
+          "source_type": "OFFICIAL_BROADCAST_EPISODE — official"
+        }
+      ],
+      "character_bible": "Personas/21_xyn-21-perf_Suzune.md",
+      "visual_spec": "../02_Visual_Design_Spec/Personas/21_xyn-21-perf_Suzune.md",
+      "fusion_status": "MATCHES_SOURCE_V2",
+      "fusion_weights": {
+        "basis": "user-stated",
+        "items": {
+          "Yoruichi Shihouin": 60,
+          "Maki Zenin": 30,
+          "Komugi": 10
+        }
+      },
+      "v4_archetype": "Flash Cat (Cait Sith, Yoruichi's cat form)"
+    }
+  ],
+  "fusion_approval_summary": {
+    "approved_date": "2026-11-10",
+    "replacements": 19,
+    "personas_changed": 17,
+    "unique_active_fusion_characters": 63,
+    "miori_touko_retained": true,
+    "source_and_runtime_tomls_modified": false,
+    "new_primary_source_verification": "NOT_RUN"
+  }
+}

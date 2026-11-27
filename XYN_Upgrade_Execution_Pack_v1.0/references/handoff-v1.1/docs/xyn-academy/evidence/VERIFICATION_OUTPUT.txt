@@ -1,0 +1,39 @@
+XYN LIVING ACADEMY v1.1 VERIFICATION OUTPUT — 2026-11-11
+
+VERIFIED inputs:
+source_zip_sha256=7390a8ac53d31eaca05f1eb06840e237e988182879f30510ae0ec199882df2ea
+original_handoff_zip_sha256=8aaf96f3a6327354d354de5d14e1a82d1890da715c0c1aeaaa6ad721ad0f488a
+original_source_files=134
+original_handoff_source_files=134
+original_handoff_source_byte_equal=134/134
+v1_1_annotated_source_files=135
+source_comparison_rows=135
+source_vs_v1_1_unchanged=129
+source_vs_v1_1_modified_doc=5
+source_vs_v1_1_added_doc=1
+source_vs_v1_1_missing=0
+source_vs_v1_1_modified_toml=0
+verified_toml_byte_equal=42/42
+persona_count=21
+fusion_slots=63
+unique_fusion_refs=63
+dorm_status_proposed=20
+fusion_divergences=17
+reference_catalog_entries=82
+reference_catalog_active=63
+reference_catalog_historical=19
+source_nested_manifest_ok=134
+source_nested_manifest_bad=0
+source_nested_manifest_missing=0
+root_manifest_ok=163
+root_manifest_bad=0
+root_manifest_missing=0
+
+Commands/checks used:
+- python -m zipfile -t /mnt/data/XYN_Living_Academy_Repo_Handoff_v1_1_2026-11-11.zip
+- Python hashlib.sha256 + zipfile: compare 134 source v4.1 ZIP entries against original v1.0 and updated v1.1 file bytes
+- Python tomllib.loads: read 21 Source V2 and 21 Runtime Proposal TOMLs; compare SHA256 against original v4.1
+- Python zipfile manifest check (nested source-v4.1, root handoff), matching each listed SHA256 to actual file bytes
+
+
+INCOMPLETE/NOT RUN: live AGY/Hermes/Codex event validation; free API privacy/retention test; runtime behavior/voice tests; repository tests; external official-character-source fetch; third-party license audit. These are not PASS.

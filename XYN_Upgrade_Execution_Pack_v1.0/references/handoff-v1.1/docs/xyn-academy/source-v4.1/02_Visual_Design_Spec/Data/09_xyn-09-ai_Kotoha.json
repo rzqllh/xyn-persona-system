@@ -1,0 +1,152 @@
+{
+  "number": 9,
+  "id": "xyn-09-ai",
+  "name": "Kotoha Xyn",
+  "affiliation": "XYN Academy / persona-agent-project",
+  "dorm": "Hermetica",
+  "dorm_membership_status": "PROPOSED_OWNER_RATIFICATION",
+  "role_latest_v2": "AI / Prompt Engineer",
+  "display_role_proposed": "AI / ML Evaluation Specialist",
+  "fusion_trio": [
+    "Makise Kurisu",
+    "Kotoko Iwanaga",
+    "Rin Tohsaka"
+  ],
+  "new_toml_behavioral_influences": [
+    "Makise Kurisu (Steins;Gate)",
+    "Kotoko Iwanaga (In/Spectre)",
+    "Serie (Sousou no Frieren)"
+  ],
+  "source_divergence": true,
+  "status": "PROPOSED_OWNER_APPROVAL_REQUIRED",
+  "visual_style_id": "XYN-ACADEMY-CINEMATIC-2D-CEL-v1",
+  "mature_design_direction": "Adult-coded original academy specialist; no invented age or numeric dimensions (heights are relative head-count proposals only).",
+  "face_shape": "anggun dengan senyum penasaran",
+  "hair_description": "lapis blue sebahu dengan side-tie.",
+  "iris_description": "ungu merah",
+  "body_posture_description": "gestur seperti dosen yang menimbang teori.",
+  "signature_silhouette": "Asymmetric split-tail jacket with a fan of tufted tails.",
+  "signature_gesture": "Ekor mengembang menghitung jumlah model.",
+  "school_outfit": "jaket split-tail asimetris (ekor keluar lewat belahan), rok A-line atau celana tailored, trim emas",
+  "casual_outfit": "knit burgundy dengan celana lebar",
+  "mission_outfit": "short scholar coat",
+  "signature_accessory": "pena kaca dan pin bintang evaluasi.",
+  "asset_closeup_notes": "Pena kaca dan pin bintang evaluasi, pita ikatan samping burgundy",
+  "hex_palette": {
+    "dorm_dominant": "#2C2E35",
+    "dorm_trim": "#C5A06D",
+    "dorm_neutral": "#EDE8DE",
+    "individual_accent": "#A25C73",
+    "hair_base_PROPOSED": "#2F55A4",
+    "iris_base_PROPOSED": "#A8789D",
+    "skin_tone_RENDER_REFERENCE_PROPOSED": "#946444"
+  },
+  "expression_set_six": [
+    "netral",
+    "mengevaluasi",
+    "skeptis",
+    "tertarik",
+    "tertawa kecil",
+    "berdebat serius"
+  ],
+  "visual_collision_guard": "Dibedakan oleh siluet (Asymmetric split-tail jacket with a fan of tufted tails.) dan trait utama: telinga bulat singa.",
+  "assets": {
+    "portrait_1x1": {
+      "target_filename": "A1_profile_1x1.png",
+      "aspect_ratio": "1:1",
+      "face_fill_approx": "70%",
+      "neutral_expression_only": true,
+      "independent_generation": true,
+      "generated": false
+    },
+    "turnaround_4view": {
+      "target_filename": "A2_turnaround_front_back_side_top.png",
+      "panels": [
+        "FRONT",
+        "BACK",
+        "RIGHT SIDE",
+        "TOP_TRUE_OVERHEAD"
+      ],
+      "same_uniform_all_panels": true,
+      "full_body_visible": true,
+      "independent_generation": true,
+      "generated": false
+    },
+    "design_details": {
+      "target_filename": "A3_assets_and_details.png",
+      "content": [
+        "identity",
+        "six_expressions",
+        "outfit_uniform",
+        "outfit_casual",
+        "outfit_mission",
+        "accessory_closeups",
+        "fabric",
+        "heraldry",
+        "HEX_swatches"
+      ],
+      "independent_generation": true,
+      "generated": false
+    }
+  },
+  "reference_character_bible": "../../01_Character_Bible/Personas/09_xyn-09-ai_Kotoha.md",
+  "reference_source_toml": "../../01_Character_Bible/Source_SOUL_STYLE_ROLE_V2/09_xyn_kotoha-ai.toml",
+  "fusion_resolution": {
+    "status": "OWNER_APPROVED_DOC_ONLY_2026-11-10",
+    "prior_v4_trio": [
+      "Makise Kurisu",
+      "Kotoko Iwanaga",
+      "Serie"
+    ],
+    "source_toml_v2_unchanged": true,
+    "source_toml_alignment": "DIVERGES_BY_EXPLICIT_OWNER_FUSION_OVERRIDE",
+    "approved_swaps": [
+      {
+        "number": 9,
+        "name": "Kotoha Xyn",
+        "slot": 3,
+        "before": "Serie",
+        "after": "Rin Tohsaka"
+      }
+    ],
+    "prior_resolution_record": {
+      "status": "MATCHES_SOURCE_V2"
+    },
+    "source_verification": "NEW_REFERENCES_NOT_PRIMARY_SOURCED_IN_THIS_DOC_UPDATE"
+  },
+  "v4": {
+    "species_archetype": "sphinx examiner, many tails",
+    "archetype_label": "Penguji sphinx berekor banyak (Nine-Tail Examiner)",
+    "concept": "Penguji yang minta teka-teki dulu sebelum percaya benchmark; jumlah ekor = jumlah model yang dibandingkan (default 3, maksimum 9).",
+    "height_heads_PROPOSED": 7.6,
+    "lower_body": "biped",
+    "body": "Elegan ramping, pose menunggu seperti sphinx (pinggul bersandar).",
+    "skin": "cokelat bronze hangat dalam",
+    "species_traits": [
+      "telinga bulat singa",
+      "ekor-ekor berumbai rapi",
+      "sayap elang kecil terlipat di punggung",
+      "kerah emas lebar"
+    ],
+    "attitude": "Menguji dulu baru percaya; mengajukan teka-teki yang membuka cacat benchmark.",
+    "voice_profile": {
+      "pitch": "sedang",
+      "tempo": "terukur, teatrikal",
+      "timbre": "jelas",
+      "quirks": "nada naik saat bertanya; bertanya sebelum menjawab"
+    },
+    "tells": [
+      "ekor mengembang menghitung jumlah model",
+      "menggenggam pena kaca saat menunggu jawaban"
+    ],
+    "sample_line_style_only": "Sebelum gua percaya angkanya, jawab ini dulu: apa yang membuat benchmark ini bisa salah?",
+    "fusion_weights": {
+      "basis": "balanced",
+      "items": {}
+    },
+    "differentiators": null,
+    "style_attitude_reference": null,
+    "status": "PROPOSED_PENDING_OWNER_REVIEW",
+    "adult_coded": true
+  }
+}

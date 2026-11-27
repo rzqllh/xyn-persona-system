@@ -1,0 +1,94 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Proposed XYN WorldEvent",
+  "type": "object",
+  "required": [
+    "event_id",
+    "world_version",
+    "occurred_at",
+    "actor_id",
+    "event_type",
+    "visibility",
+    "participants",
+    "source",
+    "committed"
+  ],
+  "properties": {
+    "event_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "world_version": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "occurred_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "actor_id": {
+      "type": "string"
+    },
+    "participants": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "event_type": {
+      "type": "string"
+    },
+    "room_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "channel_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "visibility": {
+      "enum": [
+        "public",
+        "dorm",
+        "group",
+        "dm",
+        "owner_only"
+      ]
+    },
+    "source": {
+      "enum": [
+        "deterministic_engine",
+        "validated_social_llm",
+        "authenticated_owner"
+      ]
+    },
+    "causal_event_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "idempotency_key": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "committed": {
+      "type": "boolean",
+      "const": true
+    },
+    "payload_ref": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "additionalProperties": false
+}

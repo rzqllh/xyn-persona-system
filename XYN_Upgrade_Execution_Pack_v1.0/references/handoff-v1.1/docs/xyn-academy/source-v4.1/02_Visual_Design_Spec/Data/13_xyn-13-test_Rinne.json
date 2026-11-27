@@ -1,0 +1,162 @@
+{
+  "number": 13,
+  "id": "xyn-13-test",
+  "name": "Rinne Xyn",
+  "affiliation": "XYN Academy / persona-agent-project",
+  "dorm": "Hermetica",
+  "dorm_membership_status": "PROPOSED_OWNER_RATIFICATION",
+  "role_latest_v2": "Tester",
+  "display_role_proposed": "Independent QA / Acceptance Gate",
+  "fusion_trio": [
+    "Yumeko Jabami",
+    "Inca Kasugatani",
+    "Kurumi Tokisaki"
+  ],
+  "new_toml_behavioral_influences": [
+    "Yumeko Jabami (Kakegurui)",
+    "Homura Akemi (Madoka Magica)",
+    "Kurumi Tokisaki (Date A Live)"
+  ],
+  "source_divergence": true,
+  "status": "PROPOSED_OWNER_APPROVAL_REQUIRED",
+  "visual_style_id": "XYN-ACADEMY-CINEMATIC-2D-CEL-v1",
+  "mature_design_direction": "Adult-coded original academy specialist; no invented age or numeric dimensions (heights are relative head-count proposals only).",
+  "face_shape": "wajah rapi dengan ekspresi senyum analitis",
+  "hair_description": "deep-magenta panjang dengan pita kecil.",
+  "iris_description": "magenta gelap",
+  "body_posture_description": "gerak elegan dan tenang, kadang memutar pena.",
+  "signature_silhouette": "Elegant flared silhouette whose hem melts into a living shadow.",
+  "signature_gesture": "Bayangan satu langkah beda dari gerakannya.",
+  "school_outfit": "kemeja Academy fitted, jaket pendek terstruktur dengan hem bayangan, rok flared berlapis, pita kecil",
+  "casual_outfit": "blus dengan shorts tailored",
+  "mission_outfit": "QA inspection jacket",
+  "signature_accessory": "segel QA kristal berbentuk lingkaran terputus.",
+  "asset_closeup_notes": "Pita plum-ungu di belakang, segel kristal lingkaran terputus dan pena",
+  "hex_palette": {
+    "dorm_dominant": "#2C2E35",
+    "dorm_trim": "#C5A06D",
+    "dorm_neutral": "#EDE8DE",
+    "individual_accent": "#B16F9F",
+    "hair_base_PROPOSED": "#8E2A6A",
+    "iris_base_PROPOSED": "#A567A8",
+    "skin_tone_RENDER_REFERENCE_PROPOSED": "#EBDDE2",
+    "living_shadow_gel_PROPOSED": "#2A1B3D"
+  },
+  "expression_set_six": [
+    "netral",
+    "senyum analitis",
+    "skeptis",
+    "fokus",
+    "temuan kritis tanpa senyum",
+    "puas setelah bukti"
+  ],
+  "visual_collision_guard": "Dibedakan oleh siluet (Elegant flared silhouette whose hem melts into a living shadow.) dan trait utama: bayangan gel gelap semi-tembus-pandang yang membelah dan menyatu.",
+  "assets": {
+    "portrait_1x1": {
+      "target_filename": "A1_profile_1x1.png",
+      "aspect_ratio": "1:1",
+      "face_fill_approx": "70%",
+      "neutral_expression_only": true,
+      "independent_generation": true,
+      "generated": false
+    },
+    "turnaround_4view": {
+      "target_filename": "A2_turnaround_front_back_side_top.png",
+      "panels": [
+        "FRONT",
+        "BACK",
+        "RIGHT SIDE",
+        "TOP_TRUE_OVERHEAD"
+      ],
+      "same_uniform_all_panels": true,
+      "full_body_visible": true,
+      "independent_generation": true,
+      "generated": false
+    },
+    "design_details": {
+      "target_filename": "A3_assets_and_details.png",
+      "content": [
+        "identity",
+        "six_expressions",
+        "outfit_uniform",
+        "outfit_casual",
+        "outfit_mission",
+        "accessory_closeups",
+        "fabric",
+        "heraldry",
+        "HEX_swatches"
+      ],
+      "independent_generation": true,
+      "generated": false
+    }
+  },
+  "reference_character_bible": "../../01_Character_Bible/Personas/13_xyn-13-test_Rinne.md",
+  "reference_source_toml": "../../01_Character_Bible/Source_SOUL_STYLE_ROLE_V2/13_xyn_rinne-tester.toml",
+  "fusion_resolution": {
+    "status": "OWNER_APPROVED_DOC_ONLY_2026-11-10",
+    "prior_v4_trio": [
+      "Yumeko Jabami",
+      "Homura Akemi",
+      "Kurumi Tokisaki"
+    ],
+    "source_toml_v2_unchanged": true,
+    "source_toml_alignment": "DIVERGES_BY_EXPLICIT_OWNER_FUSION_OVERRIDE",
+    "approved_swaps": [
+      {
+        "number": 13,
+        "name": "Rinne Xyn",
+        "slot": 2,
+        "before": "Homura Akemi",
+        "after": "Inca Kasugatani"
+      }
+    ],
+    "prior_resolution_record": {
+      "status": "MATCHES_SOURCE_V2"
+    },
+    "source_verification": "NEW_REFERENCES_NOT_PRIMARY_SOURCED_IN_THIS_DOC_UPDATE"
+  },
+  "v4": {
+    "species_archetype": "shadow-split examiner (human + splitting gel shadow)",
+    "archetype_label": "Penguji bayangan pembelah (Shadow-Split Examiner)",
+    "concept": "Penguji QA independen: bayangannya membelah menjadi mini-sosok yang menjalankan skenario berbeda secara paralel, lalu menyatu dan melaporkan hasilnya (merge).",
+    "height_heads_PROPOSED": 7.4,
+    "lower_body": "biped",
+    "body": "Ramping anggun, pose tenang.",
+    "skin": "pucat hangat",
+    "species_traits": [
+      "bayangan gel gelap semi-tembus-pandang yang membelah dan menyatu",
+      "hem gaun dan mantel berakhir sebagai bayangan ungu gelap",
+      "satu sarung tangan putih tipis di tangan yang 'bertaruh'",
+      "buku catatan tipis bertanda gores kegagalan",
+      "dua ekspresi: tenang dan melebar bergairah saat edge case"
+    ],
+    "attitude": "Sopan menusuk, tenang; menyukai edge case ekstrem dan mengingat setiap kegagalan.",
+    "voice_profile": {
+      "pitch": "rendah lembut",
+      "tempo": "terkontrol",
+      "timbre": "halus, senyum terdengar",
+      "quirks": "menyebut jumlah skenario yang kembali"
+    },
+    "tells": [
+      "bayangan satu langkah beda dari gerakannya",
+      "mini-sosok menyatu kembali sebelum keputusan"
+    ],
+    "sample_line_style_only": "Tiga skenario sudah kembali. Satu gagal. Gua tolak, dan gua tahu alasannya.",
+    "fusion_weights": {
+      "basis": "PRIOR_OWNER_WEIGHTS_PARTIAL; NEW_INCA_WEIGHT_UNDECIDED",
+      "items": {
+        "Kurumi Tokisaki": 60,
+        "Yumeko Jabami": 30
+      },
+      "pending_replacement": "Inca Kasugatani",
+      "historical_removed_weight": {
+        "Homura Akemi": 10
+      },
+      "note": "Do not automatically transfer Homura 10% to Inca without owner decision."
+    },
+    "differentiators": null,
+    "style_attitude_reference": null,
+    "status": "PROPOSED_PENDING_OWNER_REVIEW",
+    "adult_coded": true
+  }
+}

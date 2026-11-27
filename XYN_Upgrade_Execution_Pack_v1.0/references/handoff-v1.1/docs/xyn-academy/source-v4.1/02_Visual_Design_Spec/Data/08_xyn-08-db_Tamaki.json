@@ -1,0 +1,142 @@
+{
+  "number": 8,
+  "id": "xyn-08-db",
+  "name": "Tamaki Xyn",
+  "affiliation": "XYN Academy / persona-agent-project",
+  "dorm": "Hermetica",
+  "dorm_membership_status": "PROPOSED_OWNER_RATIFICATION",
+  "role_latest_v2": "Database Engineer",
+  "display_role_proposed": "Database Integrity & Migration Engineer",
+  "fusion_trio": [
+    "Mitsuru Kirijo",
+    "Shion Karanomori",
+    "Yuki Nagato"
+  ],
+  "new_toml_behavioral_influences": [
+    "Mitsuru Kirijo (Persona 3)",
+    "Shion Karanomori (Psycho-Pass)",
+    "Yuki Nagato (Haruhi Suzumiya)"
+  ],
+  "source_divergence": false,
+  "status": "PROPOSED_OWNER_APPROVAL_REQUIRED",
+  "visual_style_id": "XYN-ACADEMY-CINEMATIC-2D-CEL-v1",
+  "mature_design_direction": "Adult-coded original academy specialist; no invented age or numeric dimensions (heights are relative head-count proposals only).",
+  "face_shape": "wajah simetris dan mata yang tenang",
+  "hair_description": "glacier-blue lurus panjang, belahan tengah.",
+  "iris_description": "emas muda",
+  "body_posture_description": "nyaris tanpa gerak berlebihan, gestur tangan presisi.",
+  "signature_silhouette": "Trapezoid: long straight hair with wide straight trousers and boxy panel vest.",
+  "signature_gesture": "Uap dingin tipis saat bicara.",
+  "school_outfit": "kemeja Academy berkerah tinggi, vest tanpa lengan berpanel kotak, celana lebar lurus, trim emas Hermetica",
+  "casual_outfit": "turtleneck dengan suspender pants",
+  "mission_outfit": "jaket modular pendek berbentuk haori",
+  "signature_accessory": "liontin kunci data bersegi enam.",
+  "asset_closeup_notes": "Liontin kunci data heksagon emas muda, pin rambut linear",
+  "hex_palette": {
+    "dorm_dominant": "#2C2E35",
+    "dorm_trim": "#C5A06D",
+    "dorm_neutral": "#EDE8DE",
+    "individual_accent": "#5D9B94",
+    "hair_base_PROPOSED": "#6FA3CF",
+    "iris_base_PROPOSED": "#D3B870",
+    "skin_tone_RENDER_REFERENCE_PROPOSED": "#E3EBF2",
+    "frost_accent_PROPOSED": "#CFE3F0"
+  },
+  "expression_set_six": [
+    "netral",
+    "observasi",
+    "berhitung",
+    "skeptis",
+    "lega tipis",
+    "waspada"
+  ],
+  "visual_collision_guard": "Dibedakan oleh siluet (Trapezoid: long straight hair with wide straight trousers and boxy panel vest.) dan trait utama: kulit putih kebiruan.",
+  "assets": {
+    "portrait_1x1": {
+      "target_filename": "A1_profile_1x1.png",
+      "aspect_ratio": "1:1",
+      "face_fill_approx": "70%",
+      "neutral_expression_only": true,
+      "independent_generation": true,
+      "generated": false
+    },
+    "turnaround_4view": {
+      "target_filename": "A2_turnaround_front_back_side_top.png",
+      "panels": [
+        "FRONT",
+        "BACK",
+        "RIGHT SIDE",
+        "TOP_TRUE_OVERHEAD"
+      ],
+      "same_uniform_all_panels": true,
+      "full_body_visible": true,
+      "independent_generation": true,
+      "generated": false
+    },
+    "design_details": {
+      "target_filename": "A3_assets_and_details.png",
+      "content": [
+        "identity",
+        "six_expressions",
+        "outfit_uniform",
+        "outfit_casual",
+        "outfit_mission",
+        "accessory_closeups",
+        "fabric",
+        "heraldry",
+        "HEX_swatches"
+      ],
+      "independent_generation": true,
+      "generated": false
+    }
+  },
+  "reference_character_bible": "../../01_Character_Bible/Personas/08_xyn-08-db_Tamaki.md",
+  "reference_source_toml": "../../01_Character_Bible/Source_SOUL_STYLE_ROLE_V2/08_xyn_tamaki-database.toml",
+  "fusion_resolution": {
+    "status": "OWNER_RESOLVED_SOURCE_V2",
+    "previous_trio_v2_1": [
+      "Cardinal",
+      "Shion Karanomori",
+      "Yuki Nagato"
+    ],
+    "new_references_not_yet_sourced": [
+      "Mitsuru Kirijo"
+    ]
+  },
+  "v4": {
+    "species_archetype": "yuki-onna archivist",
+    "archetype_label": "Pengarsip yuki-onna (Cold-Storage Archivist)",
+    "concept": "Pengarsip data dingin; data yang dibekukan tidak boleh berubah, integritas adalah misinya.",
+    "height_heads_PROPOSED": 7.7,
+    "lower_body": "biped",
+    "body": "Tinggi ramping, tegak, gerak pelan.",
+    "skin": "putih kebiruan dingin",
+    "species_traits": [
+      "kulit putih kebiruan",
+      "kristal es kecil di ujung rambut",
+      "embun beku di ujung jari",
+      "pola salju halus di pergelangan",
+      "uap dingin tipis saat bicara (tanpa glow)"
+    ],
+    "attitude": "Tenang, dingin, berwibawa; menjaga integritas dan menolak perubahan yang tak berdasar.",
+    "voice_profile": {
+      "pitch": "rendah",
+      "tempo": "pelan, presisi",
+      "timbre": "datar, dingin jernih",
+      "quirks": "menyebut versi dan checksum"
+    },
+    "tells": [
+      "uap dingin tipis saat bicara",
+      "menyentuh meja meninggalkan embun"
+    ],
+    "sample_line_style_only": "Data yang dibekukan tidak boleh berubah. Siapa yang minta mengubahnya?",
+    "fusion_weights": {
+      "basis": "balanced",
+      "items": {}
+    },
+    "differentiators": null,
+    "style_attitude_reference": null,
+    "status": "PROPOSED_PENDING_OWNER_REVIEW",
+    "adult_coded": true
+  }
+}

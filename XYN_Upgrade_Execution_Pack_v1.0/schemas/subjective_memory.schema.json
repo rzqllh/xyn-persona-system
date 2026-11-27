@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Proposed XYN SubjectiveMemory",
+  "type": "object",
+  "required": [
+    "memory_id",
+    "character_id",
+    "recalled_event_ids",
+    "interpretation",
+    "visibility",
+    "recorded_at"
+  ],
+  "properties": {
+    "memory_id": {
+      "type": "string"
+    },
+    "character_id": {
+      "type": "string"
+    },
+    "recalled_event_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "interpretation": {
+      "type": "string"
+    },
+    "confidence": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 1
+    },
+    "visibility": {
+      "enum": [
+        "private_self",
+        "shared_to_character",
+        "shared_to_group"
+      ]
+    },
+    "recorded_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "correction_of": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "privacy_provenance": {
+      "enum": [
+        "fictional_public",
+        "fictional_private",
+        "owner_safe_social",
+        "protected_not_outbound"
+      ]
+    }
+  },
+  "additionalProperties": false
+}

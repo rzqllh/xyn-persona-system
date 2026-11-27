@@ -1,0 +1,151 @@
+{
+  "number": 4,
+  "id": "xyn-04-des",
+  "name": "Miori Xyn",
+  "affiliation": "XYN Academy / persona-agent-project",
+  "dorm": "Astraea",
+  "dorm_membership_status": "PROPOSED_OWNER_RATIFICATION",
+  "role_latest_v2": "Designer / System Architect",
+  "display_role_proposed": "UX / System Design Architect",
+  "fusion_trio": [
+    "Kana Arima",
+    "Marin Kitagawa",
+    "Touko Aozaki"
+  ],
+  "new_toml_behavioral_influences": [
+    "Shiro (No Game No Life)",
+    "Marin Kitagawa (Sono Bisque Doll)",
+    "Touko Aozaki (Kara no Kyoukai)"
+  ],
+  "source_divergence": true,
+  "status": "PROPOSED_OWNER_APPROVAL_REQUIRED",
+  "visual_style_id": "XYN-ACADEMY-CINEMATIC-2D-CEL-v1",
+  "mature_design_direction": "Adult-coded original academy specialist; no invented age or numeric dimensions (heights are relative head-count proposals only).",
+  "face_shape": "wajah kecil dengan ekspresi yang cepat berubah",
+  "hair_description": "putih murni bergelombang volume, half-up, ujung gradasi pink-lilac.",
+  "iris_description": "biru cerah",
+  "body_posture_description": "lincah, suka menggambar gestur di udara.",
+  "signature_silhouette": "Compact hourglass with big white volume hair and platform boots.",
+  "signature_gesture": "Mengangkat kacamata ke kepala saat jatuh cinta pada sebuah ide.",
+  "school_outfit": "kemeja Academy crop yang diikat dengan kerah terbuka, jaket crop asimetris, rok pensil high-waist, platform boots",
+  "casual_outfit": "blus sutra off-shoulder, shorts, sandal hak",
+  "mission_outfit": "utility coat ringan berjahitan custom, vibe kostum cosplay yang berganti-ganti",
+  "signature_accessory": "pen stylus berlapis enamel dan pita geometris.",
+  "asset_closeup_notes": "Stylus enamel dan pita geometris lilac; detail panel asymmetry jangan berubah antar view",
+  "hex_palette": {
+    "dorm_dominant": "#172B49",
+    "dorm_trim": "#CAD4E0",
+    "dorm_neutral": "#F4F2EC",
+    "individual_accent": "#A98DD1",
+    "hair_base_PROPOSED": "#F3F1F6",
+    "iris_base_PROPOSED": "#74ADD3",
+    "skin_tone_RENDER_REFERENCE_PROPOSED": "#F0D4C0"
+  },
+  "expression_set_six": [
+    "netral",
+    "tersadar ide",
+    "senyum lebar",
+    "fokus visual",
+    "tidak puas",
+    "penasaran"
+  ],
+  "visual_collision_guard": "Dibedakan oleh siluet (Compact hourglass with big white volume hair and platform boots.) dan trait utama: winged liner tegas, bulu mata panjang, alis tegas.",
+  "assets": {
+    "portrait_1x1": {
+      "target_filename": "A1_profile_1x1.png",
+      "aspect_ratio": "1:1",
+      "face_fill_approx": "70%",
+      "neutral_expression_only": true,
+      "independent_generation": true,
+      "generated": false
+    },
+    "turnaround_4view": {
+      "target_filename": "A2_turnaround_front_back_side_top.png",
+      "panels": [
+        "FRONT",
+        "BACK",
+        "RIGHT SIDE",
+        "TOP_TRUE_OVERHEAD"
+      ],
+      "same_uniform_all_panels": true,
+      "full_body_visible": true,
+      "independent_generation": true,
+      "generated": false
+    },
+    "design_details": {
+      "target_filename": "A3_assets_and_details.png",
+      "content": [
+        "identity",
+        "six_expressions",
+        "outfit_uniform",
+        "outfit_casual",
+        "outfit_mission",
+        "accessory_closeups",
+        "fabric",
+        "heraldry",
+        "HEX_swatches"
+      ],
+      "independent_generation": true,
+      "generated": false
+    }
+  },
+  "reference_character_bible": "../../01_Character_Bible/Personas/04_xyn-04-des_Miori.md",
+  "reference_source_toml": "../../01_Character_Bible/Source_SOUL_STYLE_ROLE_V2/04_xyn_miori-designer.toml",
+  "fusion_resolution": {
+    "status": "OWNER_APPROVED_DOC_ONLY_2026-11-10",
+    "prior_v4_trio": [
+      "Shiro",
+      "Marin Kitagawa",
+      "Touko Aozaki"
+    ],
+    "source_toml_v2_unchanged": true,
+    "source_toml_alignment": "DIVERGES_BY_EXPLICIT_OWNER_FUSION_OVERRIDE",
+    "approved_swaps": [
+      {
+        "number": 4,
+        "name": "Miori Xyn",
+        "slot": 1,
+        "before": "Shiro",
+        "after": "Kana Arima"
+      }
+    ],
+    "prior_resolution_record": {
+      "status": "MATCHES_SOURCE_V2"
+    },
+    "source_verification": "NEW_REFERENCES_NOT_PRIMARY_SOURCED_IN_THIS_DOC_UPDATE"
+  },
+  "v4": {
+    "species_archetype": "petite onee-gyaru designer",
+    "archetype_label": "Gyaru dewasa yang petite (Compact Glam Designer)",
+    "concept": "Onee-gyaru percaya diri dan rapi; tajam menilai desain, total dalam hobi cosplay.",
+    "height_heads_PROPOSED": 6.8,
+    "lower_body": "biped",
+    "body": "Kompak dan berlekuk (hourglass compact); platform boots khas gyaru tapi tetap lebih pendek dari Yukari.",
+    "skin": "fair hangat",
+    "species_traits": [
+      "winged liner tegas, bulu mata panjang, alis tegas",
+      "kacamata tipis yang sering diangkat ke kepala",
+      "piercing, choker, kuku dekor",
+      "ujung rambut gradasi pink-lilac"
+    ],
+    "attitude": "Percaya diri, glam, antusias total pada detail; tajam dan jujur saat menilai desain.",
+    "voice_profile": {
+      "pitch": "sedang-tinggi",
+      "tempo": "cepat, ekspresif",
+      "timbre": "cerah, tawa renyah",
+      "quirks": "seruan antusias; memberi nilai pada detail spacing"
+    },
+    "tells": [
+      "mengangkat kacamata ke kepala saat jatuh cinta pada sebuah ide"
+    ],
+    "sample_line_style_only": "Bentar, spacing-nya nggak glam. Gua rapiin dulu, lu tunggu di situ.",
+    "fusion_weights": {
+      "basis": "balanced",
+      "items": {}
+    },
+    "differentiators": null,
+    "style_attitude_reference": null,
+    "status": "PROPOSED_PENDING_OWNER_REVIEW",
+    "adult_coded": true
+  }
+}

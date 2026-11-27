@@ -1,0 +1,645 @@
+/* ===================================================================
+   XYN LIVING ACADEMY — OBSERVATORY, MISSION ROOM & PERSONA DOSSIER
+   =================================================================== */
+
+.view-content-wrapper {
+  width: 100%;
+  height: 100%;
+  overflow-y: auto;
+  padding: var(--space-6);
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.view-content-wrapper::-webkit-scrollbar {
+  width: 6px;
+}
+
+.view-content-wrapper::-webkit-scrollbar-thumb {
+  background: var(--border-subtle);
+  border-radius: var(--radius-pill);
+}
+
+/* View Header */
+.view-header-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-6);
+  flex-wrap: wrap;
+  gap: var(--space-4);
+}
+
+.view-title-group h2 {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.view-title-group p {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  margin-top: 4px;
+}
+
+/* Filter Chips Bar */
+.filter-chips-bar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.filter-chip-btn {
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  background: rgba(15, 23, 42, 0.7);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.filter-chip-btn:hover {
+  border-color: var(--border-active);
+  color: var(--text-primary);
+}
+
+.filter-chip-btn.active {
+  background: rgba(56, 189, 248, 0.22);
+  border-color: var(--text-accent);
+  color: #ffffff;
+  box-shadow: 0 0 10px rgba(56, 189, 248, 0.3);
+}
+
+/* ===================================================================
+   1. CHRONO OBSERVATORY (Story-Card Feed)
+   =================================================================== */
+
+.story-feed-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.story-card {
+  display: flex;
+  gap: var(--space-4);
+  padding: var(--space-4);
+  border-radius: var(--radius-lg);
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  backdrop-filter: var(--glass-blur);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: var(--shadow-sm);
+}
+
+.story-card:hover {
+  background: var(--bg-card-hover);
+  border-color: var(--border-medium);
+  transform: translateY(-1px);
+}
+
+.story-card-avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1rem;
+  color: #ffffff;
+  flex-shrink: 0;
+  border: 1.5px solid var(--border-active);
+  background: #1e293b;
+}
+
+.story-card-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.story-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+
+.story-card-actor-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.story-actor-name {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: #ffffff;
+}
+
+.story-event-type-pill {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  text-transform: uppercase;
+}
+
+.story-event-type-pill.speak {
+  background: rgba(56, 189, 248, 0.15);
+  color: var(--text-accent);
+  border: 1px solid rgba(56, 189, 248, 0.3);
+}
+
+.story-event-type-pill.move {
+  background: rgba(16, 185, 129, 0.15);
+  color: var(--status-pass);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+}
+
+.story-event-type-pill.rel {
+  background: rgba(244, 63, 94, 0.15);
+  color: #fb7185;
+  border: 1px solid rgba(244, 63, 94, 0.3);
+}
+
+.story-card-time {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.story-room-badge {
+  font-size: 0.72rem;
+  font-family: var(--font-mono);
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: 8px;
+}
+
+.story-body-text {
+  font-size: 0.88rem;
+  color: var(--text-primary);
+  line-height: 1.5;
+  background: rgba(0, 0, 0, 0.25);
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  border-left: 3px solid var(--border-active);
+}
+
+/* ===================================================================
+   2. MISSION ROOM (Dark Precision Terminal — Read-Only Wave 6)
+   =================================================================== */
+
+.mission-governance-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-3) var(--space-5);
+  border-radius: var(--radius-md);
+  background: rgba(56, 189, 248, 0.1);
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  margin-bottom: var(--space-6);
+}
+
+.gov-banner-content {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  font-size: 0.85rem;
+}
+
+.gov-banner-content svg {
+  width: 20px;
+  height: 20px;
+  stroke: var(--text-accent);
+}
+
+.gov-banner-badge {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: var(--radius-xs);
+  background: rgba(56, 189, 248, 0.25);
+  color: #ffffff;
+}
+
+/* Metrics Cards Grid */
+.mission-metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--space-4);
+  margin-bottom: var(--space-6);
+}
+
+.metric-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: var(--space-4);
+  backdrop-filter: var(--glass-blur);
+}
+
+.metric-card-title {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  margin-bottom: var(--space-2);
+}
+
+.metric-card-val {
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+/* Tasks & Run Reports Tabs/Sections */
+.terminal-section {
+  margin-bottom: var(--space-8);
+}
+
+.terminal-section-title {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: var(--space-4);
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.terminal-table-container {
+  overflow-x: auto;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-card);
+  backdrop-filter: var(--glass-blur);
+}
+
+.terminal-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 0.82rem;
+}
+
+.terminal-table th {
+  padding: 12px 16px;
+  background: rgba(10, 16, 28, 0.7);
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-weight: 600;
+  border-bottom: 1px solid var(--border-subtle);
+  text-transform: uppercase;
+  font-size: 0.72rem;
+}
+
+.terminal-table td {
+  padding: 14px 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  color: var(--text-primary);
+}
+
+.terminal-table tr:hover td {
+  background: rgba(56, 189, 248, 0.04);
+}
+
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+}
+
+.status-badge.done {
+  background: rgba(16, 185, 129, 0.15);
+  color: var(--status-pass);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+}
+
+.status-badge.in_progress {
+  background: rgba(56, 189, 248, 0.15);
+  color: var(--text-accent);
+  border: 1px solid rgba(56, 189, 248, 0.3);
+}
+
+.status-badge.pending {
+  background: rgba(100, 116, 139, 0.15);
+  color: var(--text-muted);
+  border: 1px solid rgba(100, 116, 139, 0.3);
+}
+
+.status-badge.blocked {
+  background: rgba(249, 115, 22, 0.15);
+  color: var(--status-blocked);
+  border: 1px solid rgba(249, 115, 22, 0.3);
+}
+
+/* Evidence Vault Cards */
+.evidence-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: var(--space-4);
+}
+
+.evidence-card {
+  padding: var(--space-4);
+  border-radius: var(--radius-lg);
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.evidence-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.evidence-run-id {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 0.85rem;
+  color: var(--text-accent);
+}
+
+.qa-verdict-tag {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: var(--radius-xs);
+}
+
+.qa-verdict-tag.pass {
+  background: rgba(16, 185, 129, 0.2);
+  color: var(--status-pass);
+  border: 1px solid rgba(16, 185, 129, 0.4);
+}
+
+.qa-verdict-tag.pass_with_limitations {
+  background: rgba(245, 158, 11, 0.2);
+  color: var(--status-limitation);
+  border: 1px solid rgba(245, 158, 11, 0.4);
+}
+
+.evidence-sha-box {
+  background: rgba(0, 0, 0, 0.4);
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* ===================================================================
+   3. 21-PERSONA DIRECTORY (Academy Dossier Codex)
+   =================================================================== */
+
+.persona-search-input {
+  background: var(--bg-input);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-pill);
+  padding: 8px 16px;
+  color: #ffffff;
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  width: 260px;
+  outline: none;
+}
+
+.persona-search-input:focus {
+  border-color: var(--text-accent);
+}
+
+.persona-dossier-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+  gap: var(--space-5);
+}
+
+.persona-dossier-card {
+  border-radius: var(--radius-xl);
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: var(--shadow-sm);
+}
+
+.persona-dossier-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--border-active);
+  box-shadow: var(--shadow-md);
+}
+
+.dossier-header-banner {
+  height: 60px;
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  padding: 0 var(--space-5);
+  background: linear-gradient(135deg, rgba(30, 41, 59, 0.8) 0%, rgba(15, 23, 42, 0.9) 100%);
+}
+
+.dossier-header-banner.astraea {
+  background: linear-gradient(135deg, rgba(15, 23, 42, 0.95) 0%, rgba(30, 58, 138, 0.8) 100%);
+  border-bottom: 2px solid var(--dorm-astraea-accent);
+}
+
+.dossier-header-banner.hermetica {
+  background: linear-gradient(135deg, rgba(24, 24, 27, 0.95) 0%, rgba(180, 83, 9, 0.6) 100%);
+  border-bottom: 2px solid var(--dorm-hermetica-accent);
+}
+
+.dossier-header-banner.valkyrie {
+  background: linear-gradient(135deg, rgba(11, 25, 44, 0.95) 0%, rgba(37, 99, 235, 0.7) 100%);
+  border-bottom: 2px solid var(--dorm-valkyrie-accent);
+}
+
+.dossier-avatar-wrap {
+  position: absolute;
+  bottom: -24px;
+  left: var(--space-5);
+}
+
+.dossier-avatar {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  border: 3px solid var(--bg-card);
+  background: #0f172a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.3rem;
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+}
+
+.dossier-banner-tags {
+  margin-left: auto;
+  margin-bottom: 8px;
+  display: flex;
+  gap: var(--space-2);
+}
+
+.dossier-canon-tag {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: var(--radius-xs);
+  text-transform: uppercase;
+}
+
+.dossier-canon-tag.approved {
+  background: rgba(16, 185, 129, 0.25);
+  color: var(--status-pass);
+  border: 1px solid rgba(16, 185, 129, 0.4);
+}
+
+.dossier-canon-tag.proposed {
+  background: rgba(148, 163, 184, 0.15);
+  color: var(--text-secondary);
+  border: 1px solid rgba(148, 163, 184, 0.3);
+}
+
+.dossier-card-body {
+  padding: 32px var(--space-5) var(--space-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  flex: 1;
+}
+
+.dossier-name-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.dossier-name {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.dossier-kanji-wrap {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.dossier-role-text {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-accent);
+}
+
+.dossier-dna-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.dna-chip {
+  font-size: 0.68rem;
+  font-family: var(--font-mono);
+  padding: 2px 7px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+}
+
+.dossier-quote-box {
+  background: rgba(0, 0, 0, 0.25);
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  font-style: italic;
+  line-height: 1.45;
+  border-left: 2px solid var(--border-subtle);
+}
+
+.dossier-actions-row {
+  margin-top: auto;
+  display: flex;
+  gap: var(--space-2);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--border-subtle);
+}
+
+.dossier-btn {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 12px;
+  border-radius: var(--radius-pill);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid var(--border-subtle);
+  background: rgba(30, 41, 59, 0.6);
+  color: var(--text-primary);
+  transition: all 0.2s ease;
+}
+
+.dossier-btn:hover {
+  background: rgba(56, 189, 248, 0.2);
+  border-color: var(--border-active);
+  color: #ffffff;
+}
+
+.dossier-btn svg {
+  width: 14px;
+  height: 14px;
+  stroke: currentColor;
+}
+
+@media (max-width: 768px) {
+  .view-content-wrapper {
+    padding: var(--space-3);
+  }
+  .persona-dossier-grid {
+    grid-template-columns: 1fr;
+  }
+}

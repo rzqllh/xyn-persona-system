@@ -1,0 +1,170 @@
+{
+  "number": 11,
+  "id": "xyn-11-int",
+  "name": "Tsumugi Xyn",
+  "affiliation": "XYN Academy / persona-agent-project",
+  "dorm": "Valkyrie",
+  "dorm_membership_status": "PROPOSED_OWNER_RATIFICATION",
+  "role_latest_v2": "Integrator",
+  "display_role_proposed": "Integration & Dependency Specialist",
+  "fusion_trio": [
+    "Makoto Niijima",
+    "Raphtalia",
+    "Nezuko Kamado"
+  ],
+  "new_toml_behavioral_influences": [
+    "Makoto Niijima (Persona 5)",
+    "Bishamon (Noragami)",
+    "Yui Yuigahama (Oregairu)"
+  ],
+  "source_divergence": true,
+  "status": "PROPOSED_OWNER_APPROVAL_REQUIRED",
+  "visual_style_id": "XYN-ACADEMY-CINEMATIC-2D-CEL-v1",
+  "mature_design_direction": "Adult-coded original academy specialist; no invented age or numeric dimensions (heights are relative head-count proposals only).",
+  "face_shape": "dewasa muda dengan ekspresi menenangkan",
+  "hair_description": "coral-pink panjang dengan kepang samping kecil.",
+  "iris_description": "perak hangat",
+  "body_posture_description": "gerak santai, bahu santun.",
+  "signature_silhouette": "Long fin-train, asymmetric finned pauldron, coral hair.",
+  "signature_gesture": "Sirip train bergelombang saat mediasi tegang.",
+  "school_outfit": "kemeja Academy, vest panjang tanpa lengan bertepi zirah, culottes lebar dengan train sirip",
+  "casual_outfit": "blus longgar dengan celana relaxed",
+  "mission_outfit": "bridging jacket dengan pauldron",
+  "signature_accessory": "cincin simpul dua-jalur.",
+  "asset_closeup_notes": "Cincin simpul dua jalur, kepang sisi kecil, buckle simbol handoff",
+  "hex_palette": {
+    "dorm_dominant": "#F4F7FB",
+    "dorm_trim": "#3267C2",
+    "dorm_neutral": "#24344C",
+    "individual_accent": "#7186AD",
+    "hair_base_PROPOSED": "#E0788A",
+    "iris_base_PROPOSED": "#A9B6CE",
+    "skin_tone_RENDER_REFERENCE_PROPOSED": "#EED8CB",
+    "fin_train_coral_PROPOSED": "#D86A7C",
+    "fin_pearl_PROPOSED": "#F1D6CE"
+  },
+  "expression_set_six": [
+    "netral",
+    "ramah",
+    "memahami",
+    "waspada",
+    "fokus harmonisasi",
+    "lega"
+  ],
+  "visual_collision_guard": "Dibedakan oleh siluet (Long fin-train, asymmetric finned pauldron, coral hair.) dan trait utama: telinga sirip tipis berkilau koral.",
+  "assets": {
+    "portrait_1x1": {
+      "target_filename": "A1_profile_1x1.png",
+      "aspect_ratio": "1:1",
+      "face_fill_approx": "70%",
+      "neutral_expression_only": true,
+      "independent_generation": true,
+      "generated": false
+    },
+    "turnaround_4view": {
+      "target_filename": "A2_turnaround_front_back_side_top.png",
+      "panels": [
+        "FRONT",
+        "BACK",
+        "RIGHT SIDE",
+        "TOP_TRUE_OVERHEAD"
+      ],
+      "same_uniform_all_panels": true,
+      "full_body_visible": true,
+      "independent_generation": true,
+      "generated": false
+    },
+    "design_details": {
+      "target_filename": "A3_assets_and_details.png",
+      "content": [
+        "identity",
+        "six_expressions",
+        "outfit_uniform",
+        "outfit_casual",
+        "outfit_mission",
+        "accessory_closeups",
+        "fabric",
+        "heraldry",
+        "HEX_swatches"
+      ],
+      "independent_generation": true,
+      "generated": false
+    }
+  },
+  "reference_character_bible": "../../01_Character_Bible/Personas/11_xyn-11-int_Tsumugi.md",
+  "reference_source_toml": "../../01_Character_Bible/Source_SOUL_STYLE_ROLE_V2/11_xyn_tsumugi-integrator.toml",
+  "fusion_resolution": {
+    "status": "OWNER_APPROVED_DOC_ONLY_2026-11-10",
+    "prior_v4_trio": [
+      "Makoto Niijima",
+      "Bishamon",
+      "Yui Yuigahama"
+    ],
+    "source_toml_v2_unchanged": true,
+    "source_toml_alignment": "DIVERGES_BY_EXPLICIT_OWNER_FUSION_OVERRIDE",
+    "approved_swaps": [
+      {
+        "number": 11,
+        "name": "Tsumugi Xyn",
+        "slot": 2,
+        "before": "Bishamon",
+        "after": "Raphtalia"
+      },
+      {
+        "number": 11,
+        "name": "Tsumugi Xyn",
+        "slot": 3,
+        "before": "Yui Yuigahama",
+        "after": "Nezuko Kamado"
+      }
+    ],
+    "prior_resolution_record": {
+      "status": "OWNER_RESOLVED_SOURCE_V2",
+      "previous_trio_v2_1": [
+        "Vivy",
+        "Bishamon",
+        "C.C."
+      ],
+      "new_references_not_yet_sourced": [
+        "Makoto Niijima",
+        "Yui Yuigahama"
+      ]
+    },
+    "source_verification": "NEW_REFERENCES_NOT_PRIMARY_SOURCED_IN_THIS_DOC_UPDATE"
+  },
+  "v4": {
+    "species_archetype": "mermaid war-maiden (land-form)",
+    "archetype_label": "Mermaid pelindung wujud darat (Tide-Binder)",
+    "concept": "Penengah hangat tapi tegas; mengelola dependensi seperti mengatur arus pasang.",
+    "height_heads_PROPOSED": 7.3,
+    "lower_body": "mermaid_land",
+    "body": "Atletis anggun, langkah mengalir.",
+    "skin": "pearl netral",
+    "species_traits": [
+      "telinga sirip tipis berkilau koral",
+      "tanda insang halus di leher",
+      "sisik tipis di pergelangan",
+      "sirip panjang sebagai train rok tempur",
+      "pauldron asimetris bertepi sirip; tanpa sayap"
+    ],
+    "attitude": "Hangat tapi tegas; menjembatani dua pihak yang sama-sama benar.",
+    "voice_profile": {
+      "pitch": "sedang",
+      "tempo": "mengalir",
+      "timbre": "hangat jernih",
+      "quirks": "merangkum kedua sisi sebelum memutuskan"
+    },
+    "tells": [
+      "sirip train bergelombang saat mediasi tegang"
+    ],
+    "sample_line_style_only": "Dua-duanya benar, tapi nggak saling dengar. Gua jembatani sekarang.",
+    "fusion_weights": {
+      "basis": "balanced",
+      "items": {}
+    },
+    "differentiators": null,
+    "style_attitude_reference": null,
+    "status": "PROPOSED_PENDING_OWNER_REVIEW",
+    "adult_coded": true
+  }
+}

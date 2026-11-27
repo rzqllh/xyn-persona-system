@@ -1,0 +1,101 @@
+/* ===================================================================
+   XYN LIVING ACADEMY — DESIGN TOKENS (V2.0)
+   Author: Miori Xyn (Lead Designer & System Architect) & Hibiki Xyn (FE Lead)
+   Canon Palettes: Astraea (Navy/Silver), Hermetica (Charcoal/Gold), Valkyrie (Cobalt/White)
+   =================================================================== */
+
+:root {
+  /* --- Global Theme & Surfaces --- */
+  --bg-deep: #080c14;
+  --bg-space: #0c121e;
+  --bg-panel: rgba(15, 23, 42, 0.82);
+  --bg-card: rgba(22, 32, 54, 0.65);
+  --bg-card-hover: rgba(30, 44, 72, 0.85);
+  --bg-glass: rgba(13, 20, 36, 0.72);
+  --bg-input: rgba(10, 16, 28, 0.85);
+
+  --border-subtle: rgba(148, 163, 184, 0.14);
+  --border-medium: rgba(148, 163, 184, 0.28);
+  --border-active: rgba(56, 189, 248, 0.55);
+
+  /* --- Text Colors --- */
+  --text-primary: #f8fafc;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+  --text-accent: #38bdf8;
+  --text-gold: #fbbf24;
+
+  /* --- Canonical Dorm: Astraea (Sovereign Wing: Navy & Silver) --- */
+  --dorm-astraea-primary: #0f172a;
+  --dorm-astraea-surface: #1e293b;
+  --dorm-astraea-accent: #38bdf8;
+  --dorm-astraea-light: #7dd3fc;
+  --dorm-astraea-silver: #cbd5e1;
+  --dorm-astraea-border: rgba(56, 189, 248, 0.35);
+  --dorm-astraea-glow: 0 0 24px rgba(56, 189, 248, 0.28);
+
+  /* --- Canonical Dorm: Hermetica (Forensics Wing: Charcoal & Gold) --- */
+  --dorm-hermetica-primary: #18181b;
+  --dorm-hermetica-surface: #27272a;
+  --dorm-hermetica-accent: #f59e0b;
+  --dorm-hermetica-gold: #fbbf24;
+  --dorm-hermetica-dim: #d97706;
+  --dorm-hermetica-border: rgba(245, 158, 11, 0.35);
+  --dorm-hermetica-glow: 0 0 24px rgba(245, 158, 11, 0.28);
+
+  /* --- Canonical Dorm: Valkyrie (High-Velocity Ops: Cobalt & White) --- */
+  --dorm-valkyrie-primary: #0b192c;
+  --dorm-valkyrie-surface: #1e3a8a;
+  --dorm-valkyrie-accent: #2563eb;
+  --dorm-valkyrie-ice: #60a5fa;
+  --dorm-valkyrie-white: #eff6ff;
+  --dorm-valkyrie-border: rgba(37, 99, 235, 0.4);
+  --dorm-valkyrie-glow: 0 0 24px rgba(37, 99, 235, 0.3);
+
+  /* --- Operational & Maker-Checker Status Colors --- */
+  --status-pending: #64748b;
+  --status-progress: #38bdf8;
+  --status-pass: #10b981;
+  --status-limitation: #f59e0b;
+  --status-fail: #ef4444;
+  --status-blocked: #f97316;
+
+  /* --- Typography --- */
+  --font-display: 'Cinzel', 'Playfair Display', 'Times New Roman', serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Cascadia Code', Consolas, 'Courier New', monospace;
+
+  /* --- Elevation & Shadows --- */
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.45), 0 0 1px rgba(255, 255, 255, 0.12) inset;
+  --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.65), 0 0 1px rgba(255, 255, 255, 0.18) inset;
+  --glass-blur: blur(16px);
+  --glass-border: 1px solid rgba(255, 255, 255, 0.08);
+
+  /* --- Radii --- */
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-xl: 26px;
+  --radius-pill: 9999px;
+
+  /* --- Spacing --- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+
+  /* --- Layout Constants --- */
+  --header-height: 64px;
+  --drawer-width: 400px;
+  --nav-bar-width: 72px;
+  --z-canvas: 1;
+  --z-hud: 10;
+  --z-header: 20;
+  --z-drawer: 30;
+  --z-modal: 100;
+}

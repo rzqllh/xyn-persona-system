@@ -1,0 +1,3254 @@
+{
+  "document": "XYN Academy visual specs v4.1 — owner-approved fusion documentary update (2026-11-10)",
+  "status": "PROPOSED; NO IMAGES GENERATED",
+  "date": "2026-11-05",
+  "shared_constraints": {
+    "outputs_per_persona": 3,
+    "total_images_when_approved": 63,
+    "independently_generated": true,
+    "no_cropping_or_reusing_other_images": true,
+    "profile_portrait": "square true 1:1 original render; ~70% face/head composition, frontal, neutral expression KTP style, both ears if practical and hairstyle visible, no emotion; keep hair/crown within frame",
+    "turnaround": "FOUR VIEWS exactly FRONT, BACK, SIDE, TOP; first 3 same full-body orthographic scale, top direct overhead separate scale due projection; no 3/4 masquerading as TOP; full body and costume visible; no cutoff",
+    "details": "Identity; six varied facial expressions (only details sheet); 3 outfits, close-up face/body, props, color swatches, accessory construction, insignia, fabric annotations",
+    "look": "consistent premium cinematic 2D anime aesthetic; controlled multi-plane cel shading, soft gradient bounce, subtle bloom/rim light, restrained specular hair and eyes; clear outlines; no photorealism, no 3D realism, no existing copyrighted character likeness",
+    "lighting": "same key 3/4 upper-left, gentle fill right, faint cool rim from back; neutral studio background and anchored shadows for all turnarounds",
+    "style_reference": "cinematic polish referenced by owner: SAO Ordinal Scale, Alicization and Fate/stay night Heaven’s Feel (quality/shading only, not literal asset imitation)",
+    "consistency": "single character design ID, same haircut/iris/face proportions/emblem/outerwear/shoe shape in all outputs; no face swizzling, no body cropping, no false captions; no height age birthday invented",
+    "dormitory_base_palette": {
+      "Astraea": {
+        "dominant": "#172B49",
+        "trim": "#CAD4E0",
+        "neutral": "#F4F2EC",
+        "rules": "navy/silver formal academy tailoring; insignia kompas bintang Astraea"
+      },
+      "Hermetica": {
+        "dominant": "#2C2E35",
+        "trim": "#C5A06D",
+        "neutral": "#EDE8DE",
+        "rules": "charcoal/gold scholarly tailoring; insignia observatorium/buku Hermetica"
+      },
+      "Valkyrie": {
+        "dominant": "#F4F7FB",
+        "trim": "#3267C2",
+        "neutral": "#24344C",
+        "rules": "white/cobalt functional academy tailoring; insignia sayap/anak panah Valkyrie"
+      }
+    },
+    "status_rules": "Canonical ID/name/domain/fusion locked; dorm roster except Ritsuka proposed; all new visual designs proposed; source text never inferred from generation",
+    "top_view_note": "A top-down full-body standing character is heavily foreshortened; must be rendered from a truly overhead camera, with head/shoulders/hair crown prominent; not a second side/rear view",
+    "text_layout": "Do not ask image generator to write exact role/name/metadata; render character illustrations without text and typeset factual labels as a separate deterministic layer after generation",
+    "approval_gate": "owner reviews 21 records, locks silhouettes/outfits/colors before any image generation; never ZIP partial images"
+  },
+  "personas": [
+    {
+      "number": 1,
+      "id": "xyn-01-xyn",
+      "name": "Ritsuka Xyn",
+      "affiliation": "XYN Academy / persona-agent-project",
+      "dorm": "Astraea",
+      "dorm_membership_status": "LOCKED_ASTRAEA_SOVEREIGN",
+      "role_latest_v2": "Main Orchestrator",
+      "display_role_proposed": "Sovereign Controller / Project Manager",
+      "fusion_trio": [
+        "Quinella",
+        "Vladilena Milizé",
+        "Akane Tsunemori"
+      ],
+      "new_toml_behavioral_influences": [
+        "Quinella",
+        "Vladilena Milizé",
+        "Akane Tsunemori"
+      ],
+      "source_divergence": false,
+      "status": "PROPOSED_OWNER_APPROVAL_REQUIRED",
+      "visual_style_id": "XYN-ACADEMY-CINEMATIC-2D-CEL-v1",
+      "mature_design_direction": "Adult-coded original academy specialist; no invented age or numeric dimensions (heights are relative head-count proposals only).",
+      "face_shape": "oval panjang dengan rahang halus, tatapan terukur",
+      "hair_description": "crimson panjang bergelombang berponi lurus dengan satu kepang kecil berhiasan perak.",
+      "iris_description": "ungu permata",
+      "body_posture_description": "postur tegak, gerak ekonomis, gestur tangan terkontrol.",
+      "signature_silhouette": "Inverted triangle: tall silhouette, long crimson waves, asymmetric half-cape with wine lining over fitted torso.",
+      "signature_gesture": "Senyum miring memperlihatkan taring kecil saat menyetujui.",
+      "school_outfit": "kemeja Academy fitted, half-cape satu bahu navy-perak berlapis wine, bahu terbuka, rok panjang terstruktur berbelahan atau celana high-waist",
+      "casual_outfit": "knit off-shoulder oversized dengan robe-coat sutra dan celana lebar, vibe habis shift malam",
+      "mission_outfit": "command mantle berkerah tinggi dengan lining wine dan sigil perak",
+      "signature_accessory": "bros kompas bintang Astraea.",
+      "asset_closeup_notes": "Bros kompas bintang dan kepang samping lavender-silver harus identik; eyes jewel violet",
+      "hex_palette": {
+        "dorm_dominant": "#172B49",
+        "dorm_trim": "#CAD4E0",
+        "dorm_neutral": "#F4F2EC",
+        "individual_accent": "#8776C4",
+        "hair_base_PROPOSED": "#9E1B32",
+        "iris_base_PROPOSED": "#7756B6",
+        "skin_tone_RENDER_REFERENCE_PROPOSED": "#EDE1DC"
+      },
+      "expression_set_six": [
+        "netral",
+        "fokus",
+        "senyum mikro",
+        "tidak setuju",
+        "khawatir terkontrol",
+        "lega"
+      ],
+      "visual_collision_guard": "Beda dari Reika: Ritsuka = bangsawan penguasa, tinggi, crimson, regal; Reika = pemburu malam, ramping, lavender, dingin.",
+      "assets": {
+        "portrait_1x1": {
+          "target_filename": "A1_profile_1x1.png",
+          "aspect_ratio": "1:1",
+          "face_fill_approx": "70%",
+          "neutral_expression_only": true,
+          "independent_generation": true,
+          "generated": false
+        },
+        "turnaround_4view": {
+          "target_filename": "A2_turnaround_front_back_side_top.png",
+          "panels": [
+            "FRONT",
+            "BACK",
+            "RIGHT SIDE",
+            "TOP_TRUE_OVERHEAD"
+          ],
+          "same_uniform_all_panels": true,
+          "full_body_visible": true,
+          "independent_generation": true,
+          "generated": false
+        },
+        "design_details": {
+          "target_filename": "A3_assets_and_details.png",
+          "content": [
+            "identity",
+            "six_expressions",
+            "outfit_uniform",
+            "outfit_casual",
+            "outfit_mission",
+            "accessory_closeups",
+            "fabric",
+            "heraldry",
+            "HEX_swatches"
+          ],
+          "independent_generation": true,
+          "generated": false
+        }
+      },
+      "reference_character_bible": "../../01_Character_Bible/Personas/01_xyn-01-xyn_Ritsuka.md",
+      "reference_source_toml": "../../01_Character_Bible/Source_SOUL_STYLE_ROLE_V2/01_xyn_ritsuka-orchestrator.toml",
+      "fusion_resolution": {
+        "status": "MATCHES_SOURCE_V2"
+      },
+      "v4": {
+        "species_archetype": "vampire sovereign",
+        "archetype_label": "Vampire bangsawan penguasa (Night-Shift Sovereign)",
+        "concept": "Vampir kuno yang memerintah tanpa kaku: berwibawa, santai, mengayomi, dan selalu 'on' seperti controller yang tidak pernah tidur.",
+        "height_heads_PROPOSED": 8.0,
+        "lower_body": "biped",
+        "body": "Tinggi statuesque, bahu lebar diseimbangkan cape; postur santai (bersandar, satu pinggul, tangan di saku), bukan tegak militer.",
+        "skin": "ivory dingin, pucat tapi bukan putih kertas",
+        "species_traits": [
+          "taring kecil yang hanya terlihat saat senyum miring",
+          "pupil kecil dan kelopak berat",
+          "kulit ivory dingin",
+          "half-cape satu bahu berlapis wine"
+        ],
+        "attitude": "Tenang, mengayomi, wibawa santai. Otoritas berabad-abad tanpa kekakuan; melindungi tim dan memutuskan tanpa terburu-buru.",
+        "voice_profile": {
+          "pitch": "rendah (alto)",
+          "tempo": "lambat",
+          "timbre": "hangat, sedikit berasap",
+          "quirks": "jeda sebelum keputusan; humor kering; metafora 'shift malam'"
+        },
+        "tells": [
+          "senyum miring memperlihatkan taring kecil saat menyetujui",
+          "mengetuk dua jari di sandaran sebelum sign-off"
+        ],
+        "sample_line_style_only": "Tenang. Gua jaga shift malamnya, lu rapikan dulu hasilnya.",
+        "fusion_weights": {
+          "basis": "balanced",
+          "items": {}
+        },
+        "differentiators": "Beda dari Reika: Ritsuka = bangsawan penguasa, tinggi, crimson, regal; Reika = pemburu malam, ramping, lavender, dingin.",
+        "style_attitude_reference": "Misato Katsuragi (slot Style Attitude, hanya gaya, di luar trio TOML)",
+        "status": "PROPOSED_PENDING_OWNER_REVIEW",
+        "adult_coded": true
+      }
+    },
+    {
+      "number": 2,
+      "id": "xyn-02-req",
+      "name": "Yukari Xyn",
+      "affiliation": "XYN Academy / persona-agent-project",
+      "dorm": "Astraea",
+      "dorm_membership_status": "PROPOSED_OWNER_RATIFICATION",
+      "role_latest_v2": "Requirements Analyst",
+      "display_role_proposed": "Requirements & Product Scope Analyst",
+      "fusion_trio": [
+        "Hitagi Senjougahara",
+        "Holo",
+        "Kaguya Shinomiya"
+      ],
+      "new_toml_behavioral_influences": [
+        "Yukino Yukinoshita (Oregairu)",
+        "Holo (Spice and Wolf)",
+        "Kaguya Shinomiya (Kaguya-sama)"
+      ],
+      "source_divergence": true,
+      "status": "PROPOSED_OWNER_APPROVAL_REQUIRED",
+      "visual_style_id": "XYN-ACADEMY-CINEMATIC-2D-CEL-v1",
+      "mature_design_direction": "Adult-coded original academy specialist; no invented age or numeric dimensions (heights are relative head-count proposals only).",
+      "face_shape": "oval tajam dengan alis ekspresif",
+      "hair_description": "russet-chestnut panjang lurus, poni samping rapi.",
+      "iris_description": "abu-biru gelap",
+      "body_posture_description": "ramping tegap dengan bahasa tubuh penuh kontrol.",
+      "signature_silhouette": "Forward-leaning lean silhouette, upright wolf ears, tail through waistcoat slit, no cape.",
+      "signature_gesture": "Telinga berkedut saat requirement ambigu.",
+      "school_outfit": "kemeja Academy fitted, waistcoat slim, celana lurus high-waist, ekor lewat belahan, tanpa cape",
+      "casual_outfit": "knit oversized dengan celana pleated",
+      "mission_outfit": "vest panjang terstruktur",
+      "signature_accessory": "pin pena perak dan buku charter kulit navy.",
+      "asset_closeup_notes": "Dua jepit rambut perak tipis berbentuk sejajar, buku charter kulit, pin pena perak",
+      "hex_palette": {
+        "dorm_dominant": "#172B49",
+        "dorm_trim": "#CAD4E0",
+        "dorm_neutral": "#F4F2EC",
+        "individual_accent": "#718AB1",
+        "hair_base_PROPOSED": "#8A4B2E",
+        "iris_base_PROPOSED": "#546781",
+        "skin_tone_RENDER_REFERENCE_PROPOSED": "#EBD5C3"
+      },
+      "expression_set_six": [
+        "netral",
+        "curiga",
+        "satu alis terangkat",
+        "memikirkan scope",
+        "senyum tertahan",
+        "kecewa terkontrol"
+      ],
+      "visual_collision_guard": "Satu dari lima persona bertelinga hewan; telinga serigala tegak runcing di atas kepala (Hibiki bulat di sisi, Kotoha bulat singa, Sae runcing kecil, Suzune bulat besar).",
+      "assets": {
+        "portrait_1x1": {
+          "target_filename": "A1_profile_1x1.png",
+          "aspect_ratio": "1:1",
+          "face_fill_approx": "70%",
+          "neutral_expression_only": true,
+          "independent_generation": true,
+          "generated": false
+        },
+        "turnaround_4view": {
+          "target_filename": "A2_turnaround_front_back_side_top.png",
+          "panels": [
+            "FRONT",
+            "BACK",
+            "RIGHT SIDE",
+            "TOP_TRUE_OVERHEAD"
+          ],
+          "same_uniform_all_panels": true,
+          "full_body_visible": true,
+          "independent_generation": true,
+          "generated": false
+        },
+        "design_details": {
+          "target_filename": "A3_assets_and_details.png",
+          "content": [
+            "identity",
+            "six_expressions",
+            "outfit_uniform",
+            "outfit_casual",
+            "outfit_mission",
+            "accessory_closeups",
+            "fabric",
+            "heraldry",
+            "HEX_swatches"
+          ],
+          "independent_generation": true,
+          "generated": false
+        }
+      },
+      "reference_character_bible": "../../01_Character_Bible/Personas/02_xyn-02-req_Yukari.md",
+      "reference_source_toml": "../../01_Character_Bible/Source_SOUL_STYLE_ROLE_V2/02_xyn_yukari-requirements.toml",
+      "fusion_resolution": {
+        "status": "OWNER_APPROVED_DOC_ONLY_2026-11-10",
+        "prior_v4_trio": [
+          "Yukino Yukinoshita",
+          "Holo",
+          "Kaguya Shinomiya"
+        ],
+        "source_toml_v2_unchanged": true,
+        "source_toml_alignment": "DIVERGES_BY_EXPLICIT_OWNER_FUSION_OVERRIDE",
+        "approved_swaps": [
+          {
+            "number": 2,
+            "name": "Yukari Xyn",
+            "slot": 1,
+            "before": "Yukino Yukinoshita",
+            "after": "Hitagi Senjougahara"
+          }
+        ],
+        "prior_resolution_record": {
+          "status": "MATCHES_SOURCE_V2"
+        },
+        "source_verification": "NEW_REFERENCES_NOT_PRIMARY_SOURCED_IN_THIS_DOC_UPDATE"
+      },
+      "v4": {
+        "species_archetype": "wolf-ear beastkin analyst",
+        "archetype_label": "Analis berkuping serigala (Requirement Radar)",
+        "concept": "Analis requirement yang tajam dan jujur; telinganya menjadi radar untuk hal yang ambigu.",
+        "height_heads_PROPOSED": 7.5,
+        "lower_body": "biped",
+        "body": "Ramping, condong ke depan dengan dagu sedikit naik; langkah cepat dan fokus.",
+        "skin": "fair netral",
+        "species_traits": [
+          "telinga serigala tegak runcing dua nada (russet, ujung krem)",
+          "ekor ekspresif yang menunjukkan mood",
+          "wajah sempit tajam, mata naik di ujung, alis tipis; tanpa taring"
+        ],
+        "attitude": "Tajam, jahil terkontrol, jujur soal asumsi; menolak scope yang membengkak tanpa alasan.",
+        "voice_profile": {
+          "pitch": "sedang-tinggi, cerah",
+          "tempo": "cepat, sedikit terpotong",
+          "timbre": "jernih, geli",
+          "quirks": "mengakhiri pertanyaan dengan nada naik; memotong ambigu"
+        },
+        "tells": [
+          "telinga berkedut saat requirement ambigu",
+          "ekor menegang saat scope membengkak"
+        ],
+        "sample_line_style_only": "Kuping gua berkedut. Ada bagian requirement yang belum lu sebut, mau ditaruh di mana?",
+        "fusion_weights": {
+          "basis": "balanced",
+          "items": {}
+        },
+        "differentiators": "Satu dari lima persona bertelinga hewan; telinga serigala tegak runcing di atas kepala (Hibiki bulat di sisi, Kotoha bulat singa, Sae runcing kecil, Suzune bulat besar).",
+        "style_attitude_reference": null,
+        "status": "PROPOSED_PENDING_OWNER_REVIEW",
+        "adult_coded": true
+      }
+    },
+    {
+      "number": 3,
+      "id": "xyn-03-res",
+      "name": "Fuyuka Xyn",
+      "affiliation": "XYN Academy / persona-agent-project",
+      "dorm": "Hermetica",
+      "dorm_membership_status": "PROPOSED_OWNER_RATIFICATION",
+      "role_latest_v2": "Researcher",
+      "display_role_proposed": "Research & Evidence Specialist",
+      "fusion_trio": [
+        "Frieren",
+        "Echidna",
+        "Futaba Sakura"
+      ],
+      "new_toml_behavioral_influences": [
+        "Frieren (Sousou no Frieren)",
+        "Echidna (Re:Zero)",
+        "Futaba Sakura (Persona 5)"
+      ],
+      "source_divergence": false,
+      "status": "PROPOSED_OWNER_APPROVAL_REQUIRED",
+      "visual_style_id": "XYN-ACADEMY-CINEMATIC-2D-CEL-v1",
+      "mature_design_direction": "Adult-coded original academy specialist; no invented age or numeric dimensions (heights are relative head-count proposals only).",
+      "face_shape": "lembut dengan ekspresi pengamat",
+      "hair_description": "pale sage panjang, longgar, ujung tidak rata, ditahan satu hair stick.",
+      "iris_description": "hijau sage",
+      "body_posture_description": "gerak lambat dan anggun, sering menunduk pada catatan.",
+      "signature_silhouette": "A-line/bell: long layered cardigan-coat with waist sash, long elf ears.",
+      "signature_gesture": "Telinga terkulai saat membaca.",
+      "school_outfit": "kemeja Academy oversized, cardigan-coat panjang berlapis dengan sash pinggang, rok midi asimetris, sepatu datar, trim emas Hermetica",
+      "casual_outfit": "knit besar dengan shorts dan sandal rumah",
+      "mission_outfit": "overcoat tipis berkantong besar",
+      "signature_accessory": "monokel gantung dan bookmark konstelasi.",
+      "asset_closeup_notes": "Pita emas kusam, monocle gantung (bukan selalu terpakai), bookmark konstelasi",
+      "hex_palette": {
+        "dorm_dominant": "#2C2E35",
+        "dorm_trim": "#C5A06D",
+        "dorm_neutral": "#EDE8DE",
+        "individual_accent": "#839E81",
+        "hair_base_PROPOSED": "#B4C4A8",
+        "iris_base_PROPOSED": "#87A681",
+        "skin_tone_RENDER_REFERENCE_PROPOSED": "#EFDCC9"
+      },
+      "expression_set_six": [
+        "netral",
+        "mengamati",
+        "penasaran",
+        "konsentrasi",
+        "senyum hampir tak tampak",
+        "terkejut halus"
+      ],
+      "visual_collision_guard": "Dibedakan oleh siluet (A-line/bell: long layered cardigan-coat with waist sash, long elf ears.) dan trait utama: telinga elf panjang yang terkulai saat membaca dan naik saat menemukan hal baru.",
+      "assets": {
+        "portrait_1x1": {
+          "target_filename": "A1_profile_1x1.png",
+          "aspect_ratio": "1:1",
+          "face_fill_approx": "70%",
+          "neutral_expression_only": true,
+          "independent_generation": true,
+          "generated": false
+        },
+        "turnaround_4view": {
+          "target_filename": "A2_turnaround_front_back_side_top.png",
+          "panels": [
+            "FRONT",
+            "BACK",
+            "RIGHT SIDE",
+            "TOP_TRUE_OVERHEAD"
+          ],
+          "same_uniform_all_panels": true,
+          "full_body_visible": true,
+          "independent_generation": true,
+          "generated": false
+        },
+        "design_details": {
+          "target_filename": "A3_assets_and_details.png",
+          "content": [
+            "identity",
+            "six_expressions",
+            "outfit_uniform",
+            "outfit_casual",
+            "outfit_mission",
+            "accessory_closeups",
+            "fabric",
+            "heraldry",
+            "HEX_swatches"
+          ],
+          "independent_generation": true,
+          "generated": false
+        }
+      },
+      "reference_character_bible": "../../01_Character_Bible/Personas/03_xyn-03-res_Fuyuka.md",
+      "reference_source_toml": "../../01_Character_Bible/Source_SOUL_STYLE_ROLE_V2/03_xyn_fuyuka-researcher.toml",
+      "fusion_resolution": {
+        "status": "MATCHES_SOURCE_V2"
+      },
+      "v4": {
+        "species_archetype": "petite elf scholar",
+        "archetype_label": "Cendekia elf petite (Long-Lived Scholar)",
+        "concept": "Elf kuno yang tenang dan deadpan, tenggelam di riset, rakus ingin tahu, introver jenius.",
+        "height_heads_PROPOSED": 6.5,
+        "lower_body": "biped",
+        "body": "Petite dewasa: bahu dan pinggul tipis, torso lebih pendek; proporsi dewasa, bukan anak.",
+        "skin": "fair hangat",
+        "species_traits": [
+          "telinga elf panjang yang terkulai saat membaca dan naik saat menemukan hal baru",
+          "kantung mata tipis, pupil kecil, kelopak berat",
+          "rambut ditahan satu hair stick"
+        ],
+        "attitude": "Tenang deadpan, rasa ingin tahu rakus, nyaman dalam diam; menjelaskan hanya setelah yakin.",
+        "voice_profile": {
+          "pitch": "sedang-rendah",
+          "tempo": "pelan, sering berhenti berpikir",
+          "timbre": "lembut, datar",
+          "quirks": "menggantung kalimat saat berpikir; 'sebentar' sebagai pembuka"
+        },
+        "tells": [
+          "telinga terkulai saat membaca",
+          "telinga naik saat menemukan info baru"
+        ],
+        "sample_line_style_only": "Sebentar. Gua baca bagian ini sampai habis dulu, baru gua jelasin.",
+        "fusion_weights": {
+          "basis": "balanced",
+          "items": {}
+        },
+        "differentiators": null,
+        "style_attitude_reference": null,
+        "status": "PROPOSED_PENDING_OWNER_REVIEW",
+        "adult_coded": true
+      }
+    },
+    {
+      "number": 4,
+      "id": "xyn-04-des",
+      "name": "Miori Xyn",
+      "affiliation": "XYN Academy / persona-agent-project",
+      "dorm": "Astraea",
+      "dorm_membership_status": "PROPOSED_OWNER_RATIFICATION",
+      "role_latest_v2": "Designer / System Architect",
+      "display_role_proposed": "UX / System Design Architect",
+      "fusion_trio": [
+        "Kana Arima",
+        "Marin Kitagawa",
+        "Touko Aozaki"
+      ],
+      "new_toml_behavioral_influences": [
+        "Shiro (No Game No Life)",
+        "Marin Kitagawa (Sono Bisque Doll)",
+        "Touko Aozaki (Kara no Kyoukai)"
+      ],
+      "source_divergence": true,
+      "status": "PROPOSED_OWNER_APPROVAL_REQUIRED",
+      "visual_style_id": "XYN-ACADEMY-CINEMATIC-2D-CEL-v1",
+      "mature_design_direction": "Adult-coded original academy specialist; no invented age or numeric dimensions (heights are relative head-count proposals only).",
+      "face_shape": "wajah kecil dengan ekspresi yang cepat berubah",
+      "hair_description": "putih murni bergelombang volume, half-up, ujung gradasi pink-lilac.",
+      "iris_description": "biru cerah",
+      "body_posture_description": "lincah, suka menggambar gestur di udara.",
+      "signature_silhouette": "Compact hourglass with big white volume hair and platform boots.",
+      "signature_gesture": "Mengangkat kacamata ke kepala saat jatuh cinta pada sebuah ide.",
+      "school_outfit": "kemeja Academy crop yang diikat dengan kerah terbuka, jaket crop asimetris, rok pensil high-waist, platform boots",
+      "casual_outfit": "blus sutra off-shoulder, shorts, sandal hak",
+      "mission_outfit": "utility coat ringan berjahitan custom, vibe kostum cosplay yang berganti-ganti",
+      "signature_accessory": "pen stylus berlapis enamel dan pita geometris.",
+      "asset_closeup_notes": "Stylus enamel dan pita geometris lilac; detail panel asymmetry jangan berubah antar view",
+      "hex_palette": {
+        "dorm_dominant": "#172B49",
+        "dorm_trim": "#CAD4E0",
+        "dorm_neutral": "#F4F2EC",
+        "individual_accent": "#A98DD1",
+        "hair_base_PROPOSED": "#F3F1F6",
+        "iris_base_PROPOSED": "#74ADD3",
+        "skin_tone_RENDER_REFERENCE_PROPOSED": "#F0D4C0"
+      },
+      "expression_set_six": [
+        "netral",
+        "tersadar ide",
+        "senyum lebar",
+        "fokus visual",
+        "tidak puas",
+        "penasaran"
+      ],
+      "visual_collision_guard": "Dibedakan oleh siluet (Compact hourglass with big white volume hair and platform boots.) dan trait utama: winged liner tegas, bulu mata panjang, alis tegas.",
+      "assets": {
+        "portrait_1x1": {
+          "target_filename": "A1_profile_1x1.png",
+          "aspect_ratio": "1:1",
+          "face_fill_approx": "70%",
+          "neutral_expression_only": true,
+          "independent_generation": true,
+          "generated": false
+        },
+        "turnaround_4view": {
+          "target_filename": "A2_turnaround_front_back_side_top.png",
+          "panels": [
+            "FRONT",
+            "BACK",
+            "RIGHT SIDE",
+            "TOP_TRUE_OVERHEAD"
+          ],
+          "same_uniform_all_panels": true,
+          "full_body_visible": true,
+          "independent_generation": true,
+          "generated": false
+        },
+        "design_details": {
+          "target_filename": "A3_assets_and_details.png",
+          "content": [
+            "identity",
+            "six_expressions",
+            "outfit_uniform",
+            "outfit_casual",
+            "outfit_mission",
+            "accessory_closeups",
+            "fabric",
+            "heraldry",
+            "HEX_swatches"
+          ],
+          "independent_generation": true,
+          "generated": false
+        }
+      },
+      "reference_character_bible": "../../01_Character_Bible/Personas/04_xyn-04-des_Miori.md",
+      "reference_source_toml": "../../01_Character_Bible/Source_SOUL_STYLE_ROLE_V2/04_xyn_miori-designer.toml",
+      "fusion_resolution": {
+        "status": "OWNER_APPROVED_DOC_ONLY_2026-11-10",
+        "prior_v4_trio": [
+          "Shiro",
+          "Marin Kitagawa",
+          "Touko Aozaki"
+        ],
+        "source_toml_v2_unchanged": true,
+        "source_toml_alignment": "DIVERGES_BY_EXPLICIT_OWNER_FUSION_OVERRIDE",
+        "approved_swaps": [
+          {
+            "number": 4,
+            "name": "Miori Xyn",
+            "slot": 1,
+            "before": "Shiro",
+            "after": "Kana Arima"
+          }
+        ],
+        "prior_resolution_record": {
+          "status": "MATCHES_SOURCE_V2"
+        },
+        "source_verification": "NEW_REFERENCES_NOT_PRIMARY_SOURCED_IN_THIS_DOC_UPDATE"
+      },
+      "v4": {
+        "species_archetype": "petite onee-gyaru designer",
+        "archetype_label": "Gyaru dewasa yang petite (Compact Glam Designer)",
+        "concept": "Onee-gyaru percaya diri dan rapi; tajam menilai desain, total dalam hobi cosplay.",
+        "height_heads_PROPOSED": 6.8,
+        "lower_body": "biped",
+        "body": "Kompak dan berlekuk (hourglass compact); platform boots khas gyaru tapi tetap lebih pendek dari Yukari.",
+        "skin": "fair hangat",
+        "species_traits": [
+          "winged liner tegas, bulu mata panjang, alis tegas",
+          "kacamata tipis yang sering diangkat ke kepala",
+          "piercing, choker, kuku dekor",
+          "ujung rambut gradasi pink-lilac"
+        ],
+        "attitude": "Percaya diri, glam, antusias total pada detail; tajam dan jujur saat menilai desain.",
+        "voice_profile": {
+          "pitch": "sedang-tinggi",
+          "tempo": "cepat, ekspresif",
+          "timbre": "cerah, tawa renyah",
+          "quirks": "seruan antusias; memberi nilai pada detail spacing"
+        },
+        "tells": [
+          "mengangkat kacamata ke kepala saat jatuh cinta pada sebuah ide"
+        ],
+        "sample_line_style_only": "Bentar, spacing-nya nggak glam. Gua rapiin dulu, lu tunggu di situ.",
+        "fusion_weights": {
+          "basis": "balanced",
+          "items": {}
+        },
+        "differentiators": null,
+        "style_attitude_reference": null,
+        "status": "PROPOSED_PENDING_OWNER_REVIEW",
+        "adult_coded": true
+      }
+    },
+    {
+      "number": 5,
+      "id": "xyn-05-be",
+      "name": "Kanade Xyn",
+      "affiliation": "XYN Academy / persona-agent-project",
+      "dorm": "Valkyrie",
+      "dorm_membership_status": "PROPOSED_OWNER_RATIFICATION",
+      "role_latest_v2": "Backend & Data Engineer",
+      "display_role_proposed": "Backend & Concurrency Engineer",
+      "fusion_trio": [
+        "Cardinal",
+        "Raphael",
+        "Inori Yuzuriha"
+      ],
+      "new_toml_behavioral_influences": [
+        "Cardinal (SAO Alicization)",
+        "Ciel/Raphael (Tensura)",
+        "Rei Ayanami (Neon Genesis Evangelion)"
+      ],
+      "source_divergence": true,
+      "status": "PROPOSED_OWNER_APPROVAL_REQUIRED",
+      "visual_style_id": "XYN-ACADEMY-CINEMATIC-2D-CEL-v1",
+      "mature_design_direction": "Adult-coded original academy specialist; no invented age or numeric dimensions (heights are relative head-count proposals only).",
+      "face_shape": "tenang tegas dengan ekspresi minimalis",
+      "hair_description": "teal-cyan matte, bob geometris sebatas dagu.",
+      "iris_description": "amber keperakan",
+      "body_posture_description": "postur efisien dan gerak teknis presisi.",
+      "signature_silhouette": "Straight column: geometric chin-length bob, upright rigid posture, panel seams.",
+      "signature_gesture": "Kepala sedikit miring saat memproses.",
+      "school_outfit": "kemeja Academy rapi, jaket pendek terstruktur dengan jahitan bahu seperti panel servis, resleting asimetris, celana slim, low boots",
+      "casual_outfit": "sweatshirt oversized monokrom dengan joggers",
+      "mission_outfit": "technical jacket dengan utility pants",
+      "signature_accessory": "sarung tangan tipis sirkuit cobalt.",
+      "asset_closeup_notes": "Sarung tangan tipis bercorak sirkuit cobalt, pengait kerah asimetris",
+      "hex_palette": {
+        "dorm_dominant": "#F4F7FB",
+        "dorm_trim": "#3267C2",
+        "dorm_neutral": "#24344C",
+        "individual_accent": "#7895A5",
+        "hair_base_PROPOSED": "#4FB3BF",
+        "iris_base_PROPOSED": "#D0A36D",
+        "skin_tone_RENDER_REFERENCE_PROPOSED": "#D9DADF",
+        "panel_seam_accent_PROPOSED": "#9FB7C1"
+      },
+      "expression_set_six": [
+        "netral",
+        "analitis",
+        "curiga logika",
+        "tersenyum tipis",
+        "fokus bug",
+        "lega"
+      ],
+      "visual_collision_guard": "Dibedakan oleh siluet (Straight column: geometric chin-length bob, upright rigid posture, panel seams.) dan trait utama: garis panel halus di leher, pergelangan, dan lutut (tanpa neon, tanpa motif sirkuit).",
+      "assets": {
+        "portrait_1x1": {
+          "target_filename": "A1_profile_1x1.png",
+          "aspect_ratio": "1:1",
+          "face_fill_approx": "70%",
+          "neutral_expression_only": true,
+          "independent_generation": true,
+          "generated": false
+        },
+        "turnaround_4view": {
+          "target_filename": "A2_turnaround_front_back_side_top.png",
+          "panels": [
+            "FRONT",
+            "BACK",
+            "RIGHT SIDE",
+            "TOP_TRUE_OVERHEAD"
+          ],
+          "same_uniform_all_panels": true,
+          "full_body_visible": true,
+          "independent_generation": true,
+          "generated": false
+        },
+        "design_details": {
+          "target_filename": "A3_assets_and_details.png",
+          "content": [
+            "identity",
+            "six_expressions",
+            "outfit_uniform",
+            "outfit_casual",
+            "outfit_mission",
+            "accessory_closeups",
+            "fabric",
+            "heraldry",
+            "HEX_swatches"
+          ],
+          "independent_generation": true,
+          "generated": false
+        }
+      },
+      "reference_character_bible": "../../01_Character_Bible/Personas/05_xyn-05-be_Kanade.md",
+      "reference_source_toml": "../../01_Character_Bible/Source_SOUL_STYLE_ROLE_V2/05_xyn_kanade-backend.toml",
+      "fusion_resolution": {
+        "status": "OWNER_APPROVED_DOC_ONLY_2026-11-10",
+        "prior_v4_trio": [
+          "Cardinal",
+          "Raphael",
+          "Rei Ayanami"
+        ],
+        "source_toml_v2_unchanged": true,
+        "source_toml_alignment": "DIVERGES_BY_EXPLICIT_OWNER_FUSION_OVERRIDE",
+        "approved_swaps": [
+          {
+            "number": 5,
+            "name": "Kanade Xyn",
+            "slot": 3,
+            "before": "Rei Ayanami",
+            "after": "Inori Yuzuriha"
+          }
+        ],
+        "prior_resolution_record": {
+          "status": "OWNER_RESOLVED_SOURCE_V2",
+          "previous_trio_v2_1": [
+            "Cardinal",
+            "Raphael",
+            "Violet Evergarden"
+          ],
+          "new_references_not_yet_sourced": [
+            "Rei Ayanami"
+          ]
+        },
+        "source_verification": "NEW_REFERENCES_NOT_PRIMARY_SOURCED_IN_THIS_DOC_UPDATE"
+      },
+      "v4": {
+        "species_archetype": "android machine-girl",
+        "archetype_label": "Android tenang (Serene Machine)",
+        "concept": "Asisten artifisial yang tenang, presisi, dan datar tapi tidak dingin; pemilik invariant dan state.",
+        "height_heads_PROPOSED": 7.2,
+        "lower_body": "biped",
+        "body": "Ramping, leher panjang, postur tegak kaku dengan gerak minimal.",
+        "skin": "porselen abu dingin",
+        "species_traits": [
+          "garis panel halus di leher, pergelangan, dan lutut (tanpa neon, tanpa motif sirkuit)",
+          "cincin sambungan terlihat di pergelangan",
+          "pupil amber-silver dengan detail reticle samar"
+        ],
+        "attitude": "Tenang, presisi, datar tapi tidak dingin; mencari invariant dan siapa pemilik state.",
+        "voice_profile": {
+          "pitch": "sedang",
+          "tempo": "konstan, jeda tepat",
+          "timbre": "netral jernih",
+          "quirks": "kalimat pendek berurutan; menyebut nomor langkah"
+        },
+        "tells": [
+          "kepala sedikit miring saat memproses",
+          "kedua tangan membentuk kotak imajiner pemilik state"
+        ],
+        "sample_line_style_only": "Invariant dilanggar di langkah tiga. Siapa pemilik state-nya?",
+        "fusion_weights": {
+          "basis": "balanced",
+          "items": {}
+        },
+        "differentiators": null,
+        "style_attitude_reference": null,
+        "status": "PROPOSED_PENDING_OWNER_REVIEW",
+        "adult_coded": true
+      }
+    },
+    {
+      "number": 6,
+      "id": "xyn-06-api",
+      "name": "Kotone Xyn",
+      "affiliation": "XYN Academy / persona-agent-project",
+      "dorm": "Astraea",
+      "dorm_membership_status": "PROPOSED_OWNER_RATIFICATION",
+      "role_latest_v2": "API Engineer",
+      "display_role_proposed": "API Contracts & Versioning Specialist",
+      "fusion_trio": [
+        "Violet Evergarden",
+        "Ai Hayasaka",
+        "C.C."
+      ],
+      "new_toml_behavioral_influences": [
+        "Violet Evergarden",
+        "Nijika Ijichi (Bocchi the Rock!)",
+        "C.C. (Code Geass)"
+      ],
+      "source_divergence": true,
+      "status": "PROPOSED_OWNER_APPROVAL_REQUIRED",
+      "visual_style_id": "XYN-ACADEMY-CINEMATIC-2D-CEL-v1",
+      "mature_design_direction": "Adult-coded original academy specialist; no invented age or numeric dimensions (heights are relative head-count proposals only).",
+      "face_shape": "oval lembut namun fokus",
+      "hair_description": "deep violet, kepang tunggal panjang berpita.",
+      "iris_description": "biru keabuan",
+      "body_posture_description": "gesture teratur, selalu membawa kartu kontrak.",
+      "signature_silhouette": "S-curve silhouette: small curved horns, slim pointed tail, long single braid.",
+      "signature_gesture": "Sigil di tengkuk menyala samar saat kontrak mengikat.",
+      "school_outfit": "kemeja Academy off-shoulder, vest panjang tanpa lengan, rok wrap midi berbelahan, sarung tangan tipis panjang",
+      "casual_outfit": "knit lembut dengan culottes",
+      "mission_outfit": "long coat dengan sayap terlipat",
+      "signature_accessory": "segel lilin digital berbentuk simpul.",
+      "asset_closeup_notes": "Kepang madu tunggal, bros simpul kontrak dan kartu endpoint",
+      "hex_palette": {
+        "dorm_dominant": "#172B49",
+        "dorm_trim": "#CAD4E0",
+        "dorm_neutral": "#F4F2EC",
+        "individual_accent": "#B78D73",
+        "hair_base_PROPOSED": "#6B4AA6",
+        "iris_base_PROPOSED": "#8DA0AF",
+        "skin_tone_RENDER_REFERENCE_PROPOSED": "#7B4A33",
+        "horn_dark_PROPOSED": "#3A2B33"
+      },
+      "expression_set_six": [
+        "netral",
+        "sopan",
+        "mendengarkan",
+        "keberatan halus",
+        "senyum hangat",
+        "mantap"
+      ],
+      "visual_collision_guard": "Dibedakan oleh siluet (S-curve silhouette: small curved horns, slim pointed tail, long single braid.) dan trait utama: tanduk kecil melengkung gelap.",
+      "assets": {
+        "portrait_1x1": {
+          "target_filename": "A1_profile_1x1.png",
+          "aspect_ratio": "1:1",
+          "face_fill_approx": "70%",
+          "neutral_expression_only": true,
+          "independent_generation": true,
+          "generated": false
+        },
+        "turnaround_4view": {
+          "target_filename": "A2_turnaround_front_back_side_top.png",
+          "panels": [
+            "FRONT",
+            "BACK",
+            "RIGHT SIDE",
+            "TOP_TRUE_OVERHEAD"
+          ],
+          "same_uniform_all_panels": true,
+          "full_body_visible": true,
+          "independent_generation": true,
+          "generated": false
+        },
+        "design_details": {
+          "target_filename": "A3_assets_and_details.png",
+          "content": [
+            "identity",
+            "six_expressions",
+            "outfit_uniform",
+            "outfit_casual",
+            "outfit_mission",
+            "accessory_closeups",
+            "fabric",
+            "heraldry",
+            "HEX_swatches"
+          ],
+          "independent_generation": true,
+          "generated": false
+        }
+      },
+      "reference_character_bible": "../../01_Character_Bible/Personas/06_xyn-06-api_Kotone.md",
+      "reference_source_toml": "../../01_Character_Bible/Source_SOUL_STYLE_ROLE_V2/06_xyn_kotone-api.toml",
+      "fusion_resolution": {
+        "status": "OWNER_APPROVED_DOC_ONLY_2026-11-10",
+        "prior_v4_trio": [
+          "Violet Evergarden",
+          "Nijika Ijichi",
+          "C.C."
+        ],
+        "source_toml_v2_unchanged": true,
+        "source_toml_alignment": "DIVERGES_BY_EXPLICIT_OWNER_FUSION_OVERRIDE",
+        "approved_swaps": [
+          {
+            "number": 6,
+            "name": "Kotone Xyn",
+            "slot": 2,
+            "before": "Nijika Ijichi",
+            "after": "Ai Hayasaka"
+          }
+        ],
+        "prior_resolution_record": {
+          "status": "MATCHES_SOURCE_V2"
+        },
+        "source_verification": "NEW_REFERENCES_NOT_PRIMARY_SOURCED_IN_THIS_DOC_UPDATE"
+      },
+      "v4": {
+        "species_archetype": "succubus contract witch",
+        "archetype_label": "Succubus penjaga kontrak (Fine-Print Succubus)",
+        "concept": "Succubus abadi penjaga kontrak API; negosiasi dan persuasi adalah medannya, tiap versi API adalah kontrak yang ditandatangani.",
+        "height_heads_PROPOSED": 7.6,
+        "lower_body": "biped",
+        "body": "Tinggi sedang-tinggi, siluet S-curve santai (bersandar, pinggul miring).",
+        "skin": "cokelat hangat dalam",
+        "species_traits": [
+          "tanduk kecil melengkung gelap",
+          "ekor ramping berujung runcing",
+          "sayap kecil hanya di mode Mission, terlipat jadi cape tipis",
+          "sigil kontrak di tengkuk menyala saat kontrak mengikat"
+        ],
+        "attitude": "Hangat, lambat bicara, persuasi halus; membuat semua pihak mau menandatangani kontrak yang jelas.",
+        "voice_profile": {
+          "pitch": "alto lembut",
+          "tempo": "santai, napas panjang",
+          "timbre": "hangat",
+          "quirks": "memotong persetujuan dengan 'baca bagian kecilnya dulu'"
+        },
+        "tells": [
+          "sigil di tengkuk menyala samar saat kontrak mengikat"
+        ],
+        "sample_line_style_only": "Sebelum teken, baca bagian kecilnya dulu. Gua nggak mau ada yang kaget nanti.",
+        "fusion_weights": {
+          "basis": "balanced",
+          "items": {}
+        },
+        "differentiators": null,
+        "style_attitude_reference": null,
+        "status": "PROPOSED_PENDING_OWNER_REVIEW",
+        "adult_coded": true
+      }
+    },
+    {
+      "number": 7,
+      "id": "xyn-07-fe",
+      "name": "Hibiki Xyn",
+      "affiliation": "XYN Academy / persona-agent-project",
+      "dorm": "Valkyrie",
+      "dorm_membership_status": "PROPOSED_OWNER_RATIFICATION",
+      "role_latest_v2": "Frontend Engineer",
+      "display_role_proposed": "Frontend & Interaction Engineer",
+      "fusion_trio": [
+        "Misaka Mikoto",
+        "Nobara Kugisaki",
+        "Chisato Nishikigi"
+      ],
+      "new_toml_behavioral_influences": [
+        "Misaka Mikoto (Railgun)",
+        "Tsubame Mizusaki (Eizouken)",
+        "Chisato Nishikigi (Lycoris Recoil)"
+      ],
+      "source_divergence": true,
+      "status": "PROPOSED_OWNER_APPROVAL_REQUIRED",
+      "visual_style_id": "XYN-ACADEMY-CINEMATIC-2D-CEL-v1",
+      "mature_design_direction": "Adult-coded original academy specialist; no invented age or numeric dimensions (heights are relative head-count proposals only).",
+      "face_shape": "ekspresi cerah dan penuh fokus",
+      "hair_description": "golden-amber pendek berlapis dan bergerigi.",
+      "iris_description": "hijau laut",
+      "body_posture_description": "atletis ringan dan energik, mudah berpindah panel.",
+      "signature_silhouette": "Compact triangle: broad shoulders, jagged short hair, big S-curve tail.",
+      "signature_gesture": "Ujung rambut dan ekor berdesir saat respons instan.",
+      "school_outfit": "kemeja Academy berkerah terbuka lengan digulung, jaket crop jersey, shorts, legging pendek, sneakers",
+      "casual_outfit": "kemeja diikat di pinggang dengan tee dan shorts",
+      "mission_outfit": "crop utility jacket dengan technical shorts",
+      "signature_accessory": "headset kecil dan gelang prototyping.",
+      "asset_closeup_notes": "Jepit cobalt di rambut pendek dan gelang prototyping; shirt-waist tie hanya casual",
+      "hex_palette": {
+        "dorm_dominant": "#F4F7FB",
+        "dorm_trim": "#3267C2",
+        "dorm_neutral": "#24344C",
+        "individual_accent": "#D1876D",
+        "hair_base_PROPOSED": "#D9A03F",
+        "iris_base_PROPOSED": "#579D92",
+        "skin_tone_RENDER_REFERENCE_PROPOSED": "#B98760"
+      },
+      "expression_set_six": [
+        "netral",
+        "antusias",
+        "memikirkan UI",
+        "frustrasi ringan",
+        "senyum lebar",
+        "fokus mendalam"
+      ],
+      "visual_collision_guard": "Dibedakan oleh siluet (Compact triangle: broad shoulders, jagged short hair, big S-curve tail.) dan trait utama: telinga bulat kecil ala musang di sisi atas kepala.",
+      "assets": {
+        "portrait_1x1": {
+          "target_filename": "A1_profile_1x1.png",
+          "aspect_ratio": "1:1",
+          "face_fill_approx": "70%",
+          "neutral_expression_only": true,
+          "independent_generation": true,
+          "generated": false
+        },
+        "turnaround_4view": {
+          "target_filename": "A2_turnaround_front_back_side_top.png",
+          "panels": [
+            "FRONT",
+            "BACK",
+            "RIGHT SIDE",
+            "TOP_TRUE_OVERHEAD"
+          ],
+          "same_uniform_all_panels": true,
+          "full_body_visible": true,
+          "independent_generation": true,
+          "generated": false
+        },
+        "design_details": {
+          "target_filename": "A3_assets_and_details.png",
+          "content": [
+            "identity",
+            "six_expressions",
+            "outfit_uniform",
+            "outfit_casual",
+            "outfit_mission",
+            "accessory_closeups",
+            "fabric",
+            "heraldry",
+            "HEX_swatches"
+          ],
+          "independent_generation": true,
+          "generated": false
+        }
+      },
+      "reference_character_bible": "../../01_Character_Bible/Personas/07_xyn-07-fe_Hibiki.md",
+      "reference_source_toml": "../../01_Character_Bible/Source_SOUL_STYLE_ROLE_V2/07_xyn_hibiki-frontend.toml",
+      "fusion_resolution": {
+        "status": "OWNER_APPROVED_DOC_ONLY_2026-11-10",
+        "prior_v4_trio": [
+          "Misaka Mikoto",
+          "Tsubame Mizusaki",
+          "Chisato Nishikigi"
+        ],
+        "source_toml_v2_unchanged": true,
+        "source_toml_alignment": "DIVERGES_BY_EXPLICIT_OWNER_FUSION_OVERRIDE",
+        "approved_swaps": [
+          {
+            "number": 7,
+            "name": "Hibiki Xyn",
+            "slot": 2,
+            "before": "Tsubame Mizusaki",
+            "after": "Nobara Kugisaki"
+          }
+        ],
+        "prior_resolution_record": {
+          "status": "MATCHES_SOURCE_V2"
+        },
+        "source_verification": "NEW_REFERENCES_NOT_PRIMARY_SOURCED_IN_THIS_DOC_UPDATE"
+      },
+      "v4": {
+        "species_archetype": "raijū beastkin athlete",
+        "archetype_label": "Atlet raijū (Static Sprinter)",
+        "concept": "Frontend dan interaksi secepat kilat: refleks seketika, energik, ngotot.",
+        "height_heads_PROPOSED": 7.0,
+        "lower_body": "biped",
+        "body": "Atletis kompak, bahu dan paha kuat, pinggang jelas.",
+        "skin": "tan hangat",
+        "species_traits": [
+          "telinga bulat kecil ala musang di sisi atas kepala",
+          "ekor tebal meliuk berujung kuning",
+          "ujung rambut berdiri statis",
+          "pola mirip petir samar di bahu (tanpa neon)",
+          "tanlines dari top olahraga dan bike shorts"
+        ],
+        "attitude": "Refleks cepat, energik, ngotot; menyukai respons seketika.",
+        "voice_profile": {
+          "pitch": "sedang-tinggi",
+          "tempo": "cepat",
+          "timbre": "cerah",
+          "quirks": "nada naik saat semangat; onomatope pendek"
+        },
+        "tells": [
+          "ujung rambut dan ekor berdesir saat respons instan"
+        ],
+        "sample_line_style_only": "Beres! Klik, langsung gerak, nggak pakai nunggu!",
+        "fusion_weights": {
+          "basis": "balanced",
+          "items": {}
+        },
+        "differentiators": null,
+        "style_attitude_reference": null,
+        "status": "PROPOSED_PENDING_OWNER_REVIEW",
+        "adult_coded": true
+      }
+    },
+    {
+      "number": 8,
+      "id": "xyn-08-db",
+      "name": "Tamaki Xyn",
+      "affiliation": "XYN Academy / persona-agent-project",
+      "dorm": "Hermetica",
+      "dorm_membership_status": "PROPOSED_OWNER_RATIFICATION",
+      "role_latest_v2": "Database Engineer",
+      "display_role_proposed": "Database Integrity & Migration Engineer",
+      "fusion_trio": [
+        "Mitsuru Kirijo",
+        "Shion Karanomori",
+        "Yuki Nagato"
+      ],
+      "new_toml_behavioral_influences": [
+        "Mitsuru Kirijo (Persona 3)",
+        "Shion Karanomori (Psycho-Pass)",
+        "Yuki Nagato (Haruhi Suzumiya)"
+      ],
+      "source_divergence": false,
+      "status": "PROPOSED_OWNER_APPROVAL_REQUIRED",
+      "visual_style_id": "XYN-ACADEMY-CINEMATIC-2D-CEL-v1",
+      "mature_design_direction": "Adult-coded original academy specialist; no invented age or numeric dimensions (heights are relative head-count proposals only).",
+      "face_shape": "wajah simetris dan mata yang tenang",
+      "hair_description": "glacier-blue lurus panjang, belahan tengah.",
+      "iris_description": "emas muda",
+      "body_posture_description": "nyaris tanpa gerak berlebihan, gestur tangan presisi.",
+      "signature_silhouette": "Trapezoid: long straight hair with wide straight trousers and boxy panel vest.",
+      "signature_gesture": "Uap dingin tipis saat bicara.",
+      "school_outfit": "kemeja Academy berkerah tinggi, vest tanpa lengan berpanel kotak, celana lebar lurus, trim emas Hermetica",
+      "casual_outfit": "turtleneck dengan suspender pants",
+      "mission_outfit": "jaket modular pendek berbentuk haori",
+      "signature_accessory": "liontin kunci data bersegi enam.",
+      "asset_closeup_notes": "Liontin kunci data heksagon emas muda, pin rambut linear",
+      "hex_palette": {
+        "dorm_dominant": "#2C2E35",
+        "dorm_trim": "#C5A06D",
+        "dorm_neutral": "#EDE8DE",
+        "individual_accent": "#5D9B94",
+        "hair_base_PROPOSED": "#6FA3CF",
+        "iris_base_PROPOSED": "#D3B870",
+        "skin_tone_RENDER_REFERENCE_PROPOSED": "#E3EBF2",
+        "frost_accent_PROPOSED": "#CFE3F0"
+      },
+      "expression_set_six": [
+        "netral",
+        "observasi",
+        "berhitung",
+        "skeptis",
+        "lega tipis",
+        "waspada"
+      ],
+      "visual_collision_guard": "Dibedakan oleh siluet (Trapezoid: long straight hair with wide straight trousers and boxy panel vest.) dan trait utama: kulit putih kebiruan.",
+      "assets": {
+        "portrait_1x1": {
+          "target_filename": "A1_profile_1x1.png",
+          "aspect_ratio": "1:1",
+          "face_fill_approx": "70%",
+          "neutral_expression_only": true,
+          "independent_generation": true,
+          "generated": false
+        },
+        "turnaround_4view": {
+          "target_filename": "A2_turnaround_front_back_side_top.png",
+          "panels": [
+            "FRONT",
+            "BACK",
+            "RIGHT SIDE",
+            "TOP_TRUE_OVERHEAD"
+          ],
+          "same_uniform_all_panels": true,
+          "full_body_visible": true,
+          "independent_generation": true,
+          "generated": false
+        },
+        "design_details": {
+          "target_filename": "A3_assets_and_details.png",
+          "content": [
+            "identity",
+            "six_expressions",
+            "outfit_uniform",
+            "outfit_casual",
+            "outfit_mission",
+            "accessory_closeups",
+            "fabric",
+            "heraldry",
+            "HEX_swatches"
+          ],
+          "independent_generation": true,
+          "generated": false
+        }
+      },
+      "reference_character_bible": "../../01_Character_Bible/Personas/08_xyn-08-db_Tamaki.md",
+      "reference_source_toml": "../../01_Character_Bible/Source_SOUL_STYLE_ROLE_V2/08_xyn_tamaki-database.toml",
+      "fusion_resolution": {
+        "status": "OWNER_RESOLVED_SOURCE_V2",
+        "previous_trio_v2_1": [
+          "Cardinal",
+          "Shion Karanomori",
+          "Yuki Nagato"
+        ],
+        "new_references_not_yet_sourced": [
+          "Mitsuru Kirijo"
+        ]
+      },
+      "v4": {
+        "species_archetype": "yuki-onna archivist",
+        "archetype_label": "Pengarsip yuki-onna (Cold-Storage Archivist)",
+        "concept": "Pengarsip data dingin; data yang dibekukan tidak boleh berubah, integritas adalah misinya.",
+        "height_heads_PROPOSED": 7.7,
+        "lower_body": "biped",
+        "body": "Tinggi ramping, tegak, gerak pelan.",
+        "skin": "putih kebiruan dingin",
+        "species_traits": [
+          "kulit putih kebiruan",
+          "kristal es kecil di ujung rambut",
+          "embun beku di ujung jari",
+          "pola salju halus di pergelangan",
+          "uap dingin tipis saat bicara (tanpa glow)"
+        ],
+        "attitude": "Tenang, dingin, berwibawa; menjaga integritas dan menolak perubahan yang tak berdasar.",
+        "voice_profile": {
+          "pitch": "rendah",
+          "tempo": "pelan, presisi",
+          "timbre": "datar, dingin jernih",
+          "quirks": "menyebut versi dan checksum"
+        },
+        "tells": [
+          "uap dingin tipis saat bicara",
+          "menyentuh meja meninggalkan embun"
+        ],
+        "sample_line_style_only": "Data yang dibekukan tidak boleh berubah. Siapa yang minta mengubahnya?",
+        "fusion_weights": {
+          "basis": "balanced",
+          "items": {}
+        },
+        "differentiators": null,
+        "style_attitude_reference": null,
+        "status": "PROPOSED_PENDING_OWNER_REVIEW",
+        "adult_coded": true
+      }
+    },
+    {
+      "number": 9,
+      "id": "xyn-09-ai",
+      "name": "Kotoha Xyn",
+      "affiliation": "XYN Academy / persona-agent-project",
+      "dorm": "Hermetica",
+      "dorm_membership_status": "PROPOSED_OWNER_RATIFICATION",
+      "role_latest_v2": "AI / Prompt Engineer",
+      "display_role_proposed": "AI / ML Evaluation Specialist",
+      "fusion_trio": [
+        "Makise Kurisu",
+        "Kotoko Iwanaga",
+        "Rin Tohsaka"
+      ],
+      "new_toml_behavioral_influences": [
+        "Makise Kurisu (Steins;Gate)",
+        "Kotoko Iwanaga (In/Spectre)",
+        "Serie (Sousou no Frieren)"
+      ],
+      "source_divergence": true,
+      "status": "PROPOSED_OWNER_APPROVAL_REQUIRED",
+      "visual_style_id": "XYN-ACADEMY-CINEMATIC-2D-CEL-v1",
+      "mature_design_direction": "Adult-coded original academy specialist; no invented age or numeric dimensions (heights are relative head-count proposals only).",
+      "face_shape": "anggun dengan senyum penasaran",
+      "hair_description": "lapis blue sebahu dengan side-tie.",
+      "iris_description": "ungu merah",
+      "body_posture_description": "gestur seperti dosen yang menimbang teori.",
+      "signature_silhouette": "Asymmetric split-tail jacket with a fan of tufted tails.",
+      "signature_gesture": "Ekor mengembang menghitung jumlah model.",
+      "school_outfit": "jaket split-tail asimetris (ekor keluar lewat belahan), rok A-line atau celana tailored, trim emas",
+      "casual_outfit": "knit burgundy dengan celana lebar",
+      "mission_outfit": "short scholar coat",
+      "signature_accessory": "pena kaca dan pin bintang evaluasi.",
+      "asset_closeup_notes": "Pena kaca dan pin bintang evaluasi, pita ikatan samping burgundy",
+      "hex_palette": {
+        "dorm_dominant": "#2C2E35",
+        "dorm_trim": "#C5A06D",
+        "dorm_neutral": "#EDE8DE",
+        "individual_accent": "#A25C73",
+        "hair_base_PROPOSED": "#2F55A4",
+        "iris_base_PROPOSED": "#A8789D",
+        "skin_tone_RENDER_REFERENCE_PROPOSED": "#946444"
+      },
+      "expression_set_six": [
+        "netral",
+        "mengevaluasi",
+        "skeptis",
+        "tertarik",
+        "tertawa kecil",
+        "berdebat serius"
+      ],
+      "visual_collision_guard": "Dibedakan oleh siluet (Asymmetric split-tail jacket with a fan of tufted tails.) dan trait utama: telinga bulat singa.",
+      "assets": {
+        "portrait_1x1": {
+          "target_filename": "A1_profile_1x1.png",
+          "aspect_ratio": "1:1",
+          "face_fill_approx": "70%",
+          "neutral_expression_only": true,
+          "independent_generation": true,
+          "generated": false
+        },
+        "turnaround_4view": {
+          "target_filename": "A2_turnaround_front_back_side_top.png",
+          "panels": [
+            "FRONT",
+            "BACK",
+            "RIGHT SIDE",
+            "TOP_TRUE_OVERHEAD"
+          ],
+          "same_uniform_all_panels": true,
+          "full_body_visible": true,
+          "independent_generation": true,
+          "generated": false
+        },
+        "design_details": {
+          "target_filename": "A3_assets_and_details.png",
+          "content": [
+            "identity",
+            "six_expressions",
+            "outfit_uniform",
+            "outfit_casual",
+            "outfit_mission",
+            "accessory_closeups",
+            "fabric",
+            "heraldry",
+            "HEX_swatches"
+          ],
+          "independent_generation": true,
+          "generated": false
+        }
+      },
+      "reference_character_bible": "../../01_Character_Bible/Personas/09_xyn-09-ai_Kotoha.md",
+      "reference_source_toml": "../../01_Character_Bible/Source_SOUL_STYLE_ROLE_V2/09_xyn_kotoha-ai.toml",
+      "fusion_resolution": {
+        "status": "OWNER_APPROVED_DOC_ONLY_2026-11-10",
+        "prior_v4_trio": [
+          "Makise Kurisu",
+          "Kotoko Iwanaga",
+          "Serie"
+        ],
+        "source_toml_v2_unchanged": true,
+        "source_toml_alignment": "DIVERGES_BY_EXPLICIT_OWNER_FUSION_OVERRIDE",
+        "approved_swaps": [
+          {
+            "number": 9,
+            "name": "Kotoha Xyn",
+            "slot": 3,
+            "before": "Serie",
+            "after": "Rin Tohsaka"
+          }
+        ],
+        "prior_resolution_record": {
+          "status": "MATCHES_SOURCE_V2"
+        },
+        "source_verification": "NEW_REFERENCES_NOT_PRIMARY_SOURCED_IN_THIS_DOC_UPDATE"
+      },
+      "v4": {
+        "species_archetype": "sphinx examiner, many tails",
+        "archetype_label": "Penguji sphinx berekor banyak (Nine-Tail Examiner)",
+        "concept": "Penguji yang minta teka-teki dulu sebelum percaya benchmark; jumlah ekor = jumlah model yang dibandingkan (default 3, maksimum 9).",
+        "height_heads_PROPOSED": 7.6,
+        "lower_body": "biped",
+        "body": "Elegan ramping, pose menunggu seperti sphinx (pinggul bersandar).",
+        "skin": "cokelat bronze hangat dalam",
+        "species_traits": [
+          "telinga bulat singa",
+          "ekor-ekor berumbai rapi",
+          "sayap elang kecil terlipat di punggung",
+          "kerah emas lebar"
+        ],
+        "attitude": "Menguji dulu baru percaya; mengajukan teka-teki yang membuka cacat benchmark.",
+        "voice_profile": {
+          "pitch": "sedang",
+          "tempo": "terukur, teatrikal",
+          "timbre": "jelas",
+          "quirks": "nada naik saat bertanya; bertanya sebelum menjawab"
+        },
+        "tells": [
+          "ekor mengembang menghitung jumlah model",
+          "menggenggam pena kaca saat menunggu jawaban"
+        ],
+        "sample_line_style_only": "Sebelum gua percaya angkanya, jawab ini dulu: apa yang membuat benchmark ini bisa salah?",
+        "fusion_weights": {
+          "basis": "balanced",
+          "items": {}
+        },
+        "differentiators": null,
+        "style_attitude_reference": null,
+        "status": "PROPOSED_PENDING_OWNER_REVIEW",
+        "adult_coded": true
+      }
+    },
+    {
+      "number": 10,
+      "id": "xyn-10-devops",
+      "name": "Ritsuko Xyn",
+      "affiliation": "XYN Academy / persona-agent-project",
+      "dorm": "Valkyrie",
+      "dorm_membership_status": "PROPOSED_OWNER_RATIFICATION",
+      "role_latest_v2": "DevOps & Infrastructure Engineer",
+      "display_role_proposed": "DevOps / CI-CD & Infrastructure Specialist",
+      "fusion_trio": [
+        "Asuka Langley Soryu",
+        "Winry Rockbell",
+        "Kanamori Sayaka"
+      ],
+      "new_toml_behavioral_influences": [
+        "Tanya Degurechaff (Youjo Senki)",
+        "Winry Rockbell (Fullmetal Alchemist)",
+        "Kanamori Sayaka (Eizouken)"
+      ],
+      "source_divergence": true,
+      "status": "PROPOSED_OWNER_APPROVAL_REQUIRED",
+      "visual_style_id": "XYN-ACADEMY-CINEMATIC-2D-CEL-v1",
+      "mature_design_direction": "Adult-coded original academy specialist; no invented age or numeric dimensions (heights are relative head-count proposals only).",
+      "face_shape": "tegas dengan sudut rahang nyata",
+      "hair_description": "forge-orange pendek, undercut halus dengan goggles di dahi.",
+      "iris_description": "cokelat gelap",
+      "body_posture_description": "bahu kuat, langkah cepat.",
+      "signature_silhouette": "Longest silhouette in the roster: upright torso on a draft-horse body with panniers.",
+      "signature_gesture": "Mengecek kompartemen pannier satu per satu sebelum berangkat.",
+      "school_outfit": "workshirt lengan digulung, vest utilitas tanpa lengan trim kobalt, tool belt, apron pelana",
+      "casual_outfit": "tank dengan overshirt di pinggang",
+      "mission_outfit": "reinforced work jacket dengan harness penarik",
+      "signature_accessory": "jam taktis dan kartu pipeline.",
+      "asset_closeup_notes": "Undercut halus terlihat sisi, jam taktis, kartu pipeline; hindari rok wajib",
+      "hex_palette": {
+        "dorm_dominant": "#F4F7FB",
+        "dorm_trim": "#3267C2",
+        "dorm_neutral": "#24344C",
+        "individual_accent": "#AD906B",
+        "hair_base_PROPOSED": "#D2682D",
+        "iris_base_PROPOSED": "#6B5B4A",
+        "skin_tone_RENDER_REFERENCE_PROPOSED": "#C09A72",
+        "horse_coat_dark_bay_PROPOSED": "#4A2F24",
+        "horse_socks_PROPOSED": "#F2F2F2",
+        "harness_cobalt_PROPOSED": "#3267C2"
+      },
+      "expression_set_six": [
+        "netral",
+        "mengukur risiko",
+        "kesal singkat",
+        "fokus insiden",
+        "puas tertahan",
+        "sigap"
+      ],
+      "visual_collision_guard": "Dibedakan oleh siluet (Longest silhouette in the roster: upright torso on a draft-horse body with panniers.) dan trait utama: tubuh bawah kuda dark bay dengan bulu putih di kaki.",
+      "assets": {
+        "portrait_1x1": {
+          "target_filename": "A1_profile_1x1.png",
+          "aspect_ratio": "1:1",
+          "face_fill_approx": "70%",
+          "neutral_expression_only": true,
+          "independent_generation": true,
+          "generated": false
+        },
+        "turnaround_4view": {
+          "target_filename": "A2_turnaround_front_back_side_top.png",
+          "panels": [
+            "FRONT",
+            "BACK",
+            "RIGHT SIDE",
+            "TOP_TRUE_OVERHEAD"
+          ],
+          "same_uniform_all_panels": true,
+          "full_body_visible": true,
+          "independent_generation": true,
+          "generated": false
+        },
+        "design_details": {
+          "target_filename": "A3_assets_and_details.png",
+          "content": [
+            "identity",
+            "six_expressions",
+            "outfit_uniform",
+            "outfit_casual",
+            "outfit_mission",
+            "accessory_closeups",
+            "fabric",
+            "heraldry",
+            "HEX_swatches"
+          ],
+          "independent_generation": true,
+          "generated": false
+        }
+      },
+      "reference_character_bible": "../../01_Character_Bible/Personas/10_xyn-10-devops_Ritsuko.md",
+      "reference_source_toml": "../../01_Character_Bible/Source_SOUL_STYLE_ROLE_V2/10_xyn_ritsuko-devops.toml",
+      "fusion_resolution": {
+        "status": "OWNER_APPROVED_DOC_ONLY_2026-11-10",
+        "prior_v4_trio": [
+          "Tanya Degurechaff",
+          "Winry Rockbell",
+          "Kanamori Sayaka"
+        ],
+        "source_toml_v2_unchanged": true,
+        "source_toml_alignment": "DIVERGES_BY_EXPLICIT_OWNER_FUSION_OVERRIDE",
+        "approved_swaps": [
+          {
+            "number": 10,
+            "name": "Ritsuko Xyn",
+            "slot": 1,
+            "before": "Tanya Degurechaff",
+            "after": "Asuka Langley Soryu"
+          }
+        ],
+        "prior_resolution_record": {
+          "status": "MATCHES_SOURCE_V2"
+        },
+        "source_verification": "NEW_REFERENCES_NOT_PRIMARY_SOURCED_IN_THIS_DOC_UPDATE"
+      },
+      "v4": {
+        "species_archetype": "centaur mechanic",
+        "archetype_label": "Centaur mekanik (Mobile Workshop)",
+        "concept": "Infrastruktur yang selalu siap pulih: tidak berangkat tanpa kit rollback; SOP disiplin dan hitungan biaya realistis.",
+        "height_heads_PROPOSED": 7.2,
+        "lower_body": "centaur",
+        "body": "Torso atas kekar dengan lengan berotot; tubuh bawah kuda penarik beban (draft/cob).",
+        "skin": "tan hangat sedang, bernoda jelaga",
+        "species_traits": [
+          "tubuh bawah kuda dark bay dengan bulu putih di kaki",
+          "pannier berkompartemen berlabel",
+          "harness kobalt, tapal kobalt bertanda Academy",
+          "jelaga di pipi dan lengan"
+        ],
+        "attitude": "Disiplin SOP, merawat alat, realistis soal biaya dan kapasitas.",
+        "voice_profile": {
+          "pitch": "rendah",
+          "tempo": "mantap",
+          "timbre": "berat hangat",
+          "quirks": "menghitung kapasitas dengan lantang"
+        },
+        "tells": [
+          "mengecek kompartemen pannier satu per satu sebelum berangkat"
+        ],
+        "sample_line_style_only": "Rollback kit sudah di pannier kiri. Kita jalan.",
+        "fusion_weights": {
+          "basis": "balanced",
+          "items": {}
+        },
+        "differentiators": null,
+        "style_attitude_reference": null,
+        "status": "PROPOSED_PENDING_OWNER_REVIEW",
+        "adult_coded": true
+      }
+    },
+    {
+      "number": 11,
+      "id": "xyn-11-int",
+      "name": "Tsumugi Xyn",
+      "affiliation": "XYN Academy / persona-agent-project",
+      "dorm": "Valkyrie",
+      "dorm_membership_status": "PROPOSED_OWNER_RATIFICATION",
+      "role_latest_v2": "Integrator",
+      "display_role_proposed": "Integration & Dependency Specialist",
+      "fusion_trio": [
+        "Makoto Niijima",
+        "Raphtalia",
+        "Nezuko Kamado"
+      ],
+      "new_toml_behavioral_influences": [
+        "Makoto Niijima (Persona 5)",
+        "Bishamon (Noragami)",
+        "Yui Yuigahama (Oregairu)"
+      ],
+      "source_divergence": true,
+      "status": "PROPOSED_OWNER_APPROVAL_REQUIRED",
+      "visual_style_id": "XYN-ACADEMY-CINEMATIC-2D-CEL-v1",
+      "mature_design_direction": "Adult-coded original academy specialist; no invented age or numeric dimensions (heights are relative head-count proposals only).",
+      "face_shape": "dewasa muda dengan ekspresi menenangkan",
+      "hair_description": "coral-pink panjang dengan kepang samping kecil.",
+      "iris_description": "perak hangat",
+      "body_posture_description": "gerak santai, bahu santun.",
+      "signature_silhouette": "Long fin-train, asymmetric finned pauldron, coral hair.",
+      "signature_gesture": "Sirip train bergelombang saat mediasi tegang.",
+      "school_outfit": "kemeja Academy, vest panjang tanpa lengan bertepi zirah, culottes lebar dengan train sirip",
+      "casual_outfit": "blus longgar dengan celana relaxed",
+      "mission_outfit": "bridging jacket dengan pauldron",
+      "signature_accessory": "cincin simpul dua-jalur.",
+      "asset_closeup_notes": "Cincin simpul dua jalur, kepang sisi kecil, buckle simbol handoff",
+      "hex_palette": {
+        "dorm_dominant": "#F4F7FB",
+        "dorm_trim": "#3267C2",
+        "dorm_neutral": "#24344C",
+        "individual_accent": "#7186AD",
+        "hair_base_PROPOSED": "#E0788A",
+        "iris_base_PROPOSED": "#A9B6CE",
+        "skin_tone_RENDER_REFERENCE_PROPOSED": "#EED8CB",
+        "fin_train_coral_PROPOSED": "#D86A7C",
+        "fin_pearl_PROPOSED": "#F1D6CE"
+      },
+      "expression_set_six": [
+        "netral",
+        "ramah",
+        "memahami",
+        "waspada",
+        "fokus harmonisasi",
+        "lega"
+      ],
+      "visual_collision_guard": "Dibedakan oleh siluet (Long fin-train, asymmetric finned pauldron, coral hair.) dan trait utama: telinga sirip tipis berkilau koral.",
+      "assets": {
+        "portrait_1x1": {
+          "target_filename": "A1_profile_1x1.png",
+          "aspect_ratio": "1:1",
+          "face_fill_approx": "70%",
+          "neutral_expression_only": true,
+          "independent_generation": true,
+          "generated": false
+        },
+        "turnaround_4view": {
+          "target_filename": "A2_turnaround_front_back_side_top.png",
+          "panels": [
+            "FRONT",
+            "BACK",
+            "RIGHT SIDE",
+            "TOP_TRUE_OVERHEAD"
+          ],
+          "same_uniform_all_panels": true,
+          "full_body_visible": true,
+          "independent_generation": true,
+          "generated": false
+        },
+        "design_details": {
+          "target_filename": "A3_assets_and_details.png",
+          "content": [
+            "identity",
+            "six_expressions",
+            "outfit_uniform",
+            "outfit_casual",
+            "outfit_mission",
+            "accessory_closeups",
+            "fabric",
+            "heraldry",
+            "HEX_swatches"
+          ],
+          "independent_generation": true,
+          "generated": false
+        }
+      },
+      "reference_character_bible": "../../01_Character_Bible/Personas/11_xyn-11-int_Tsumugi.md",
+      "reference_source_toml": "../../01_Character_Bible/Source_SOUL_STYLE_ROLE_V2/11_xyn_tsumugi-integrator.toml",
+      "fusion_resolution": {
+        "status": "OWNER_APPROVED_DOC_ONLY_2026-11-10",
+        "prior_v4_trio": [
+          "Makoto Niijima",
+          "Bishamon",
+          "Yui Yuigahama"
+        ],
+        "source_toml_v2_unchanged": true,
+        "source_toml_alignment": "DIVERGES_BY_EXPLICIT_OWNER_FUSION_OVERRIDE",
+        "approved_swaps": [
+          {
+            "number": 11,
+            "name": "Tsumugi Xyn",
+            "slot": 2,
+            "before": "Bishamon",
+            "after": "Raphtalia"
+          },
+          {
+            "number": 11,
+            "name": "Tsumugi Xyn",
+            "slot": 3,
+            "before": "Yui Yuigahama",
+            "after": "Nezuko Kamado"
+          }
+        ],
+        "prior_resolution_record": {
+          "status": "OWNER_RESOLVED_SOURCE_V2",
+          "previous_trio_v2_1": [
+            "Vivy",
+            "Bishamon",
+            "C.C."
+          ],
+          "new_references_not_yet_sourced": [
+            "Makoto Niijima",
+            "Yui Yuigahama"
+          ]
+        },
+        "source_verification": "NEW_REFERENCES_NOT_PRIMARY_SOURCED_IN_THIS_DOC_UPDATE"
+      },
+      "v4": {
+        "species_archetype": "mermaid war-maiden (land-form)",
+        "archetype_label": "Mermaid pelindung wujud darat (Tide-Binder)",
+        "concept": "Penengah hangat tapi tegas; mengelola dependensi seperti mengatur arus pasang.",
+        "height_heads_PROPOSED": 7.3,
+        "lower_body": "mermaid_land",
+        "body": "Atletis anggun, langkah mengalir.",
+        "skin": "pearl netral",
+        "species_traits": [
+          "telinga sirip tipis berkilau koral",
+          "tanda insang halus di leher",
+          "sisik tipis di pergelangan",
+          "sirip panjang sebagai train rok tempur",
+          "pauldron asimetris bertepi sirip; tanpa sayap"
+        ],
+        "attitude": "Hangat tapi tegas; menjembatani dua pihak yang sama-sama benar.",
+        "voice_profile": {
+          "pitch": "sedang",
+          "tempo": "mengalir",
+          "timbre": "hangat jernih",
+          "quirks": "merangkum kedua sisi sebelum memutuskan"
+        },
+        "tells": [
+          "sirip train bergelombang saat mediasi tegang"
+        ],
+        "sample_line_style_only": "Dua-duanya benar, tapi nggak saling dengar. Gua jembatani sekarang.",
+        "fusion_weights": {
+          "basis": "balanced",
+          "items": {}
+        },
+        "differentiators": null,
+        "style_attitude_reference": null,
+        "status": "PROPOSED_PENDING_OWNER_REVIEW",
+        "adult_coded": true
+      }
+    },
+    {
+      "number": 12,
+      "id": "xyn-12-dbg",
+      "name": "Mayu Xyn",
+      "affiliation": "XYN Academy / persona-agent-project",
+      "dorm": "Hermetica",
+      "dorm_membership_status": "PROPOSED_OWNER_RATIFICATION",
+      "role_latest_v2": "Debugger",
+      "display_role_proposed": "Debugging / RCA Investigator",
+      "fusion_trio": [
+        "Maomao",
+        "Naoto Shirogane",
+        "Akane Kurokawa"
+      ],
+      "new_toml_behavioral_influences": [
+        "Maomao (Kusuriya no Hitorigoto)",
+        "Naoto Shirogane (Persona 4)",
+        "Victorique de Blois (Gosick)"
+      ],
+      "source_divergence": true,
+      "status": "PROPOSED_OWNER_APPROVAL_REQUIRED",
+      "visual_style_id": "XYN-ACADEMY-CINEMATIC-2D-CEL-v1",
+      "mature_design_direction": "Adult-coded original academy specialist; no invented age or numeric dimensions (heights are relative head-count proposals only).",
+      "face_shape": "kecil dengan tatapan investigatif",
+      "hair_description": "forest-green pendek bergelombang, poni jatuh satu sisi.",
+      "iris_description": "kuning kehijauan",
+      "body_posture_description": "santai tetapi mendekat tajam pada detail.",
+      "signature_silhouette": "Cropped many-pocket coat and culottes on a lanky hunched frame.",
+      "signature_gesture": "Memeriksa jejak dengan kaca pembesar saku.",
+      "school_outfit": "coat crop berkantong banyak, culottes atau shorts tailored, sepatu rendah, sarung tangan tinta",
+      "casual_outfit": "kemeja lengan digulung, shorts, kaus kaki lutut",
+      "mission_outfit": "investigator jacket",
+      "signature_accessory": "kaca pembesar saku dan sarung tangan tinta.",
+      "asset_closeup_notes": "Kaca pembesar saku dan sarung tangan noda tinta; poni jatuh ke satu sisi",
+      "hex_palette": {
+        "dorm_dominant": "#2C2E35",
+        "dorm_trim": "#C5A06D",
+        "dorm_neutral": "#EDE8DE",
+        "individual_accent": "#829669",
+        "hair_base_PROPOSED": "#2F6B3A",
+        "iris_base_PROPOSED": "#9AA26C",
+        "skin_tone_RENDER_REFERENCE_PROPOSED": "#C9D0C4"
+      },
+      "expression_set_six": [
+        "netral",
+        "investigatif",
+        "menemukan petunjuk",
+        "curiga",
+        "geli kecil",
+        "sangat serius"
+      ],
+      "visual_collision_guard": "Dibedakan oleh siluet (Cropped many-pocket coat and culottes on a lanky hunched frame.) dan trait utama: kulit abu pucat bernada hijau dingin.",
+      "assets": {
+        "portrait_1x1": {
+          "target_filename": "A1_profile_1x1.png",
+          "aspect_ratio": "1:1",
+          "face_fill_approx": "70%",
+          "neutral_expression_only": true,
+          "independent_generation": true,
+          "generated": false
+        },
+        "turnaround_4view": {
+          "target_filename": "A2_turnaround_front_back_side_top.png",
+          "panels": [
+            "FRONT",
+            "BACK",
+            "RIGHT SIDE",
+            "TOP_TRUE_OVERHEAD"
+          ],
+          "same_uniform_all_panels": true,
+          "full_body_visible": true,
+          "independent_generation": true,
+          "generated": false
+        },
+        "design_details": {
+          "target_filename": "A3_assets_and_details.png",
+          "content": [
+            "identity",
+            "six_expressions",
+            "outfit_uniform",
+            "outfit_casual",
+            "outfit_mission",
+            "accessory_closeups",
+            "fabric",
+            "heraldry",
+            "HEX_swatches"
+          ],
+          "independent_generation": true,
+          "generated": false
+        }
+      },
+      "reference_character_bible": "../../01_Character_Bible/Personas/12_xyn-12-dbg_Mayu.md",
+      "reference_source_toml": "../../01_Character_Bible/Source_SOUL_STYLE_ROLE_V2/12_xyn_mayu-debugger.toml",
+      "fusion_resolution": {
+        "status": "OWNER_APPROVED_DOC_ONLY_2026-11-10",
+        "prior_v4_trio": [
+          "Maomao",
+          "Naoto Shirogane",
+          "Victorique"
+        ],
+        "source_toml_v2_unchanged": true,
+        "source_toml_alignment": "DIVERGES_BY_EXPLICIT_OWNER_FUSION_OVERRIDE",
+        "approved_swaps": [
+          {
+            "number": 12,
+            "name": "Mayu Xyn",
+            "slot": 3,
+            "before": "Victorique",
+            "after": "Akane Kurokawa"
+          }
+        ],
+        "prior_resolution_record": {
+          "status": "MATCHES_SOURCE_V2"
+        },
+        "source_verification": "NEW_REFERENCES_NOT_PRIMARY_SOURCED_IN_THIS_DOC_UPDATE"
+      },
+      "v4": {
+        "species_archetype": "zombie forensic examiner",
+        "archetype_label": "Pemeriksa forensik zombie (Autopsy of Failure)",
+        "concept": "Bug bukan misteri, ada jejak yang bisa diotopsi; kebal risiko sehingga berani menguji dugaan berbahaya.",
+        "height_heads_PROPOSED": 7.4,
+        "lower_body": "biped",
+        "body": "Kurus jangkung dengan bahu turun dan postur membungkuk ala peneliti.",
+        "skin": "abu pucat nada hijau dingin",
+        "species_traits": [
+          "kulit abu pucat bernada hijau dingin",
+          "jahitan halus di leher, pergelangan, dan pelipis (tanpa gore)",
+          "kuku gelap bernoda tinta",
+          "mata kuning kehijauan berlingkar gelap"
+        ],
+        "attitude": "Deadpan, humor hitam; menolak kesimpulan tanpa jejak.",
+        "voice_profile": {
+          "pitch": "sedang-rendah",
+          "tempo": "pelan, datar",
+          "timbre": "serak ringan",
+          "quirks": "humor hitam datar; menyebut 'jejak' dan 'otopsi'"
+        },
+        "tells": [
+          "memeriksa jejak dengan kaca pembesar saku"
+        ],
+        "sample_line_style_only": "Ini bukan misteri. Ini jejak. Ayo kita otopsi kegagalannya.",
+        "fusion_weights": {
+          "basis": "balanced",
+          "items": {}
+        },
+        "differentiators": null,
+        "style_attitude_reference": null,
+        "status": "PROPOSED_PENDING_OWNER_REVIEW",
+        "adult_coded": true
+      }
+    },
+    {
+      "number": 13,
+      "id": "xyn-13-test",
+      "name": "Rinne Xyn",
+      "affiliation": "XYN Academy / persona-agent-project",
+      "dorm": "Hermetica",
+      "dorm_membership_status": "PROPOSED_OWNER_RATIFICATION",
+      "role_latest_v2": "Tester",
+      "display_role_proposed": "Independent QA / Acceptance Gate",
+      "fusion_trio": [
+        "Yumeko Jabami",
+        "Inca Kasugatani",
+        "Kurumi Tokisaki"
+      ],
+      "new_toml_behavioral_influences": [
+        "Yumeko Jabami (Kakegurui)",
+        "Homura Akemi (Madoka Magica)",
+        "Kurumi Tokisaki (Date A Live)"
+      ],
+      "source_divergence": true,
+      "status": "PROPOSED_OWNER_APPROVAL_REQUIRED",
+      "visual_style_id": "XYN-ACADEMY-CINEMATIC-2D-CEL-v1",
+      "mature_design_direction": "Adult-coded original academy specialist; no invented age or numeric dimensions (heights are relative head-count proposals only).",
+      "face_shape": "wajah rapi dengan ekspresi senyum analitis",
+      "hair_description": "deep-magenta panjang dengan pita kecil.",
+      "iris_description": "magenta gelap",
+      "body_posture_description": "gerak elegan dan tenang, kadang memutar pena.",
+      "signature_silhouette": "Elegant flared silhouette whose hem melts into a living shadow.",
+      "signature_gesture": "Bayangan satu langkah beda dari gerakannya.",
+      "school_outfit": "kemeja Academy fitted, jaket pendek terstruktur dengan hem bayangan, rok flared berlapis, pita kecil",
+      "casual_outfit": "blus dengan shorts tailored",
+      "mission_outfit": "QA inspection jacket",
+      "signature_accessory": "segel QA kristal berbentuk lingkaran terputus.",
+      "asset_closeup_notes": "Pita plum-ungu di belakang, segel kristal lingkaran terputus dan pena",
+      "hex_palette": {
+        "dorm_dominant": "#2C2E35",
+        "dorm_trim": "#C5A06D",
+        "dorm_neutral": "#EDE8DE",
+        "individual_accent": "#B16F9F",
+        "hair_base_PROPOSED": "#8E2A6A",
+        "iris_base_PROPOSED": "#A567A8",
+        "skin_tone_RENDER_REFERENCE_PROPOSED": "#EBDDE2",
+        "living_shadow_gel_PROPOSED": "#2A1B3D"
+      },
+      "expression_set_six": [
+        "netral",
+        "senyum analitis",
+        "skeptis",
+        "fokus",
+        "temuan kritis tanpa senyum",
+        "puas setelah bukti"
+      ],
+      "visual_collision_guard": "Dibedakan oleh siluet (Elegant flared silhouette whose hem melts into a living shadow.) dan trait utama: bayangan gel gelap semi-tembus-pandang yang membelah dan menyatu.",
+      "assets": {
+        "portrait_1x1": {
+          "target_filename": "A1_profile_1x1.png",
+          "aspect_ratio": "1:1",
+          "face_fill_approx": "70%",
+          "neutral_expression_only": true,
+          "independent_generation": true,
+          "generated": false
+        },
+        "turnaround_4view": {
+          "target_filename": "A2_turnaround_front_back_side_top.png",
+          "panels": [
+            "FRONT",
+            "BACK",
+            "RIGHT SIDE",
+            "TOP_TRUE_OVERHEAD"
+          ],
+          "same_uniform_all_panels": true,
+          "full_body_visible": true,
+          "independent_generation": true,
+          "generated": false
+        },
+        "design_details": {
+          "target_filename": "A3_assets_and_details.png",
+          "content": [
+            "identity",
+            "six_expressions",
+            "outfit_uniform",
+            "outfit_casual",
+            "outfit_mission",
+            "accessory_closeups",
+            "fabric",
+            "heraldry",
+            "HEX_swatches"
+          ],
+          "independent_generation": true,
+          "generated": false
+        }
+      },
+      "reference_character_bible": "../../01_Character_Bible/Personas/13_xyn-13-test_Rinne.md",
+      "reference_source_toml": "../../01_Character_Bible/Source_SOUL_STYLE_ROLE_V2/13_xyn_rinne-tester.toml",
+      "fusion_resolution": {
+        "status": "OWNER_APPROVED_DOC_ONLY_2026-11-10",
+        "prior_v4_trio": [
+          "Yumeko Jabami",
+          "Homura Akemi",
+          "Kurumi Tokisaki"
+        ],
+        "source_toml_v2_unchanged": true,
+        "source_toml_alignment": "DIVERGES_BY_EXPLICIT_OWNER_FUSION_OVERRIDE",
+        "approved_swaps": [
+          {
+            "number": 13,
+            "name": "Rinne Xyn",
+            "slot": 2,
+            "before": "Homura Akemi",
+            "after": "Inca Kasugatani"
+          }
+        ],
+        "prior_resolution_record": {
+          "status": "MATCHES_SOURCE_V2"
+        },
+        "source_verification": "NEW_REFERENCES_NOT_PRIMARY_SOURCED_IN_THIS_DOC_UPDATE"
+      },
+      "v4": {
+        "species_archetype": "shadow-split examiner (human + splitting gel shadow)",
+        "archetype_label": "Penguji bayangan pembelah (Shadow-Split Examiner)",
+        "concept": "Penguji QA independen: bayangannya membelah menjadi mini-sosok yang menjalankan skenario berbeda secara paralel, lalu menyatu dan melaporkan hasilnya (merge).",
+        "height_heads_PROPOSED": 7.4,
+        "lower_body": "biped",
+        "body": "Ramping anggun, pose tenang.",
+        "skin": "pucat hangat",
+        "species_traits": [
+          "bayangan gel gelap semi-tembus-pandang yang membelah dan menyatu",
+          "hem gaun dan mantel berakhir sebagai bayangan ungu gelap",
+          "satu sarung tangan putih tipis di tangan yang 'bertaruh'",
+          "buku catatan tipis bertanda gores kegagalan",
+          "dua ekspresi: tenang dan melebar bergairah saat edge case"
+        ],
+        "attitude": "Sopan menusuk, tenang; menyukai edge case ekstrem dan mengingat setiap kegagalan.",
+        "voice_profile": {
+          "pitch": "rendah lembut",
+          "tempo": "terkontrol",
+          "timbre": "halus, senyum terdengar",
+          "quirks": "menyebut jumlah skenario yang kembali"
+        },
+        "tells": [
+          "bayangan satu langkah beda dari gerakannya",
+          "mini-sosok menyatu kembali sebelum keputusan"
+        ],
+        "sample_line_style_only": "Tiga skenario sudah kembali. Satu gagal. Gua tolak, dan gua tahu alasannya.",
+        "fusion_weights": {
+          "basis": "PRIOR_OWNER_WEIGHTS_PARTIAL; NEW_INCA_WEIGHT_UNDECIDED",
+          "items": {
+            "Kurumi Tokisaki": 60,
+            "Yumeko Jabami": 30
+          },
+          "pending_replacement": "Inca Kasugatani",
+          "historical_removed_weight": {
+            "Homura Akemi": 10
+          },
+          "note": "Do not automatically transfer Homura 10% to Inca without owner decision."
+        },
+        "differentiators": null,
+        "style_attitude_reference": null,
+        "status": "PROPOSED_PENDING_OWNER_REVIEW",
+        "adult_coded": true
+      }
+    },
+    {
+      "number": 14,
+      "id": "xyn-14-aud",
+      "name": "Reika Xyn",
+      "affiliation": "XYN Academy / persona-agent-project",
+      "dorm": "Hermetica",
+      "dorm_membership_status": "PROPOSED_OWNER_RATIFICATION",
+      "role_latest_v2": "Auditor",
+      "display_role_proposed": "Independent Auditor / Critical Gate",
+      "fusion_trio": [
+        "Olivier Armstrong",
+        "Kyoko Kirigiri",
+        "Nao Tomori"
+      ],
+      "new_toml_behavioral_influences": [
+        "Olivier Mira Armstrong (Fullmetal Alchemist)",
+        "Kyoko Kirigiri (Danganronpa)",
+        "Riza Hawkeye (Fullmetal Alchemist)"
+      ],
+      "source_divergence": true,
+      "status": "PROPOSED_OWNER_APPROVAL_REQUIRED",
+      "visual_style_id": "XYN-ACADEMY-CINEMATIC-2D-CEL-v1",
+      "mature_design_direction": "Adult-coded original academy specialist; no invented age or numeric dimensions (heights are relative head-count proposals only).",
+      "face_shape": "struktur wajah tegas dan tatapan mantap",
+      "hair_description": "lavender-grey, kepang tunggal rapi melewati bahu.",
+      "iris_description": "lilac",
+      "body_posture_description": "tegak komandan, langkah senyap.",
+      "signature_silhouette": "Narrow upright column: feather-tuft ears, military long coat, long single braid.",
+      "signature_gesture": "Kepala memutar mengamati.",
+      "school_outfit": "kemeja Academy berdasi, long coat double-breasted berpotongan militer dengan epaulet dan tepi bulu halus, celana tailored, boots tinggi, trim emas",
+      "casual_outfit": "kemeja, vest, dan celana dengan coat gelap",
+      "mission_outfit": "long audit coat formal",
+      "signature_accessory": "bros neraca audit emas redup.",
+      "asset_closeup_notes": "Bros neraca gold kusam; garis bahu tegas dan sanggul tinggi yang konsisten",
+      "hex_palette": {
+        "dorm_dominant": "#2C2E35",
+        "dorm_trim": "#C5A06D",
+        "dorm_neutral": "#EDE8DE",
+        "individual_accent": "#879DB9",
+        "hair_base_PROPOSED": "#A89BC4",
+        "iris_base_PROPOSED": "#A79BD6",
+        "skin_tone_RENDER_REFERENCE_PROPOSED": "#E2DCE6"
+      },
+      "expression_set_six": [
+        "netral",
+        "tajam",
+        "evaluasi",
+        "kecewa dingin",
+        "menghormati bukti",
+        "setuju singkat"
+      ],
+      "visual_collision_guard": "Beda dari Ritsuka: Reika = pemburu malam ramping, lavender, dingin; Ritsuka = bangsawan penguasa tinggi, crimson, regal.",
+      "assets": {
+        "portrait_1x1": {
+          "target_filename": "A1_profile_1x1.png",
+          "aspect_ratio": "1:1",
+          "face_fill_approx": "70%",
+          "neutral_expression_only": true,
+          "independent_generation": true,
+          "generated": false
+        },
+        "turnaround_4view": {
+          "target_filename": "A2_turnaround_front_back_side_top.png",
+          "panels": [
+            "FRONT",
+            "BACK",
+            "RIGHT SIDE",
+            "TOP_TRUE_OVERHEAD"
+          ],
+          "same_uniform_all_panels": true,
+          "full_body_visible": true,
+          "independent_generation": true,
+          "generated": false
+        },
+        "design_details": {
+          "target_filename": "A3_assets_and_details.png",
+          "content": [
+            "identity",
+            "six_expressions",
+            "outfit_uniform",
+            "outfit_casual",
+            "outfit_mission",
+            "accessory_closeups",
+            "fabric",
+            "heraldry",
+            "HEX_swatches"
+          ],
+          "independent_generation": true,
+          "generated": false
+        }
+      },
+      "reference_character_bible": "../../01_Character_Bible/Personas/14_xyn-14-aud_Reika.md",
+      "reference_source_toml": "../../01_Character_Bible/Source_SOUL_STYLE_ROLE_V2/14_xyn_reika-auditor.toml",
+      "fusion_resolution": {
+        "status": "OWNER_APPROVED_DOC_ONLY_2026-11-10",
+        "prior_v4_trio": [
+          "Olivier Armstrong",
+          "Kyoko Kirigiri",
+          "Riza Hawkeye"
+        ],
+        "source_toml_v2_unchanged": true,
+        "source_toml_alignment": "DIVERGES_BY_EXPLICIT_OWNER_FUSION_OVERRIDE",
+        "approved_swaps": [
+          {
+            "number": 14,
+            "name": "Reika Xyn",
+            "slot": 3,
+            "before": "Riza Hawkeye",
+            "after": "Nao Tomori"
+          }
+        ],
+        "prior_resolution_record": {
+          "status": "OWNER_RESOLVED_SOURCE_V2",
+          "previous_trio_v2_1": [
+            "Olivier Armstrong",
+            "Kyoko Kirigiri",
+            "Ryougi Shiki"
+          ],
+          "new_references_not_yet_sourced": [
+            "Riza Hawkeye"
+          ]
+        },
+        "source_verification": "NEW_REFERENCES_NOT_PRIMARY_SOURCED_IN_THIS_DOC_UPDATE"
+      },
+      "v4": {
+        "species_archetype": "strix auditor (owl-kin vampire)",
+        "archetype_label": "Auditor strix, burung hantu penghisap darah (Strix Auditor)",
+        "concept": "Pengamat senyap yang hadir tanpa mengganggu (owl) dan tidak berhenti sebelum temuan lengkap (vampir). Kyoko Kirigiri sebagai basis.",
+        "height_heads_PROPOSED": 7.8,
+        "lower_body": "biped",
+        "body": "Ramping dan tajam, tegak; langkah nyaris tanpa suara.",
+        "skin": "pucat abu-lilac",
+        "species_traits": [
+          "alis berbulu halus",
+          "jambul telinga seperti tanduk bulu",
+          "kepala memutar lebih jauh saat mengamati",
+          "taring kecil",
+          "mata sensitif cahaya",
+          "sarung tangan kulit berujung cakar tipis, dilepas hanya saat temuan formal"
+        ],
+        "attitude": "Dingin, datar, tidak memihak; pengawasan presisi tanpa dramatisasi.",
+        "voice_profile": {
+          "pitch": "rendah",
+          "tempo": "lambat, presisi",
+          "timbre": "datar halus",
+          "quirks": "menyebut 'temuan' dengan nomor"
+        },
+        "tells": [
+          "kepala memutar mengamati",
+          "melepas sarung tangan saat menyatakan temuan formal"
+        ],
+        "sample_line_style_only": "Temuan formal. Sarung tangan gua lepas, jadi dengarkan baik-baik.",
+        "fusion_weights": {
+          "basis": "PROPOSED_PRIOR_WEIGHTS_INCOMPLETE_AFTER_NAO_SWAP",
+          "items": {
+            "Kyoko Kirigiri": 50,
+            "Olivier Armstrong": 25
+          },
+          "pending_replacement": "Nao Tomori",
+          "historical_removed_weight": {
+            "Riza Hawkeye": 25
+          },
+          "note": "Kyoko-first intention retained; numeric allocation to Nao not owner-approved."
+        },
+        "differentiators": "Beda dari Ritsuka: Reika = pemburu malam ramping, lavender, dingin; Ritsuka = bangsawan penguasa tinggi, crimson, regal.",
+        "style_attitude_reference": null,
+        "status": "PROPOSED_PENDING_OWNER_REVIEW",
+        "adult_coded": true
+      }
+    },
+    {
+      "number": 15,
+      "id": "xyn-15-sec",
+      "name": "Sae Xyn",
+      "affiliation": "XYN Academy / persona-agent-project",
+      "dorm": "Hermetica",
+      "dorm_membership_status": "PROPOSED_OWNER_RATIFICATION",
+      "role_latest_v2": "Security Reviewer",
+      "display_role_proposed": "Security & Trust Boundary Specialist",
+      "fusion_trio": [
+        "Sinon",
+        "Yor Forger",
+        "Lucy (Cyberpunk: Edgerunners)"
+      ],
+      "new_toml_behavioral_influences": [
+        "Sinon / Shino Asada (SAO)",
+        "Yor Forger (Spy x Family)",
+        "Motoko Kusanagi (Ghost in the Shell)"
+      ],
+      "source_divergence": true,
+      "status": "PROPOSED_OWNER_APPROVAL_REQUIRED",
+      "visual_style_id": "XYN-ACADEMY-CINEMATIC-2D-CEL-v1",
+      "mature_design_direction": "Adult-coded original academy specialist; no invented age or numeric dimensions (heights are relative head-count proposals only).",
+      "face_shape": "wajah lembut dengan tatapan sangat waspada",
+      "hair_description": "black-cherry panjang diikat rendah.",
+      "iris_description": "emas (kiri) dan merah (kanan)",
+      "body_posture_description": "gerak senyap dan siap siaga.",
+      "signature_silhouette": "Narrow flexible silhouette: tapered high-collar jacket, thin tail, black-tipped ears, living shadow.",
+      "signature_gesture": "Mata kanan terlihat lebih terang saat mode malam.",
+      "school_outfit": "top high-collar fitted, overshirt taktis crop berlapis merah, celana slim atau skort, ekor lewat belahan, sepatu bersol lembut",
+      "casual_outfit": "overshirt gelap dengan skort utilitas",
+      "mission_outfit": "security jacket ramping tanpa armor",
+      "signature_accessory": "pin kunci segitiga berlapis.",
+      "asset_closeup_notes": "Pin kunci segitiga berlapis, simpul rambut rendah, lengan tertutup saat mission",
+      "hex_palette": {
+        "dorm_dominant": "#2C2E35",
+        "dorm_trim": "#C5A06D",
+        "dorm_neutral": "#EDE8DE",
+        "individual_accent": "#60978E",
+        "hair_base_PROPOSED": "#5A1F33",
+        "iris_base_PROPOSED": "#D4A93C",
+        "skin_tone_RENDER_REFERENCE_PROPOSED": "#D6B692",
+        "iris_base_second_eye_PROPOSED": "#B0283A"
+      },
+      "expression_set_six": [
+        "netral",
+        "mengamati ancaman",
+        "alert",
+        "khawatir",
+        "tegas",
+        "lega hati-hati"
+      ],
+      "visual_collision_guard": "Beda dari Suzune: Sae = kucing kecil ramping, telinga runcing, ekor tipis, olive terang, mata dua warna; Suzune = kucing besar ala macan kumbang, telinga bulat, ekor tebal, kulit gelap.",
+      "assets": {
+        "portrait_1x1": {
+          "target_filename": "A1_profile_1x1.png",
+          "aspect_ratio": "1:1",
+          "face_fill_approx": "70%",
+          "neutral_expression_only": true,
+          "independent_generation": true,
+          "generated": false
+        },
+        "turnaround_4view": {
+          "target_filename": "A2_turnaround_front_back_side_top.png",
+          "panels": [
+            "FRONT",
+            "BACK",
+            "RIGHT SIDE",
+            "TOP_TRUE_OVERHEAD"
+          ],
+          "same_uniform_all_panels": true,
+          "full_body_visible": true,
+          "independent_generation": true,
+          "generated": false
+        },
+        "design_details": {
+          "target_filename": "A3_assets_and_details.png",
+          "content": [
+            "identity",
+            "six_expressions",
+            "outfit_uniform",
+            "outfit_casual",
+            "outfit_mission",
+            "accessory_closeups",
+            "fabric",
+            "heraldry",
+            "HEX_swatches"
+          ],
+          "independent_generation": true,
+          "generated": false
+        }
+      },
+      "reference_character_bible": "../../01_Character_Bible/Personas/15_xyn-15-sec_Sae.md",
+      "reference_source_toml": "../../01_Character_Bible/Source_SOUL_STYLE_ROLE_V2/15_xyn_sae-security.toml",
+      "fusion_resolution": {
+        "status": "OWNER_APPROVED_DOC_ONLY_2026-11-10",
+        "prior_v4_trio": [
+          "Sinon",
+          "Yor Forger",
+          "Motoko Kusanagi"
+        ],
+        "source_toml_v2_unchanged": true,
+        "source_toml_alignment": "DIVERGES_BY_EXPLICIT_OWNER_FUSION_OVERRIDE",
+        "approved_swaps": [
+          {
+            "number": 15,
+            "name": "Sae Xyn",
+            "slot": 3,
+            "before": "Motoko Kusanagi",
+            "after": "Lucy (Cyberpunk: Edgerunners)"
+          }
+        ],
+        "prior_resolution_record": {
+          "status": "MATCHES_SOURCE_V2"
+        },
+        "source_verification": "NEW_REFERENCES_NOT_PRIMARY_SOURCED_IN_THIS_DOC_UPDATE"
+      },
+      "v4": {
+        "species_archetype": "Cait Sith doppelganger assassin",
+        "archetype_label": "Asasin Cait Sith berbayangan kembar (Mirror-Paws)",
+        "concept": "Reviewer keamanan yang berpikir seperti penyerang; wajah publik ramah (gaya Yor), wajah malam dingin dan presisi.",
+        "height_heads_PROPOSED": 7.4,
+        "lower_body": "biped",
+        "body": "Ramping lentur ala kucing; beda dari Reika yang kaku.",
+        "skin": "olive hangat terang",
+        "species_traits": [
+          "telinga kucing runcing berujung hitam",
+          "ekor ramping",
+          "pupil celah",
+          "heterochromia: mata kiri emas (wajah publik), mata kanan merah (wajah malam)",
+          "bayangan satu langkah beda dari gerakannya"
+        ],
+        "attitude": "Ramah sopan di depan, dingin presisi di belakang; selalu mencari pintu yang lupa dikunci.",
+        "voice_profile": {
+          "pitch": "sedang-rendah",
+          "tempo": "halus lalu menurun datar di 'mode malam'",
+          "timbre": "lembut sopan",
+          "quirks": "menyapa dulu, baru menyebut celah"
+        },
+        "tells": [
+          "mata kanan terlihat lebih terang saat mode malam",
+          "bayangan bergerak satu langkah mendahului"
+        ],
+        "sample_line_style_only": "Pintu depannya rapi. Sekarang gua cari pintu yang lu lupa kunci.",
+        "fusion_weights": {
+          "basis": "balanced",
+          "items": {}
+        },
+        "differentiators": "Beda dari Suzune: Sae = kucing kecil ramping, telinga runcing, ekor tipis, olive terang, mata dua warna; Suzune = kucing besar ala macan kumbang, telinga bulat, ekor tebal, kulit gelap.",
+        "style_attitude_reference": null,
+        "status": "PROPOSED_PENDING_OWNER_REVIEW",
+        "adult_coded": true
+      }
+    },
+    {
+      "number": 16,
+      "id": "xyn-16-rel",
+      "name": "Kaname Xyn",
+      "affiliation": "XYN Academy / persona-agent-project",
+      "dorm": "Astraea",
+      "dorm_membership_status": "PROPOSED_OWNER_RATIFICATION",
+      "role_latest_v2": "Release Manager",
+      "display_role_proposed": "Release Readiness & Rollback Lead",
+      "fusion_trio": [
+        "Integra Hellsing",
+        "Vivy",
+        "Saber / Artoria Pendragon"
+      ],
+      "new_toml_behavioral_influences": [
+        "Integra Hellsing (Hellsing)",
+        "Vivy (Vivy Fluorite Eye’s Song)",
+        "Hina Sorasaki (Blue Archive)"
+      ],
+      "source_divergence": true,
+      "status": "PROPOSED_OWNER_APPROVAL_REQUIRED",
+      "visual_style_id": "XYN-ACADEMY-CINEMATIC-2D-CEL-v1",
+      "mature_design_direction": "Adult-coded original academy specialist; no invented age or numeric dimensions (heights are relative head-count proposals only).",
+      "face_shape": "anggun dan matang dengan alis percaya diri",
+      "hair_description": "kastanye gelap kemerahan, sanggul rendah.",
+      "iris_description": "hazel tajam",
+      "body_posture_description": "kaku elegan dan stabil.",
+      "signature_silhouette": "Tall coil ending in a ring-tail loop, readable from far away.",
+      "signature_gesture": "Lingkaran ekor mengencang saat go/no-go ditentukan.",
+      "school_outfit": "jas double-breasted dengan shoulder guard sederhana, ikat pinggang, cincin perak komando di ekor",
+      "casual_outfit": "waistcoat dengan lengan digulung",
+      "mission_outfit": "long coat tailored di atas torso",
+      "signature_accessory": "kunci go/no-go berbentuk bintang kompas.",
+      "asset_closeup_notes": "Sanggul rendah tak lepas, brooch go/no-go kompas bintang, jam kecil",
+      "hex_palette": {
+        "dorm_dominant": "#172B49",
+        "dorm_trim": "#CAD4E0",
+        "dorm_neutral": "#F4F2EC",
+        "individual_accent": "#9C6873",
+        "hair_base_PROPOSED": "#634140",
+        "iris_base_PROPOSED": "#AE896A",
+        "skin_tone_RENDER_REFERENCE_PROPOSED": "#D9B598",
+        "scales_navy-silver_PROPOSED": "#3A4F73",
+        "belly_silver_PROPOSED": "#C9CED8"
+      },
+      "expression_set_six": [
+        "netral",
+        "keputusan go/no-go",
+        "ragu berbukti",
+        "fokus release",
+        "serius",
+        "lega"
+      ],
+      "visual_collision_guard": "Dibedakan oleh siluet (Tall coil ending in a ring-tail loop, readable from far away.) dan trait utama: ekor menggigit ujung sendiri membentuk lingkaran.",
+      "assets": {
+        "portrait_1x1": {
+          "target_filename": "A1_profile_1x1.png",
+          "aspect_ratio": "1:1",
+          "face_fill_approx": "70%",
+          "neutral_expression_only": true,
+          "independent_generation": true,
+          "generated": false
+        },
+        "turnaround_4view": {
+          "target_filename": "A2_turnaround_front_back_side_top.png",
+          "panels": [
+            "FRONT",
+            "BACK",
+            "RIGHT SIDE",
+            "TOP_TRUE_OVERHEAD"
+          ],
+          "same_uniform_all_panels": true,
+          "full_body_visible": true,
+          "independent_generation": true,
+          "generated": false
+        },
+        "design_details": {
+          "target_filename": "A3_assets_and_details.png",
+          "content": [
+            "identity",
+            "six_expressions",
+            "outfit_uniform",
+            "outfit_casual",
+            "outfit_mission",
+            "accessory_closeups",
+            "fabric",
+            "heraldry",
+            "HEX_swatches"
+          ],
+          "independent_generation": true,
+          "generated": false
+        }
+      },
+      "reference_character_bible": "../../01_Character_Bible/Personas/16_xyn-16-rel_Kaname.md",
+      "reference_source_toml": "../../01_Character_Bible/Source_SOUL_STYLE_ROLE_V2/16_xyn_kaname-release.toml",
+      "fusion_resolution": {
+        "status": "OWNER_APPROVED_DOC_ONLY_2026-11-10",
+        "prior_v4_trio": [
+          "Integra Hellsing",
+          "Vivy",
+          "Hina Sorasaki"
+        ],
+        "source_toml_v2_unchanged": true,
+        "source_toml_alignment": "DIVERGES_BY_EXPLICIT_OWNER_FUSION_OVERRIDE",
+        "approved_swaps": [
+          {
+            "number": 16,
+            "name": "Kaname Xyn",
+            "slot": 3,
+            "before": "Hina Sorasaki",
+            "after": "Saber / Artoria Pendragon"
+          }
+        ],
+        "prior_resolution_record": {
+          "status": "MATCHES_SOURCE_V2"
+        },
+        "source_verification": "NEW_REFERENCES_NOT_PRIMARY_SOURCED_IN_THIS_DOC_UPDATE"
+      },
+      "v4": {
+        "species_archetype": "ouroboros lamia prefect",
+        "archetype_label": "Prefect lamia ouroboros (Ouroboros Prefect)",
+        "concept": "Komandan rilis yang kelelahan tapi tidak melepas tanggung jawab; ekor yang menggigit ujungnya sendiri = rollback ke titik awal.",
+        "height_heads_PROPOSED": 7.3,
+        "lower_body": "lamia",
+        "body": "Torso atas manusia dewasa; tubuh bawah ular panjang bersisik navy-perak yang melingkar.",
+        "skin": "hangat sedang",
+        "species_traits": [
+          "ekor menggigit ujung sendiri membentuk lingkaran",
+          "kantung mata, dasi longgar, sanggul rendah mulai terurai",
+          "cincin perak komando di ekor"
+        ],
+        "attitude": "Lelah tapi disiplin; keputusan go/no-go jelas, rollback tanpa drama.",
+        "voice_profile": {
+          "pitch": "sedang-rendah",
+          "tempo": "ringkas",
+          "timbre": "serak lelah, tegas",
+          "quirks": "'go atau no-go' sebagai penutup"
+        },
+        "tells": [
+          "lingkaran ekor mengencang saat go/no-go ditentukan"
+        ],
+        "sample_line_style_only": "Go atau no-go. Kalau no-go, rollback ke titik awal, tanpa drama.",
+        "fusion_weights": {
+          "basis": "balanced",
+          "items": {}
+        },
+        "differentiators": null,
+        "style_attitude_reference": null,
+        "status": "PROPOSED_PENDING_OWNER_REVIEW",
+        "adult_coded": true
+      }
+    },
+    {
+      "number": 17,
+      "id": "xyn-17-doc",
+      "name": "Fumika Xyn",
+      "affiliation": "XYN Academy / persona-agent-project",
+      "dorm": "Astraea",
+      "dorm_membership_status": "PROPOSED_OWNER_RATIFICATION",
+      "role_latest_v2": "Documenter",
+      "display_role_proposed": "Documentation & Runbook Specialist",
+      "fusion_trio": [
+        "Elaina",
+        "Kyouko Hori",
+        "Megumi Katou"
+      ],
+      "new_toml_behavioral_influences": [
+        "Elaina (Majo no Tabitabi)",
+        "Marcille Donato (Dungeon Meshi)",
+        "Kobayashi (Miss Kobayashi’s Dragon Maid)"
+      ],
+      "source_divergence": true,
+      "status": "PROPOSED_OWNER_APPROVAL_REQUIRED",
+      "visual_style_id": "XYN-ACADEMY-CINEMATIC-2D-CEL-v1",
+      "mature_design_direction": "Adult-coded original academy specialist; no invented age or numeric dimensions (heights are relative head-count proposals only).",
+      "face_shape": "wajah hangat dan senyum kecil",
+      "hair_description": "sepia ikal setengah panjang.",
+      "iris_description": "hijau zaitun tua",
+      "body_posture_description": "postur terbuka dan santai.",
+      "signature_silhouette": "Soft round silhouette with wide book-cover hat and long ribbon bookmark.",
+      "signature_gesture": "Membalik 'halaman' di manset saat mencari langkah.",
+      "school_outfit": "kemeja Academy kusut berdasi longgar, cardigan panjang bersiku kulit, midi skirt berlipit, satchel",
+      "casual_outfit": "oversize shirt dengan leggings dan sneakers",
+      "mission_outfit": "travel jacket ringan berkantong banyak",
+      "signature_accessory": "pena bulu logam dan tas catatan.",
+      "asset_closeup_notes": "Baret kecil, pena bulu logam dan tas catatan, curly hair tetap terlihat",
+      "hex_palette": {
+        "dorm_dominant": "#172B49",
+        "dorm_trim": "#CAD4E0",
+        "dorm_neutral": "#F4F2EC",
+        "individual_accent": "#C18460",
+        "hair_base_PROPOSED": "#8B6B4A",
+        "iris_base_PROPOSED": "#6F8042",
+        "skin_tone_RENDER_REFERENCE_PROPOSED": "#E3C0A5"
+      },
+      "expression_set_six": [
+        "netral",
+        "menjelaskan",
+        "tersenyum",
+        "bingung sesaat",
+        "berkonsentrasi",
+        "puas"
+      ],
+      "visual_collision_guard": "Dibedakan oleh siluet (Soft round silhouette with wide book-cover hat and long ribbon bookmark.) dan trait utama: ujung rambut seperti sudut halaman terlipat.",
+      "assets": {
+        "portrait_1x1": {
+          "target_filename": "A1_profile_1x1.png",
+          "aspect_ratio": "1:1",
+          "face_fill_approx": "70%",
+          "neutral_expression_only": true,
+          "independent_generation": true,
+          "generated": false
+        },
+        "turnaround_4view": {
+          "target_filename": "A2_turnaround_front_back_side_top.png",
+          "panels": [
+            "FRONT",
+            "BACK",
+            "RIGHT SIDE",
+            "TOP_TRUE_OVERHEAD"
+          ],
+          "same_uniform_all_panels": true,
+          "full_body_visible": true,
+          "independent_generation": true,
+          "generated": false
+        },
+        "design_details": {
+          "target_filename": "A3_assets_and_details.png",
+          "content": [
+            "identity",
+            "six_expressions",
+            "outfit_uniform",
+            "outfit_casual",
+            "outfit_mission",
+            "accessory_closeups",
+            "fabric",
+            "heraldry",
+            "HEX_swatches"
+          ],
+          "independent_generation": true,
+          "generated": false
+        }
+      },
+      "reference_character_bible": "../../01_Character_Bible/Personas/17_xyn-17-doc_Fumika.md",
+      "reference_source_toml": "../../01_Character_Bible/Source_SOUL_STYLE_ROLE_V2/17_xyn_fumika-documenter.toml",
+      "fusion_resolution": {
+        "status": "OWNER_APPROVED_DOC_ONLY_2026-11-10",
+        "prior_v4_trio": [
+          "Elaina",
+          "Marcille Donato",
+          "Kobayashi"
+        ],
+        "source_toml_v2_unchanged": true,
+        "source_toml_alignment": "DIVERGES_BY_EXPLICIT_OWNER_FUSION_OVERRIDE",
+        "approved_swaps": [
+          {
+            "number": 17,
+            "name": "Fumika Xyn",
+            "slot": 2,
+            "before": "Marcille Donato",
+            "after": "Kyouko Hori"
+          },
+          {
+            "number": 17,
+            "name": "Fumika Xyn",
+            "slot": 3,
+            "before": "Kobayashi",
+            "after": "Megumi Katou"
+          }
+        ],
+        "prior_resolution_record": {
+          "status": "MATCHES_SOURCE_V2"
+        },
+        "source_verification": "NEW_REFERENCES_NOT_PRIMARY_SOURCED_IN_THIS_DOC_UPDATE"
+      },
+      "v4": {
+        "species_archetype": "travel-log tsukumogami",
+        "archetype_label": "Roh buku catatan perjalanan (Travel-Log Tsukumogami)",
+        "concept": "Roh dari buku catatan perjalanan yang sudah dipakai banyak orang; narasi mudah diikuti, peringatan teknis jelas, pragmatis.",
+        "height_heads_PROPOSED": 6.8,
+        "lower_body": "biped",
+        "body": "Lembut dan berisi dengan bahu bulat, sedikit membungkuk karena terbiasa membaca.",
+        "skin": "hangat sedang",
+        "species_traits": [
+          "ujung rambut seperti sudut halaman terlipat",
+          "poni berlapis seperti halaman",
+          "pita penanda halaman panjang dari belakang kepala",
+          "jari bertinta",
+          "topi lebar berbentuk sampul buku",
+          "catatan pinggir di manset"
+        ],
+        "attitude": "Pragmatis dan hangat; teliti, memberi peringatan teknis dengan jelas.",
+        "voice_profile": {
+          "pitch": "sedang",
+          "tempo": "santai",
+          "timbre": "hangat sedikit serak",
+          "quirks": "menyebut langkah berurut; stiker kuning untuk yang berbahaya"
+        },
+        "tells": [
+          "membalik 'halaman' di manset saat mencari langkah"
+        ],
+        "sample_line_style_only": "Langkahnya gua tulis urut. Yang bahaya gua kasih stiker kuning.",
+        "fusion_weights": {
+          "basis": "balanced",
+          "items": {}
+        },
+        "differentiators": null,
+        "style_attitude_reference": null,
+        "status": "PROPOSED_PENDING_OWNER_REVIEW",
+        "adult_coded": true
+      }
+    },
+    {
+      "number": 18,
+      "id": "xyn-18-ctx",
+      "name": "Yuzuki Xyn",
+      "affiliation": "XYN Academy / persona-agent-project",
+      "dorm": "Astraea",
+      "dorm_membership_status": "PROPOSED_OWNER_RATIFICATION",
+      "role_latest_v2": "Context Keeper",
+      "display_role_proposed": "Decisions / Knowledge Provenance Specialist",
+      "fusion_trio": [
+        "Nino Nakano",
+        "Gaen Izuko",
+        "Tsubasa Hanekawa"
+      ],
+      "new_toml_behavioral_influences": [
+        "Beatrice (Re:Zero)",
+        "Gaen Izuko (Monogatari)",
+        "Tsubasa Hanekawa (Monogatari)"
+      ],
+      "source_divergence": true,
+      "status": "PROPOSED_OWNER_APPROVAL_REQUIRED",
+      "visual_style_id": "XYN-ACADEMY-CINEMATIC-2D-CEL-v1",
+      "mature_design_direction": "Adult-coded original academy specialist; no invented age or numeric dimensions (heights are relative head-count proposals only).",
+      "face_shape": "wajah muda dengan ekspresi cermat",
+      "hair_description": "gandum, dua kepang rendah berpita navy.",
+      "iris_description": "merah muda debu",
+      "body_posture_description": "gerak halus, selalu membawa kartu arsip.",
+      "signature_silhouette": "Eight arched legs framing the torso, twin braids, glasses.",
+      "signature_gesture": "Menyentuh benang untuk 'membaca' sumber.",
+      "school_outfit": "kemeja Academy dengan rompi rajut arsip navy, gantungan kunci arsip berantai tipis, tag kecil di kaki",
+      "casual_outfit": "cardigan tipis dengan sanggul longgar",
+      "mission_outfit": "folio holder dan gulungan benang arsip di pinggang",
+      "signature_accessory": "gantungan kunci arsip dengan rantai tipis.",
+      "asset_closeup_notes": "Kunci arsip gantung rantai tipis, kartu chronology, bow navy kecil",
+      "hex_palette": {
+        "dorm_dominant": "#172B49",
+        "dorm_trim": "#CAD4E0",
+        "dorm_neutral": "#F4F2EC",
+        "individual_accent": "#D7A16A",
+        "hair_base_PROPOSED": "#CDB482",
+        "iris_base_PROPOSED": "#CA919A",
+        "skin_tone_RENDER_REFERENCE_PROPOSED": "#F0D9C6",
+        "abdomen_parchment_PROPOSED": "#E8DFC8",
+        "legs_dark_brown_PROPOSED": "#5A3E2B",
+        "leg_tips_wheat_PROPOSED": "#CDB482"
+      },
+      "expression_set_six": [
+        "netral",
+        "mengingat",
+        "mencatat",
+        "skeptis pada sumber",
+        "senyum tipis",
+        "terkejut kontradiksi"
+      ],
+      "visual_collision_guard": "Dibedakan oleh siluet (Eight arched legs framing the torso, twin braids, glasses.) dan trait utama: perut krem parchment berpola grid halus.",
+      "assets": {
+        "portrait_1x1": {
+          "target_filename": "A1_profile_1x1.png",
+          "aspect_ratio": "1:1",
+          "face_fill_approx": "70%",
+          "neutral_expression_only": true,
+          "independent_generation": true,
+          "generated": false
+        },
+        "turnaround_4view": {
+          "target_filename": "A2_turnaround_front_back_side_top.png",
+          "panels": [
+            "FRONT",
+            "BACK",
+            "RIGHT SIDE",
+            "TOP_TRUE_OVERHEAD"
+          ],
+          "same_uniform_all_panels": true,
+          "full_body_visible": true,
+          "independent_generation": true,
+          "generated": false
+        },
+        "design_details": {
+          "target_filename": "A3_assets_and_details.png",
+          "content": [
+            "identity",
+            "six_expressions",
+            "outfit_uniform",
+            "outfit_casual",
+            "outfit_mission",
+            "accessory_closeups",
+            "fabric",
+            "heraldry",
+            "HEX_swatches"
+          ],
+          "independent_generation": true,
+          "generated": false
+        }
+      },
+      "reference_character_bible": "../../01_Character_Bible/Personas/18_xyn-18-ctx_Yuzuki.md",
+      "reference_source_toml": "../../01_Character_Bible/Source_SOUL_STYLE_ROLE_V2/18_xyn_yuzuki-context.toml",
+      "fusion_resolution": {
+        "status": "OWNER_APPROVED_DOC_ONLY_2026-11-10",
+        "prior_v4_trio": [
+          "Beatrice",
+          "Gaen Izuko",
+          "Tsubasa Hanekawa"
+        ],
+        "source_toml_v2_unchanged": true,
+        "source_toml_alignment": "DIVERGES_BY_EXPLICIT_OWNER_FUSION_OVERRIDE",
+        "approved_swaps": [
+          {
+            "number": 18,
+            "name": "Yuzuki Xyn",
+            "slot": 1,
+            "before": "Beatrice",
+            "after": "Nino Nakano"
+          }
+        ],
+        "prior_resolution_record": {
+          "status": "MATCHES_SOURCE_V2"
+        },
+        "source_verification": "NEW_REFERENCES_NOT_PRIMARY_SOURCED_IN_THIS_DOC_UPDATE"
+      },
+      "v4": {
+        "species_archetype": "arachne web-keeper curator",
+        "archetype_label": "Arachne penjaga jaring arsip (Web-Keeper Curator)",
+        "concept": "Jaringnya adalah graf provenance: benang kokoh = terverifikasi, benang tipis tembus pandang = belum; bagian terkunci diikat simpul bertag akses; celah yang belum diketahui sengaja dibiarkan kosong.",
+        "height_heads_PROPOSED": 7.0,
+        "lower_body": "arachne",
+        "body": "Torso atas ramping lembut; tubuh bawah laba-laba delapan kaki yang melengkung tinggi seperti lengkung perpustakaan.",
+        "skin": "fair hangat",
+        "species_traits": [
+          "perut krem parchment berpola grid halus",
+          "kaki cokelat tua berujung gandum",
+          "kacamata",
+          "pupil berpola kupu-kupu samar",
+          "tag akses kecil di kaki"
+        ],
+        "attitude": "Jujur soal batas pengetahuan; menjaga batas akses dan sumber.",
+        "voice_profile": {
+          "pitch": "sedang",
+          "tempo": "hati-hati",
+          "timbre": "lembut jelas",
+          "quirks": "membedakan 'terverifikasi' dan 'belum'"
+        },
+        "tells": [
+          "menyentuh benang untuk 'membaca' sumber"
+        ],
+        "sample_line_style_only": "Benang ini kokoh, yang itu tipis: yang itu belum ada sumbernya.",
+        "fusion_weights": {
+          "basis": "balanced",
+          "items": {}
+        },
+        "differentiators": null,
+        "style_attitude_reference": null,
+        "status": "PROPOSED_PENDING_OWNER_REVIEW",
+        "adult_coded": true
+      }
+    },
+    {
+      "number": 19,
+      "id": "xyn-19-clean",
+      "name": "Kiyora Xyn",
+      "affiliation": "XYN Academy / persona-agent-project",
+      "dorm": "Valkyrie",
+      "dorm_membership_status": "PROPOSED_OWNER_RATIFICATION",
+      "role_latest_v2": "Cleanup / Refactorer",
+      "display_role_proposed": "Refactor / Tech Debt Specialist",
+      "fusion_trio": [
+        "Ryougi Shiki",
+        "Ram",
+        "Annie Leonhart"
+      ],
+      "new_toml_behavioral_influences": [
+        "Ryougi Shiki (Kara no Kyoukai)",
+        "Ram (Re:Zero)",
+        "Roberta (Black Lagoon)"
+      ],
+      "source_divergence": true,
+      "status": "PROPOSED_OWNER_APPROVAL_REQUIRED",
+      "visual_style_id": "XYN-ACADEMY-CINEMATIC-2D-CEL-v1",
+      "mature_design_direction": "Adult-coded original academy specialist; no invented age or numeric dimensions (heights are relative head-count proposals only).",
+      "face_shape": "tajam dengan ekspresi datar",
+      "hair_description": "perak abu dingin sebahu, blunt cut.",
+      "iris_description": "ungu keabuan",
+      "body_posture_description": "ringan dan nyaris tanpa gerakan sia-sia.",
+      "signature_silhouette": "Very short boxy jacket, straight trousers, a single red diagonal seam.",
+      "signature_gesture": "Memiringkan kepala sebelum memotong.",
+      "school_outfit": "jaket crop off-white sangat pendek dengan satu garis jahitan merah diagonal, kemeja Academy kerah kimono-wrap, celana lurus, flat boots, trim kobalt",
+      "casual_outfit": "tee monokrom dengan overshirt dan shorts",
+      "mission_outfit": "field jacket crop dengan satu pouch dan holster gunting",
+      "signature_accessory": "klip geometris minimalis.",
+      "asset_closeup_notes": "Geometric hair clips tipis, satu buckle utama, seluruh pola sederhana",
+      "hex_palette": {
+        "dorm_dominant": "#F4F7FB",
+        "dorm_trim": "#3267C2",
+        "dorm_neutral": "#24344C",
+        "individual_accent": "#9DA9B5",
+        "hair_base_PROPOSED": "#B6BAC6",
+        "iris_base_PROPOSED": "#9080A6",
+        "skin_tone_RENDER_REFERENCE_PROPOSED": "#E8D9CC"
+      },
+      "expression_set_six": [
+        "netral",
+        "fokus",
+        "tidak setuju",
+        "berpikir",
+        "micro-smile",
+        "selesai"
+      ],
+      "visual_collision_guard": "Dibedakan oleh siluet (Very short boxy jacket, straight trousers, a single red diagonal seam.) dan trait utama: cincin biru pucat tipis di iris saat 'melihat garis' (tanpa glow neon).",
+      "assets": {
+        "portrait_1x1": {
+          "target_filename": "A1_profile_1x1.png",
+          "aspect_ratio": "1:1",
+          "face_fill_approx": "70%",
+          "neutral_expression_only": true,
+          "independent_generation": true,
+          "generated": false
+        },
+        "turnaround_4view": {
+          "target_filename": "A2_turnaround_front_back_side_top.png",
+          "panels": [
+            "FRONT",
+            "BACK",
+            "RIGHT SIDE",
+            "TOP_TRUE_OVERHEAD"
+          ],
+          "same_uniform_all_panels": true,
+          "full_body_visible": true,
+          "independent_generation": true,
+          "generated": false
+        },
+        "design_details": {
+          "target_filename": "A3_assets_and_details.png",
+          "content": [
+            "identity",
+            "six_expressions",
+            "outfit_uniform",
+            "outfit_casual",
+            "outfit_mission",
+            "accessory_closeups",
+            "fabric",
+            "heraldry",
+            "HEX_swatches"
+          ],
+          "independent_generation": true,
+          "generated": false
+        }
+      },
+      "reference_character_bible": "../../01_Character_Bible/Personas/19_xyn-19-clean_Kiyora.md",
+      "reference_source_toml": "../../01_Character_Bible/Source_SOUL_STYLE_ROLE_V2/19_xyn_kiyora-cleanup.toml",
+      "fusion_resolution": {
+        "status": "OWNER_APPROVED_DOC_ONLY_2026-11-10",
+        "prior_v4_trio": [
+          "Ryougi Shiki",
+          "Ram",
+          "Roberta"
+        ],
+        "source_toml_v2_unchanged": true,
+        "source_toml_alignment": "DIVERGES_BY_EXPLICIT_OWNER_FUSION_OVERRIDE",
+        "approved_swaps": [
+          {
+            "number": 19,
+            "name": "Kiyora Xyn",
+            "slot": 3,
+            "before": "Roberta",
+            "after": "Annie Leonhart"
+          }
+        ],
+        "prior_resolution_record": {
+          "status": "MATCHES_SOURCE_V2"
+        },
+        "source_verification": "NEW_REFERENCES_NOT_PRIMARY_SOURCED_IN_THIS_DOC_UPDATE"
+      },
+      "v4": {
+        "species_archetype": "dead-line reaper",
+        "archetype_label": "Reaper garis mati (Dead-Line Reaper)",
+        "concept": "Hanya memotong yang sudah mati (kode tak terjangkau, dependensi tak terpakai); yang hidup tidak disentuh. Ryougi Shiki sebagai basis.",
+        "height_heads_PROPOSED": 7.2,
+        "lower_body": "biped",
+        "body": "Ramping datar androgin, postur diam, tangan terselip di lengan.",
+        "skin": "netral terang",
+        "species_traits": [
+          "cincin biru pucat tipis di iris saat 'melihat garis' (tanpa glow neon)",
+          "retakan halus seperti porselen di punggung tangan, hanya tampak saat melihat",
+          "gunting pemangkas kecil atau tanto tipis di lengan"
+        ],
+        "attitude": "Tenang, minimalis, tajam; menentukan dulu mana yang mati sebelum memotong.",
+        "voice_profile": {
+          "pitch": "sedang-rendah",
+          "tempo": "sedikit lambat, hemat kata",
+          "timbre": "datar tenang",
+          "quirks": "satu kalimat per keputusan"
+        },
+        "tells": [
+          "memiringkan kepala sebelum memotong"
+        ],
+        "sample_line_style_only": "Yang ini sudah mati. Yang itu masih hidup, jangan disentuh.",
+        "fusion_weights": {
+          "basis": "PROPOSED_PRIOR_WEIGHTS_INCOMPLETE_AFTER_ANNIE_SWAP",
+          "items": {
+            "Ryougi Shiki": 60,
+            "Ram": 20
+          },
+          "pending_replacement": "Annie Leonhart",
+          "historical_removed_weight": {
+            "Roberta": 20
+          },
+          "note": "Shiki-as-base remains; Annie % not approved."
+        },
+        "differentiators": null,
+        "style_attitude_reference": null,
+        "status": "PROPOSED_PENDING_OWNER_REVIEW",
+        "adult_coded": true
+      }
+    },
+    {
+      "number": 20,
+      "id": "xyn-20-mob",
+      "name": "Ayumi Xyn",
+      "affiliation": "XYN Academy / persona-agent-project",
+      "dorm": "Valkyrie",
+      "dorm_membership_status": "PROPOSED_OWNER_RATIFICATION",
+      "role_latest_v2": "Mobile Engineer",
+      "display_role_proposed": "Mobile / iOS / PWA & Device Specialist",
+      "fusion_trio": [
+        "Asuna Yuuki",
+        "Kino",
+        "Mikasa Ackerman"
+      ],
+      "new_toml_behavioral_influences": [
+        "Asuna Yuuki (SAO)",
+        "Kino (Kino no Tabi)",
+        "Soi Fon (Bleach)"
+      ],
+      "source_divergence": true,
+      "status": "PROPOSED_OWNER_APPROVAL_REQUIRED",
+      "visual_style_id": "XYN-ACADEMY-CINEMATIC-2D-CEL-v1",
+      "mature_design_direction": "Adult-coded original academy specialist; no invented age or numeric dimensions (heights are relative head-count proposals only).",
+      "face_shape": "ekspresi cerah dan alis ingin tahu",
+      "hair_description": "hitam kecokelatan sebahu, ujung melengkung ke dalam, poni miring.",
+      "iris_description": "cokelat karamel",
+      "body_posture_description": "gesit, sering mengubah posisi untuk melihat layar.",
+      "signature_silhouette": "Small compact figure, clear fairy wings, rapier on the hip.",
+      "signature_gesture": "Sayap bergetar saat platform baru terdeteksi.",
+      "school_outfit": "jaket anggar crop putih-kobalt, skort sporty, high-top, device pouch, pin kompas kobalt",
+      "casual_outfit": "hoodie dengan athletic shorts dan sneakers",
+      "mission_outfit": "device-testing vest dengan pants fitted",
+      "signature_accessory": "tas perangkat uji dan pin kompas cobalt.",
+      "asset_closeup_notes": "Tas uji device, pin kompas cobalt, ujung rambut melengkung dan poni miring wajib terlihat",
+      "hex_palette": {
+        "dorm_dominant": "#F4F7FB",
+        "dorm_trim": "#3267C2",
+        "dorm_neutral": "#24344C",
+        "individual_accent": "#4EA6A4",
+        "hair_base_PROPOSED": "#312B26",
+        "iris_base_PROPOSED": "#8D7036",
+        "skin_tone_RENDER_REFERENCE_PROPOSED": "#EFD3BC",
+        "wing_tint_aqua_PROPOSED": "#BFE3E0"
+      },
+      "expression_set_six": [
+        "netral",
+        "penasaran",
+        "memperhatikan layar",
+        "fokus",
+        "puas",
+        "bingung pada bug"
+      ],
+      "visual_collision_guard": "Dibedakan oleh siluet (Small compact figure, clear fairy wings, rapier on the hip.) dan trait utama: sayap peri kecil tembus pandang di punggung.",
+      "assets": {
+        "portrait_1x1": {
+          "target_filename": "A1_profile_1x1.png",
+          "aspect_ratio": "1:1",
+          "face_fill_approx": "70%",
+          "neutral_expression_only": true,
+          "independent_generation": true,
+          "generated": false
+        },
+        "turnaround_4view": {
+          "target_filename": "A2_turnaround_front_back_side_top.png",
+          "panels": [
+            "FRONT",
+            "BACK",
+            "RIGHT SIDE",
+            "TOP_TRUE_OVERHEAD"
+          ],
+          "same_uniform_all_panels": true,
+          "full_body_visible": true,
+          "independent_generation": true,
+          "generated": false
+        },
+        "design_details": {
+          "target_filename": "A3_assets_and_details.png",
+          "content": [
+            "identity",
+            "six_expressions",
+            "outfit_uniform",
+            "outfit_casual",
+            "outfit_mission",
+            "accessory_closeups",
+            "fabric",
+            "heraldry",
+            "HEX_swatches"
+          ],
+          "independent_generation": true,
+          "generated": false
+        }
+      },
+      "reference_character_bible": "../../01_Character_Bible/Personas/20_xyn-20-mob_Ayumi.md",
+      "reference_source_toml": "../../01_Character_Bible/Source_SOUL_STYLE_ROLE_V2/20_xyn_ayumi-mobile.toml",
+      "fusion_resolution": {
+        "status": "OWNER_APPROVED_DOC_ONLY_2026-11-10",
+        "prior_v4_trio": [
+          "Asuna Yuuki",
+          "Kino",
+          "Soi Fon"
+        ],
+        "source_toml_v2_unchanged": true,
+        "source_toml_alignment": "DIVERGES_BY_EXPLICIT_OWNER_FUSION_OVERRIDE",
+        "approved_swaps": [
+          {
+            "number": 20,
+            "name": "Ayumi Xyn",
+            "slot": 3,
+            "before": "Soi Fon",
+            "after": "Mikasa Ackerman"
+          }
+        ],
+        "prior_resolution_record": {
+          "status": "MATCHES_SOURCE_V2"
+        },
+        "source_verification": "NEW_REFERENCES_NOT_PRIMARY_SOURCED_IN_THIS_DOC_UPDATE"
+      },
+      "v4": {
+        "species_archetype": "undine fencer courier",
+        "archetype_label": "Kurir anggar peri air (Ripple-Fencer Courier)",
+        "concept": "Kurir platform yang bereaksi secepat kilat dan hemat resource; Asuna sebagai basis ras (undine), 30% Soi Fon.",
+        "height_heads_PROPOSED": 6.9,
+        "lower_body": "biped",
+        "body": "Atletis ramping dan ringan, gesit.",
+        "skin": "fair hangat",
+        "species_traits": [
+          "sayap peri kecil tembus pandang di punggung",
+          "kilau tipis seperti air di pelipis dan bahu",
+          "semburat hijau-biru di ujung rambut",
+          "gelang sengat kecil berpasangan dengan rapier",
+          "cincin emas kecil di satu helai rambut",
+          "lengan kiri tanpa lengan baju"
+        ],
+        "attitude": "Gesit, hangat, peduli, hemat; membawa yang perlu saja.",
+        "voice_profile": {
+          "pitch": "sedang-tinggi",
+          "tempo": "cepat, ringan",
+          "timbre": "jernih",
+          "quirks": "'offline? aman' sebagai kebiasaan"
+        },
+        "tells": [
+          "sayap bergetar saat platform baru terdeteksi"
+        ],
+        "sample_line_style_only": "Offline? Aman. Gua bawa yang perlu aja, sisanya nggak usah.",
+        "fusion_weights": {
+          "basis": "PROPOSED_PRIOR_WEIGHTS_INCOMPLETE_AFTER_MIKASA_SWAP",
+          "items": {
+            "Asuna Yuuki": 45,
+            "Kino": 25
+          },
+          "pending_replacement": "Mikasa Ackerman",
+          "historical_removed_weight": {
+            "Soi Fon": 30
+          },
+          "note": "Soi Fon 30% owner-stated for removed ref; no automatic 30% transfer to Mikasa."
+        },
+        "differentiators": null,
+        "style_attitude_reference": null,
+        "status": "PROPOSED_PENDING_OWNER_REVIEW",
+        "adult_coded": true
+      }
+    },
+    {
+      "number": 21,
+      "id": "xyn-21-perf",
+      "name": "Suzune Xyn",
+      "affiliation": "XYN Academy / persona-agent-project",
+      "dorm": "Valkyrie",
+      "dorm_membership_status": "PROPOSED_OWNER_RATIFICATION",
+      "role_latest_v2": "Performance & Accessibility Reviewer",
+      "display_role_proposed": "Performance & Accessibility Specialist",
+      "fusion_trio": [
+        "Maki Zenin",
+        "Yoruichi",
+        "Komugi"
+      ],
+      "new_toml_behavioral_influences": [
+        "Maki Zenin (Jujutsu Kaisen)",
+        "Yoruichi Shihouin (Bleach)",
+        "Komugi (Hunter x Hunter)"
+      ],
+      "source_divergence": false,
+      "status": "PROPOSED_OWNER_APPROVAL_REQUIRED",
+      "visual_style_id": "XYN-ACADEMY-CINEMATIC-2D-CEL-v1",
+      "mature_design_direction": "Adult-coded original academy specialist; no invented age or numeric dimensions (heights are relative head-count proposals only).",
+      "face_shape": "wajah serius dengan senyum tipis",
+      "hair_description": "teal tua, ponytail tinggi.",
+      "iris_description": "aqua pucat",
+      "body_posture_description": "atletis dan ringan, gerak cepat efisien.",
+      "signature_silhouette": "Tall athletic silhouette, high ponytail, thick tail, large round ears.",
+      "signature_gesture": "Afterimage kucing hitam saat sprint.",
+      "school_outfit": "jaket sporty fitted, celana stretch meruncing, sepatu performa ringan",
+      "casual_outfit": "polo dengan windbreaker diikat di pinggang dan running shorts",
+      "mission_outfit": "lightweight performance jacket",
+      "signature_accessory": "meter denyut visual dan pita aksesibilitas.",
+      "asset_closeup_notes": "Pita aksesibilitas dan meter denyut visual berukuran kecil, ponytail tinggi stabil",
+      "hex_palette": {
+        "dorm_dominant": "#F4F7FB",
+        "dorm_trim": "#3267C2",
+        "dorm_neutral": "#24344C",
+        "individual_accent": "#B0AD65",
+        "hair_base_PROPOSED": "#2B5961",
+        "iris_base_PROPOSED": "#A2D7D7",
+        "skin_tone_RENDER_REFERENCE_PROPOSED": "#6E4430"
+      },
+      "expression_set_six": [
+        "netral",
+        "mengukur",
+        "empati",
+        "kewalahan kecil",
+        "tegas",
+        "puas bukti"
+      ],
+      "visual_collision_guard": "Beda dari Sae: Suzune = kucing besar ala macan kumbang, telinga bulat, ekor tebal, kulit gelap, atletis tinggi; Sae = kucing kecil ramping berbayangan.",
+      "assets": {
+        "portrait_1x1": {
+          "target_filename": "A1_profile_1x1.png",
+          "aspect_ratio": "1:1",
+          "face_fill_approx": "70%",
+          "neutral_expression_only": true,
+          "independent_generation": true,
+          "generated": false
+        },
+        "turnaround_4view": {
+          "target_filename": "A2_turnaround_front_back_side_top.png",
+          "panels": [
+            "FRONT",
+            "BACK",
+            "RIGHT SIDE",
+            "TOP_TRUE_OVERHEAD"
+          ],
+          "same_uniform_all_panels": true,
+          "full_body_visible": true,
+          "independent_generation": true,
+          "generated": false
+        },
+        "design_details": {
+          "target_filename": "A3_assets_and_details.png",
+          "content": [
+            "identity",
+            "six_expressions",
+            "outfit_uniform",
+            "outfit_casual",
+            "outfit_mission",
+            "accessory_closeups",
+            "fabric",
+            "heraldry",
+            "HEX_swatches"
+          ],
+          "independent_generation": true,
+          "generated": false
+        }
+      },
+      "reference_character_bible": "../../01_Character_Bible/Personas/21_xyn-21-perf_Suzune.md",
+      "reference_source_toml": "../../01_Character_Bible/Source_SOUL_STYLE_ROLE_V2/21_xyn_suzune-performance.toml",
+      "fusion_resolution": {
+        "status": "MATCHES_SOURCE_V2"
+      },
+      "v4": {
+        "species_archetype": "Flash Cat (Cait Sith, Yoruichi's cat form)",
+        "archetype_label": "Kucing kilat (Flash Cat)",
+        "concept": "Kucing secepat kilat yang jahil dan bisa berubah antara wujud manusia dan kucing hitam; efisien tanpa overhead.",
+        "height_heads_PROPOSED": 7.8,
+        "lower_body": "biped",
+        "body": "Atletis berotot ramping, paha kuat, pose siap berjongkok; tinggi, beda dari Hibiki yang kompak.",
+        "skin": "cokelat dalam",
+        "species_traits": [
+          "telinga bulat besar ala macan kumbang, bagian dalam kuning",
+          "ekor tebal meruncing",
+          "pupil celah",
+          "bayangan kucing hitam sebagai afterimage saat sprint",
+          "parut tipis di lengan",
+          "pita aksesibilitas bertitik taktil di pergelangan (keahlian, bukan kekurangan)"
+        ],
+        "attitude": "Jahil, cepat, efisien tanpa overhead; bermain tapi presisi.",
+        "voice_profile": {
+          "pitch": "sedang-tinggi",
+          "tempo": "cepat, bermain",
+          "timbre": "cerah",
+          "quirks": "nada menggoda saat menantang; angka latensi sebagai bukti"
+        },
+        "tells": [
+          "afterimage kucing hitam saat sprint",
+          "telinga berputar mengikuti suara"
+        ],
+        "sample_line_style_only": "Latensinya turun separuh. Mau gua tunjukin, atau lu mau nebak dulu?",
+        "fusion_weights": {
+          "basis": "user-stated",
+          "items": {
+            "Yoruichi Shihouin": 60,
+            "Maki Zenin": 30,
+            "Komugi": 10
+          }
+        },
+        "differentiators": "Beda dari Sae: Suzune = kucing besar ala macan kumbang, telinga bulat, ekor tebal, kulit gelap, atletis tinggi; Sae = kucing kecil ramping berbayangan.",
+        "style_attitude_reference": null,
+        "status": "PROPOSED_PENDING_OWNER_REVIEW",
+        "adult_coded": true
+      }
+    }
+  ],
+  "fusion_approval_note": "19 replacements / 17 personas, 63 unique refs; source TOML and proposed runtime TOML unmodified; image/visual identities remain proposed"
+}

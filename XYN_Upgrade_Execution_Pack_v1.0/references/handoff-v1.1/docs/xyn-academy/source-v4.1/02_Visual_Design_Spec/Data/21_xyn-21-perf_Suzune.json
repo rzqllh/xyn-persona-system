@@ -1,0 +1,138 @@
+{
+  "number": 21,
+  "id": "xyn-21-perf",
+  "name": "Suzune Xyn",
+  "affiliation": "XYN Academy / persona-agent-project",
+  "dorm": "Valkyrie",
+  "dorm_membership_status": "PROPOSED_OWNER_RATIFICATION",
+  "role_latest_v2": "Performance & Accessibility Reviewer",
+  "display_role_proposed": "Performance & Accessibility Specialist",
+  "fusion_trio": [
+    "Maki Zenin",
+    "Yoruichi",
+    "Komugi"
+  ],
+  "new_toml_behavioral_influences": [
+    "Maki Zenin (Jujutsu Kaisen)",
+    "Yoruichi Shihouin (Bleach)",
+    "Komugi (Hunter x Hunter)"
+  ],
+  "source_divergence": false,
+  "status": "PROPOSED_OWNER_APPROVAL_REQUIRED",
+  "visual_style_id": "XYN-ACADEMY-CINEMATIC-2D-CEL-v1",
+  "mature_design_direction": "Adult-coded original academy specialist; no invented age or numeric dimensions (heights are relative head-count proposals only).",
+  "face_shape": "wajah serius dengan senyum tipis",
+  "hair_description": "teal tua, ponytail tinggi.",
+  "iris_description": "aqua pucat",
+  "body_posture_description": "atletis dan ringan, gerak cepat efisien.",
+  "signature_silhouette": "Tall athletic silhouette, high ponytail, thick tail, large round ears.",
+  "signature_gesture": "Afterimage kucing hitam saat sprint.",
+  "school_outfit": "jaket sporty fitted, celana stretch meruncing, sepatu performa ringan",
+  "casual_outfit": "polo dengan windbreaker diikat di pinggang dan running shorts",
+  "mission_outfit": "lightweight performance jacket",
+  "signature_accessory": "meter denyut visual dan pita aksesibilitas.",
+  "asset_closeup_notes": "Pita aksesibilitas dan meter denyut visual berukuran kecil, ponytail tinggi stabil",
+  "hex_palette": {
+    "dorm_dominant": "#F4F7FB",
+    "dorm_trim": "#3267C2",
+    "dorm_neutral": "#24344C",
+    "individual_accent": "#B0AD65",
+    "hair_base_PROPOSED": "#2B5961",
+    "iris_base_PROPOSED": "#A2D7D7",
+    "skin_tone_RENDER_REFERENCE_PROPOSED": "#6E4430"
+  },
+  "expression_set_six": [
+    "netral",
+    "mengukur",
+    "empati",
+    "kewalahan kecil",
+    "tegas",
+    "puas bukti"
+  ],
+  "visual_collision_guard": "Beda dari Sae: Suzune = kucing besar ala macan kumbang, telinga bulat, ekor tebal, kulit gelap, atletis tinggi; Sae = kucing kecil ramping berbayangan.",
+  "assets": {
+    "portrait_1x1": {
+      "target_filename": "A1_profile_1x1.png",
+      "aspect_ratio": "1:1",
+      "face_fill_approx": "70%",
+      "neutral_expression_only": true,
+      "independent_generation": true,
+      "generated": false
+    },
+    "turnaround_4view": {
+      "target_filename": "A2_turnaround_front_back_side_top.png",
+      "panels": [
+        "FRONT",
+        "BACK",
+        "RIGHT SIDE",
+        "TOP_TRUE_OVERHEAD"
+      ],
+      "same_uniform_all_panels": true,
+      "full_body_visible": true,
+      "independent_generation": true,
+      "generated": false
+    },
+    "design_details": {
+      "target_filename": "A3_assets_and_details.png",
+      "content": [
+        "identity",
+        "six_expressions",
+        "outfit_uniform",
+        "outfit_casual",
+        "outfit_mission",
+        "accessory_closeups",
+        "fabric",
+        "heraldry",
+        "HEX_swatches"
+      ],
+      "independent_generation": true,
+      "generated": false
+    }
+  },
+  "reference_character_bible": "../../01_Character_Bible/Personas/21_xyn-21-perf_Suzune.md",
+  "reference_source_toml": "../../01_Character_Bible/Source_SOUL_STYLE_ROLE_V2/21_xyn_suzune-performance.toml",
+  "fusion_resolution": {
+    "status": "MATCHES_SOURCE_V2"
+  },
+  "v4": {
+    "species_archetype": "Flash Cat (Cait Sith, Yoruichi's cat form)",
+    "archetype_label": "Kucing kilat (Flash Cat)",
+    "concept": "Kucing secepat kilat yang jahil dan bisa berubah antara wujud manusia dan kucing hitam; efisien tanpa overhead.",
+    "height_heads_PROPOSED": 7.8,
+    "lower_body": "biped",
+    "body": "Atletis berotot ramping, paha kuat, pose siap berjongkok; tinggi, beda dari Hibiki yang kompak.",
+    "skin": "cokelat dalam",
+    "species_traits": [
+      "telinga bulat besar ala macan kumbang, bagian dalam kuning",
+      "ekor tebal meruncing",
+      "pupil celah",
+      "bayangan kucing hitam sebagai afterimage saat sprint",
+      "parut tipis di lengan",
+      "pita aksesibilitas bertitik taktil di pergelangan (keahlian, bukan kekurangan)"
+    ],
+    "attitude": "Jahil, cepat, efisien tanpa overhead; bermain tapi presisi.",
+    "voice_profile": {
+      "pitch": "sedang-tinggi",
+      "tempo": "cepat, bermain",
+      "timbre": "cerah",
+      "quirks": "nada menggoda saat menantang; angka latensi sebagai bukti"
+    },
+    "tells": [
+      "afterimage kucing hitam saat sprint",
+      "telinga berputar mengikuti suara"
+    ],
+    "sample_line_style_only": "Latensinya turun separuh. Mau gua tunjukin, atau lu mau nebak dulu?",
+    "fusion_weights": {
+      "basis": "user-stated",
+      "items": {
+        "Yoruichi Shihouin": 60,
+        "Maki Zenin": 30,
+        "Komugi": 10
+      }
+    },
+    "differentiators": "Beda dari Sae: Suzune = kucing besar ala macan kumbang, telinga bulat, ekor tebal, kulit gelap, atletis tinggi; Sae = kucing kecil ramping berbayangan.",
+    "style_attitude_reference": null,
+    "status": "PROPOSED_PENDING_OWNER_REVIEW",
+    "adult_coded": true
+  }
+}

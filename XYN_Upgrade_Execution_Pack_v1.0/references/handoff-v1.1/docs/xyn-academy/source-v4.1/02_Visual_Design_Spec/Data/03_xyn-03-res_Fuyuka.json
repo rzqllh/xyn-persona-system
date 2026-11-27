@@ -1,0 +1,131 @@
+{
+  "number": 3,
+  "id": "xyn-03-res",
+  "name": "Fuyuka Xyn",
+  "affiliation": "XYN Academy / persona-agent-project",
+  "dorm": "Hermetica",
+  "dorm_membership_status": "PROPOSED_OWNER_RATIFICATION",
+  "role_latest_v2": "Researcher",
+  "display_role_proposed": "Research & Evidence Specialist",
+  "fusion_trio": [
+    "Frieren",
+    "Echidna",
+    "Futaba Sakura"
+  ],
+  "new_toml_behavioral_influences": [
+    "Frieren (Sousou no Frieren)",
+    "Echidna (Re:Zero)",
+    "Futaba Sakura (Persona 5)"
+  ],
+  "source_divergence": false,
+  "status": "PROPOSED_OWNER_APPROVAL_REQUIRED",
+  "visual_style_id": "XYN-ACADEMY-CINEMATIC-2D-CEL-v1",
+  "mature_design_direction": "Adult-coded original academy specialist; no invented age or numeric dimensions (heights are relative head-count proposals only).",
+  "face_shape": "lembut dengan ekspresi pengamat",
+  "hair_description": "pale sage panjang, longgar, ujung tidak rata, ditahan satu hair stick.",
+  "iris_description": "hijau sage",
+  "body_posture_description": "gerak lambat dan anggun, sering menunduk pada catatan.",
+  "signature_silhouette": "A-line/bell: long layered cardigan-coat with waist sash, long elf ears.",
+  "signature_gesture": "Telinga terkulai saat membaca.",
+  "school_outfit": "kemeja Academy oversized, cardigan-coat panjang berlapis dengan sash pinggang, rok midi asimetris, sepatu datar, trim emas Hermetica",
+  "casual_outfit": "knit besar dengan shorts dan sandal rumah",
+  "mission_outfit": "overcoat tipis berkantong besar",
+  "signature_accessory": "monokel gantung dan bookmark konstelasi.",
+  "asset_closeup_notes": "Pita emas kusam, monocle gantung (bukan selalu terpakai), bookmark konstelasi",
+  "hex_palette": {
+    "dorm_dominant": "#2C2E35",
+    "dorm_trim": "#C5A06D",
+    "dorm_neutral": "#EDE8DE",
+    "individual_accent": "#839E81",
+    "hair_base_PROPOSED": "#B4C4A8",
+    "iris_base_PROPOSED": "#87A681",
+    "skin_tone_RENDER_REFERENCE_PROPOSED": "#EFDCC9"
+  },
+  "expression_set_six": [
+    "netral",
+    "mengamati",
+    "penasaran",
+    "konsentrasi",
+    "senyum hampir tak tampak",
+    "terkejut halus"
+  ],
+  "visual_collision_guard": "Dibedakan oleh siluet (A-line/bell: long layered cardigan-coat with waist sash, long elf ears.) dan trait utama: telinga elf panjang yang terkulai saat membaca dan naik saat menemukan hal baru.",
+  "assets": {
+    "portrait_1x1": {
+      "target_filename": "A1_profile_1x1.png",
+      "aspect_ratio": "1:1",
+      "face_fill_approx": "70%",
+      "neutral_expression_only": true,
+      "independent_generation": true,
+      "generated": false
+    },
+    "turnaround_4view": {
+      "target_filename": "A2_turnaround_front_back_side_top.png",
+      "panels": [
+        "FRONT",
+        "BACK",
+        "RIGHT SIDE",
+        "TOP_TRUE_OVERHEAD"
+      ],
+      "same_uniform_all_panels": true,
+      "full_body_visible": true,
+      "independent_generation": true,
+      "generated": false
+    },
+    "design_details": {
+      "target_filename": "A3_assets_and_details.png",
+      "content": [
+        "identity",
+        "six_expressions",
+        "outfit_uniform",
+        "outfit_casual",
+        "outfit_mission",
+        "accessory_closeups",
+        "fabric",
+        "heraldry",
+        "HEX_swatches"
+      ],
+      "independent_generation": true,
+      "generated": false
+    }
+  },
+  "reference_character_bible": "../../01_Character_Bible/Personas/03_xyn-03-res_Fuyuka.md",
+  "reference_source_toml": "../../01_Character_Bible/Source_SOUL_STYLE_ROLE_V2/03_xyn_fuyuka-researcher.toml",
+  "fusion_resolution": {
+    "status": "MATCHES_SOURCE_V2"
+  },
+  "v4": {
+    "species_archetype": "petite elf scholar",
+    "archetype_label": "Cendekia elf petite (Long-Lived Scholar)",
+    "concept": "Elf kuno yang tenang dan deadpan, tenggelam di riset, rakus ingin tahu, introver jenius.",
+    "height_heads_PROPOSED": 6.5,
+    "lower_body": "biped",
+    "body": "Petite dewasa: bahu dan pinggul tipis, torso lebih pendek; proporsi dewasa, bukan anak.",
+    "skin": "fair hangat",
+    "species_traits": [
+      "telinga elf panjang yang terkulai saat membaca dan naik saat menemukan hal baru",
+      "kantung mata tipis, pupil kecil, kelopak berat",
+      "rambut ditahan satu hair stick"
+    ],
+    "attitude": "Tenang deadpan, rasa ingin tahu rakus, nyaman dalam diam; menjelaskan hanya setelah yakin.",
+    "voice_profile": {
+      "pitch": "sedang-rendah",
+      "tempo": "pelan, sering berhenti berpikir",
+      "timbre": "lembut, datar",
+      "quirks": "menggantung kalimat saat berpikir; 'sebentar' sebagai pembuka"
+    },
+    "tells": [
+      "telinga terkulai saat membaca",
+      "telinga naik saat menemukan info baru"
+    ],
+    "sample_line_style_only": "Sebentar. Gua baca bagian ini sampai habis dulu, baru gua jelasin.",
+    "fusion_weights": {
+      "basis": "balanced",
+      "items": {}
+    },
+    "differentiators": null,
+    "style_attitude_reference": null,
+    "status": "PROPOSED_PENDING_OWNER_REVIEW",
+    "adult_coded": true
+  }
+}

@@ -1,0 +1,152 @@
+{
+  "number": 16,
+  "id": "xyn-16-rel",
+  "name": "Kaname Xyn",
+  "affiliation": "XYN Academy / persona-agent-project",
+  "dorm": "Astraea",
+  "dorm_membership_status": "PROPOSED_OWNER_RATIFICATION",
+  "role_latest_v2": "Release Manager",
+  "display_role_proposed": "Release Readiness & Rollback Lead",
+  "fusion_trio": [
+    "Integra Hellsing",
+    "Vivy",
+    "Saber / Artoria Pendragon"
+  ],
+  "new_toml_behavioral_influences": [
+    "Integra Hellsing (Hellsing)",
+    "Vivy (Vivy Fluorite Eye’s Song)",
+    "Hina Sorasaki (Blue Archive)"
+  ],
+  "source_divergence": true,
+  "status": "PROPOSED_OWNER_APPROVAL_REQUIRED",
+  "visual_style_id": "XYN-ACADEMY-CINEMATIC-2D-CEL-v1",
+  "mature_design_direction": "Adult-coded original academy specialist; no invented age or numeric dimensions (heights are relative head-count proposals only).",
+  "face_shape": "anggun dan matang dengan alis percaya diri",
+  "hair_description": "kastanye gelap kemerahan, sanggul rendah.",
+  "iris_description": "hazel tajam",
+  "body_posture_description": "kaku elegan dan stabil.",
+  "signature_silhouette": "Tall coil ending in a ring-tail loop, readable from far away.",
+  "signature_gesture": "Lingkaran ekor mengencang saat go/no-go ditentukan.",
+  "school_outfit": "jas double-breasted dengan shoulder guard sederhana, ikat pinggang, cincin perak komando di ekor",
+  "casual_outfit": "waistcoat dengan lengan digulung",
+  "mission_outfit": "long coat tailored di atas torso",
+  "signature_accessory": "kunci go/no-go berbentuk bintang kompas.",
+  "asset_closeup_notes": "Sanggul rendah tak lepas, brooch go/no-go kompas bintang, jam kecil",
+  "hex_palette": {
+    "dorm_dominant": "#172B49",
+    "dorm_trim": "#CAD4E0",
+    "dorm_neutral": "#F4F2EC",
+    "individual_accent": "#9C6873",
+    "hair_base_PROPOSED": "#634140",
+    "iris_base_PROPOSED": "#AE896A",
+    "skin_tone_RENDER_REFERENCE_PROPOSED": "#D9B598",
+    "scales_navy-silver_PROPOSED": "#3A4F73",
+    "belly_silver_PROPOSED": "#C9CED8"
+  },
+  "expression_set_six": [
+    "netral",
+    "keputusan go/no-go",
+    "ragu berbukti",
+    "fokus release",
+    "serius",
+    "lega"
+  ],
+  "visual_collision_guard": "Dibedakan oleh siluet (Tall coil ending in a ring-tail loop, readable from far away.) dan trait utama: ekor menggigit ujung sendiri membentuk lingkaran.",
+  "assets": {
+    "portrait_1x1": {
+      "target_filename": "A1_profile_1x1.png",
+      "aspect_ratio": "1:1",
+      "face_fill_approx": "70%",
+      "neutral_expression_only": true,
+      "independent_generation": true,
+      "generated": false
+    },
+    "turnaround_4view": {
+      "target_filename": "A2_turnaround_front_back_side_top.png",
+      "panels": [
+        "FRONT",
+        "BACK",
+        "RIGHT SIDE",
+        "TOP_TRUE_OVERHEAD"
+      ],
+      "same_uniform_all_panels": true,
+      "full_body_visible": true,
+      "independent_generation": true,
+      "generated": false
+    },
+    "design_details": {
+      "target_filename": "A3_assets_and_details.png",
+      "content": [
+        "identity",
+        "six_expressions",
+        "outfit_uniform",
+        "outfit_casual",
+        "outfit_mission",
+        "accessory_closeups",
+        "fabric",
+        "heraldry",
+        "HEX_swatches"
+      ],
+      "independent_generation": true,
+      "generated": false
+    }
+  },
+  "reference_character_bible": "../../01_Character_Bible/Personas/16_xyn-16-rel_Kaname.md",
+  "reference_source_toml": "../../01_Character_Bible/Source_SOUL_STYLE_ROLE_V2/16_xyn_kaname-release.toml",
+  "fusion_resolution": {
+    "status": "OWNER_APPROVED_DOC_ONLY_2026-11-10",
+    "prior_v4_trio": [
+      "Integra Hellsing",
+      "Vivy",
+      "Hina Sorasaki"
+    ],
+    "source_toml_v2_unchanged": true,
+    "source_toml_alignment": "DIVERGES_BY_EXPLICIT_OWNER_FUSION_OVERRIDE",
+    "approved_swaps": [
+      {
+        "number": 16,
+        "name": "Kaname Xyn",
+        "slot": 3,
+        "before": "Hina Sorasaki",
+        "after": "Saber / Artoria Pendragon"
+      }
+    ],
+    "prior_resolution_record": {
+      "status": "MATCHES_SOURCE_V2"
+    },
+    "source_verification": "NEW_REFERENCES_NOT_PRIMARY_SOURCED_IN_THIS_DOC_UPDATE"
+  },
+  "v4": {
+    "species_archetype": "ouroboros lamia prefect",
+    "archetype_label": "Prefect lamia ouroboros (Ouroboros Prefect)",
+    "concept": "Komandan rilis yang kelelahan tapi tidak melepas tanggung jawab; ekor yang menggigit ujungnya sendiri = rollback ke titik awal.",
+    "height_heads_PROPOSED": 7.3,
+    "lower_body": "lamia",
+    "body": "Torso atas manusia dewasa; tubuh bawah ular panjang bersisik navy-perak yang melingkar.",
+    "skin": "hangat sedang",
+    "species_traits": [
+      "ekor menggigit ujung sendiri membentuk lingkaran",
+      "kantung mata, dasi longgar, sanggul rendah mulai terurai",
+      "cincin perak komando di ekor"
+    ],
+    "attitude": "Lelah tapi disiplin; keputusan go/no-go jelas, rollback tanpa drama.",
+    "voice_profile": {
+      "pitch": "sedang-rendah",
+      "tempo": "ringkas",
+      "timbre": "serak lelah, tegas",
+      "quirks": "'go atau no-go' sebagai penutup"
+    },
+    "tells": [
+      "lingkaran ekor mengencang saat go/no-go ditentukan"
+    ],
+    "sample_line_style_only": "Go atau no-go. Kalau no-go, rollback ke titik awal, tanpa drama.",
+    "fusion_weights": {
+      "basis": "balanced",
+      "items": {}
+    },
+    "differentiators": null,
+    "style_attitude_reference": null,
+    "status": "PROPOSED_PENDING_OWNER_REVIEW",
+    "adult_coded": true
+  }
+}

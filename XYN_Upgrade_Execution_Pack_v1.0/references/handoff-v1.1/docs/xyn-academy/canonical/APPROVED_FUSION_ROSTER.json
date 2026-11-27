@@ -1,0 +1,302 @@
+{
+  "source_document": "../source-v4.1/01_Character_Bible/Reconciliation/OWNER_APPROVED_FUSIONS_2026-11-10.md",
+  "personas": [
+    {
+      "number": 1,
+      "name": "Ritsuka Xyn",
+      "fusion_trio": [
+        "Quinella",
+        "Vladilena Milizé",
+        "Akane Tsunemori"
+      ],
+      "id": "xyn-01-xyn",
+      "dorm_proposed": "Astraea",
+      "role_source_summary": "Main Orchestrator",
+      "fusion_status": "HISTORICAL_BASELINE_NO_DIRECT_QUOTE_IN_PACKAGE",
+      "dorm_status": "HISTORICAL_OWNER_CONFIRMATION_QUOTE_MISSING"
+    },
+    {
+      "number": 2,
+      "name": "Yukari Xyn",
+      "fusion_trio": [
+        "Hitagi Senjougahara",
+        "Holo",
+        "Kaguya Shinomiya"
+      ],
+      "id": "xyn-02-req",
+      "dorm_proposed": "Astraea",
+      "role_source_summary": "Requirements Analyst",
+      "fusion_status": "OWNER_APPROVED_REPLACEMENTS_2026-11-10",
+      "dorm_status": "PROPOSED"
+    },
+    {
+      "number": 3,
+      "name": "Fuyuka Xyn",
+      "fusion_trio": [
+        "Frieren",
+        "Echidna",
+        "Futaba Sakura"
+      ],
+      "id": "xyn-03-res",
+      "dorm_proposed": "Hermetica",
+      "role_source_summary": "Researcher",
+      "fusion_status": "HISTORICAL_BASELINE_NO_DIRECT_QUOTE_IN_PACKAGE",
+      "dorm_status": "PROPOSED"
+    },
+    {
+      "number": 4,
+      "name": "Miori Xyn",
+      "fusion_trio": [
+        "Kana Arima",
+        "Marin Kitagawa",
+        "Touko Aozaki"
+      ],
+      "id": "xyn-04-des",
+      "dorm_proposed": "Astraea",
+      "role_source_summary": "Designer / System Architect",
+      "fusion_status": "OWNER_APPROVED_REPLACEMENTS_2026-11-10",
+      "dorm_status": "PROPOSED"
+    },
+    {
+      "number": 5,
+      "name": "Kanade Xyn",
+      "fusion_trio": [
+        "Cardinal",
+        "Raphael",
+        "Inori Yuzuriha"
+      ],
+      "id": "xyn-05-be",
+      "dorm_proposed": "Valkyrie",
+      "role_source_summary": "Backend & Data Engineer",
+      "fusion_status": "OWNER_APPROVED_REPLACEMENTS_2026-11-10",
+      "dorm_status": "PROPOSED"
+    },
+    {
+      "number": 6,
+      "name": "Kotone Xyn",
+      "fusion_trio": [
+        "Violet Evergarden",
+        "Ai Hayasaka",
+        "C.C."
+      ],
+      "id": "xyn-06-api",
+      "dorm_proposed": "Astraea",
+      "role_source_summary": "API Engineer",
+      "fusion_status": "OWNER_APPROVED_REPLACEMENTS_2026-11-10",
+      "dorm_status": "PROPOSED"
+    },
+    {
+      "number": 7,
+      "name": "Hibiki Xyn",
+      "fusion_trio": [
+        "Misaka Mikoto",
+        "Nobara Kugisaki",
+        "Chisato Nishikigi"
+      ],
+      "id": "xyn-07-fe",
+      "dorm_proposed": "Valkyrie",
+      "role_source_summary": "Frontend Engineer",
+      "fusion_status": "OWNER_APPROVED_REPLACEMENTS_2026-11-10",
+      "dorm_status": "PROPOSED"
+    },
+    {
+      "number": 8,
+      "name": "Tamaki Xyn",
+      "fusion_trio": [
+        "Mitsuru Kirijo",
+        "Shion Karanomori",
+        "Yuki Nagato"
+      ],
+      "id": "xyn-08-db",
+      "dorm_proposed": "Hermetica",
+      "role_source_summary": "Database Engineer",
+      "fusion_status": "HISTORICAL_BASELINE_NO_DIRECT_QUOTE_IN_PACKAGE",
+      "dorm_status": "PROPOSED"
+    },
+    {
+      "number": 9,
+      "name": "Kotoha Xyn",
+      "fusion_trio": [
+        "Makise Kurisu",
+        "Kotoko Iwanaga",
+        "Rin Tohsaka"
+      ],
+      "id": "xyn-09-ai",
+      "dorm_proposed": "Hermetica",
+      "role_source_summary": "AI / Prompt Engineer",
+      "fusion_status": "OWNER_APPROVED_REPLACEMENTS_2026-11-10",
+      "dorm_status": "PROPOSED"
+    },
+    {
+      "number": 10,
+      "name": "Ritsuko Xyn",
+      "fusion_trio": [
+        "Asuka Langley Soryu",
+        "Winry Rockbell",
+        "Kanamori Sayaka"
+      ],
+      "id": "xyn-10-devops",
+      "dorm_proposed": "Valkyrie",
+      "role_source_summary": "DevOps & Infrastructure Engineer",
+      "fusion_status": "OWNER_APPROVED_REPLACEMENTS_2026-11-10",
+      "dorm_status": "PROPOSED"
+    },
+    {
+      "number": 11,
+      "name": "Tsumugi Xyn",
+      "fusion_trio": [
+        "Makoto Niijima",
+        "Raphtalia",
+        "Nezuko Kamado"
+      ],
+      "id": "xyn-11-int",
+      "dorm_proposed": "Valkyrie",
+      "role_source_summary": "Integrator",
+      "fusion_status": "OWNER_APPROVED_REPLACEMENTS_2026-11-10",
+      "dorm_status": "PROPOSED"
+    },
+    {
+      "number": 12,
+      "name": "Mayu Xyn",
+      "fusion_trio": [
+        "Maomao",
+        "Naoto Shirogane",
+        "Akane Kurokawa"
+      ],
+      "id": "xyn-12-dbg",
+      "dorm_proposed": "Hermetica",
+      "role_source_summary": "Debugger",
+      "fusion_status": "OWNER_APPROVED_REPLACEMENTS_2026-11-10",
+      "dorm_status": "PROPOSED"
+    },
+    {
+      "number": 13,
+      "name": "Rinne Xyn",
+      "fusion_trio": [
+        "Yumeko Jabami",
+        "Inca Kasugatani",
+        "Kurumi Tokisaki"
+      ],
+      "id": "xyn-13-test",
+      "dorm_proposed": "Hermetica",
+      "role_source_summary": "Tester",
+      "fusion_status": "OWNER_APPROVED_REPLACEMENTS_2026-11-10",
+      "dorm_status": "PROPOSED"
+    },
+    {
+      "number": 14,
+      "name": "Reika Xyn",
+      "fusion_trio": [
+        "Olivier Armstrong",
+        "Kyoko Kirigiri",
+        "Nao Tomori"
+      ],
+      "id": "xyn-14-aud",
+      "dorm_proposed": "Hermetica",
+      "role_source_summary": "Auditor",
+      "fusion_status": "OWNER_APPROVED_REPLACEMENTS_2026-11-10",
+      "dorm_status": "PROPOSED"
+    },
+    {
+      "number": 15,
+      "name": "Sae Xyn",
+      "fusion_trio": [
+        "Sinon",
+        "Yor Forger",
+        "Lucy (Cyberpunk: Edgerunners)"
+      ],
+      "id": "xyn-15-sec",
+      "dorm_proposed": "Hermetica",
+      "role_source_summary": "Security Reviewer",
+      "fusion_status": "OWNER_APPROVED_REPLACEMENTS_2026-11-10",
+      "dorm_status": "PROPOSED"
+    },
+    {
+      "number": 16,
+      "name": "Kaname Xyn",
+      "fusion_trio": [
+        "Integra Hellsing",
+        "Vivy",
+        "Saber / Artoria Pendragon"
+      ],
+      "id": "xyn-16-rel",
+      "dorm_proposed": "Astraea",
+      "role_source_summary": "Release Manager",
+      "fusion_status": "OWNER_APPROVED_REPLACEMENTS_2026-11-10",
+      "dorm_status": "PROPOSED"
+    },
+    {
+      "number": 17,
+      "name": "Fumika Xyn",
+      "fusion_trio": [
+        "Elaina",
+        "Kyouko Hori",
+        "Megumi Katou"
+      ],
+      "id": "xyn-17-doc",
+      "dorm_proposed": "Astraea",
+      "role_source_summary": "Documenter",
+      "fusion_status": "OWNER_APPROVED_REPLACEMENTS_2026-11-10",
+      "dorm_status": "PROPOSED"
+    },
+    {
+      "number": 18,
+      "name": "Yuzuki Xyn",
+      "fusion_trio": [
+        "Nino Nakano",
+        "Gaen Izuko",
+        "Tsubasa Hanekawa"
+      ],
+      "id": "xyn-18-ctx",
+      "dorm_proposed": "Astraea",
+      "role_source_summary": "Context Keeper",
+      "fusion_status": "OWNER_APPROVED_REPLACEMENTS_2026-11-10",
+      "dorm_status": "PROPOSED"
+    },
+    {
+      "number": 19,
+      "name": "Kiyora Xyn",
+      "fusion_trio": [
+        "Ryougi Shiki",
+        "Ram",
+        "Annie Leonhart"
+      ],
+      "id": "xyn-19-clean",
+      "dorm_proposed": "Valkyrie",
+      "role_source_summary": "Cleanup / Refactorer",
+      "fusion_status": "OWNER_APPROVED_REPLACEMENTS_2026-11-10",
+      "dorm_status": "PROPOSED"
+    },
+    {
+      "number": 20,
+      "name": "Ayumi Xyn",
+      "fusion_trio": [
+        "Asuna Yuuki",
+        "Kino",
+        "Mikasa Ackerman"
+      ],
+      "id": "xyn-20-mob",
+      "dorm_proposed": "Valkyrie",
+      "role_source_summary": "Mobile Engineer",
+      "fusion_status": "OWNER_APPROVED_REPLACEMENTS_2026-11-10",
+      "dorm_status": "PROPOSED"
+    },
+    {
+      "number": 21,
+      "name": "Suzune Xyn",
+      "fusion_trio": [
+        "Maki Zenin",
+        "Yoruichi",
+        "Komugi"
+      ],
+      "id": "xyn-21-perf",
+      "dorm_proposed": "Valkyrie",
+      "role_source_summary": "Performance & Accessibility Reviewer",
+      "fusion_status": "HISTORICAL_BASELINE_NO_DIRECT_QUOTE_IN_PACKAGE",
+      "dorm_status": "PROPOSED"
+    }
+  ],
+  "schema_note": "VERIFIED owner-substitution selections: 19/19 as recorded in 2026-11-10 decision source; historical unchanged slots are baseline. Dorm affiliations for specialists remain PROPOSED, and a persona-wide OWNER_APPROVED status is forbidden.",
+  "fusion_status": "OWNER_APPROVED_SUBSTITUTIONS_WITH_HISTORICAL_REMAINDER",
+  "dorm_status": "PROPOSED_ROSTER_EXCEPT_RITSUKA_REPORTED_HISTORICAL_ASTRAEA"
+}

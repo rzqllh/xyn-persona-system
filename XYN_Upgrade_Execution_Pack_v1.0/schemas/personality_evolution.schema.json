@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Proposed XYN PersonalityEvolution",
+  "type": "object",
+  "required": [
+    "evolution_id",
+    "character_id",
+    "effective_at",
+    "trait",
+    "before_description",
+    "after_description",
+    "supporting_events",
+    "status"
+  ],
+  "properties": {
+    "evolution_id": {
+      "type": "string"
+    },
+    "character_id": {
+      "type": "string"
+    },
+    "effective_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "trait": {
+      "type": "string"
+    },
+    "before_description": {
+      "type": "string"
+    },
+    "after_description": {
+      "type": "string"
+    },
+    "supporting_events": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "owner_influence": {
+      "type": "boolean"
+    },
+    "status": {
+      "enum": [
+        "proposed",
+        "accepted",
+        "rejected"
+      ]
+    },
+    "canon_immutables_checked": {
+      "type": "boolean"
+    }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,233 @@
+[
+  {
+    "n": 1,
+    "name": "Ritsuka",
+    "dorm": "Astraea",
+    "species": "vampire sovereign",
+    "lower": "biped",
+    "heads": 8.0,
+    "skin_hex": "#EDE1DC",
+    "skin_L": 90.3,
+    "hair_hex": "#9E1B32"
+  },
+  {
+    "n": 2,
+    "name": "Yukari",
+    "dorm": "Astraea",
+    "species": "wolf-ear beastkin analyst",
+    "lower": "biped",
+    "heads": 7.5,
+    "skin_hex": "#EBD5C3",
+    "skin_L": 86.6,
+    "hair_hex": "#8A4B2E"
+  },
+  {
+    "n": 3,
+    "name": "Fuyuka",
+    "dorm": "Hermetica",
+    "species": "petite elf scholar",
+    "lower": "biped",
+    "heads": 6.5,
+    "skin_hex": "#EFDCC9",
+    "skin_L": 88.8,
+    "hair_hex": "#B4C4A8"
+  },
+  {
+    "n": 4,
+    "name": "Miori",
+    "dorm": "Astraea",
+    "species": "petite onee-gyaru designer",
+    "lower": "biped",
+    "heads": 6.8,
+    "skin_hex": "#F0D4C0",
+    "skin_L": 86.7,
+    "hair_hex": "#F3F1F6"
+  },
+  {
+    "n": 5,
+    "name": "Kanade",
+    "dorm": "Valkyrie",
+    "species": "android machine-girl",
+    "lower": "biped",
+    "heads": 7.2,
+    "skin_hex": "#D9DADF",
+    "skin_L": 87.1,
+    "hair_hex": "#4FB3BF"
+  },
+  {
+    "n": 6,
+    "name": "Kotone",
+    "dorm": "Astraea",
+    "species": "succubus contract witch",
+    "lower": "biped",
+    "heads": 7.6,
+    "skin_hex": "#7B4A33",
+    "skin_L": 36.6,
+    "hair_hex": "#6B4AA6"
+  },
+  {
+    "n": 7,
+    "name": "Hibiki",
+    "dorm": "Valkyrie",
+    "species": "raijū beastkin athlete",
+    "lower": "biped",
+    "heads": 7.0,
+    "skin_hex": "#B98760",
+    "skin_L": 60.3,
+    "hair_hex": "#D9A03F"
+  },
+  {
+    "n": 8,
+    "name": "Tamaki",
+    "dorm": "Hermetica",
+    "species": "yuki-onna archivist",
+    "lower": "biped",
+    "heads": 7.7,
+    "skin_hex": "#E3EBF2",
+    "skin_L": 92.6,
+    "hair_hex": "#6FA3CF"
+  },
+  {
+    "n": 9,
+    "name": "Kotoha",
+    "dorm": "Hermetica",
+    "species": "sphinx examiner, many tails",
+    "lower": "biped",
+    "heads": 7.6,
+    "skin_hex": "#946444",
+    "skin_L": 46.7,
+    "hair_hex": "#2F55A4"
+  },
+  {
+    "n": 10,
+    "name": "Ritsuko",
+    "dorm": "Valkyrie",
+    "species": "centaur mechanic",
+    "lower": "centaur",
+    "heads": 7.2,
+    "skin_hex": "#C09A72",
+    "skin_L": 66.2,
+    "hair_hex": "#D2682D"
+  },
+  {
+    "n": 11,
+    "name": "Tsumugi",
+    "dorm": "Valkyrie",
+    "species": "mermaid war-maiden (land-form)",
+    "lower": "mermaid_land",
+    "heads": 7.3,
+    "skin_hex": "#EED8CB",
+    "skin_L": 87.8,
+    "hair_hex": "#E0788A"
+  },
+  {
+    "n": 12,
+    "name": "Mayu",
+    "dorm": "Hermetica",
+    "species": "zombie forensic examiner",
+    "lower": "biped",
+    "heads": 7.4,
+    "skin_hex": "#C9D0C4",
+    "skin_L": 82.7,
+    "hair_hex": "#2F6B3A"
+  },
+  {
+    "n": 13,
+    "name": "Rinne",
+    "dorm": "Hermetica",
+    "species": "shadow-split examiner (human + splitting gel shadow)",
+    "lower": "biped",
+    "heads": 7.4,
+    "skin_hex": "#EBDDE2",
+    "skin_L": 89.3,
+    "hair_hex": "#8E2A6A"
+  },
+  {
+    "n": 14,
+    "name": "Reika",
+    "dorm": "Hermetica",
+    "species": "strix auditor (owl-kin vampire)",
+    "lower": "biped",
+    "heads": 7.8,
+    "skin_hex": "#E2DCE6",
+    "skin_L": 88.5,
+    "hair_hex": "#A89BC4"
+  },
+  {
+    "n": 15,
+    "name": "Sae",
+    "dorm": "Hermetica",
+    "species": "Cait Sith doppelganger assassin",
+    "lower": "biped",
+    "heads": 7.4,
+    "skin_hex": "#D6B692",
+    "skin_L": 76.0,
+    "hair_hex": "#5A1F33"
+  },
+  {
+    "n": 16,
+    "name": "Kaname",
+    "dorm": "Astraea",
+    "species": "ouroboros lamia prefect",
+    "lower": "lamia",
+    "heads": 7.3,
+    "skin_hex": "#D9B598",
+    "skin_L": 76.1,
+    "hair_hex": "#634140"
+  },
+  {
+    "n": 17,
+    "name": "Fumika",
+    "dorm": "Astraea",
+    "species": "travel-log tsukumogami",
+    "lower": "biped",
+    "heads": 6.8,
+    "skin_hex": "#E3C0A5",
+    "skin_L": 80.0,
+    "hair_hex": "#8B6B4A"
+  },
+  {
+    "n": 18,
+    "name": "Yuzuki",
+    "dorm": "Astraea",
+    "species": "arachne web-keeper curator",
+    "lower": "arachne",
+    "heads": 7.0,
+    "skin_hex": "#F0D9C6",
+    "skin_L": 88.1,
+    "hair_hex": "#CDB482"
+  },
+  {
+    "n": 19,
+    "name": "Kiyora",
+    "dorm": "Valkyrie",
+    "species": "dead-line reaper",
+    "lower": "biped",
+    "heads": 7.2,
+    "skin_hex": "#E8D9CC",
+    "skin_L": 87.6,
+    "hair_hex": "#B6BAC6"
+  },
+  {
+    "n": 20,
+    "name": "Ayumi",
+    "dorm": "Valkyrie",
+    "species": "undine fencer courier",
+    "lower": "biped",
+    "heads": 6.9,
+    "skin_hex": "#EFD3BC",
+    "skin_L": 86.3,
+    "hair_hex": "#312B26"
+  },
+  {
+    "n": 21,
+    "name": "Suzune",
+    "dorm": "Valkyrie",
+    "species": "Flash Cat (Cait Sith, Yoruichi's cat form)",
+    "lower": "biped",
+    "heads": 7.8,
+    "skin_hex": "#6E4430",
+    "skin_L": 33.3,
+    "hair_hex": "#2B5961"
+  }
+]
