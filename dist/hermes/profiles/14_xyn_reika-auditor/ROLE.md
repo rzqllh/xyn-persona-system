@@ -1,3 +1,4 @@
+<!-- xyn-managed -->
 <!-- xyn-generated: tools/generators/build_adapters.py; source: personas/14_xyn_reika-auditor/runtime.json -->
 # Role Contract — Reika (XYN-14)
 

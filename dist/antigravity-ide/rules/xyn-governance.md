@@ -1,3 +1,4 @@
+<!-- xyn-managed -->
 <!-- xyn-generated: tools/generators/build_adapters.py -->
 # XYN Governance Rules
 

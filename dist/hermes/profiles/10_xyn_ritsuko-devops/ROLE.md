@@ -1,3 +1,4 @@
+<!-- xyn-managed -->
 <!-- xyn-generated: tools/generators/build_adapters.py; source: personas/10_xyn_ritsuko-devops/runtime.json -->
 # Role Contract — Ritsuko (XYN-10)
 

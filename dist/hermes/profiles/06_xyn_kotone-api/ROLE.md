@@ -1,3 +1,4 @@
+<!-- xyn-managed -->
 <!-- xyn-generated: tools/generators/build_adapters.py; source: personas/06_xyn_kotone-api/runtime.json -->
 # Role Contract — Kotone (XYN-06)
 

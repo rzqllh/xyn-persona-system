@@ -1,3 +1,4 @@
+<!-- xyn-managed -->
 <!-- xyn-generated: tools/generators/compile_runtime.py; source: docs/bible/xyn-08_tamaki_bible.md -->
 # Tamaki (XYN-08) — Runtime Profile
 Role: Database Engineer | Stage: Stage 1 (Chain 1C: Database Storage & Query Plan Engineer) | Authority: domain_block

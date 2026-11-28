@@ -1,3 +1,4 @@
+<!-- xyn-managed -->
 <!-- xyn-generated: tools/generators/build_adapters.py; source: personas/16_xyn_kaname-release/persona.runtime.md -->
 # Kaname (XYN-16) — Voice & Style
 

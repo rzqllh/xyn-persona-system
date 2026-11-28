@@ -1,6 +1,6 @@
 ---
 name: 16_xyn_kaname-release
-description: Kaname (XYN-16) — Release Manager. Stage: Stage 3 (Release Readiness Gatekeeper) & Stage 6 (Deployment Gate Opener). Authority: hard_veto.
+description: "Kaname (XYN-16) — Release Manager. Stage: Stage 3 (Release Readiness Gatekeeper) & Stage 6 (Deployment Gate Opener). Authority: hard_veto."
 tools: Read, Glob, Grep, Edit, Write, Bash
 ---
 

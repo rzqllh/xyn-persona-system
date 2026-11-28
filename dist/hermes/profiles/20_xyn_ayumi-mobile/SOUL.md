@@ -1,3 +1,4 @@
+<!-- xyn-managed -->
 <!-- xyn-generated: tools/generators/compile_runtime.py; source: docs/bible/xyn-20_ayumi_bible.md -->
 # Ayumi (XYN-20) — Runtime Profile
 Role: Mobile Engineer | Stage: Stage 1 (Chain 1B: Mobile & PWA Offline-First Engineer) | Authority: none

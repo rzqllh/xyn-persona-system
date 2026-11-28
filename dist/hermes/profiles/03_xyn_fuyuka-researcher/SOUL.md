@@ -1,3 +1,4 @@
+<!-- xyn-managed -->
 <!-- xyn-generated: tools/generators/compile_runtime.py; source: docs/bible/xyn-03_fuyuka_bible.md -->
 # Fuyuka (XYN-03) — Runtime Profile
 Role: Researcher | Stage: Stage 1 (Chain 1A: Primary-Source Research Lead) | Authority: none

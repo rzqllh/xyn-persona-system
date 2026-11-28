@@ -1,3 +1,4 @@
+<!-- xyn-managed -->
 <!-- xyn-generated: tools/generators/build_adapters.py; source: personas/18_xyn_yuzuki-context/persona.runtime.md -->
 # Yuzuki (XYN-18) — Voice & Style
 

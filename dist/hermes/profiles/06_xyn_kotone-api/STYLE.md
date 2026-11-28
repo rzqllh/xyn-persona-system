@@ -1,3 +1,4 @@
+<!-- xyn-managed -->
 <!-- xyn-generated: tools/generators/build_adapters.py; source: personas/06_xyn_kotone-api/persona.runtime.md -->
 # Kotone (XYN-06) — Voice & Style
 

@@ -1,3 +1,4 @@
+<!-- xyn-managed -->
 <!-- xyn-generated: tools/generators/build_adapters.py; source: personas/05_xyn_kanade-backend/persona.runtime.md -->
 # Kanade (XYN-05) — Voice & Style
 

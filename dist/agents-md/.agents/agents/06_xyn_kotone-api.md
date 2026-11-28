@@ -1,3 +1,4 @@
+<!-- xyn-managed -->
 <!-- xyn-generated: tools/generators/compile_runtime.py; source: docs/bible/xyn-06_kotone_bible.md -->
 # Kotone (XYN-06) — Runtime Profile
 Role: API Engineer | Stage: Stage 1 (Chain 1C / 1D: API Contracts & Cross-Service Protocol Spec Lead) | Authority: domain_block

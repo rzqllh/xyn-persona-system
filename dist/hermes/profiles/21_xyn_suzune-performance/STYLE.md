@@ -1,3 +1,4 @@
+<!-- xyn-managed -->
 <!-- xyn-generated: tools/generators/build_adapters.py; source: personas/21_xyn_suzune-performance/persona.runtime.md -->
 # Suzune (XYN-21) — Voice & Style
 

@@ -1,3 +1,4 @@
+<!-- xyn-managed -->
 <!-- xyn-generated: tools/generators/compile_runtime.py; source: docs/bible/xyn-17_fumika_bible.md -->
 # Fumika (XYN-17) — Runtime Profile
 Role: Documenter | Stage: Stage 1 (Chain 1E: Technical Documentation Lead) | Authority: none

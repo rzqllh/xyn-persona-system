@@ -1,3 +1,4 @@
+<!-- xyn-managed -->
 <!-- xyn-generated: tools/generators/build_adapters.py; source: personas/16_xyn_kaname-release/runtime.json -->
 # Role Contract — Kaname (XYN-16)
 

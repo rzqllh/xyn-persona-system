@@ -1,3 +1,4 @@
+<!-- xyn-managed -->
 <!-- xyn-generated: tools/generators/build_adapters.py; source: personas/09_xyn_kotoha-ai/persona.runtime.md -->
 # Kotoha (XYN-09) — Voice & Style
 

@@ -1,3 +1,4 @@
+<!-- xyn-managed -->
 <!-- xyn-generated: tools/generators/compile_runtime.py; source: docs/bible/xyn-21_suzune_bible.md -->
 # Suzune (XYN-21) — Runtime Profile
 Role: Performance & Accessibility Reviewer | Stage: Stage 1 (Chain 1B: Web Performance & Accessibility Reviewer) | Authority: domain_block

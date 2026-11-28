@@ -1,3 +1,4 @@
+<!-- xyn-managed -->
 <!-- xyn-generated: tools/generators/compile_runtime.py; source: docs/bible/xyn-12_mayu_bible.md -->
 # Mayu (XYN-12) — Runtime Profile
 Role: Debugger | Stage: Forensic Incident Branch (Stage 1 & Stage 2 Dynamic Call) | Authority: none

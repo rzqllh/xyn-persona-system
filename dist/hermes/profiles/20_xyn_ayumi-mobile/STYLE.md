@@ -1,3 +1,4 @@
+<!-- xyn-managed -->
 <!-- xyn-generated: tools/generators/build_adapters.py; source: personas/20_xyn_ayumi-mobile/persona.runtime.md -->
 # Ayumi (XYN-20) — Voice & Style
 

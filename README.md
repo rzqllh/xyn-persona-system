@@ -13,6 +13,44 @@ The XYN Persona Agent System is a structured pair-programming and specialist age
 - **Rinne Xyn (`xyn-13-test`)** conducts mandatory, independent quality assurance on all specialist deliverables before any final synthesis can proceed. (Reika Xyn `xyn-14-aud` reviews deliverables authored by Rinne).
 - **Multi-Runtime Adapters** deterministically compile canonical personas into native targets for **Hermes Agent**, **Antigravity CLI**, **Antigravity IDE**, and **Codex**.
 
+### Portable installation
+
+Run `python -m xyn list` from the XYN checkout to see the eight targets. The module and `xyn.py` expose the same four commands. The example uses `xyn.py` from the destination project so the checkout can stay elsewhere. It requires Python 3.10 or newer and uses the standard library.
+
+```sh
+python /path/to/xyn.py install --target agents-md --dry-run
+python /path/to/xyn.py install --target agents-md
+python /path/to/xyn.py doctor
+python /path/to/xyn.py uninstall --target agents-md
+```
+
+Project scope is the default and uses the current working directory. `--scope user` uses your home directory. Use the same scope for install and uninstall. For a test install with user scope, point your home and app-data environment variables at a sandbox. Run `doctor --scope project` or `doctor --scope user` to examine one scope. By default, `doctor` checks both. `--dry-run` previews the install without writing files.
+
+The installer reads `dist/` next to the XYN CLI. Pass `--dist /path/to/dist` to use a different prebuilt distribution. To install without Python, copy the contents of `dist/<target>/` to the locations below. For a fresh destination, the copied adapter files have the same bytes as the CLI's installed adapter files.
+
+| Target | Project-scope destinations | User-scope destinations relative to home |
+|---|---|---|
+| `single-file` | Copy the target tree as laid out. | Copy the target tree as laid out. |
+| `agents-md` | Copy the target tree as laid out. | Copy the target tree as laid out. |
+| `codex` | Put `agents/` and `config.toml` in `.codex/`. Keep `AGENTS.md` and `CAPABILITIES.md` at the root. | Copy the target tree inside `.codex/`. |
+| `antigravity-cli` | Put `agents/` and `skills/` in `.agents/`. Keep `CAPABILITIES.md` at the root. | Same layout relative to home. |
+| `antigravity-ide` | Put `rules/` and `README.md` in `.agents/`. Keep `CAPABILITIES.md` at the root. | Same layout relative to home. |
+| `hermes` | Copy the target tree as laid out into the explicit staging destination. | Use an explicit staging destination. |
+| `claude-code` | Copy the target tree as laid out. | Put `CLAUDE.md` and `CAPABILITIES.md` in `.claude/`. Copy the other files at their existing relative paths. |
+| `gemini-cli` | Copy the target tree as laid out. | Copy the target tree inside `.gemini/`. |
+
+For Hermes, use an explicit staging directory with `--dest` for install, doctor, and uninstall. Choose a staging path outside your live Hermes installation.
+
+```sh
+python /path/to/xyn.py install --target hermes --dest ./hermes-staging
+python /path/to/xyn.py doctor --dest ./hermes-staging
+python /path/to/xyn.py uninstall --target hermes --dest ./hermes-staging
+```
+
+The CLI records installed paths and SHA-256 hashes in `.xyn/installed.json` at the scope root. A repeat install with the same files leaves them intact. To overwrite an unmanaged file, pass `--force`. The CLI saves its previous bytes under `.xyn-backup/<timestamp>/` before the overwrite. For a preexisting `AGENTS.md`, `CLAUDE.md`, or `GEMINI.md`, the CLI appends a managed block and removes only that block on uninstall. Uninstall reports and retains edited files.
+
+`doctor` reports installed targets, hash integrity, and the capability statuses declared in `CAPABILITIES.md`. It detects external Layer 1 skills under `.agents/skills`, `.claude/skills`, and `.codex/skills` in the project and user scopes. When an external skill is unavailable, XYN uses the corresponding Layer 2 rubric. A missing external skill leaves doctor successful.
+
 ---
 
 ## 2. Directory Structure
@@ -44,7 +82,8 @@ persona-agent-project/
 ├── integrations/
 │   └── hermes/
 │       ├── plugin/xyn-orchestrator/     # Self-contained Hermes user plugin (v0.3.4)
-│       └── installers/                  # Guarded deploy, audit, and rollback scripts
+│       ├── installers/                  # Offline evidence auditor
+│       └── legacy/                      # Historical PowerShell gateway scripts
 ├── tools/
 │   ├── generators/                      # build_adapters.py, make_manifest.py
 │   └── validators/                      # verify_personas.py, audit_evidence.py, scan_public_release.py

@@ -1,6 +1,6 @@
 ---
 name: 01_xyn_ritsuka-orchestrator
-description: Ritsuka (XYN-01) — Main Orchestrator. Stage: Stage 0 (Central Intake & DAG Planning) & Stage 4 (Final Approval Gate). Authority: none.
+description: "Ritsuka (XYN-01) — Main Orchestrator. Stage: Stage 0 (Central Intake & DAG Planning) & Stage 4 (Final Approval Gate). Authority: none."
 tools: Read, Glob, Grep, Edit, Write, Bash, Agent
 ---
 

@@ -1,3 +1,4 @@
+<!-- xyn-managed -->
 <!-- xyn-generated: tools/generators/build_adapters.py; source: personas/01_xyn_ritsuka-orchestrator/runtime.json -->
 # Role Contract — Ritsuka (XYN-01)
 

@@ -71,7 +71,7 @@ Deterministic compiled representations derived from canonical personas:
 
 ### 2.4 Integrations Layer (`integrations/`)
 - **`integrations/hermes/plugin/xyn-orchestrator/`**: Fully self-contained Hermes user plugin implementing Telegram `/xyn` commands, owner-only authorization, and bridge dispatch.
-- **`integrations/hermes/installers/`**: Guarded PowerShell scripts for deploying, backing up, updating, auditing, and rolling back gateway installations.
+- **`integrations/hermes/legacy/`**: Guarded PowerShell scripts for deploying, backing up, updating, auditing, and rolling back gateway installations.
 
 ---
 

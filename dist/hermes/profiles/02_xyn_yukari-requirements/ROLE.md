@@ -1,3 +1,4 @@
+<!-- xyn-managed -->
 <!-- xyn-generated: tools/generators/build_adapters.py; source: personas/02_xyn_yukari-requirements/runtime.json -->
 # Role Contract — Yukari (XYN-02)
 

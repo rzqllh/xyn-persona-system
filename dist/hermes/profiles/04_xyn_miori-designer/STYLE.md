@@ -1,3 +1,4 @@
+<!-- xyn-managed -->
 <!-- xyn-generated: tools/generators/build_adapters.py; source: personas/04_xyn_miori-designer/persona.runtime.md -->
 # Miori (XYN-04) — Voice & Style
 

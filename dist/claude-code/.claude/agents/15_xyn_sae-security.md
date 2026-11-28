@@ -1,6 +1,6 @@
 ---
 name: 15_xyn_sae-security
-description: Sae (XYN-15) — Security Reviewer. Stage: Stage 2 (Zero-Trust Security Reviewer). Authority: hard_veto.
+description: "Sae (XYN-15) — Security Reviewer. Stage: Stage 2 (Zero-Trust Security Reviewer). Authority: hard_veto."
 tools: Read, Glob, Grep, Edit, Write, Bash
 ---
 

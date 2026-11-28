@@ -1,3 +1,4 @@
+<!-- xyn-managed -->
 <!-- xyn-generated: tools/generators/build_adapters.py; source: personas/12_xyn_mayu-debugger/runtime.json -->
 # Role Contract — Mayu (XYN-12)
 

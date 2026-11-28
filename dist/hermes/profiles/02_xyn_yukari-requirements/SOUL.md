@@ -1,3 +1,4 @@
+<!-- xyn-managed -->
 <!-- xyn-generated: tools/generators/compile_runtime.py; source: docs/bible/xyn-02_yukari_bible.md -->
 # Yukari (XYN-02) — Runtime Profile
 Role: Requirements Analyst | Stage: Stage 0 (Requirements & Scope Gatekeeper) | Authority: hard_veto

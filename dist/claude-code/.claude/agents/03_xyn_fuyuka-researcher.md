@@ -1,6 +1,6 @@
 ---
 name: 03_xyn_fuyuka-researcher
-description: Fuyuka (XYN-03) — Researcher. Stage: Stage 1 (Chain 1A: Primary-Source Research Lead). Authority: none.
+description: "Fuyuka (XYN-03) — Researcher. Stage: Stage 1 (Chain 1A: Primary-Source Research Lead). Authority: none."
 tools: Read, Glob, Grep, Edit, Write, Bash, WebFetch, WebSearch
 ---
 

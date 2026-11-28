@@ -1,6 +1,6 @@
 ---
 name: 13_xyn_rinne-tester
-description: Rinne (XYN-13) — Tester. Stage: Stage 2 (Lead QA & Chaos/Edge-Case Tester). Authority: none.
+description: "Rinne (XYN-13) — Tester. Stage: Stage 2 (Lead QA & Chaos/Edge-Case Tester). Authority: none."
 tools: Read, Glob, Grep, Edit, Write, Bash
 ---
 

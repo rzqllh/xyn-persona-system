@@ -1,3 +1,4 @@
+<!-- xyn-managed -->
 <!-- xyn-generated: tools/generators/compile_runtime.py; source: docs/bible/xyn-11_tsumugi_bible.md -->
 # Tsumugi (XYN-11) — Runtime Profile
 Role: Integrator | Stage: Stage 1 (Chain 1D: System Integration & Protocol Adapter Lead) | Authority: none

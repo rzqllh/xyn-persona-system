@@ -1,6 +1,6 @@
 ---
 name: 19_xyn_kiyora-cleanup
-description: Kiyora (XYN-19) — Cleanup / Refactorer. Stage: Stage 1 (Chain 1E: Code Pruning & Refactoring Lead). Authority: none.
+description: "Kiyora (XYN-19) — Cleanup / Refactorer. Stage: Stage 1 (Chain 1E: Code Pruning & Refactoring Lead). Authority: none."
 tools: Read, Glob, Grep, Edit, Write, Bash
 ---
 

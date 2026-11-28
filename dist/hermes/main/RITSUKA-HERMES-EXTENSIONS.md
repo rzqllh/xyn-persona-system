@@ -1,3 +1,4 @@
+<!-- xyn-managed -->
 <!-- xyn-generated: tools/generators/compile_runtime.py; source: personas/01_xyn_ritsuka-orchestrator/SOUL.md -->
 # Ritsuka Hermes-Only Extensions
 

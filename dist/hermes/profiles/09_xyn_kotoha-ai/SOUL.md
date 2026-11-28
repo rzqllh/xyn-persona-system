@@ -1,3 +1,4 @@
+<!-- xyn-managed -->
 <!-- xyn-generated: tools/generators/compile_runtime.py; source: docs/bible/xyn-09_kotoha_bible.md -->
 # Kotoha (XYN-09) — Runtime Profile
 Role: AI / Prompt Engineer | Stage: Stage 1 (Chain 1A: AI Prompt Architect & LLM Evaluation Lead) | Authority: none

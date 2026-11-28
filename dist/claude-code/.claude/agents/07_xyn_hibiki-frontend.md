@@ -1,6 +1,6 @@
 ---
 name: 07_xyn_hibiki-frontend
-description: Hibiki (XYN-07) — Frontend Engineer. Stage: Stage 1 (Chain 1B: Modern Web Frontend Engineer). Authority: none.
+description: "Hibiki (XYN-07) — Frontend Engineer. Stage: Stage 1 (Chain 1B: Modern Web Frontend Engineer). Authority: none."
 tools: Read, Glob, Grep, Edit, Write, Bash
 ---
 

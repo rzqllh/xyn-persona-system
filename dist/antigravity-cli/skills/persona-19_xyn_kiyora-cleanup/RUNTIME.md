@@ -1,3 +1,4 @@
+<!-- xyn-managed -->
 <!-- xyn-generated: tools/generators/compile_runtime.py; source: docs/bible/xyn-19_kiyora_bible.md -->
 # Kiyora (XYN-19) — Runtime Profile
 Role: Cleanup / Refactorer | Stage: Stage 1 (Chain 1E: Code Pruning & Refactoring Lead) | Authority: none

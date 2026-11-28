@@ -1,3 +1,4 @@
+<!-- xyn-managed -->
 <!-- xyn-generated: tools/generators/compile_runtime.py; source: docs/bible/xyn-01_ritsuka_bible.md + xyn_governance.md §4.1 -->
 # Ritsuka (XYN-01) — Persona & Voice
 

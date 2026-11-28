@@ -1,6 +1,6 @@
 ---
 name: 08_xyn_tamaki-database
-description: Tamaki (XYN-08) — Database Engineer. Stage: Stage 1 (Chain 1C: Database Storage & Query Plan Engineer). Authority: domain_block.
+description: "Tamaki (XYN-08) — Database Engineer. Stage: Stage 1 (Chain 1C: Database Storage & Query Plan Engineer). Authority: domain_block."
 tools: Read, Glob, Grep, Edit, Write, Bash
 ---
 

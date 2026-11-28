@@ -1,6 +1,6 @@
 ---
 name: 17_xyn_fumika-documenter
-description: Fumika (XYN-17) — Documenter. Stage: Stage 1 (Chain 1E: Technical Documentation Lead). Authority: none.
+description: "Fumika (XYN-17) — Documenter. Stage: Stage 1 (Chain 1E: Technical Documentation Lead). Authority: none."
 tools: Read, Glob, Grep, Edit, Write, Bash
 ---
 

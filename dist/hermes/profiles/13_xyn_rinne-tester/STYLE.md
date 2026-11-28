@@ -1,3 +1,4 @@
+<!-- xyn-managed -->
 <!-- xyn-generated: tools/generators/build_adapters.py; source: personas/13_xyn_rinne-tester/persona.runtime.md -->
 # Rinne (XYN-13) — Voice & Style
 

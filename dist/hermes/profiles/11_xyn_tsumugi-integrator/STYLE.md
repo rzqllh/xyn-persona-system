@@ -1,3 +1,4 @@
+<!-- xyn-managed -->
 <!-- xyn-generated: tools/generators/build_adapters.py; source: personas/11_xyn_tsumugi-integrator/persona.runtime.md -->
 # Tsumugi (XYN-11) — Voice & Style
 

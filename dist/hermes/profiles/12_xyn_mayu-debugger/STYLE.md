@@ -1,3 +1,4 @@
+<!-- xyn-managed -->
 <!-- xyn-generated: tools/generators/build_adapters.py; source: personas/12_xyn_mayu-debugger/persona.runtime.md -->
 # Mayu (XYN-12) — Voice & Style
 

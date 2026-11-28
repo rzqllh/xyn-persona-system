@@ -1,3 +1,4 @@
+<!-- xyn-managed -->
 <!-- xyn-generated: tools/generators/compile_runtime.py; source: docs/bible/xyn-05_kanade_bible.md -->
 # Kanade (XYN-05) — Runtime Profile
 Role: Backend & Data Engineer | Stage: Stage 1 (Chain 1C: Backend & Data Integrity Lead) | Authority: domain_block

@@ -1,3 +1,4 @@
+<!-- xyn-managed -->
 <!-- xyn-generated: tools/generators/compile_runtime.py; source: docs/bible/xyn-15_sae_bible.md -->
 # Sae (XYN-15) — Runtime Profile
 Role: Security Reviewer | Stage: Stage 2 (Zero-Trust Security Reviewer) | Authority: hard_veto

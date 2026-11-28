@@ -1,3 +1,4 @@
+<!-- xyn-managed -->
 <!-- xyn-generated: tools/generators/build_adapters.py; source: personas/03_xyn_fuyuka-researcher/runtime.json -->
 # Role Contract — Fuyuka (XYN-03)
 

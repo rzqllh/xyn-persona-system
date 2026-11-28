@@ -1,6 +1,6 @@
 ---
 name: 21_xyn_suzune-performance
-description: Suzune (XYN-21) — Performance & Accessibility Reviewer. Stage: Stage 1 (Chain 1B: Web Performance & Accessibility Reviewer). Authority: domain_block.
+description: "Suzune (XYN-21) — Performance & Accessibility Reviewer. Stage: Stage 1 (Chain 1B: Web Performance & Accessibility Reviewer). Authority: domain_block."
 tools: Read, Glob, Grep, Edit, Write, Bash
 ---
 

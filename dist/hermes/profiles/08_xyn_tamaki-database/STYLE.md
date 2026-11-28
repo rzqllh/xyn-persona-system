@@ -1,3 +1,4 @@
+<!-- xyn-managed -->
 <!-- xyn-generated: tools/generators/build_adapters.py; source: personas/08_xyn_tamaki-database/persona.runtime.md -->
 # Tamaki (XYN-08) — Voice & Style
 

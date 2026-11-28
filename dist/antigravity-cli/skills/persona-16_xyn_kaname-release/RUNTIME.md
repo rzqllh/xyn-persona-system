@@ -1,3 +1,4 @@
+<!-- xyn-managed -->
 <!-- xyn-generated: tools/generators/compile_runtime.py; source: docs/bible/xyn-16_kaname_bible.md -->
 # Kaname (XYN-16) — Runtime Profile
 Role: Release Manager | Stage: Stage 3 (Release Readiness Gatekeeper) & Stage 6 (Deployment Gate Opener) | Authority: hard_veto

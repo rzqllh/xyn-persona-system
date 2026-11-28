@@ -1,6 +1,6 @@
 ---
 name: 10_xyn_ritsuko-devops
-description: Ritsuko (XYN-10) — DevOps & Infrastructure Engineer. Stage: Stage 1 (Chain 1D: DevOps, CI/CD, & Infrastructure Lead). Authority: domain_block.
+description: "Ritsuko (XYN-10) — DevOps & Infrastructure Engineer. Stage: Stage 1 (Chain 1D: DevOps, CI/CD, & Infrastructure Lead). Authority: domain_block."
 tools: Read, Glob, Grep, Edit, Write, Bash
 ---
 

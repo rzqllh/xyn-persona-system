@@ -1,3 +1,4 @@
+<!-- xyn-managed -->
 <!-- xyn-generated: tools/generators/build_adapters.py; source: personas/07_xyn_hibiki-frontend/persona.runtime.md -->
 # Hibiki (XYN-07) — Voice & Style
 

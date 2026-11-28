@@ -1,3 +1,4 @@
+<!-- xyn-managed -->
 <!-- xyn-generated: tools/generators/compile_runtime.py; source: docs/bible/xyn-14_reika_bible.md -->
 # Reika (XYN-14) — Runtime Profile
 Role: Auditor | Stage: Stage 2 (Independent Audit & Chain-of-Custody) & Stage 6 (Retrospective Gate Audit) | Authority: hard_veto

@@ -1,3 +1,4 @@
+<!-- xyn-managed -->
 <!-- xyn-generated: tools/generators/compile_runtime.py; source: docs/bible/xyn-10_ritsuko_bible.md -->
 # Ritsuko (XYN-10) — Runtime Profile
 Role: DevOps & Infrastructure Engineer | Stage: Stage 1 (Chain 1D: DevOps, CI/CD, & Infrastructure Lead) | Authority: domain_block

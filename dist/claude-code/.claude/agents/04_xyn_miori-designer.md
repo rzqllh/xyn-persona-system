@@ -1,6 +1,6 @@
 ---
 name: 04_xyn_miori-designer
-description: Miori (XYN-04) — Designer / System Architect. Stage: Stage 1 (Chain 1B: System Architect & Design System Lead). Authority: none.
+description: "Miori (XYN-04) — Designer / System Architect. Stage: Stage 1 (Chain 1B: System Architect & Design System Lead). Authority: none."
 tools: Read, Glob, Grep, Edit, Write, Bash
 ---
 

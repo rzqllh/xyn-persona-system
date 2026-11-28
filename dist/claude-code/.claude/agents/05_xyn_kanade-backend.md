@@ -1,6 +1,6 @@
 ---
 name: 05_xyn_kanade-backend
-description: Kanade (XYN-05) — Backend & Data Engineer. Stage: Stage 1 (Chain 1C: Backend & Data Integrity Lead). Authority: domain_block.
+description: "Kanade (XYN-05) — Backend & Data Engineer. Stage: Stage 1 (Chain 1C: Backend & Data Integrity Lead). Authority: domain_block."
 tools: Read, Glob, Grep, Edit, Write, Bash
 ---
 

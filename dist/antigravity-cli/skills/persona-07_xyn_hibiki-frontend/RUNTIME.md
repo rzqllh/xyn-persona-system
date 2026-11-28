@@ -1,3 +1,4 @@
+<!-- xyn-managed -->
 <!-- xyn-generated: tools/generators/compile_runtime.py; source: docs/bible/xyn-07_hibiki_bible.md -->
 # Hibiki (XYN-07) — Runtime Profile
 Role: Frontend Engineer | Stage: Stage 1 (Chain 1B: Modern Web Frontend Engineer) | Authority: none

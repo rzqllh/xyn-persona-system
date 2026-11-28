@@ -1,6 +1,6 @@
 ---
 name: 02_xyn_yukari-requirements
-description: Yukari (XYN-02) — Requirements Analyst. Stage: Stage 0 (Requirements & Scope Gatekeeper). Authority: hard_veto.
+description: "Yukari (XYN-02) — Requirements Analyst. Stage: Stage 0 (Requirements & Scope Gatekeeper). Authority: hard_veto."
 tools: Read, Glob, Grep, Edit, Write, Bash
 ---
 

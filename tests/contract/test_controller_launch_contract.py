@@ -93,8 +93,8 @@ class EndToEndMockCLITests(unittest.TestCase):
         self.assertEqual(seen[3][:3],['C:/Hermes/hermes.exe','-t','search'])
 
     def test_package_install_contract_has_034_exact_tag(self):
-        deploy=(ROOT/'integrations'/'hermes'/'installers'/'Deploy-XYN-Gateway.ps1').read_text('utf8')
-        audit=(ROOT/'integrations'/'hermes'/'installers'/'Audit-XYN-Gateway.ps1').read_text('utf8')
+        deploy=(ROOT/'integrations'/'hermes'/'legacy'/'Deploy-XYN-Gateway.ps1').read_text('utf8')
+        audit=(ROOT/'integrations'/'hermes'/'legacy'/'Audit-XYN-Gateway.ps1').read_text('utf8')
         yaml=(ROOT/'integrations'/'hermes'/'plugin'/'xyn-orchestrator'/'plugin.yaml').read_text('utf8')
         self.assertIn('0\\.3(?:\\.0|\\.1|\\.2|\\.3|\\.4)?',deploy)
         self.assertIn('0\\.3\\.4',audit)

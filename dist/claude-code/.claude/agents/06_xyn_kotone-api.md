@@ -1,6 +1,6 @@
 ---
 name: 06_xyn_kotone-api
-description: Kotone (XYN-06) — API Engineer. Stage: Stage 1 (Chain 1C / 1D: API Contracts & Cross-Service Protocol Spec Lead). Authority: domain_block.
+description: "Kotone (XYN-06) — API Engineer. Stage: Stage 1 (Chain 1C / 1D: API Contracts & Cross-Service Protocol Spec Lead). Authority: domain_block."
 tools: Read, Glob, Grep, Edit, Write, Bash
 ---
 

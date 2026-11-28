@@ -1,3 +1,4 @@
+<!-- xyn-managed -->
 <!-- xyn-generated: tools/generators/build_adapters.py; source: personas/19_xyn_kiyora-cleanup/persona.runtime.md -->
 # Kiyora (XYN-19) — Voice & Style
 

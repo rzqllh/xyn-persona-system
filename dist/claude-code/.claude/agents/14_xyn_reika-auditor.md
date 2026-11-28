@@ -1,6 +1,6 @@
 ---
 name: 14_xyn_reika-auditor
-description: Reika (XYN-14) — Auditor. Stage: Stage 2 (Independent Audit & Chain-of-Custody) & Stage 6 (Retrospective Gate Audit). Authority: hard_veto.
+description: "Reika (XYN-14) — Auditor. Stage: Stage 2 (Independent Audit & Chain-of-Custody) & Stage 6 (Retrospective Gate Audit). Authority: hard_veto."
 tools: Read, Glob, Grep, Edit, Write, Bash
 ---
 

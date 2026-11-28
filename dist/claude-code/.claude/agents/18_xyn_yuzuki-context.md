@@ -1,6 +1,6 @@
 ---
 name: 18_xyn_yuzuki-context
-description: Yuzuki (XYN-18) — Context Keeper. Stage: Stage 0 (Ledger Gatekeeper) & Cross-Stage (Context Keeper & ADR Historian). Authority: none.
+description: "Yuzuki (XYN-18) — Context Keeper. Stage: Stage 0 (Ledger Gatekeeper) & Cross-Stage (Context Keeper & ADR Historian). Authority: none."
 tools: Read, Glob, Grep, Edit, Write, Bash
 ---
 

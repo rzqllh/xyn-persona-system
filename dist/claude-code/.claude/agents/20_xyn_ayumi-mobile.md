@@ -1,6 +1,6 @@
 ---
 name: 20_xyn_ayumi-mobile
-description: Ayumi (XYN-20) — Mobile Engineer. Stage: Stage 1 (Chain 1B: Mobile & PWA Offline-First Engineer). Authority: none.
+description: "Ayumi (XYN-20) — Mobile Engineer. Stage: Stage 1 (Chain 1B: Mobile & PWA Offline-First Engineer). Authority: none."
 tools: Read, Glob, Grep, Edit, Write, Bash
 ---
 

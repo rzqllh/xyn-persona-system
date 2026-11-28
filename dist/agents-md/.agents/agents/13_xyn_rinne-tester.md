@@ -1,3 +1,4 @@
+<!-- xyn-managed -->
 <!-- xyn-generated: tools/generators/compile_runtime.py; source: docs/bible/xyn-13_rinne_bible.md -->
 # Rinne (XYN-13) — Runtime Profile
 Role: Tester | Stage: Stage 2 (Lead QA & Chaos/Edge-Case Tester) | Authority: none

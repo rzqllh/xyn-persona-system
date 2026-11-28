@@ -1,6 +1,6 @@
 ---
 name: 09_xyn_kotoha-ai
-description: Kotoha (XYN-09) — AI / Prompt Engineer. Stage: Stage 1 (Chain 1A: AI Prompt Architect & LLM Evaluation Lead). Authority: none.
+description: "Kotoha (XYN-09) — AI / Prompt Engineer. Stage: Stage 1 (Chain 1A: AI Prompt Architect & LLM Evaluation Lead). Authority: none."
 tools: Read, Glob, Grep, Edit, Write, Bash
 ---
 

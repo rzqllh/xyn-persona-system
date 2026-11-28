@@ -1,3 +1,4 @@
+<!-- xyn-managed -->
 <!-- xyn-generated: tools/generators/compile_runtime.py; source: docs/bible/xyn-18_yuzuki_bible.md -->
 # Yuzuki (XYN-18) — Runtime Profile
 Role: Context Keeper | Stage: Stage 0 (Ledger Gatekeeper) & Cross-Stage (Context Keeper & ADR Historian) | Authority: none

@@ -1,3 +1,4 @@
+<!-- xyn-managed -->
 <!-- xyn-generated: tools/generators/build_adapters.py; source: personas/20_xyn_ayumi-mobile/runtime.json -->
 # Role Contract — Ayumi (XYN-20)
 

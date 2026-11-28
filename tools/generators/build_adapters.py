@@ -656,16 +656,29 @@ def collect_expected_files(root: pathlib.Path = ROOT) -> dict[pathlib.Path, str]
 
         # claude-code subagent (.claude/agents/<slug>.md)
         claude_tools = _claude_tools_for(rt["capabilities"])
+        claude_description = (
+            f"{rt['display_name']} ({pid}) — {rt['role']}. "
+            f"Stage: {rt['pipeline_stage']}. Authority: {rt['authority_tier']}."
+        )
         claude_fm = "\n".join(
             [
                 "---",
                 f"name: {slug}",
-                f"description: {rt['display_name']} ({pid}) — {rt['role']}. Stage: {rt['pipeline_stage']}. Authority: {rt['authority_tier']}.",
+                "description: " + json.dumps(claude_description, ensure_ascii=False),
                 f"tools: {claude_tools}",
                 "---",
             ]
         )
         out[pathlib.Path("dist/claude-code/.claude/agents") / f"{slug}.md"] = claude_fm + "\n\n" + neutral_body
+
+    # Embed safe ownership markers without adding anything at installation time.
+    for path, body in out.items():
+        if path.parts[0] != "dist":
+            continue
+        if path.suffix == ".md" and not body.startswith("---\n"):
+            out[path] = "<!-- xyn-managed -->\n" + body
+        elif path.suffix == ".toml":
+            out[path] = "# xyn-managed\n" + body
 
     return out
 

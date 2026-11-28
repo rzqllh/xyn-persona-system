@@ -1,3 +1,4 @@
+<!-- xyn-managed -->
 <!-- xyn-generated: tools/generators/compile_runtime.py; source: docs/bible/xyn-04_miori_bible.md -->
 # Miori (XYN-04) — Runtime Profile
 Role: Designer / System Architect | Stage: Stage 1 (Chain 1B: System Architect & Design System Lead) | Authority: none

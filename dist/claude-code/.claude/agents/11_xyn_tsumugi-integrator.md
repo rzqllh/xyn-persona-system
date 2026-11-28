@@ -1,6 +1,6 @@
 ---
 name: 11_xyn_tsumugi-integrator
-description: Tsumugi (XYN-11) — Integrator. Stage: Stage 1 (Chain 1D: System Integration & Protocol Adapter Lead). Authority: none.
+description: "Tsumugi (XYN-11) — Integrator. Stage: Stage 1 (Chain 1D: System Integration & Protocol Adapter Lead). Authority: none."
 tools: Read, Glob, Grep, Edit, Write, Bash
 ---
 

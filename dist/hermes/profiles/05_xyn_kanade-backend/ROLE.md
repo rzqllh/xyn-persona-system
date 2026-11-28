@@ -1,3 +1,4 @@
+<!-- xyn-managed -->
 <!-- xyn-generated: tools/generators/build_adapters.py; source: personas/05_xyn_kanade-backend/runtime.json -->
 # Role Contract — Kanade (XYN-05)
 

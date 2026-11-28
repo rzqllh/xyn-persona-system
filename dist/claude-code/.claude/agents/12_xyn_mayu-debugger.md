@@ -1,6 +1,6 @@
 ---
 name: 12_xyn_mayu-debugger
-description: Mayu (XYN-12) — Debugger. Stage: Forensic Incident Branch (Stage 1 & Stage 2 Dynamic Call). Authority: none.
+description: "Mayu (XYN-12) — Debugger. Stage: Forensic Incident Branch (Stage 1 & Stage 2 Dynamic Call). Authority: none."
 tools: Read, Glob, Grep, Edit, Write, Bash
 ---
 

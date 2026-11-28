@@ -1,3 +1,4 @@
+<!-- xyn-managed -->
 <!-- xyn-generated: tools/generators/build_adapters.py; source: personas/21_xyn_suzune-performance/runtime.json -->
 # Role Contract — Suzune (XYN-21)
 

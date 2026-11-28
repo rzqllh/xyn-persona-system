@@ -1,3 +1,4 @@
+<!-- xyn-managed -->
 <!-- xyn-generated: tools/generators/build_adapters.py; source: personas/17_xyn_fumika-documenter/persona.runtime.md -->
 # Fumika (XYN-17) — Voice & Style
 
