@@ -17,7 +17,7 @@
 
 ## W0 — satu objek Windows dan WSL
 
-**Observed.** Pada percobaan v1.4 pertama (`351beef`), W0 tertahan karena `test_end_to_end_fake_executable_and_json_trace` berjalan di WSL dan bertanda skip khusus Windows. Commit `45e1166` mengadaptasi launch fixture Windows melalui interpreter Python dan mempertahankan subprocess CLI bridge, subprocess palsu, dan pemeriksaan JSON trace. Jalur POSIX tetap menggunakan executable fixture dengan shebang. W0 pada `45e1166` lulus setelah cleanup. Koleksi 269 nodeid di masing-masing host menghasilkan selisih kosong. Log WSL historis pada `81fc331` juga mencatat 269 item. Asal hitungan 280 masih **Unknown**. Bukti run historis ada di `C:/Users/Hafizh Rizqullah/AppData/Local/Temp/xyn-w0-40904578c05640039bf5514d125962b5.log`. [Diff guard agy](../../tests/integration/test_antigravity_negative_suite.py) · [Fixture bridge](../../tests/integration/test_bridge_mock.py)
+**Observed.** Pada percobaan v1.4 pertama (`351beef`), W0 tertahan karena `test_end_to_end_fake_executable_and_json_trace` berjalan di WSL dan bertanda skip khusus Windows. Commit `45e1166` mengadaptasi launch fixture Windows melalui interpreter Python dan mempertahankan subprocess CLI bridge, subprocess palsu, dan pemeriksaan JSON trace. Jalur POSIX tetap menggunakan executable fixture dengan shebang. W0 pada `45e1166` lulus setelah cleanup. Koleksi 269 nodeid di masing-masing host menghasilkan selisih kosong. Log WSL historis pada `81fc331` juga mencatat 269 item. Bukti run historis ada di `C:/Users/Hafizh Rizqullah/AppData/Local/Temp/xyn-w0-40904578c05640039bf5514d125962b5.log`. [Diff guard agy](../../tests/integration/test_antigravity_negative_suite.py) · [Fixture bridge](../../tests/integration/test_bridge_mock.py)
 
 Kedua tes mengirim `--agent ... -p ping` ke `agy` lalu memeriksa return code dan respons `unknown agent`. Itu menguji keputusan CLI sendiri atas ID fiktif dan direct launch spesialis, sehingga keduanya dipertahankan sebagai probe live. Guard aktualnya `unittest.skipUnless(shutil.which("agy"), "live persona identity probes require the Antigravity CLI (agy) on PATH")`. Pada Linux tanpa `agy`, kedua nodeid di bawah tetap dikoleksi dengan verdict **NOT_VERIFIED**.
 
@@ -48,6 +48,27 @@ Ringkasan diff `351beef` untuk guard pada kedua probe. Diff lengkap tersimpan se
 Pada tiap host, koleksi menjalankan `python -m pytest --collect-only -q -o addopts= -p no:cacheprovider` dan full suite menggunakan `-v -ra` sebagai ganti `--collect-only -q`. Windows memakai `C:/Python313/python.exe` dan `--basetemp` di direktori kerja temporer. Ubuntu memakai `python3`, `PYTHONDONTWRITEBYTECODE=1`, serta `HOME`, `TMPDIR`, dan `PYTHONPATH` temporer. Setiap hasil akhir berisi 269 node ID; daftar yang hilang di WSL dan di Windows sama-sama kosong. Tes trace menjalankan child process dan lulus di dua host. Windows juga menjalankan kedua probe live `agy` dan keduanya lulus.
 
 Di Windows dan Ubuntu, `python tools/generators/compile_runtime.py --check`, `python tools/generators/build_adapters.py --check`, `python tools/validators/verify_runtime.py`, dan `python tools/validators/verify_portable.py` masing-masing keluar 0. Check menghasilkan 45 artefak runtime dan 487 adapter dari delapan target, keduanya 0 drift; validasi runtime mencakup 24 entri. Ubuntu mencatat 0 CRLF pada 252 file dist di arsip, dan `ast.parse(..., feature_version=(3, 10))` lulus untuk 52 file di `core/` dan `tools/`. Ubuntu 3.12.3 sudah menjadi run dalam matrix kontrak sejak W0 sebelumnya yang memakai fallback `unittest`. `45e1166` menjadi full suite pertama yang lulus di dalam matrix ini pada sepasang host.
+
+### Koreksi metrik W0 berdasarkan P0b
+
+**Observed.** P0b menjalankan koleksi dan suite penuh di Windows Python 3.15.2 dengan pytest 9.2.0 pada tiga arsip commit. Kolom Collect menghitung node ID tes utama. Total JUnit memakai atribut `tests` pada elemen `testsuite`, yang mencakup subtes dan skip. XML pada ketiga run memuat satu elemen `testcase` per tes utama. [Amandemen v1.6](../contract/AMENDMENT-v1.6.md) · [Metrik dan parent JUnit P0b](<C:/Users/Hafizh Rizqullah/AppData/Local/Temp/xyn-ccli-p0b-evidence-f6ef9e43ad294df3afc75eaf138cf7ee/corrected/metrics.json>)
+
+| Commit | Collect | Total JUnit | Subtes | Skip |
+|---|---:|---:|---:|---:|
+| `78091d0` | 247 | 270 | 23 | 1 |
+| `1c6b9ce` | 258 | 281 | 23 | 1 |
+| `fac4c5f` | 269 | 292 | 23 | 0 |
+
+Baseline P6 mencatat 246 tes utama lulus, 23 subtes lulus, dan satu skip, dengan total 270. Angka 280 dari Phase B terdiri dari 257 tes utama lulus dan 23 subtes lulus. Satu skip membawa totalnya ke 281. W0 pada `fac4c5f` mencatat 292 hasil pada masing-masing host. Windows 3.13.13 mencatat 269 tes utama lulus dan 23 subtes lulus. WSL Ubuntu 3.12.3 mencatat 267 tes utama lulus, dua skip probe `agy`, dan 23 subtes lulus. Koleksi pada kedua host berisi 269 node ID. [Log W0 Windows](<C:/Users/Hafizh Rizqullah/AppData/Local/Temp/xyn-w0-v14-fac4c5f-evidence/windows-full.log>) · [Log W0 WSL](<C:/Users/Hafizh Rizqullah/AppData/Local/Temp/xyn-w0-v14-fac4c5f-evidence/wsl.log>)
+
+Empat parent JUnit yang sama menghasilkan seluruh 23 subtes pada setiap commit.
+
+| Parent JUnit | Subtes |
+|---|---:|
+| `tests.contract.test_controller_launch_contract.ControllerLaunchContract::test_specialist_and_reviewers_continue_using_real_profiles` | 3 |
+| `tests.integration.test_bridge_mock.TestBridge::test_routing_rejects_unknown_controller_and_duplicate` | 6 |
+| `tests.integration.test_gateway_plugin.PluginTests::test_denies_unauthorized_and_group_without_inference` | 5 |
+| `tests.integration.test_ux_and_recovery.TestQARecovery::test_verdict_parses_markdown_without_guessing_from_prose` | 9 |
 
 ### Asal pytest dan cleanup
 
@@ -188,7 +209,6 @@ Audit independen Reika atas log akhir, matriks capability, dan kesetaraan aturan
 
 ## Unknown
 
-- Commit, nodeid, atau kondisi yang menghasilkan angka historis 280 belum diketahui.
 - Kedua probe live Antigravity di Linux tetap `NOT_VERIFIED` tanpa `agy`. macOS `NOT_VERIFIED`. Pemeriksaan sintaks Python 3.10 adalah `STATIC_PASS`; dokumentasi W0 mencatat interpreter yang benar-benar menjalankan suite.
 - Keputusan Mode 1, slug D3, batas spawn asisten, dan pasangan permanen reviewer Reika menunggu owner.
 - Runtime one-door, triage child, dan deteksi checker-yang-menjadi-maker akan diverifikasi di gate yang mengimplementasikannya.
