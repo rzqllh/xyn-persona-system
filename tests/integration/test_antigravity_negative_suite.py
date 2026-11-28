@@ -11,8 +11,10 @@ from __future__ import annotations
 
 import json
 import pathlib
+import shutil
 import subprocess
 import sys
+import unittest
 import pytest
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
@@ -115,7 +117,11 @@ class TestNegativeReviewerFailures:
         assert checker == "14_xyn_reika-auditor"
 
 
-class TestNegativePersonaIdentities:
+@unittest.skipUnless(
+    shutil.which("agy"),
+    "live persona identity probes require the Antigravity CLI (agy) on PATH",
+)
+class TestNegativePersonaIdentities(unittest.TestCase):
     """Verifies error handling for wrong or nonexistent persona identities."""
 
     def test_cli_rejects_nonexistent_agent_identity(self):
