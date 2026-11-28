@@ -81,3 +81,12 @@ Per Addendum v1.1 §5 and **Owner Decision D-2** (`XYN-01`, `XYN-03`, `XYN-04` r
    - `D-5`: `XYN-14.reviewers = ["XYN-15", "XYN-16"]` marked `PROVISIONAL` until Phase E.
 2. **Open Question (from D-3):** Whether any of the 5 borderline `net:` tools (`XYN-15` `osv-scanner`, `XYN-17` `Markdown link-checker`, `XYN-04` `Figma/Pencil MCP`, `XYN-10` `Terraform/Cost CLI`, `XYN-13` `K6/curl` loopback) should receive `net:docs_only` / `net:local` or remain `net:none`.
 3. **Deferred to Phase E Owner Gate (from D-5):** Confirm permanent reviewer assignment when `XYN-14` (Reika) is maker (`["XYN-15", "XYN-16"]` vs `["XYN-13", "XYN-15"]` vs another peer).
+
+
+## 6. Amendment v1.4 §4 — Fuyuka network capability
+
+**Observed.** [Fuyuka's Character Bible, Module 9](../bible/xyn-03_fuyuka_bible.md#module-9-agent-runtime-governance--upstream-skill-fallback) lists this evidence tooling under Layer 2:
+
+> *Evidence Tools:* curl, web search API, RFC/Doc reader. Fallback: Ekstraksi kutipan manual dari file dokumentasi lokal.
+
+Under Amendment v1.4 §4, this supports `XYN-03` declaring `net:docs_only` as an exception to the D-3 `net:none` default. The exception covers documentation and primary-source lookup. Host enforcement is recorded separately in each target's capability matrix.
