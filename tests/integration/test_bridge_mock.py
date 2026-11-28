@@ -146,12 +146,11 @@ class TestBridge(unittest.TestCase):
             with self.assertRaises(FileExistsError):
                 b.save_report({"run_id":"abc123", "state":"BLOCKED"}, pathlib.Path(d))
 
-    @unittest.skipIf(__import__("os").name == "nt", "POSIX fake executable test; Windows live probe pending")
     def test_end_to_end_fake_executable_and_json_trace(self):
         import os
         import sys
         with tempfile.TemporaryDirectory() as d:
-            fake = pathlib.Path(d) / "hermes-fake"
+            fake = pathlib.Path(d) / ("hermes-fake.py" if os.name == "nt" else "hermes-fake")
             fake.write_text("""#!/usr/bin/env python3
 import json, sys
 args=sys.argv[1:]
@@ -166,9 +165,34 @@ elif 'machine-parsed routing' in prompt:
 else:
     print('Ritsuka reports Fuyuka comparison and Rinne QA PASS under DIRECT_PROFILE.')
 """, encoding="utf-8")
-            fake.chmod(0o700)
+            command = [sys.executable, str(FILE)]
+            if os.name == "nt":
+                # Windows cannot execute a shebang file. Only the fixture launch
+                # needs adapting; the bridge CLI and child process still run.
+                launcher = """
+import runpy
+import subprocess
+import sys
+
+sys.argv = sys.argv[1:]
+fixture = sys.argv[sys.argv.index("--hermes") + 1]
+run_process = subprocess.run
+
+def run_fixture(command, **kwargs):
+    if command[0] == fixture:
+        command = [sys.executable, *command]
+    return run_process(command, **kwargs)
+
+subprocess.run = run_fixture
+runpy.run_path(sys.argv[0], run_name="__main__")
+"""
+                command = [sys.executable, "-c", launcher, str(FILE)]
+            else:
+                fake.chmod(0o700)
+
             output = pathlib.Path(d) / "runs"
-            proc = subprocess.run([sys.executable, str(FILE), '--hermes', str(fake), '--task', 'Compare survey methods', '--output-dir', str(output)], capture_output=True, text=True)
+            command.extend(["--hermes", str(fake), "--task", "Compare survey methods", "--output-dir", str(output)])
+            proc = subprocess.run(command, capture_output=True, text=True)
             self.assertEqual(proc.returncode, 0, proc.stderr)
             self.assertIn('XYN_STATUS=COMPLETED', proc.stderr)
             report = list(output.glob('xyn-*.json'))
