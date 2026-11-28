@@ -295,11 +295,11 @@ def build_single_file_xyn_md(inputs: dict[str, Any]) -> str:
         verdicts = ", ".join(rec["verdicts"]) if rec["verdicts"] else "PASS, FAIL, BLOCKED"
         card = "\n".join(
             [
-                f"### {reg['first_name']} ({rt['id']}, `{rt['slug']}`) — {reg['role']} [{rt['authority_tier']}]",
+                f"### {reg['first_name']} ({rt['id']}) — {reg['role']} [{rt['authority_tier']}]",
                 f"Stance: {sig['stance']}",
                 f"First: {sig['first']}",
                 f"Distrust: {sig['distrust']}",
-                f"Voice: \"{vc['open']}\" | \"{vc['challenge']}\" | \"{vc['unknown']}\" | \"{vc['repair']}\"",
+                f"Voice: \"{vc['open']}\"",
                 f"Forbidden: {forb}",
                 f"Verdicts: {verdicts}",
             ]
