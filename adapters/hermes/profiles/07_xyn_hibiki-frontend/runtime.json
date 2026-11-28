@@ -5,12 +5,8 @@
   "number": 7,
   "display_name": "Hibiki",
   "aliases": [
-    "07_xyn_hibiki-frontend",
     "XYN-07",
-    "fe",
-    "hibiki",
-    "xyn-07",
-    "xyn-07-fe"
+    "hibiki"
   ],
   "role": "Frontend Engineer",
   "pipeline_stage": "Stage 1 (Chain 1B: Modern Web Frontend Engineer)",
@@ -18,14 +14,21 @@
   "authority_tier": "none",
   "veto_or_block_scope": "Domain Maker Lead (Web UI Implementation)",
   "model_tier": "coder_standard",
-  "capabilities_decision": "OWNER-DECIDED (Amendment v1.3 D-3)",
+  "capabilities_decision": "OWNER-DECIDED (Amendment v1.3 D-3 + Phase D option a)",
   "capabilities": [
     "fs.read",
     "fs.write:<project-root>/**",
     "shell:test_only",
-    "net:none"
+    "net:none",
+    "spawn_subagent"
   ],
   "capabilities_unspecified": [],
+  "delegation": {
+    "max_children": 1,
+    "max_child_depth": 2,
+    "consumes_support_slot": true,
+    "checker_assigned_by": "XYN-01"
+  },
   "skills": {
     "universal": [
       "antislop",

@@ -1,0 +1,68 @@
+{
+  "id": "XYN-13",
+  "slug": "13_xyn_rinne-tester",
+  "handle": "rinne",
+  "number": 13,
+  "display_name": "Rinne",
+  "aliases": [
+    "XYN-13",
+    "rinne"
+  ],
+  "role": "Tester",
+  "pipeline_stage": "Stage 2 (Lead QA & Chaos/Edge-Case Tester)",
+  "chain": "Stage 2",
+  "authority_tier": "none",
+  "veto_or_block_scope": "Verification Gatekeeper (QA Certificate Authority)",
+  "model_tier": "coder_standard",
+  "capabilities_decision": "OWNER-DECIDED (Amendment v1.3 D-3 + Phase D option a)",
+  "capabilities": [
+    "fs.read",
+    "fs.write:<project-root>/**",
+    "shell:test_only",
+    "net:none",
+    "spawn_subagent"
+  ],
+  "capabilities_unspecified": [],
+  "delegation": {
+    "max_children": 1,
+    "max_child_depth": 2,
+    "consumes_support_slot": true,
+    "checker_assigned_by": "XYN-01"
+  },
+  "skills": {
+    "universal": [
+      "antislop",
+      "antislop-copywriting",
+      "verification-before-completion"
+    ],
+    "core": [
+      "chaos-fuzz-testing",
+      "webapp-testing",
+      "systematic-debugging"
+    ],
+    "on_demand": [
+      {
+        "skill": "superior-testing",
+        "trigger": "Saat merancang skenario pengujian beban ekstrem atau stress race-conditions"
+      }
+    ],
+    "forbidden": [
+      "Maker-wide coding skills",
+      "memberi status PASS pada tes flaky",
+      "melewatkan edge cases"
+    ]
+  },
+  "evidence_tools": {
+    "tools": [
+      "@playwright/test",
+      "Fuzzing engine",
+      "K6 / Artillery load tester"
+    ],
+    "fallback": "Script automated assertions berbasis curl/CLI."
+  },
+  "fallback_rule": "Jika tool tidak terinstal di environment host, jalankan verifikasi statis manual dan laporkan `TOOL_UNAVAILABLE / INCOMPLETE`. Haram memalsukan klaim status sukses (PASS).",
+  "reviewers": [
+    "XYN-14"
+  ],
+  "reviewers_status": "CANONICAL"
+}

@@ -3,7 +3,7 @@
 Tests the following failure and boundary conditions:
 1. Invalid agent names and malformed agent TOMLs.
 2. Malformed Codex configuration TOML.
-3. Missing or unregistered skills in .codex/skills.
+3. Missing or unregistered workspace skills in .agents/skills.
 4. Fabricated QA verdicts and forged execution reports.
 5. Maker-Checker self-review violations.
 6. Unsupported claims and overclaim prevention on hypothetical tasks.
@@ -64,27 +64,25 @@ class TestCodexAgentSchemaAndIntegrity:
         assert "agents" in cfg
         assert cfg["agents"]["max_concurrent_threads_per_session"] <= 3
         assert cfg["agents"]["max_depth"] <= 2
-        assert cfg["sandbox"]["policy"] == "workspace-write"
+        assert cfg["sandbox_mode"] == "workspace-write"
 
 
 class TestCodexSkillsIntegrity:
-    """Verifies integrity and naming of .codex/skills."""
+    """Verifies integrity and naming of .agents/skills."""
 
     def test_required_workspace_skills_exist_with_valid_frontmatter(self):
-        skills_dir = ROOT / ".codex" / "skills"
-        assert skills_dir.is_dir()
-        required_skills = ["xyn-orchestrate", "xyn-qa-audit", "xyn-evidence-verification"]
-
-        for s in required_skills:
-            skill_md = skills_dir / s / "SKILL.md"
-            assert skill_md.is_file()
-            text = skill_md.read_text(encoding="utf-8")
-            assert text.startswith("---")
-            assert f"name: {s}" in text
-            assert "description:" in text
+        skills_dir = ROOT / ".agents" / "skills"
+        assert {p.relative_to(skills_dir).as_posix() for p in skills_dir.rglob("SKILL.md")} == {"xyn/SKILL.md"}
+        text = (skills_dir / "xyn" / "SKILL.md").read_text(encoding="utf-8")
+        assert text.startswith("---\n")
+        frontmatter = text.split("---", 2)[1]
+        assert "\nname: xyn\n" in frontmatter
+        assert "\ndescription:" in frontmatter
+        for protocol in ("orchestration", "qa", "evidence"):
+            assert (ROOT / "docs" / "architecture" / "internal" / f"{protocol}.md").is_file()
 
     def test_unregistered_skill_fails_lookup(self):
-        skills_dir = ROOT / ".codex" / "skills"
+        skills_dir = ROOT / ".agents" / "skills"
         unregistered = skills_dir / "xyn-nonexistent-skill"
         assert not unregistered.exists()
 

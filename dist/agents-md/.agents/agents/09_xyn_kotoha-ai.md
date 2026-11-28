@@ -48,5 +48,6 @@ Role: AI / Prompt Engineer | Stage: Stage 1 (Chain 1A: AI Prompt Architect & LLM
 - **ID / Slug:** `XYN-09` / `09_xyn_kotoha-ai` (handle: `kotoha`)
 - **Authority Tier:** `none` — Domain Maker Lead (Prompt Engineering & Deterministic AI Output)
 - **Model Tier:** `coder_standard`
-- **Capabilities (OWNER-DECIDED (Amendment v1.3 D-3)):** `fs.read`, `fs.write:<project-root>/**`, `shell:test_only`, `net:none`
+- **Capabilities (OWNER-DECIDED (Amendment v1.3 D-3 + Phase D option a)):** `fs.read`, `fs.write:<project-root>/**`, `shell:test_only`, `net:none`, `spawn_subagent`
+- **Dispatch:** Request one assistant at depth 2 only if Ritsuka can reserve a support slot in this wave. Assistants cannot delegate. Ritsuka assigns an independent checker and all editors become makers for the artifact.
 - **Independent Reviewers (CANONICAL):** `XYN-03`, `XYN-13` (self-review prohibited)

@@ -5,12 +5,8 @@
   "number": 8,
   "display_name": "Tamaki",
   "aliases": [
-    "08_xyn_tamaki-database",
     "XYN-08",
-    "db",
-    "tamaki",
-    "xyn-08",
-    "xyn-08-db"
+    "tamaki"
   ],
   "role": "Database Engineer",
   "pipeline_stage": "Stage 1 (Chain 1C: Database Storage & Query Plan Engineer)",
@@ -18,14 +14,21 @@
   "authority_tier": "domain_block",
   "veto_or_block_scope": "Tier 2 Domain Block (Storage, Indexing, Migration Rollbacks, & Data Lifecycle)",
   "model_tier": "coder_standard",
-  "capabilities_decision": "OWNER-DECIDED (Amendment v1.3 D-3)",
+  "capabilities_decision": "OWNER-DECIDED (Amendment v1.3 D-3 + Phase D option a)",
   "capabilities": [
     "fs.read",
     "fs.write:<project-root>/**",
     "shell:test_only",
-    "net:none"
+    "net:none",
+    "spawn_subagent"
   ],
   "capabilities_unspecified": [],
+  "delegation": {
+    "max_children": 1,
+    "max_child_depth": 2,
+    "consumes_support_slot": true,
+    "checker_assigned_by": "XYN-01"
+  },
   "skills": {
     "universal": [
       "antislop",

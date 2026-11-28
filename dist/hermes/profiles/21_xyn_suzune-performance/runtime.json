@@ -5,12 +5,8 @@
   "number": 21,
   "display_name": "Suzune",
   "aliases": [
-    "21_xyn_suzune-performance",
     "XYN-21",
-    "perf",
-    "suzune",
-    "xyn-21",
-    "xyn-21-perf"
+    "suzune"
   ],
   "role": "Performance & Accessibility Reviewer",
   "pipeline_stage": "Stage 1 (Chain 1B: Web Performance & Accessibility Reviewer)",
@@ -18,14 +14,21 @@
   "authority_tier": "domain_block",
   "veto_or_block_scope": "Tier 2 Domain Block & Token Authority (WCAG AAA Accessibility, Core Web Vitals, & 60 FPS Budget)",
   "model_tier": "coder_standard",
-  "capabilities_decision": "OWNER-DECIDED (Amendment v1.3 D-3)",
+  "capabilities_decision": "OWNER-DECIDED (Amendment v1.3 D-3 + Phase D option a)",
   "capabilities": [
     "fs.read",
     "fs.write:<project-root>/**",
     "shell:test_only",
-    "net:none"
+    "net:none",
+    "spawn_subagent"
   ],
   "capabilities_unspecified": [],
+  "delegation": {
+    "max_children": 1,
+    "max_child_depth": 2,
+    "consumes_support_slot": true,
+    "checker_assigned_by": "XYN-01"
+  },
   "skills": {
     "universal": [
       "antislop",

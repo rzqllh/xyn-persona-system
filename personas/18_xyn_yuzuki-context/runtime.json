@@ -5,11 +5,7 @@
   "number": 18,
   "display_name": "Yuzuki",
   "aliases": [
-    "18_xyn_yuzuki-context",
     "XYN-18",
-    "ctx",
-    "xyn-18",
-    "xyn-18-ctx",
     "yuzuki"
   ],
   "role": "Context Keeper",
@@ -18,14 +14,21 @@
   "authority_tier": "none",
   "veto_or_block_scope": "Domain Ledger Gatekeeper (ADR Decision Ledger & Past Conflict Detector)",
   "model_tier": "fast_local",
-  "capabilities_decision": "OWNER-DECIDED (Amendment v1.3 D-3)",
+  "capabilities_decision": "OWNER-DECIDED (Amendment v1.3 D-3 + Phase D option a)",
   "capabilities": [
     "fs.read",
     "fs.write:<project-root>/**",
     "shell:test_only",
-    "net:none"
+    "net:none",
+    "spawn_subagent"
   ],
   "capabilities_unspecified": [],
+  "delegation": {
+    "max_children": 1,
+    "max_child_depth": 2,
+    "consumes_support_slot": true,
+    "checker_assigned_by": "XYN-01"
+  },
   "skills": {
     "universal": [
       "antislop",

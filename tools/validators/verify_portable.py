@@ -162,13 +162,49 @@ def validate_portable(
             errors.extend(check_non_hermes_leaks(txt, rel))
     stats["non_hermes_files_scanned"] = scanned_files
 
-    # Stale legacy skill file guard
-    for base_rel in ("adapters/antigravity-cli/skills", "dist/antigravity-cli/skills"):
-        base_dir = root / base_rel
-        if base_dir.is_dir():
-            for stale_name in build_adapters.STALE_AGY_SKILL_FILES:
-                for stale in sorted(base_dir.glob(f"persona-*/{stale_name}")):
-                    errors.append(f"Stale legacy skill file present: {stale.relative_to(root).as_posix()}")
+    for stale in build_adapters.stale_agy_skill_files(root):
+        errors.append(f"Stale legacy skill file present: {stale.relative_to(root).as_posix()}")
+
+    skill_roots = {
+        "agents-md": ".agents/skills",
+        "codex": "skills",
+        "antigravity-cli": "skills",
+        "antigravity-ide": "skills",
+        "claude-code": ".claude/skills",
+        "gemini-cli": "skills",
+    }
+    for target, directory in skill_roots.items():
+        base = dist_dir / target / directory
+        skills = {p.relative_to(base).as_posix() for p in base.rglob("SKILL.md")}
+        if skills != {"xyn/SKILL.md"}:
+            errors.append(f"{target}: expected one xyn skill; found {sorted(skills)}")
+
+    front_doors = {
+        target: dist_dir / target / directory / "xyn" / "SKILL.md"
+        for target, directory in skill_roots.items()
+    }
+    front_doors["single-file"] = dist_dir / "single-file" / "XYN.md"
+    controller = next(entry["profile"] for entry in registry if entry["id"] == "XYN-01")
+    front_doors["hermes"] = dist_dir / "hermes" / "profiles" / controller / "SOUL.md"
+    for target, path in front_doors.items():
+        if not path.is_file():
+            errors.append(f"{target}: missing front door at {path.relative_to(root).as_posix()}")
+            continue
+        content = path.read_text(encoding="utf-8")
+        for trigger in ("xyn <task>", "xyn @<firstname> <task>", "xyn review", "xyn status"):
+            if f"`{trigger}`" not in content:
+                errors.append(f"{target}: missing front door trigger {trigger!r}")
+
+    for base in (root / "adapters" / "antigravity-cli", dist_dir / "antigravity-cli"):
+        skills = base / "skills"
+        public = {path.relative_to(skills).as_posix() for path in skills.rglob("SKILL.md")}
+        if public != {"xyn/SKILL.md"}:
+            errors.append(f"{base.relative_to(root).as_posix()}: expected one public XYN skill; found {sorted(public)}")
+        for entry in registry:
+            reference = skills / "xyn" / "references" / f"persona-{entry['profile']}"
+            for name in build_adapters.AGY_REFERENCE_FILES:
+                if not (reference / name).is_file():
+                    errors.append(f"Missing Antigravity reference: {(reference / name).relative_to(root).as_posix()}")
 
     # Single-file structural & budget checks
     sf_path = dist_dir / "single-file" / "XYN.md"

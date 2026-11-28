@@ -47,5 +47,6 @@ Role: Tester | Stage: Stage 2 (Lead QA & Chaos/Edge-Case Tester) | Authority: no
 - **ID / Slug:** `XYN-13` / `13_xyn_rinne-tester` (handle: `rinne`)
 - **Authority Tier:** `none` — Verification Gatekeeper (QA Certificate Authority)
 - **Model Tier:** `coder_standard`
-- **Capabilities (OWNER-DECIDED (Amendment v1.3 D-3)):** `fs.read`, `fs.write:<project-root>/**`, `shell:test_only`, `net:none`
+- **Capabilities (OWNER-DECIDED (Amendment v1.3 D-3 + Phase D option a)):** `fs.read`, `fs.write:<project-root>/**`, `shell:test_only`, `net:none`, `spawn_subagent`
+- **Dispatch:** Request one assistant at depth 2 only if Ritsuka can reserve a support slot in this wave. Assistants cannot delegate. Ritsuka assigns an independent checker and all editors become makers for the artifact.
 - **Independent Reviewers (CANONICAL):** `XYN-14` (self-review prohibited)

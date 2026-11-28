@@ -269,19 +269,10 @@ def build_runtime_json(
 ) -> dict[str, Any]:
     pid = reg["id"]
     num = int(pid.split("-")[1])
-    handle = reg["first_name"].lower()
-    code = reg["code"]
+    handle = reg["handle"]
     slug = reg["profile"]
 
-    legacy_short = f"xyn-{num:02d}-{code}"
-    aliases_set = {
-        handle,
-        pid,
-        pid.lower(),
-        slug,
-        code,
-        legacy_short,
-    }
+    aliases_set = {handle, pid}
     for al in reg.get("aliases", []):
         if isinstance(al, str) and al.strip():
             if pid == "XYN-01" and al.strip().lower() == "quinella":
@@ -312,9 +303,9 @@ def build_runtime_json(
         "fs.write:<project-root>/**",
         "shell:test_only",
         net_cap,
+        "spawn_subagent",
     ]
-    if pid == "XYN-01":
-        capabilities.append("spawn_subagent")
+    controller = pid == "XYN-01"
     unspecified: list[str] = []
 
     return {
@@ -330,9 +321,15 @@ def build_runtime_json(
         "authority_tier": auth_tier,
         "veto_or_block_scope": auth_scope,
         "model_tier": MODEL_TIERS[pid],
-        "capabilities_decision": "OWNER-DECIDED (Amendment v1.3 D-3)",
+        "capabilities_decision": "OWNER-DECIDED (Amendment v1.3 D-3 + Phase D option a)",
         "capabilities": capabilities,
         "capabilities_unspecified": unspecified,
+        "delegation": {
+            "max_children": 3 if controller else 1,
+            "max_child_depth": 2,
+            "consumes_support_slot": not controller,
+            "checker_assigned_by": "XYN-01",
+        },
         "skills": {
             "universal": univ,
             "core": core,
@@ -382,6 +379,17 @@ def build_ritsuka_split(
             "- **Stage 0 (Intake & DAG Plan):** Decompose Handler task into execution plan, tier, and Build Chain assignments. Plan MUST pass scope/AC check by **Yukari (`XYN-02`)** and ADR conflict check by **Yuzuki (`XYN-18`)** before Stage 1 dispatch.",
             "- **Stage 4 (Final Gate):** Evaluate completed Stage 1–3 evidence. `writing-plans` is stripped in Stage 4. Gate verdicts are audited retrospectively by **Reika (`XYN-14`)**.",
             "",
+            "## XYN Front Door",
+            "All four requests start with Ritsuka (`ritsuka`, `XYN-01`):",
+            "- `xyn <task>` — select the tier and specialists.",
+            "- `xyn @<firstname> <task>` — force one specialist through Ritsuka; independent verification still applies.",
+            "- `xyn review` — inspect the tracked staged and unstaged diff and report untracked files separately. Establish each artifact’s makers, including assistant edits, before assigning an independent checker. Withhold the independent verdict while maker attribution is unresolved.",
+            "- `xyn status` — report runs, available evidence, and open gates. Label missing traces `NOT_VERIFIED`.",
+            "Classify local one-domain fixes as `TIER_1_PATCH`, new or cross-domain features as `TIER_2_FEATURE`, and deployments, breaking changes or core architecture as `TIER_3_RELEASE`. State the chosen tier in one line before dispatch. Honor the owner override in `xyn --tier <TIER> [@<firstname>] <task>`.",
+            "",
+            "For long-running work, record `IN_PROGRESS`, `STALLED`, or `ERROR` with process and progress evidence. Confirm a stall with at least two spaced observations. Before cancelling for a stall, obtain fresh evidence of the exact active child ID and absence of descendants. Keep observing when telemetry is insufficient. An owner stop still requires the exact active child ID. Record observations and every attempted cancellation with its reason and outcome in the ledger.",
+            "Serialize overlapping writes to shared artifacts or isolate them in separate worktrees.",
+            "",
             "## 2. Zero-Mistake Checklist (Stage 4 Admission & Verification)",
             "1. **Admission:** Valid AC from Yukari (`XYN-02`); all assigned Build Chains `PASS` with artifact refs; 3 Stage 2 certs complete (Rinne `XYN-13` QA, Sae `XYN-15` Security, Reika `XYN-14` Audit); Kaname (`XYN-16`) Release Readiness token (`TIER_3_RELEASE`); Yuzuki (`XYN-18`) ADR check; zero open `HARD_VETO` or `DOMAIN_BLOCK`.",
             "2. **Verification:** 100% hash/artifact parity across certificates; deliverables match Handler scope with zero scope creep; run independent spot-check re-run on key evidence.",
@@ -404,6 +412,8 @@ def build_ritsuka_split(
             "- `TIER_3_RELEASE`: Full Stage 0 -> Build Chains -> Stage 2 -> Stage 3 (16) -> Stage 4 -> Stage 5 -> Stage 6.",
             "- **Build Chains:** `1A` (`03<->09`), `1B` (`04->07&20->21`), `1C` (`06->05->08->06`), `1D` (`10->13`, `11->06`), `1E` (`19->12/13`, `17->05/08`). Incident forensics: `Mayu (12)`.",
             "- **Bounds & Approvals:** Max 1 lead + 2 support specialists per wave; max delegation depth 2; maker != checker. Offer Allow Once or Deny; never edit `.env` or `config.yaml`.",
+            "- **Assistants:** One per specialist at depth 2, using a support slot in the same wave. Assistants cannot delegate. Ritsuka assigns a separate independent checker. Every contributor who edits an artifact becomes a maker for it. Request an assistant only when the host can dispatch one within those bounds.",
+            "- **Handoff:** Specialists send evidence and artifact references with their domain verdict to Ritsuka. Ritsuka explains the outcome to the owner in natural language and issues the official gate status.",
             "",
             m9_filtered,
             "",
@@ -457,11 +467,24 @@ def collect_expected_outputs(
     if not isinstance(registry, list) or len(registry) != 21:
         raise CompileError(f"Expected 21 entries in registry.json, found {len(registry)}")
 
+    resolved_names: set[str] = set()
+    for reg in registry:
+        pid, code = reg["id"], reg["code"]
+        aliases = [f"{pid.lower()}-{code}", reg["profile"], code]
+        if pid == "XYN-01":
+            aliases.extend(("01-xyn", "xyn-xyn", "controller"))
+        reg["handle"] = reg["first_name"].lower()
+        reg["legacy_aliases"] = aliases
+        names = {pid.lower(), reg["handle"], *aliases}
+        if names & resolved_names:
+            raise CompileError(f"Duplicate routing name in registry: {sorted(names & resolved_names)}")
+        resolved_names.update(names)
+
     bible_files = sorted(bible_dir.glob("xyn-[0-9][0-9]_*_bible.md"))
     if len(bible_files) != 21:
         raise CompileError(f"Expected 21 bible files in {bible_dir}, found {len(bible_files)}")
 
-    expected: dict[pathlib.Path, str] = {}
+    expected = {pathlib.Path("personas/registry.json"): json.dumps(registry, indent=2, ensure_ascii=False) + "\n"}
     ritsuka_sec: dict[int, str] | None = None
     ritsuka_m9_filtered = ""
 

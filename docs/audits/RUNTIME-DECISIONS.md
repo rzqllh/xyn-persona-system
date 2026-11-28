@@ -1,4 +1,4 @@
-# Phase B — Runtime Decisions & `UNSPECIFIED` Audit Log
+# Runtime Decisions and `UNSPECIFIED` Audit Log
 
 **Date:** 2026-11-27  
 **Generator:** `tools/generators/compile_runtime.py`  
@@ -10,7 +10,7 @@
 
 **Status:** `OWNER-DECIDED` (supersedes the Phase B least-privilege read-only default).
 
-Per **Amendment v1.3 D-3**, all 21 personas are workspace executors (not read-only reviewers), bounded to `<project-root>/**` with `shell:test_only`, `spawn_subagent` restricted to `XYN-01`, and `net:docs_only` granted ONLY where bible Module 9 explicitly names web/doc lookup tools (`XYN-03` Fuyuka):
+Per **Amendment v1.3 D-3**, all 21 personas are workspace executors bounded to `<project-root>/**` with `shell:test_only`, `spawn_subagent` restricted to `XYN-01`, and `net:docs_only` granted only where Bible Module 9 explicitly names web/doc lookup tools (`XYN-03`, Fuyuka). The following table records that baseline. [Phase D](#7-phase-d--one-assistant-per-specialist) expands only the delegation rule.
 
 | Persona Scope | Capabilities Emitted | `capabilities_unspecified` | Basis (Owner D-3 + Bible Module 9) |
 |---|---|---|---|
@@ -76,7 +76,7 @@ Per Addendum v1.1 §5 and **Owner Decision D-2** (`XYN-01`, `XYN-03`, `XYN-04` r
 1. **Resolved in Amendment v1.3 (`D-1`..`D-5`):**
    - `D-1`: `XYN-13` & `XYN-18` stay `"none"`; Admission Gate checker in Phase E.
    - `D-2`: `XYN-01`, `XYN-03`, `XYN-04` stay `model_tier = "UNSPECIFIED"`.
-   - `D-3`: All 21 personas are workspace executors (`fs.write:<project-root>/**`, `shell:test_only`, `net:docs_only` only on `XYN-03`, `spawn_subagent` only on `XYN-01`).
+   - `D-3`: All 21 personas are workspace executors (`fs.write:<project-root>/**`, `shell:test_only`, `net:docs_only` only on `XYN-03`). The original delegation restriction is superseded in Phase D.
    - `D-4`: Character Bible wins over `xyn_skills_matrix.md`; divergencies logged in `BIBLE-ISSUES.md`.
    - `D-5`: `XYN-14.reviewers = ["XYN-15", "XYN-16"]` marked `PROVISIONAL` until Phase E.
 2. **Open Question (from D-3):** Whether any of the 5 borderline `net:` tools (`XYN-15` `osv-scanner`, `XYN-17` `Markdown link-checker`, `XYN-04` `Figma/Pencil MCP`, `XYN-10` `Terraform/Cost CLI`, `XYN-13` `K6/curl` loopback) should receive `net:docs_only` / `net:local` or remain `net:none`.
@@ -90,3 +90,15 @@ Per Addendum v1.1 §5 and **Owner Decision D-2** (`XYN-01`, `XYN-03`, `XYN-04` r
 > *Evidence Tools:* curl, web search API, RFC/Doc reader. Fallback: Ekstraksi kutipan manual dari file dokumentasi lokal.
 
 Under Amendment v1.4 §4, this supports `XYN-03` declaring `net:docs_only` as an exception to the D-3 `net:none` default. The exception covers documentation and primary-source lookup. Host enforcement is recorded separately in each target's capability matrix.
+
+## 7. Phase D — One assistant per specialist
+
+**OWNER-DECIDED.** At the Phase D gate the owner approved C-build option (a).
+
+> GO phase=D. Gua pilih opsi (a), satu asisten per spesialis dalam batas dispatch yang ada. Gas.
+
+Each specialist receives one assistant slot at depth 2 within its Ritsuka-led dispatch. An assistant consumes one of the existing two support slots and cannot delegate. Ritsuka retains controller delegation under the cap of one lead and two support slots per wave. An assistant who writes an artifact is a maker. Ritsuka assigns an independent checker separately. Host enforcement remains a per-target capability claim. [C-build option (a)](C-BUILD.md#pertanyaan-owner) · [Original assistant discussion](../contract/AMENDMENT-v1.4.md#5-satu-asisten-per-spesialis)
+
+**Observed.** Phase D requires Ritsuka to handle `xyn @<firstname> <task>` as an assignment to one named specialist. The Bible's Mode 1 describes mounting an isolated persona and contains no `@name` invocation. **Proposal.** Keep direct Mode 1 use for internal isolation tests. The owner-facing Phase D flow follows the portable contract.
+
+**Observed.** The three Stage 4 outputs are owner-facing statuses. **Proposal.** Reuse specialists' existing verdicts and artifact references in technical handoffs. Ritsuka explains the grounded result to the owner in natural language. The decision on permanent reviewers when Reika is a maker remains open at Phase E. [Phase D contract](../contract/XYN-PORTABLE-CONTRACT.md#6-phase-d--one-front-door) · [C-build handoff review](C-BUILD.md#handoff-satu-pintu-dan-phase-e)

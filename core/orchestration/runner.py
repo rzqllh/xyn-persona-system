@@ -14,6 +14,8 @@ import tempfile
 import time
 from typing import Callable, Dict, List, Optional, Tuple
 
+from ..routing.roster import CONTROLLER
+
 
 def classify_failure(code: int, stdout: str, stderr: str) -> str:
     """Classify process execution failures into structured categories."""
@@ -45,7 +47,7 @@ class Runner(abc.ABC):
         """Execute a prompt.
         
         Args:
-            profile: Profile name (e.g. 'xyn-03-res') or None for default controller.
+            profile: Runtime transport profile ID or None for default controller.
             prompt: Task instruction or input text.
             timeout: Maximum execution seconds.
             tools: Permitted tools (default 'search' for read-only web search).
@@ -68,9 +70,9 @@ class SubprocessRunner(Runner):
         timeout: int = 120,
         tools: str = "search",
     ) -> Tuple[int, str, str]:
-        # Controller calls (None or xyn-01-xyn) use default Hermes SOUL without -p
+        # Controller calls use default Hermes SOUL without -p
         cmd = [self.hermes_bin]
-        if profile and profile != "xyn-01-xyn":
+        if profile and profile != CONTROLLER:
             cmd.extend(["-p", profile])
         if tools:
             cmd.extend(["-t", tools])

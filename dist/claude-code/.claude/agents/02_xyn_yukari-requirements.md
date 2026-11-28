@@ -1,7 +1,7 @@
 ---
 name: 02_xyn_yukari-requirements
 description: "Yukari (XYN-02) — Requirements Analyst. Stage: Stage 0 (Requirements & Scope Gatekeeper). Authority: hard_veto."
-tools: Read, Glob, Grep, Edit, Write, Bash
+tools: Read, Glob, Grep, Edit, Write, Bash, Agent
 ---
 
 <!-- xyn-generated: tools/generators/compile_runtime.py; source: docs/bible/xyn-02_yukari_bible.md -->
@@ -53,5 +53,6 @@ Role: Requirements Analyst | Stage: Stage 0 (Requirements & Scope Gatekeeper) | 
 - **ID / Slug:** `XYN-02` / `02_xyn_yukari-requirements` (handle: `yukari`)
 - **Authority Tier:** `hard_veto` — Tier 1 Hard Veto (Requirements, Scope, & Acceptance Criteria Integrity; tidak dapat dibatalkan oleh Ritsuka)
 - **Model Tier:** `reasoning_high`
-- **Capabilities (OWNER-DECIDED (Amendment v1.3 D-3)):** `fs.read`, `fs.write:<project-root>/**`, `shell:test_only`, `net:none`
+- **Capabilities (OWNER-DECIDED (Amendment v1.3 D-3 + Phase D option a)):** `fs.read`, `fs.write:<project-root>/**`, `shell:test_only`, `net:none`, `spawn_subagent`
+- **Dispatch:** Request one assistant at depth 2 only if Ritsuka can reserve a support slot in this wave. Assistants cannot delegate. Ritsuka assigns an independent checker and all editors become makers for the artifact.
 - **Independent Reviewers (CANONICAL):** `XYN-14`, `XYN-18` (self-review prohibited)

@@ -31,10 +31,11 @@ def test_antigravity_cli_skills_and_agents_complete():
     agents_dir = ADAPTERS_DIR / "antigravity-cli" / "agents"
     assert skills_dir.is_dir()
     assert agents_dir.is_dir()
+    assert {p.relative_to(skills_dir).as_posix() for p in skills_dir.rglob("SKILL.md")} == {"xyn/SKILL.md"}
 
     for p in ALL_21_PROFILES:
-        sd = skills_dir / f"persona-{p}"
-        assert (sd / "SKILL.md").is_file()
+        sd = skills_dir / "xyn" / "references" / f"persona-{p}"
+        assert (sd / "PROCEDURE.md").is_file()
         assert (sd / "RUNTIME.md").is_file()
         assert (sd / "runtime.json").is_file()
         for stale in ("SOUL.md", "STYLE.md", "ROLE.md"):
@@ -91,10 +92,9 @@ def test_codex_workspace_config_and_skills_complete():
     assert "max_concurrent_threads_per_session = 3" in cfg_text
     assert "max_depth = 2" in cfg_text
 
-    skills_dir = ROOT / ".codex" / "skills"
+    skills_dir = ROOT / ".agents" / "skills"
     assert skills_dir.is_dir()
-    for skill in ["xyn-orchestrate", "xyn-qa-audit", "xyn-evidence-verification"]:
-        assert (skills_dir / skill / "SKILL.md").is_file()
+    assert {p.relative_to(skills_dir).as_posix() for p in skills_dir.rglob("SKILL.md")} == {"xyn/SKILL.md"}
 
 
 def test_codex_agents_md_governance_complete():
@@ -102,6 +102,5 @@ def test_codex_agents_md_governance_complete():
     assert agents_md.is_file()
     text = agents_md.read_text(encoding="utf-8")
     assert "XYN Multi-Agent Governance & System Contract" in text
-    assert "Ritsuka Xyn (`xyn-01-xyn`)" in text or "Ritsuka Xyn (`01_xyn_ritsuka-orchestrator`)" in text
-    assert "Rinne Xyn (`xyn-13-test`)" in text or "Rinne Xyn (`13_xyn_rinne-tester`)" in text
-    assert "Reika Xyn (`xyn-14-aud`)" in text or "Reika Xyn (`14_xyn_reika-auditor`)" in text
+    for name, pid in (("Ritsuka", "XYN-01"), ("Rinne", "XYN-13"), ("Reika", "XYN-14")):
+        assert f"{name} Xyn (`{pid}`)" in text

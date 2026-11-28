@@ -1,17 +1,22 @@
 # XYN Persona Agent System
 
-**Consolidated Enterprise Multi-Agent Cognitive Architecture**  
-*One canonical source of truth, 21 specialized personas, multi-runtime adapters, and verifiable evidence ledger.*
+Enter these prompts in your agent session after loading XYN.
+
+```text
+xyn Fix the retry bug in the worker
+xyn @miori Propose a dashboard layout
+xyn review
+```
+
+Send `xyn status` for progress, evidence, and open gates. See [usage](USAGE.md) for tier overrides and assistant limits.
 
 ---
 
 ## 1. Overview
 
-The XYN Persona Agent System is a structured pair-programming and specialist agent ecosystem. Rather than an unconstrained agent mesh, XYN operates as a manager-controlled DAG:
-- **Ritsuka Xyn (`xyn-01-xyn`)** acts as the central controller, owning topology, task decomposition, specialist routing, and final synthesis.
-- **20 Domain Specialists (`xyn-02` to `xyn-21`)** execute concrete, domain-bounded deliverables under real direct profiles.
-- **Rinne Xyn (`xyn-13-test`)** conducts mandatory, independent quality assurance on all specialist deliverables before any final synthesis can proceed. (Reika Xyn `xyn-14-aud` reviews deliverables authored by Rinne).
-- **Multi-Runtime Adapters** deterministically compile canonical personas into native targets for **Hermes Agent**, **Antigravity CLI**, **Antigravity IDE**, and **Codex**.
+Ritsuka (`XYN-01`) receives every request, chooses the tier and needed specialists, and reports the results to the owner. The 20 specialists execute workspace tasks within their domains. Rinne performs independent QA, and Reika audits work authored by Rinne.
+
+Eight prebuilt targets provide the XYN prompts and adapter files. Consult each target's `CAPABILITIES.md` for what its host enforces.
 
 ### Portable installation
 
@@ -32,12 +37,12 @@ The installer reads `dist/` next to the XYN CLI. Pass `--dist /path/to/dist` to 
 |---|---|---|
 | `single-file` | Copy the target tree as laid out. | Copy the target tree as laid out. |
 | `agents-md` | Copy the target tree as laid out. | Copy the target tree as laid out. |
-| `codex` | Put `agents/` and `config.toml` in `.codex/`. Keep `AGENTS.md` and `CAPABILITIES.md` at the root. | Copy the target tree inside `.codex/`. |
+| `codex` | Put `agents/` and `config.toml` in `.codex/` and `skills/` in `.agents/`. Keep `AGENTS.md` and `CAPABILITIES.md` at the root. | Put `skills/` in `.agents/` and all other files in `.codex/`. |
 | `antigravity-cli` | Put `agents/` and `skills/` in `.agents/`. Keep `CAPABILITIES.md` at the root. | Same layout relative to home. |
-| `antigravity-ide` | Put `rules/` and `README.md` in `.agents/`. Keep `CAPABILITIES.md` at the root. | Same layout relative to home. |
+| `antigravity-ide` | Put `rules/`, `skills/`, and `README.md` in `.agents/`. Keep `CAPABILITIES.md` at the root. | Same layout relative to home. |
 | `hermes` | Copy the target tree as laid out into the explicit staging destination. | Use an explicit staging destination. |
 | `claude-code` | Copy the target tree as laid out. | Put `CLAUDE.md` and `CAPABILITIES.md` in `.claude/`. Copy the other files at their existing relative paths. |
-| `gemini-cli` | Copy the target tree as laid out. | Copy the target tree inside `.gemini/`. |
+| `gemini-cli` | Put `skills/` in `.gemini/`. Keep `GEMINI.md` and `CAPABILITIES.md` at the root. | Copy the target tree inside `.gemini/`. |
 
 For Hermes, use an explicit staging directory with `--dest` for install, doctor, and uninstall. Choose a staging path outside your live Hermes installation.
 
@@ -63,7 +68,7 @@ persona-agent-project/
 │   └── workflows/ci.yml                 # Automated CI matrix workflow
 ├── personas/
 │   ├── registry.json                    # Canonical 21-persona registry
-│   └── xyn-*/                           # All 21 canonical personas
+│   └── <persona>/                       # Canonical persona directories
 │       ├── SOUL.md                      # Identity, ethics, authentic voice
 │       ├── STYLE.md                     # Linguistic style & Indonesian conventions
 │       ├── ROLE.md                      # Domain scope & acceptance criteria
@@ -76,7 +81,7 @@ persona-agent-project/
 │   └── evidence/                        # SQLite ledger, run reports, overclaim detector
 ├── adapters/                            # Deterministic compiled multi-runtime adapters
 │   ├── hermes/                          # Dedicated profiles & canonical SOUL docs
-│   ├── antigravity-cli/                 # 21 skills & 21 agent markdown files
+│   ├── antigravity-cli/                 # XYN entry and specialist agent files
 │   ├── antigravity-ide/                 # Governance rules & subagent mapping
 │   └── codex/                           # 21 agent TOML files
 ├── integrations/
@@ -106,29 +111,31 @@ persona-agent-project/
 
 ## 3. Canonical 21-Persona Roster
 
-| Profile | Name | Domain & Role | Primary Semantic Stance |
+Prefix a specialist's handle with `@` to request that specialist through Ritsuka.
+
+| Handle | ID | Domain & Role | Primary Semantic Stance |
 |---|---|---|---|
-| `xyn-01-xyn` | Ritsuka Xyn | Main Orchestrator & Controller | Calm, precise coordination; protects owner scope. |
-| `xyn-02-req` | Yukari Xyn | Requirements Analyst | Scrutinizes acceptance criteria & spec ambiguities. |
-| `xyn-03-res` | Fuyuka Xyn | Researcher | Evaluates primary sources; detects unverified claims. |
-| `xyn-04-des` | Miori Xyn | Designer / System Architect | UI/UX hierarchy, wireframes, structural elegance. |
-| `xyn-05-be` | Kanade Xyn | Backend & Data Engineer | Server reliability, pipelines, async workers, performance. |
-| `xyn-06-api` | Kotone Xyn | API Engineer | REST/GraphQL contract stability, payload schemas. |
-| `xyn-07-fe` | Hibiki Xyn | Frontend Engineer | Modern web UI, semantic accessibility, responsive design. |
-| `xyn-08-db` | Tamaki Xyn | Database Engineer | Migrations, indexing, query planning, schema integrity. |
-| `xyn-09-ai` | Kotoha Xyn | AI / Prompt Engineer | Prompt engineering, evaluations, embedding, RAG tuning. |
-| `xyn-10-devops`| Ritsuko Xyn | DevOps & Infrastructure | Containers, CI/CD pipelines, cloud deployment safety. |
-| `xyn-11-int` | Tsumugi Xyn | Integrator | Platform bridges, adapters, protocol interop. |
-| `xyn-12-dbg` | Mayu Xyn | Debugger | Root-cause analysis, stacktraces, crash isolation. |
-| `xyn-13-test`| Rinne Xyn | Tester & Independent QA | Mandatory independent verification; skeptical of claims. |
-| `xyn-14-aud` | Reika Xyn | Auditor | Compliance, security audits, reviews Rinne's work. |
-| `xyn-15-sec` | Sae Xyn | Security Reviewer | Auth boundaries, secret handling, attack vectors. |
-| `xyn-16-rel` | Kaname Xyn | Release Manager | Semantic versioning, changelogs, rollback plans. |
-| `xyn-17-doc` | Fumika Xyn | Documenter | Technical documentation, architecture guides, clarity. |
-| `xyn-18-ctx` | Yuzuki Xyn | Context Keeper | Compaction synthesis, historical memory continuity. |
-| `xyn-19-clean`| Kiyora Xyn | Cleanup / Refactorer | Dead code removal, architectural debt pruning. |
-| `xyn-20-mob` | Ayumi Xyn | Mobile Engineer | Android & iOS native/cross-platform development. |
-| `xyn-21-perf`| Suzune Xyn | Performance & A11y Reviewer | Latency optimization, memory bounds, WCAG a11y. |
+| `ritsuka` | `XYN-01` | Main Orchestrator & Controller | Calm, precise coordination; protects owner scope. |
+| `yukari` | `XYN-02` | Requirements Analyst | Scrutinizes acceptance criteria & spec ambiguities. |
+| `fuyuka` | `XYN-03` | Researcher | Evaluates primary sources; detects unverified claims. |
+| `miori` | `XYN-04` | Designer / System Architect | UI/UX hierarchy, wireframes, structural elegance. |
+| `kanade` | `XYN-05` | Backend & Data Engineer | Server reliability, pipelines, async workers, performance. |
+| `kotone` | `XYN-06` | API Engineer | REST/GraphQL contract stability, payload schemas. |
+| `hibiki` | `XYN-07` | Frontend Engineer | Modern web UI, semantic accessibility, responsive design. |
+| `tamaki` | `XYN-08` | Database Engineer | Migrations, indexing, query planning, schema integrity. |
+| `kotoha` | `XYN-09` | AI / Prompt Engineer | Prompt engineering, evaluations, embedding, RAG tuning. |
+| `ritsuko` | `XYN-10` | DevOps & Infrastructure | Containers, CI/CD pipelines, cloud deployment safety. |
+| `tsumugi` | `XYN-11` | Integrator | Platform bridges, adapters, protocol interop. |
+| `mayu` | `XYN-12` | Debugger | Root-cause analysis, stacktraces, crash isolation. |
+| `rinne` | `XYN-13` | Tester & Independent QA | Mandatory independent verification; skeptical of claims. |
+| `reika` | `XYN-14` | Auditor | Compliance, security audits, reviews Rinne's work. |
+| `sae` | `XYN-15` | Security Reviewer | Auth boundaries, secret handling, attack vectors. |
+| `kaname` | `XYN-16` | Release Manager | Semantic versioning, changelogs, rollback plans. |
+| `fumika` | `XYN-17` | Documenter | Technical documentation, architecture guides, clarity. |
+| `yuzuki` | `XYN-18` | Context Keeper | Compaction synthesis, historical memory continuity. |
+| `kiyora` | `XYN-19` | Cleanup / Refactorer | Dead code removal, architectural debt pruning. |
+| `ayumi` | `XYN-20` | Mobile Engineer | Android & iOS native/cross-platform development. |
+| `suzune` | `XYN-21` | Performance & A11y Reviewer | Latency optimization, memory bounds, WCAG a11y. |
 
 ---
 
@@ -138,7 +145,6 @@ persona-agent-project/
 ```bash
 py -3.13 -m pytest
 ```
-*Current test status: 133 passed, 1 skipped (0 failures).*
 
 ### Validate Persona Completeness & Uniqueness
 ```bash
@@ -164,8 +170,8 @@ py -3.13 tools/generators/make_manifest.py
 
 ## 5. Architectural Invariants
 
-1. **Ritsuka is the Sole Controller:** Specialists do not form ad-hoc meshes.
-2. **Real Specialist Execution:** Specialist tasks are executed under genuine dedicated profiles (`-p xyn-*`).
+1. **Ritsuka is the sole owner-facing controller.** Each wave has one lead and up to two support slots. A specialist can ask for one assistant at depth 2 when a support slot is available.
+2. **Report execution evidence.** Record whether a specialist ran through a native subagent or a dedicated profile. Unsupported dispatch stays unverified.
 3. **Mandatory Independent QA:** Rinne reviews specialists; Reika reviews Rinne. Self-review is strictly rejected.
 4. **Truth in Evidence:** Final syntheses never claim unverified empirical review of missing raw datasets.
 5. **Human Approval:** Destructive side-effects (deploy, merge, delete) require explicit CTO approval and fail closed.

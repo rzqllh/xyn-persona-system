@@ -36,8 +36,8 @@ class MakerCheckerRegistry:
         """Assign an independent reviewer for a given maker profile.
         
         Invariant:
-        - Rinne (xyn-13-test / 13_xyn_rinne-tester) reviews all specialists.
-        - Reika (xyn-14-aud / 14_xyn_reika-auditor) reviews Rinne.
+        - Rinne reviews all specialists.
+        - Reika reviews Rinne.
         - Maker cannot be their own checker.
         """
         checker = get_reviewer_for(maker)

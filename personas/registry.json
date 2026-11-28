@@ -43,7 +43,16 @@
     "academy_title": "XYN",
     "dorm_locked": "Astraea",
     "dorm_candidate": "Astraea",
-    "dorm_status": "OWNER_LOCKED"
+    "dorm_status": "OWNER_LOCKED",
+    "handle": "ritsuka",
+    "legacy_aliases": [
+      "xyn-01-xyn",
+      "01_xyn_ritsuka-orchestrator",
+      "xyn",
+      "01-xyn",
+      "xyn-xyn",
+      "controller"
+    ]
   },
   {
     "id": "XYN-02",
@@ -87,7 +96,13 @@
     "academy_title": "XYN",
     "dorm_locked": null,
     "dorm_candidate": "Astraea",
-    "dorm_status": "PROPOSED_NOT_APPROVED"
+    "dorm_status": "PROPOSED_NOT_APPROVED",
+    "handle": "yukari",
+    "legacy_aliases": [
+      "xyn-02-req",
+      "02_xyn_yukari-requirements",
+      "req"
+    ]
   },
   {
     "id": "XYN-03",
@@ -131,7 +146,13 @@
     "academy_title": "XYN",
     "dorm_locked": null,
     "dorm_candidate": "Hermetica",
-    "dorm_status": "PROPOSED_NOT_APPROVED"
+    "dorm_status": "PROPOSED_NOT_APPROVED",
+    "handle": "fuyuka",
+    "legacy_aliases": [
+      "xyn-03-res",
+      "03_xyn_fuyuka-researcher",
+      "res"
+    ]
   },
   {
     "id": "XYN-04",
@@ -175,7 +196,13 @@
     "academy_title": "XYN",
     "dorm_locked": null,
     "dorm_candidate": "Astraea",
-    "dorm_status": "PROPOSED_NOT_APPROVED"
+    "dorm_status": "PROPOSED_NOT_APPROVED",
+    "handle": "miori",
+    "legacy_aliases": [
+      "xyn-04-des",
+      "04_xyn_miori-designer",
+      "des"
+    ]
   },
   {
     "id": "XYN-05",
@@ -219,7 +246,13 @@
     "academy_title": "XYN",
     "dorm_locked": null,
     "dorm_candidate": "Valkyrie",
-    "dorm_status": "PROPOSED_NOT_APPROVED"
+    "dorm_status": "PROPOSED_NOT_APPROVED",
+    "handle": "kanade",
+    "legacy_aliases": [
+      "xyn-05-be",
+      "05_xyn_kanade-backend",
+      "be"
+    ]
   },
   {
     "id": "XYN-06",
@@ -263,7 +296,13 @@
     "academy_title": "XYN",
     "dorm_locked": null,
     "dorm_candidate": "Astraea",
-    "dorm_status": "PROPOSED_NOT_APPROVED"
+    "dorm_status": "PROPOSED_NOT_APPROVED",
+    "handle": "kotone",
+    "legacy_aliases": [
+      "xyn-06-api",
+      "06_xyn_kotone-api",
+      "api"
+    ]
   },
   {
     "id": "XYN-07",
@@ -307,7 +346,13 @@
     "academy_title": "XYN",
     "dorm_locked": null,
     "dorm_candidate": "Valkyrie",
-    "dorm_status": "PROPOSED_NOT_APPROVED"
+    "dorm_status": "PROPOSED_NOT_APPROVED",
+    "handle": "hibiki",
+    "legacy_aliases": [
+      "xyn-07-fe",
+      "07_xyn_hibiki-frontend",
+      "fe"
+    ]
   },
   {
     "id": "XYN-08",
@@ -351,7 +396,13 @@
     "academy_title": "XYN",
     "dorm_locked": null,
     "dorm_candidate": "Hermetica",
-    "dorm_status": "PROPOSED_NOT_APPROVED"
+    "dorm_status": "PROPOSED_NOT_APPROVED",
+    "handle": "tamaki",
+    "legacy_aliases": [
+      "xyn-08-db",
+      "08_xyn_tamaki-database",
+      "db"
+    ]
   },
   {
     "id": "XYN-09",
@@ -395,7 +446,13 @@
     "academy_title": "XYN",
     "dorm_locked": null,
     "dorm_candidate": "Hermetica",
-    "dorm_status": "PROPOSED_NOT_APPROVED"
+    "dorm_status": "PROPOSED_NOT_APPROVED",
+    "handle": "kotoha",
+    "legacy_aliases": [
+      "xyn-09-ai",
+      "09_xyn_kotoha-ai",
+      "ai"
+    ]
   },
   {
     "id": "XYN-10",
@@ -439,7 +496,13 @@
     "academy_title": "XYN",
     "dorm_locked": null,
     "dorm_candidate": "Valkyrie",
-    "dorm_status": "PROPOSED_NOT_APPROVED"
+    "dorm_status": "PROPOSED_NOT_APPROVED",
+    "handle": "ritsuko",
+    "legacy_aliases": [
+      "xyn-10-devops",
+      "10_xyn_ritsuko-devops",
+      "devops"
+    ]
   },
   {
     "id": "XYN-11",
@@ -483,7 +546,13 @@
     "academy_title": "XYN",
     "dorm_locked": null,
     "dorm_candidate": "Valkyrie",
-    "dorm_status": "PROPOSED_NOT_APPROVED"
+    "dorm_status": "PROPOSED_NOT_APPROVED",
+    "handle": "tsumugi",
+    "legacy_aliases": [
+      "xyn-11-int",
+      "11_xyn_tsumugi-integrator",
+      "int"
+    ]
   },
   {
     "id": "XYN-12",
@@ -527,7 +596,13 @@
     "academy_title": "XYN",
     "dorm_locked": null,
     "dorm_candidate": "Hermetica",
-    "dorm_status": "PROPOSED_NOT_APPROVED"
+    "dorm_status": "PROPOSED_NOT_APPROVED",
+    "handle": "mayu",
+    "legacy_aliases": [
+      "xyn-12-dbg",
+      "12_xyn_mayu-debugger",
+      "dbg"
+    ]
   },
   {
     "id": "XYN-13",
@@ -571,7 +646,13 @@
     "academy_title": "XYN",
     "dorm_locked": null,
     "dorm_candidate": "Hermetica",
-    "dorm_status": "PROPOSED_NOT_APPROVED"
+    "dorm_status": "PROPOSED_NOT_APPROVED",
+    "handle": "rinne",
+    "legacy_aliases": [
+      "xyn-13-test",
+      "13_xyn_rinne-tester",
+      "test"
+    ]
   },
   {
     "id": "XYN-14",
@@ -615,7 +696,13 @@
     "academy_title": "XYN",
     "dorm_locked": null,
     "dorm_candidate": "Hermetica",
-    "dorm_status": "PROPOSED_NOT_APPROVED"
+    "dorm_status": "PROPOSED_NOT_APPROVED",
+    "handle": "reika",
+    "legacy_aliases": [
+      "xyn-14-aud",
+      "14_xyn_reika-auditor",
+      "aud"
+    ]
   },
   {
     "id": "XYN-15",
@@ -659,7 +746,13 @@
     "academy_title": "XYN",
     "dorm_locked": null,
     "dorm_candidate": "Hermetica",
-    "dorm_status": "PROPOSED_NOT_APPROVED"
+    "dorm_status": "PROPOSED_NOT_APPROVED",
+    "handle": "sae",
+    "legacy_aliases": [
+      "xyn-15-sec",
+      "15_xyn_sae-security",
+      "sec"
+    ]
   },
   {
     "id": "XYN-16",
@@ -703,7 +796,13 @@
     "academy_title": "XYN",
     "dorm_locked": null,
     "dorm_candidate": "Astraea",
-    "dorm_status": "PROPOSED_NOT_APPROVED"
+    "dorm_status": "PROPOSED_NOT_APPROVED",
+    "handle": "kaname",
+    "legacy_aliases": [
+      "xyn-16-rel",
+      "16_xyn_kaname-release",
+      "rel"
+    ]
   },
   {
     "id": "XYN-17",
@@ -747,7 +846,13 @@
     "academy_title": "XYN",
     "dorm_locked": null,
     "dorm_candidate": "Astraea",
-    "dorm_status": "PROPOSED_NOT_APPROVED"
+    "dorm_status": "PROPOSED_NOT_APPROVED",
+    "handle": "fumika",
+    "legacy_aliases": [
+      "xyn-17-doc",
+      "17_xyn_fumika-documenter",
+      "doc"
+    ]
   },
   {
     "id": "XYN-18",
@@ -791,7 +896,13 @@
     "academy_title": "XYN",
     "dorm_locked": null,
     "dorm_candidate": "Astraea",
-    "dorm_status": "PROPOSED_NOT_APPROVED"
+    "dorm_status": "PROPOSED_NOT_APPROVED",
+    "handle": "yuzuki",
+    "legacy_aliases": [
+      "xyn-18-ctx",
+      "18_xyn_yuzuki-context",
+      "ctx"
+    ]
   },
   {
     "id": "XYN-19",
@@ -835,7 +946,13 @@
     "academy_title": "XYN",
     "dorm_locked": null,
     "dorm_candidate": "Valkyrie",
-    "dorm_status": "PROPOSED_NOT_APPROVED"
+    "dorm_status": "PROPOSED_NOT_APPROVED",
+    "handle": "kiyora",
+    "legacy_aliases": [
+      "xyn-19-clean",
+      "19_xyn_kiyora-cleanup",
+      "clean"
+    ]
   },
   {
     "id": "XYN-20",
@@ -879,7 +996,13 @@
     "academy_title": "XYN",
     "dorm_locked": null,
     "dorm_candidate": "Valkyrie",
-    "dorm_status": "PROPOSED_NOT_APPROVED"
+    "dorm_status": "PROPOSED_NOT_APPROVED",
+    "handle": "ayumi",
+    "legacy_aliases": [
+      "xyn-20-mob",
+      "20_xyn_ayumi-mobile",
+      "mob"
+    ]
   },
   {
     "id": "XYN-21",
@@ -923,6 +1046,12 @@
     "academy_title": "XYN",
     "dorm_locked": null,
     "dorm_candidate": "Valkyrie",
-    "dorm_status": "PROPOSED_NOT_APPROVED"
+    "dorm_status": "PROPOSED_NOT_APPROVED",
+    "handle": "suzune",
+    "legacy_aliases": [
+      "xyn-21-perf",
+      "21_xyn_suzune-performance",
+      "perf"
+    ]
   }
 ]

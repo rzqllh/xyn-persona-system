@@ -53,6 +53,7 @@ REQUIRED_RUNTIME_JSON_KEYS = {
     "capabilities_decision",
     "capabilities",
     "capabilities_unspecified",
+    "delegation",
     "skills",
     "evidence_tools",
     "fallback_rule",
@@ -146,16 +147,27 @@ def validate_runtime(
         # D-3 executor capability contract validation
         caps = rj.get("capabilities", [])
         expected_net = "net:docs_only" if pid == "XYN-03" else "net:none"
-        for req_cap in ("fs.read", "fs.write:<project-root>/**", "shell:test_only", expected_net):
+        for req_cap in ("fs.read", "fs.write:<project-root>/**", "shell:test_only", expected_net, "spawn_subagent"):
             if req_cap not in caps:
                 errors.append(f"{slug}/runtime.json missing required capability: {req_cap}")
         forbidden_net = "net:none" if pid == "XYN-03" else "net:docs_only"
         if forbidden_net in caps:
             errors.append(f"{slug}/runtime.json unexpected net capability: {forbidden_net}")
-        if pid == "XYN-01" and "spawn_subagent" not in caps:
-            errors.append(f"{slug}/runtime.json missing spawn_subagent for XYN-01")
-        if pid != "XYN-01" and "spawn_subagent" in caps:
-            errors.append(f"{slug}/runtime.json unexpected spawn_subagent on {pid}")
+        controller = pid == "XYN-01"
+        expected_delegation = {
+            "max_children": 3 if controller else 1,
+            "max_child_depth": 2,
+            "consumes_support_slot": not controller,
+            "checker_assigned_by": "XYN-01",
+        }
+        if rj.get("delegation") != expected_delegation:
+            errors.append(f"{slug}/runtime.json delegation must be {expected_delegation}")
+        handle = reg["first_name"].lower()
+        if reg.get("handle") != handle or rj.get("handle") != handle:
+            errors.append(f"{slug}/runtime.json or registry handle differs from canonical {handle}")
+        aliases = reg.get("legacy_aliases", [])
+        if not {slug, f"{pid.lower()}-{reg['code']}", reg["code"]}.issubset(aliases):
+            errors.append(f"{slug}/registry.json missing historical alias")
 
         # Skill fallback check: every named external skill must have a non-empty Layer 2 rubric section
         skills_obj = rj.get("skills", {})

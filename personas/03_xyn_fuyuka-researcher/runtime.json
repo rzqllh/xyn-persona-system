@@ -5,12 +5,8 @@
   "number": 3,
   "display_name": "Fuyuka",
   "aliases": [
-    "03_xyn_fuyuka-researcher",
     "XYN-03",
-    "fuyuka",
-    "res",
-    "xyn-03",
-    "xyn-03-res"
+    "fuyuka"
   ],
   "role": "Researcher",
   "pipeline_stage": "Stage 1 (Chain 1A: Primary-Source Research Lead)",
@@ -18,14 +14,21 @@
   "authority_tier": "none",
   "veto_or_block_scope": "Domain Peer Lead (Riset & Sumber Primer)",
   "model_tier": "UNSPECIFIED",
-  "capabilities_decision": "OWNER-DECIDED (Amendment v1.3 D-3)",
+  "capabilities_decision": "OWNER-DECIDED (Amendment v1.3 D-3 + Phase D option a)",
   "capabilities": [
     "fs.read",
     "fs.write:<project-root>/**",
     "shell:test_only",
-    "net:docs_only"
+    "net:docs_only",
+    "spawn_subagent"
   ],
   "capabilities_unspecified": [],
+  "delegation": {
+    "max_children": 1,
+    "max_child_depth": 2,
+    "consumes_support_slot": true,
+    "checker_assigned_by": "XYN-01"
+  },
   "skills": {
     "universal": [
       "antislop",

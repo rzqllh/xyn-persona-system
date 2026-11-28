@@ -58,6 +58,11 @@ def test_claude_code_frontmatter_tools_mapping_and_verbatim_slug():
     reg = json.loads((ROOT / "personas" / "registry.json").read_text(encoding="utf-8"))
     cc_agents = ROOT / "dist" / "claude-code" / ".claude" / "agents"
     assert cc_agents.is_dir()
+    settings = json.loads((cc_agents.parent / "settings.json").read_text(encoding="utf-8"))
+    assert settings["env"] == {
+        "CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH": "2",
+        "CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS": "3",
+    }
 
     for entry in reg:
         slug = entry["profile"]
@@ -69,11 +74,7 @@ def test_claude_code_frontmatter_tools_mapping_and_verbatim_slug():
         m_tools = re.search(r"^tools:\s*(.+)$", fm, re.MULTILINE)
         assert m_tools is not None
         tools = {t.strip() for t in m_tools.group(1).split(",")}
-        assert {"Read", "Glob", "Grep", "Edit", "Write", "Bash"}.issubset(tools)
-        if pid == "XYN-01":
-            assert "Agent" in tools
-        else:
-            assert "Agent" not in tools
+        assert {"Read", "Glob", "Grep", "Edit", "Write", "Bash", "Agent"}.issubset(tools)
         if pid == "XYN-03":
             assert {"WebFetch", "WebSearch"}.issubset(tools)
         else:

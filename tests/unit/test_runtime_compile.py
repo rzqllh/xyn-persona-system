@@ -41,15 +41,21 @@ def test_all_21_runtime_files_and_schema_complete():
         assert data["id"] not in data["reviewers"]
 
         # D-1, D-2, D-3, D-4, D-5 (Amendment v1.3)
-        assert data["capabilities_decision"] == "OWNER-DECIDED (Amendment v1.3 D-3)"
+        assert data["capabilities_decision"] == "OWNER-DECIDED (Amendment v1.3 D-3 + Phase D option a)"
         assert data["capabilities_unspecified"] == []
         caps = set(data["capabilities"])
-        assert {"fs.read", "fs.write:<project-root>/**", "shell:test_only"}.issubset(caps)
-        if entry["id"] == "XYN-01":
-            assert "spawn_subagent" in caps
+        assert {"fs.read", "fs.write:<project-root>/**", "shell:test_only", "spawn_subagent"}.issubset(caps)
+        controller = entry["id"] == "XYN-01"
+        assert data["delegation"] == {
+            "max_children": 3 if controller else 1,
+            "max_child_depth": 2,
+            "consumes_support_slot": not controller,
+            "checker_assigned_by": "XYN-01",
+        }
+        assert data["handle"] == entry["handle"] == entry["first_name"].lower()
+        assert {entry["profile"], f"{entry['id'].lower()}-{entry['code']}"}.issubset(entry["legacy_aliases"])
+        if controller:
             assert data["model_tier"] == "UNSPECIFIED"
-        else:
-            assert "spawn_subagent" not in caps
         if entry["id"] == "XYN-03":
             assert "net:docs_only" in caps
             assert "net:none" not in caps
@@ -92,6 +98,8 @@ def test_ritsuka_split_isolated_from_hermes_and_within_budget():
     assert "PASS-to-Handler" in contract_txt
     assert "BOUNCE" in contract_txt
     assert "DECISION-REQUEST" in contract_txt
+    for trigger in ("xyn <task>", "xyn @<firstname> <task>", "xyn review", "xyn status", "xyn --tier <TIER> [@<firstname>] <task>"):
+        assert f"`{trigger}`" in contract_txt
 
     m = verify_runtime.measure_text(persona_txt + "\n" + contract_txt)
     assert m["est_3_5"] <= verify_runtime.RITSUKA_TOKEN_BUDGET

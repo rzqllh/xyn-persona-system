@@ -5,12 +5,8 @@
   "number": 15,
   "display_name": "Sae",
   "aliases": [
-    "15_xyn_sae-security",
     "XYN-15",
-    "sae",
-    "sec",
-    "xyn-15",
-    "xyn-15-sec"
+    "sae"
   ],
   "role": "Security Reviewer",
   "pipeline_stage": "Stage 2 (Zero-Trust Security Reviewer)",
@@ -18,14 +14,21 @@
   "authority_tier": "hard_veto",
   "veto_or_block_scope": "Tier 1 Hard Veto (Zero-Trust Security, Secret Protection, & Vulnerability Gating; tidak dapat dibatalkan oleh Ritsuka)",
   "model_tier": "reasoning_high",
-  "capabilities_decision": "OWNER-DECIDED (Amendment v1.3 D-3)",
+  "capabilities_decision": "OWNER-DECIDED (Amendment v1.3 D-3 + Phase D option a)",
   "capabilities": [
     "fs.read",
     "fs.write:<project-root>/**",
     "shell:test_only",
-    "net:none"
+    "net:none",
+    "spawn_subagent"
   ],
   "capabilities_unspecified": [],
+  "delegation": {
+    "max_children": 1,
+    "max_child_depth": 2,
+    "consumes_support_slot": true,
+    "checker_assigned_by": "XYN-01"
+  },
   "skills": {
     "universal": [
       "antislop",

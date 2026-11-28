@@ -106,11 +106,10 @@ def classify_conflict(instances: list[dict]) -> str:
 
 
 def generate_inventory_markdown(by_name: dict[str, list[dict]]) -> str:
+    counts = Counter(instance["source_type"] for entries in by_name.values() for instance in entries)
     lines = [
         "# Antigravity CLI & Workspace Complete Skill Inventory",
         "",
-        f"**Audit Date:** 2026-11-01  ",
-        f"**Host Runtime:** Antigravity CLI 1.4.12  ",
         f"**Repository:** `persona-agent-project`  ",
         f"**Total Logical Skill Names:** {len(by_name)}  ",
         f"**Total Physical Files Scanned:** {sum(len(v) for v in by_name.values())}  ",
@@ -119,17 +118,8 @@ def generate_inventory_markdown(by_name: dict[str, list[dict]]) -> str:
         "",
         "## 1. Executive Summary & Catalog Count Verification",
         "",
-        "An independent, programmatic audit was performed across all six possible skill locations visible to Antigravity CLI:",
-        "1. **Workspace Skills (`.agents/skills/`):** Workspace-native operational workflows.",
-        "2. **Workspace Adapter Skills (`adapters/antigravity-cli/skills/`):** 21 deterministic persona skill adapters.",
-        "3. **Platform Built-in Skills (`builtin/skills/`):** 9 default platform skills.",
-        "4. **Global Plugin Skills (`~/.gemini/config/plugins/`):** 22 plugin skills (antislop, runner, superpowers).",
-        "5. **Global Config Skills (`~/.gemini/config/skills/`):** 168 user/community skills.",
-        "6. **CLI Custom Skills (`~/.gemini/antigravity-cli/skills/`):** 147 CLI-specific mirrored skills.",
-        "",
-        "> [!IMPORTANT]",
-        "> **Refutation of Questionable '90 Skills' Claim:**",
-        "> Prior handoff notes claimed approximately 90 skills. The programmatic count proves there are **178 unique logical skill names** and **367 physical `SKILL.md` files** on disk. In the active session prompt context, exactly **105 unique logical skills** (147 raw listings) are mounted via Antigravity CLI progressive disclosure.",
+        "Counts come from `SKILL.md` files. Workspace adapter references are documented under the public `xyn` skill.",
+        *[f"- `{sanitize_path(str(path))}`: {counts[source]} files" for source, path in SEARCH_ROOTS],
         "",
         "---",
         "",

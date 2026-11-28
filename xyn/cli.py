@@ -45,15 +45,17 @@ STATUSES = ("ENFORCED", "ADVISORY", "UNSUPPORTED")
 
 def _destination(target: str, scope: str, name: str) -> str:
     first = name.split("/", 1)[0]
+    if target == "codex" and first == "skills":
+        return f".agents/{name}"
     if target == "codex" and (scope == "user" or first in {"agents", "config.toml"}):
         return f".codex/{name}"
     if target == "antigravity-cli" and first in {"agents", "skills"}:
         return f".agents/{name}"
-    if target == "antigravity-ide" and first in {"rules", "README.md"}:
+    if target == "antigravity-ide" and first in {"rules", "skills", "README.md"}:
         return f".agents/{name}"
     if target == "claude-code" and scope == "user" and first != ".claude":
         return f".claude/{name}"
-    if target == "gemini-cli" and scope == "user":
+    if target == "gemini-cli" and (scope == "user" or first == "skills"):
         return f".gemini/{name}"
     return name
 
@@ -135,6 +137,17 @@ def _append_block(original: bytes, content: bytes) -> bytes:
     return original + separator + newline.join((BLOCK_START, body, BLOCK_END, b""))
 
 
+def _obsolete_agy_wrapper(name: str, incoming: dict[str, bytes]) -> bool:
+    parts = name.split("/")
+    return (
+        len(parts) == 4
+        and parts[:2] == [".agents", "skills"]
+        and parts[2].startswith("persona-")
+        and parts[3] in {"SKILL.md", "RUNTIME.md", "runtime.json"}
+        and f".agents/skills/xyn/references/{parts[2]}/PROCEDURE.md" in incoming
+    )
+
+
 def _plan_install(
     root: Path,
     ledger: dict,
@@ -150,6 +163,18 @@ def _plan_install(
     }
     records = dict(existing)
     changes = []
+    if args.target == "antigravity-cli" and ".agents/skills/xyn/SKILL.md" in incoming:
+        for name, record in existing.items():
+            if name in incoming or not _obsolete_agy_wrapper(name, incoming):
+                continue
+            path = checked_path(root, name)
+            current = file_bytes(path)
+            if current is not None:
+                if digest(current) != record["sha256"]:
+                    raise InstallError(f"Refusing to remove an edited legacy XYN skill file: {path}")
+                changes.append(Change(name, current, None))
+            del records[name]
+
     timestamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ")
     for name, content in incoming.items():
         path = checked_path(root, name)
@@ -195,9 +220,11 @@ def install(args: argparse.Namespace) -> int:
     ledger = read_ledger(root, TARGETS)
     changes, entry = _plan_install(root, ledger, args, payload)
     if args.dry_run:
-        print(f"Dry run: {args.target} -> {root} ({len(entry['files'])} files, {len(changes)} writes)")
+        print(f"Dry run: {args.target} -> {root} ({len(entry['files'])} files, {len(changes)} changes)")
         for change in changes:
-            details = f" (backup: {change.backup})" if change.backup else ""
+            details = " (remove legacy wrapper)" if change.after is None else ""
+            if change.backup:
+                details = f" (backup: {change.backup})"
             print(f"  {change.name}{details}")
         return 0
     if not changes and entry == ledger["targets"].get(args.target):
@@ -218,7 +245,7 @@ def install(args: argparse.Namespace) -> int:
                 return 0
             ledger["targets"][args.target] = entry
             ledger["owns_state_directory"] |= created_state
-            apply_changes(root, ledger, changes)
+            apply_changes(root, ledger, changes, prune=any(change.after is None for change in changes))
     except (OSError, InstallError):
         if created_root:
             remove_empty(root)

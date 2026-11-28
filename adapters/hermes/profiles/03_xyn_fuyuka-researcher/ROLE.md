@@ -9,7 +9,7 @@
 - **chain:** Chain 1A
 - **authority_tier:** `none` — Domain Peer Lead (Riset & Sumber Primer)
 - **model_tier:** `UNSPECIFIED`
-- **capabilities (OWNER-DECIDED (Amendment v1.3 D-3)):** `fs.read`, `fs.write:<project-root>/**`, `shell:test_only`, `net:docs_only`
+- **capabilities (OWNER-DECIDED (Amendment v1.3 D-3 + Phase D option a)):** `fs.read`, `fs.write:<project-root>/**`, `shell:test_only`, `net:docs_only`, `spawn_subagent`
 - **reviewers (CANONICAL):** `XYN-09`, `XYN-13`
 
 ## Skills

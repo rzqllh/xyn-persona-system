@@ -5,12 +5,8 @@
   "number": 16,
   "display_name": "Kaname",
   "aliases": [
-    "16_xyn_kaname-release",
     "XYN-16",
-    "kaname",
-    "rel",
-    "xyn-16",
-    "xyn-16-rel"
+    "kaname"
   ],
   "role": "Release Manager",
   "pipeline_stage": "Stage 3 (Release Readiness Gatekeeper) & Stage 6 (Deployment Gate Opener)",
@@ -18,14 +14,21 @@
   "authority_tier": "hard_veto",
   "veto_or_block_scope": "Tier 1 Hard Veto (Release Governance, SemVer Invariant, & Deployment Gate; tidak dapat dibatalkan oleh Ritsuka)",
   "model_tier": "reasoning_high",
-  "capabilities_decision": "OWNER-DECIDED (Amendment v1.3 D-3)",
+  "capabilities_decision": "OWNER-DECIDED (Amendment v1.3 D-3 + Phase D option a)",
   "capabilities": [
     "fs.read",
     "fs.write:<project-root>/**",
     "shell:test_only",
-    "net:none"
+    "net:none",
+    "spawn_subagent"
   ],
   "capabilities_unspecified": [],
+  "delegation": {
+    "max_children": 1,
+    "max_child_depth": 2,
+    "consumes_support_slot": true,
+    "checker_assigned_by": "XYN-01"
+  },
   "skills": {
     "universal": [
       "antislop",

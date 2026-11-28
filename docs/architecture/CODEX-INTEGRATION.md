@@ -1,113 +1,38 @@
 # OpenAI Codex CLI Integration Architecture
 
-**Author & Architect:** Xyeena Axazeela  
-**Runtime:** OpenAI Codex CLI `0.162.0-alpha.17.2`  
-**Workspace:** `persona-agent-project`  
-**Date:** 2026-11-01  
+**Author & Architect:** Xyeena Axazeela
 
----
+## 1. Phase D Entry and Layout
 
-## 1. Architectural Overview
-
-The XYN Persona System integrates natively into OpenAI Codex CLI without duplicating persona definitions or compromising core governance invariants. The integration provides project-local agent discovery, skill execution, multi-agent orchestration contracts, and sandboxed security enforcement.
+Ritsuka (`ritsuka`, `XYN-01`) receives all four [XYN prompts](../../USAGE.md). The installed Codex adapter registers 21 profiles and one public skill.
 
 ```text
-persona-agent-project/
-├── AGENTS.md                     # Root project instructions & controller governance
-├── .codex/                       # Project-local Codex workspace configuration
-│   ├── config.toml               # Codex runtime options, doc fallback, concurrency limits
-│   ├── agents/                   # 21 deterministic Codex agent TOML definitions
-│   │   ├── xyn-01-xyn.toml       # Ritsuka Xyn (Controller, mode="all")
-│   │   ├── xyn-02-req.toml       # Specialist: Yukari Xyn (subagent)
-│   │   └── ... xyn-21-perf.toml  # Specialist: Suzune Xyn (subagent)
-│   └── skills/                   # Project-local skills conforming to Codex SKILL.md specs
-│       ├── xyn-orchestrate/
-│       ├── xyn-qa-audit/
-│       └── xyn-evidence-verification/
-├── personas/                     # Single Source of Truth (21 canonical personas)
-├── adapters/
-│   └── codex/agents/             # Mirror of 21 generated TOML adapters
-└── tests/
-    └── integration/
-        └── test_codex_negative_suite.py
+<project>/
+├── AGENTS.md
+├── CAPABILITIES.md
+├── .agents/skills/xyn/SKILL.md
+└── .codex/
+    ├── config.toml
+    └── agents/<runtime-slug>.toml
 ```
 
----
+Use a first-name handle in an owner-facing prompt. The [generated registry](../../personas/registry.json) maps it to the profile used for dispatch. Agent files retain the runtime slug. Each generated TOML sets `name`, `description`, and `developer_instructions`.
 
-## 2. Configuration & Discovery Specification
+## 2. Configuration and Dispatch
 
-### 2.1 Workspace Configuration (`.codex/config.toml`)
+Project installation writes `sandbox_mode = "workspace-write"` and declares `max_concurrent_threads_per_session = 3` and `max_depth = 2` under `[agents]`. The depth field applies to the V1 runtime. Host config and the active runtime determine enforcement. See the [capability report](../../dist/codex/CAPABILITIES.md) for the per-persona classification.
 
-Codex CLI inspects `.codex/config.toml` in the project root for repository-specific runtime defaults:
-
-```toml
-# OpenAI Codex CLI Project Configuration for XYN Persona System
-project_doc_fallback_filenames = ["AGENTS.md"]
-
-[subagents]
-max_concurrent_threads_per_session = 3
-max_depth = 2
-default_subagent_model = "Hermes"
-default_subagent_reasoning_effort = "high"
-
-[sandbox]
-policy = "read-only"
-allow_network = false
-```
-
-- **`project_doc_fallback_filenames = ["AGENTS.md"]`**: Tells Codex to inject `AGENTS.md` as primary project instructions for all sessions.
-- **`max_concurrent_threads_per_session = 3`**: Directly enforces XYN dispatch invariant (1 lead + at most 2 support specialists).
-- **`max_depth = 2`**: Bounds multi-agent nesting (Controller -> Specialist -> Independent QA).
-- **`sandbox.policy = "read-only"`**: Restricts write access and destructive execution by default.
-
-### 2.2 Project Governance (`AGENTS.md`)
-
-`AGENTS.md` sits at the repository root and acts as the universal system contract for Codex:
-1. **Controller Role (`xyn-01-xyn`):** Ritsuka Xyn is the exclusive user-facing coordinator. Users interact only with Ritsuka.
-2. **Dispatch Limits:** Every multi-agent wave must consist of at most 1 lead specialist and up to 2 supporting specialists.
-3. **Independent Maker-Checker QA:**
-   - Every specialist contribution is audited by `xyn-13-test` (Rinne Xyn).
-   - If Rinne authors a deliverable, `xyn-14-aud` (Reika Xyn) acts as reviewer.
-   - Self-review is strictly forbidden.
-4. **Verdicts:** Rinne issues explicit verdicts: `PASS`, `PASS_WITH_LIMITATIONS`, `NEEDS_REVISION`, or `FAIL`.
-5. **Overclaim Prevention:** Empirical certainty claims require attached primary evidence files. Conceptual tasks must include conditional disclosures.
-
-### 2.3 Agent TOML Schema (`.codex/agents/*.toml`)
-
-Each of the 21 personas is deterministically compiled from `personas/xyn-*/` by `tools/generators/build_adapters.py`:
-
-```toml
-[agent]
-name = "xyn-03-res"
-display_name = "Fuyuka Xyn"
-role = "Researcher"
-description = "Metodologi riset, literatur empiris, bukti primer, verifikasi fakta."
-mode = "subagent"
-model = "Hermes"
-skills = ["xyn-evidence-verification"]
-
-[agent.system_prompt]
-content = """... (Canonical SOUL, STYLE, ROLE from personas/xyn-03-res) ..."""
-```
-
-- **`mode = "all"`** is assigned strictly to `xyn-01-xyn` (Ritsuka).
-- **`mode = "subagent"`** is assigned to specialists `xyn-02` through `xyn-21`.
-- **`skills`** binds required workspace skills to each persona based on the canonical Persona-Skill Matrix.
-
----
+Ritsuka announces the tier and coordinates one lead and up to two support slots. One assistant per specialist may occupy an available support slot at depth 2. Ritsuka assigns an independent checker with no role in authoring the artifact.
 
 ## 3. Skill Integration
 
-Workspace skills reside in `.codex/skills/`:
-- `xyn-orchestrate/SKILL.md`: Controller dispatch protocol, wave structure, triage, and reconciliation.
-- `xyn-qa-audit/SKILL.md`: Independent maker-checker review, 4-tier verdict schema, boundary testing.
-- `xyn-evidence-verification/SKILL.md`: Empirical claim checking, spurious precision detection, conditional disclosures.
-
-These files conform to the standard YAML frontmatter + markdown instruction specification supported by Codex CLI and Antigravity alike.
+The [public skill](../../.agents/skills/xyn/SKILL.md) receives the prompt. [Orchestration](internal/orchestration.md), [independent QA](internal/qa.md), and [evidence verification](internal/evidence.md) are procedures stored outside skill discovery.
 
 ---
 
-## 4. Multi-Agent Execution Realities in Codex CLI
+## 4. November 1 Integration Observations
+
+The rest of this document records the November 1, 2026 integration on Codex CLI `0.162.0-alpha.17.2`.
 
 Codex CLI supports two modes of multi-agent execution:
 
@@ -121,7 +46,7 @@ Codex CLI supports two modes of multi-agent execution:
 
 To achieve robust execution in headless environments without an active daemon:
 - The Codex CLI engine injects `AGENTS.md` into the controller session.
-- Ritsuka orchestrates specialists sequentially within the session context, enforcing strict persona boundaries, skill application, and maker-checker QA rules.
+- The earlier fallback used in-session role reasoning. An in-session result has no native specialist or independent checker trace.
 - Results are recorded in standardized JSON audit reports (`docs/audits/codex/`) and verified with `audit_evidence.py`.
 
 ---

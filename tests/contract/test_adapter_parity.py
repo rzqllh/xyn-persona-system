@@ -14,11 +14,11 @@ SNAPSHOT = pathlib.Path(__file__).with_name("fixtures") / "adapter_paths.json"
 # Include the generated workspace mirrors and the prebuilt distributions.
 ADAPTER_COUNTS = {
     "agents-md": 25,
-    "antigravity-cli": 190,
-    "antigravity-ide": 5,
-    "claude-code": 24,
-    "codex": 68,
-    "gemini-cli": 3,
+    "antigravity-cli": 192,
+    "antigravity-ide": 7,
+    "claude-code": 25,
+    "codex": 69,
+    "gemini-cli": 4,
     "hermes": 170,
     "single-file": 2,
 }

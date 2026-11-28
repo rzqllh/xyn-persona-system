@@ -5,12 +5,8 @@
   "number": 14,
   "display_name": "Reika",
   "aliases": [
-    "14_xyn_reika-auditor",
     "XYN-14",
-    "aud",
-    "reika",
-    "xyn-14",
-    "xyn-14-aud"
+    "reika"
   ],
   "role": "Auditor",
   "pipeline_stage": "Stage 2 (Independent Audit & Chain-of-Custody) & Stage 6 (Retrospective Gate Audit)",
@@ -18,14 +14,21 @@
   "authority_tier": "hard_veto",
   "veto_or_block_scope": "Tier 1 Hard Veto (Audit Trail, Hash Integrity, & Chain-of-Custody; tidak dapat dibatalkan oleh Ritsuka)",
   "model_tier": "reasoning_high",
-  "capabilities_decision": "OWNER-DECIDED (Amendment v1.3 D-3)",
+  "capabilities_decision": "OWNER-DECIDED (Amendment v1.3 D-3 + Phase D option a)",
   "capabilities": [
     "fs.read",
     "fs.write:<project-root>/**",
     "shell:test_only",
-    "net:none"
+    "net:none",
+    "spawn_subagent"
   ],
   "capabilities_unspecified": [],
+  "delegation": {
+    "max_children": 1,
+    "max_child_depth": 2,
+    "consumes_support_slot": true,
+    "checker_assigned_by": "XYN-01"
+  },
   "skills": {
     "universal": [
       "antislop",

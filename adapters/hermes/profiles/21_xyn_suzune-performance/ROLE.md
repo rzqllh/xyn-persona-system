@@ -9,7 +9,7 @@
 - **chain:** Chain 1B
 - **authority_tier:** `domain_block` — Tier 2 Domain Block & Token Authority (WCAG AAA Accessibility, Core Web Vitals, & 60 FPS Budget)
 - **model_tier:** `coder_standard`
-- **capabilities (OWNER-DECIDED (Amendment v1.3 D-3)):** `fs.read`, `fs.write:<project-root>/**`, `shell:test_only`, `net:none`
+- **capabilities (OWNER-DECIDED (Amendment v1.3 D-3 + Phase D option a)):** `fs.read`, `fs.write:<project-root>/**`, `shell:test_only`, `net:none`, `spawn_subagent`
 - **reviewers (CANONICAL):** `XYN-13`, `XYN-14`
 
 ## Skills

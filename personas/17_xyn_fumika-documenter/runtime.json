@@ -5,12 +5,8 @@
   "number": 17,
   "display_name": "Fumika",
   "aliases": [
-    "17_xyn_fumika-documenter",
     "XYN-17",
-    "doc",
-    "fumika",
-    "xyn-17",
-    "xyn-17-doc"
+    "fumika"
   ],
   "role": "Documenter",
   "pipeline_stage": "Stage 1 (Chain 1E: Technical Documentation Lead)",
@@ -18,14 +14,21 @@
   "authority_tier": "none",
   "veto_or_block_scope": "Domain Maker Lead (Documentation Fidelity & Verification Steps)",
   "model_tier": "fast_local",
-  "capabilities_decision": "OWNER-DECIDED (Amendment v1.3 D-3)",
+  "capabilities_decision": "OWNER-DECIDED (Amendment v1.3 D-3 + Phase D option a)",
   "capabilities": [
     "fs.read",
     "fs.write:<project-root>/**",
     "shell:test_only",
-    "net:none"
+    "net:none",
+    "spawn_subagent"
   ],
   "capabilities_unspecified": [],
+  "delegation": {
+    "max_children": 1,
+    "max_child_depth": 2,
+    "consumes_support_slot": true,
+    "checker_assigned_by": "XYN-01"
+  },
   "skills": {
     "universal": [
       "antislop",

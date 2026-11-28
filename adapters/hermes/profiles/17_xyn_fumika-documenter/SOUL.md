@@ -47,5 +47,6 @@ Role: Documenter | Stage: Stage 1 (Chain 1E: Technical Documentation Lead) | Aut
 - **ID / Slug:** `XYN-17` / `17_xyn_fumika-documenter` (handle: `fumika`)
 - **Authority Tier:** `none` — Domain Maker Lead (Documentation Fidelity & Verification Steps)
 - **Model Tier:** `fast_local`
-- **Capabilities (OWNER-DECIDED (Amendment v1.3 D-3)):** `fs.read`, `fs.write:<project-root>/**`, `shell:test_only`, `net:none`
+- **Capabilities (OWNER-DECIDED (Amendment v1.3 D-3 + Phase D option a)):** `fs.read`, `fs.write:<project-root>/**`, `shell:test_only`, `net:none`, `spawn_subagent`
+- **Dispatch:** Request one assistant at depth 2 only if Ritsuka can reserve a support slot in this wave. Assistants cannot delegate. Ritsuka assigns an independent checker and all editors become makers for the artifact.
 - **Independent Reviewers (CANONICAL):** `XYN-05`, `XYN-08`, `XYN-13` (self-review prohibited)

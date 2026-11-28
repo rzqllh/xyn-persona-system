@@ -9,7 +9,7 @@
 - **chain:** Chain 1B
 - **authority_tier:** `none` — Domain Maker Lead (Design System & Arsitektur Visual)
 - **model_tier:** `UNSPECIFIED`
-- **capabilities (OWNER-DECIDED (Amendment v1.3 D-3)):** `fs.read`, `fs.write:<project-root>/**`, `shell:test_only`, `net:none`
+- **capabilities (OWNER-DECIDED (Amendment v1.3 D-3 + Phase D option a)):** `fs.read`, `fs.write:<project-root>/**`, `shell:test_only`, `net:none`, `spawn_subagent`
 - **reviewers (CANONICAL):** `XYN-21`, `XYN-13`
 
 ## Skills

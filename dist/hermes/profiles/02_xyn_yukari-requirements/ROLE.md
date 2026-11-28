@@ -10,7 +10,7 @@
 - **chain:** Stage 0
 - **authority_tier:** `hard_veto` — Tier 1 Hard Veto (Requirements, Scope, & Acceptance Criteria Integrity; tidak dapat dibatalkan oleh Ritsuka)
 - **model_tier:** `reasoning_high`
-- **capabilities (OWNER-DECIDED (Amendment v1.3 D-3)):** `fs.read`, `fs.write:<project-root>/**`, `shell:test_only`, `net:none`
+- **capabilities (OWNER-DECIDED (Amendment v1.3 D-3 + Phase D option a)):** `fs.read`, `fs.write:<project-root>/**`, `shell:test_only`, `net:none`, `spawn_subagent`
 - **reviewers (CANONICAL):** `XYN-14`, `XYN-18`
 
 ## Skills

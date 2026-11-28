@@ -10,7 +10,7 @@
 - **chain:** Stage 0 / Cross-Stage
 - **authority_tier:** `none` — Domain Ledger Gatekeeper (ADR Decision Ledger & Past Conflict Detector)
 - **model_tier:** `fast_local`
-- **capabilities (OWNER-DECIDED (Amendment v1.3 D-3)):** `fs.read`, `fs.write:<project-root>/**`, `shell:test_only`, `net:none`
+- **capabilities (OWNER-DECIDED (Amendment v1.3 D-3 + Phase D option a)):** `fs.read`, `fs.write:<project-root>/**`, `shell:test_only`, `net:none`, `spawn_subagent`
 - **reviewers (CANONICAL):** `XYN-14`
 
 ## Skills

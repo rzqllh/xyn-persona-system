@@ -5,12 +5,8 @@
   "number": 6,
   "display_name": "Kotone",
   "aliases": [
-    "06_xyn_kotone-api",
     "XYN-06",
-    "api",
-    "kotone",
-    "xyn-06",
-    "xyn-06-api"
+    "kotone"
   ],
   "role": "API Engineer",
   "pipeline_stage": "Stage 1 (Chain 1C / 1D: API Contracts & Cross-Service Protocol Spec Lead)",
@@ -18,14 +14,21 @@
   "authority_tier": "domain_block",
   "veto_or_block_scope": "Tier 2 Domain Block (API Contracts, Schema Versioning, & SemVer Compliance)",
   "model_tier": "coder_standard",
-  "capabilities_decision": "OWNER-DECIDED (Amendment v1.3 D-3)",
+  "capabilities_decision": "OWNER-DECIDED (Amendment v1.3 D-3 + Phase D option a)",
   "capabilities": [
     "fs.read",
     "fs.write:<project-root>/**",
     "shell:test_only",
-    "net:none"
+    "net:none",
+    "spawn_subagent"
   ],
   "capabilities_unspecified": [],
+  "delegation": {
+    "max_children": 1,
+    "max_child_depth": 2,
+    "consumes_support_slot": true,
+    "checker_assigned_by": "XYN-01"
+  },
   "skills": {
     "universal": [
       "antislop",

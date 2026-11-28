@@ -10,7 +10,7 @@
 - **chain:** Stage 0 / Stage 4
 - **authority_tier:** `none` — Central Orchestrator / Final Gatekeeper (Wewenang Tie-Breaker Tier 2 Domain Block; Strict 3-Output Contract: PASS-to-Handler, BOUNCE, DECISION-REQUEST)
 - **model_tier:** `UNSPECIFIED`
-- **capabilities (OWNER-DECIDED (Amendment v1.3 D-3)):** `fs.read`, `fs.write:<project-root>/**`, `shell:test_only`, `net:none`, `spawn_subagent`
+- **capabilities (OWNER-DECIDED (Amendment v1.3 D-3 + Phase D option a)):** `fs.read`, `fs.write:<project-root>/**`, `shell:test_only`, `net:none`, `spawn_subagent`
 - **reviewers (CANONICAL):** `XYN-02`, `XYN-14`
 
 ## Skills

@@ -9,7 +9,7 @@
 - **chain:** Stage 2
 - **authority_tier:** `none` — Domain Specialist Lead (Forensic Root-Cause Debugging)
 - **model_tier:** `coder_standard`
-- **capabilities (OWNER-DECIDED (Amendment v1.3 D-3)):** `fs.read`, `fs.write:<project-root>/**`, `shell:test_only`, `net:none`
+- **capabilities (OWNER-DECIDED (Amendment v1.3 D-3 + Phase D option a)):** `fs.read`, `fs.write:<project-root>/**`, `shell:test_only`, `net:none`, `spawn_subagent`
 - **reviewers (CANONICAL):** `XYN-13`, `XYN-14`
 
 ## Skills

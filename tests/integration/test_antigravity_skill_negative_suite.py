@@ -46,7 +46,7 @@ class TestSkillDiscoveryAndResolution:
         skills_dir = ROOT / ".agents" / "skills"
         assert skills_dir.exists(), "Workspace skills dir must exist"
         skills = list(skills_dir.glob("*/SKILL.md"))
-        assert len(skills) >= 3, "Expected at least 3 canonical workspace skills"
+        assert skills == [skills_dir / "xyn" / "SKILL.md"]
 
         for skill_path in skills:
             content = skill_path.read_text(encoding="utf-8")
@@ -55,7 +55,7 @@ class TestSkillDiscoveryAndResolution:
             parts = content.split("---", 2)
             assert len(parts) >= 3, f"{skill_path.name} malformed frontmatter"
             fm = parts[1]
-            assert "name:" in fm, f"{skill_path.name} missing 'name:'"
+            assert "name: xyn" in fm.splitlines(), f"{skill_path.name} must declare the xyn skill"
             assert "description:" in fm, f"{skill_path.name} missing 'description:'"
 
     def test_03_workspace_manifest_matches_disk(self):
@@ -64,7 +64,7 @@ class TestSkillDiscoveryAndResolution:
         assert manifest_path.exists(), "Manifest .agents/skills.json must exist"
         data = json.loads(manifest_path.read_text(encoding="utf-8"))
         assert "entries" in data
-        assert len(data["entries"]) >= 2
+        assert data["entries"] == [{"path": ".agents/skills"}]
         for entry in data["entries"]:
             skill_dir = ROOT / entry["path"]
             assert skill_dir.exists(), f"Manifest entry path {entry['path']} does not exist"
@@ -119,7 +119,7 @@ class TestSkillSecurityAndSandbox:
                 assert cmd not in content, f"Forbidden command '{cmd}' present in {skill_path.name}"
 
     def test_08_specialist_agents_bounded_to_workspace_executor_sandbox(self):
-        """Per Owner D-3, specialists execute within sandbox (<project-root>/**, shell:test_only) and cannot spawn subagents or claim unrestricted permissions."""
+        """Per Owner D-3, specialists execute within sandbox (<project-root>/**, shell:test_only) and cannot claim unrestricted permissions."""
         sample_agents = ["03_xyn_fuyuka-researcher.md", "14_xyn_reika-auditor.md", "15_xyn_sae-security.md"]
         agents_dir = ROOT / ".agents" / "agents"
         for agent_name in sample_agents:

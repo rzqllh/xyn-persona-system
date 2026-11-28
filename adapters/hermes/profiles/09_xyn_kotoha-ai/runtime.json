@@ -5,12 +5,8 @@
   "number": 9,
   "display_name": "Kotoha",
   "aliases": [
-    "09_xyn_kotoha-ai",
     "XYN-09",
-    "ai",
-    "kotoha",
-    "xyn-09",
-    "xyn-09-ai"
+    "kotoha"
   ],
   "role": "AI / Prompt Engineer",
   "pipeline_stage": "Stage 1 (Chain 1A: AI Prompt Architect & LLM Evaluation Lead)",
@@ -18,14 +14,21 @@
   "authority_tier": "none",
   "veto_or_block_scope": "Domain Maker Lead (Prompt Engineering & Deterministic AI Output)",
   "model_tier": "coder_standard",
-  "capabilities_decision": "OWNER-DECIDED (Amendment v1.3 D-3)",
+  "capabilities_decision": "OWNER-DECIDED (Amendment v1.3 D-3 + Phase D option a)",
   "capabilities": [
     "fs.read",
     "fs.write:<project-root>/**",
     "shell:test_only",
-    "net:none"
+    "net:none",
+    "spawn_subagent"
   ],
   "capabilities_unspecified": [],
+  "delegation": {
+    "max_children": 1,
+    "max_child_depth": 2,
+    "consumes_support_slot": true,
+    "checker_assigned_by": "XYN-01"
+  },
   "skills": {
     "universal": [
       "antislop",

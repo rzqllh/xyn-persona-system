@@ -29,15 +29,17 @@ MARKER_END = b"<!-- xyn-managed:end -->"
 def installed_path(target: str, scope: str, path: Path) -> Path:
     """Expected host paths, independently defined from the source file paths."""
     top = path.parts[0]
+    if target == "codex" and top == "skills":
+        return Path(".agents") / path
     if target == "codex" and (scope == "user" or top in {"agents", "config.toml"}):
         return Path(".codex") / path
     if target == "antigravity-cli" and top in {"agents", "skills"}:
         return Path(".agents") / path
-    if target == "antigravity-ide" and top in {"rules", "README.md"}:
+    if target == "antigravity-ide" and top in {"rules", "skills", "README.md"}:
         return Path(".agents") / path
     if target == "claude-code" and scope == "user" and top in {"CLAUDE.md", "CAPABILITIES.md"}:
         return Path(".claude") / path
-    if target == "gemini-cli" and scope == "user":
+    if target == "gemini-cli" and (scope == "user" or top == "skills"):
         return Path(".gemini") / path
     return path
 
@@ -235,6 +237,61 @@ class PortableInstallMatrix(unittest.TestCase):
                 self.assertIn("CAPABILITIES.md", output)
                 self.assertIn("--force", output)
                 self.assertEqual(state(base, directory_mtime=False), before)
+
+    def test_antigravity_upgrade_retires_only_unchanged_managed_wrappers(self):
+        label = "antigravity-cli/upgrade"
+        with sandbox(label) as (base, project, _, _, env):
+            old_dist = base / "old-dist"
+            legacy = old_dist / "antigravity-cli"
+            legacy.mkdir(parents=True)
+            shutil.copyfile(DIST / "antigravity-cli" / "CAPABILITIES.md", legacy / "CAPABILITIES.md")
+            for slug in (
+                "01_xyn_ritsuka-orchestrator",
+                "05_xyn_kanade-backend",
+                "11_xyn_tsumugi-integrator",
+                "owner-extension",
+            ):
+                wrapper = legacy / "skills" / f"persona-{slug}"
+                wrapper.mkdir(parents=True)
+                (wrapper / "SKILL.md").write_bytes(f"---\nname: persona-{slug}\ndescription: Legacy XYN fixture\n---\n".encode())
+                (wrapper / "RUNTIME.md").write_bytes(b"Legacy XYN runtime")
+                (wrapper / "runtime.json").write_bytes(b"{}")
+
+            args = ("--target", "antigravity-cli")
+            self.invoke(label, project, env, "install", *args, "--dist", str(old_dist))
+            skills = project / ".agents" / "skills"
+            manifests = sorted(skills.rglob("SKILL.md"))
+            self.assertEqual(len(manifests), 4)
+            old_file = manifests[0]
+            original = old_file.read_bytes()
+            old_file.write_bytes(original + b"Owner edit")
+            user_file = skills / "owner-skill" / "SKILL.md"
+            user_file.parent.mkdir()
+            user_file.write_bytes(b"Owner's independent skill")
+            before = state(project)
+            output = self.invoke(label, project, env, "install", *args, "--force", expected=None)
+            self.assertIn("Refusing to remove an edited legacy XYN skill file", output)
+            self.assertIn(str(old_file), output)
+            self.assertEqual(state(project), before)
+
+            old_file.write_bytes(original)
+            extension = skills / "persona-owner-extension" / "SKILL.md"
+            owner_extension = extension.read_bytes()
+            before = state(project)
+            output = self.invoke(label, project, env, "install", *args, "--dry-run")
+            self.assertIn("remove legacy wrapper", output)
+            self.assertEqual(state(project), before)
+            self.invoke(label, project, env, "install", *args)
+            self.assertEqual(
+                {p.relative_to(skills).as_posix() for p in skills.rglob("SKILL.md")},
+                {"xyn/SKILL.md", "owner-skill/SKILL.md", "persona-owner-extension/SKILL.md"},
+            )
+            self.assertEqual([p.name for p in skills.glob("persona-*")], ["persona-owner-extension"])
+            self.assertEqual(extension.read_bytes(), owner_extension)
+            self.assertIn("integrity OK", self.invoke(label, project, env, "doctor"))
+            self.invoke(label, project, env, "uninstall", *args)
+            self.assertEqual({p for p in project.rglob("*") if p.is_file()}, {user_file})
+            self.assertEqual(user_file.read_bytes(), b"Owner's independent skill")
 
     def test_force_backs_up_bytes_and_preserves_backup_after_uninstall(self):
         label = "force"

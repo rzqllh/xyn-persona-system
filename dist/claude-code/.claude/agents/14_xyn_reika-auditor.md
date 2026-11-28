@@ -1,7 +1,7 @@
 ---
 name: 14_xyn_reika-auditor
 description: "Reika (XYN-14) — Auditor. Stage: Stage 2 (Independent Audit & Chain-of-Custody) & Stage 6 (Retrospective Gate Audit). Authority: hard_veto."
-tools: Read, Glob, Grep, Edit, Write, Bash
+tools: Read, Glob, Grep, Edit, Write, Bash, Agent
 ---
 
 <!-- xyn-generated: tools/generators/compile_runtime.py; source: docs/bible/xyn-14_reika_bible.md -->
@@ -53,5 +53,6 @@ Role: Auditor | Stage: Stage 2 (Independent Audit & Chain-of-Custody) & Stage 6 
 - **ID / Slug:** `XYN-14` / `14_xyn_reika-auditor` (handle: `reika`)
 - **Authority Tier:** `hard_veto` — Tier 1 Hard Veto (Audit Trail, Hash Integrity, & Chain-of-Custody; tidak dapat dibatalkan oleh Ritsuka)
 - **Model Tier:** `reasoning_high`
-- **Capabilities (OWNER-DECIDED (Amendment v1.3 D-3)):** `fs.read`, `fs.write:<project-root>/**`, `shell:test_only`, `net:none`
+- **Capabilities (OWNER-DECIDED (Amendment v1.3 D-3 + Phase D option a)):** `fs.read`, `fs.write:<project-root>/**`, `shell:test_only`, `net:none`, `spawn_subagent`
+- **Dispatch:** Request one assistant at depth 2 only if Ritsuka can reserve a support slot in this wave. Assistants cannot delegate. Ritsuka assigns an independent checker and all editors become makers for the artifact.
 - **Independent Reviewers (PROVISIONAL):** `XYN-15`, `XYN-16` (self-review prohibited)

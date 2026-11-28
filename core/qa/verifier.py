@@ -3,6 +3,7 @@ from __future__ import annotations
 
 from typing import Any, Callable, Dict, Optional, Tuple
 
+from ..routing.roster import normalize_profile_id
 from .maker_checker import MakerCheckerRegistry, MakerCheckerViolation
 from .verdict import QAResponse, Verdict, explicit_qa_verdict, qa_has_reasoning
 
@@ -66,6 +67,8 @@ class QACoordinator:
         specialist: str,
         deliverable: str,
         allow_revision: bool = True,
+        *,
+        contributors: tuple[str, ...] = (),
     ) -> Dict[str, Any]:
         """Execute independent QA review on specialist deliverable.
         
@@ -79,6 +82,11 @@ class QACoordinator:
         - is_approved
         """
         reviewer = MakerCheckerRegistry.assign_checker(specialist)
+        authors = {normalize_profile_id(author) for author in (specialist, *contributors)}
+        if normalize_profile_id(reviewer) in authors:
+            reviewer = MakerCheckerRegistry.assign_checker(reviewer)
+            if normalize_profile_id(reviewer) in authors:
+                raise MakerCheckerViolation("Both configured reviewers participated in the deliverable.")
         trace: Dict[str, Any] = {
             "specialist": specialist,
             "reviewer": reviewer,
@@ -94,7 +102,7 @@ class QACoordinator:
         # Step 1: Initial QA review
         prompt = build_qa_prompt(task, specialist, deliverable)
         code, out, err = self._runner(reviewer, prompt)
-        qa_res = QAResponse.from_text(out, reviewer)
+        qa_res = QAResponse.from_text(out if code == 0 else "", reviewer)
         trace["history"].append({"step": "initial_review", "code": code, "output": out, "verdict": qa_res.verdict})
 
         # Step 2: Bounded clarification if verdict missing or malformed
@@ -102,7 +110,7 @@ class QACoordinator:
             trace["clarification_done"] = True
             clarify_prompt = build_qa_clarification_prompt(prompt, out)
             code, out, err = self._runner(reviewer, clarify_prompt)
-            qa_res = QAResponse.from_text(out, reviewer)
+            qa_res = QAResponse.from_text(out if code == 0 else "", reviewer)
             trace["history"].append({"step": "clarification", "code": code, "output": out, "verdict": qa_res.verdict})
 
         trace["initial_verdict"] = qa_res.verdict.value if qa_res.verdict else "MALFORMED"
@@ -123,7 +131,7 @@ class QACoordinator:
                 # Independent re-review of the revised deliverable by the SAME reviewer
                 re_review_prompt = build_qa_prompt(task, specialist, rev_out)
                 r_code, r_out, r_err = self._runner(reviewer, re_review_prompt)
-                qa_res = QAResponse.from_text(r_out, reviewer)
+                qa_res = QAResponse.from_text(r_out if r_code == 0 else "", reviewer)
                 trace["history"].append({"step": "re_review", "code": r_code, "output": r_out, "verdict": qa_res.verdict})
 
         # Final decision

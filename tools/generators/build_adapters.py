@@ -51,7 +51,8 @@ CLAUDE_TOOL_MAP: dict[str, list[str]] = {
     "spawn_subagent": ["Agent"],
 }
 
-STALE_AGY_SKILL_FILES = ("SOUL.md", "STYLE.md", "ROLE.md")
+AGY_REFERENCE_FILES = ("PROCEDURE.md", "RUNTIME.md", "runtime.json")
+STALE_AGY_SKILL_FILES = ("SKILL.md", "RUNTIME.md", "runtime.json", "SOUL.md", "STYLE.md", "ROLE.md")
 
 
 class BuildError(RuntimeError):
@@ -103,6 +104,9 @@ def _load_inputs(root: pathlib.Path = ROOT) -> dict[str, Any]:
 
     ritsuka_persona = rp_path.read_text(encoding="utf-8").strip()
     xyn_contract = xc_path.read_text(encoding="utf-8").strip()
+    front_door = xyn_contract.partition("## XYN Front Door\n")[2].partition("\n## ")[0].strip()
+    if not front_door:
+        raise BuildError(f"Missing XYN Front Door section: {xc_path}")
     hermes_ext = hermes_ext_path.read_text(encoding="utf-8").strip()
 
     records: list[dict[str, Any]] = []
@@ -130,6 +134,7 @@ def _load_inputs(root: pathlib.Path = ROOT) -> dict[str, Any]:
         "records": records,
         "ritsuka_persona": ritsuka_persona,
         "xyn_contract": xyn_contract,
+        "front_door": front_door,
         "hermes_ext": hermes_ext,
     }
 
@@ -138,6 +143,11 @@ def _runtime_contract_footer(rt: dict[str, Any]) -> str:
     caps = ", ".join(f"`{c}`" for c in rt["capabilities"])
     revs = ", ".join(f"`{r}`" for r in rt["reviewers"])
     rev_status = rt["reviewers_status"]
+    delegation = (
+        "Dispatch up to one lead and two support specialists per wave, including assistants. Use depth 2 maximum."
+        if rt["id"] == "XYN-01"
+        else "Request one assistant at depth 2 only if Ritsuka can reserve a support slot in this wave. Assistants cannot delegate. Ritsuka assigns an independent checker and all editors become makers for the artifact."
+    )
     return "\n".join(
         [
             "## Runtime Contract Summary",
@@ -145,6 +155,7 @@ def _runtime_contract_footer(rt: dict[str, Any]) -> str:
             f"- **Authority Tier:** `{rt['authority_tier']}` — {rt['veto_or_block_scope']}",
             f"- **Model Tier:** `{rt['model_tier']}`",
             f"- **Capabilities ({rt['capabilities_decision']}):** {caps}",
+            f"- **Dispatch:** {delegation}",
             f"- **Independent Reviewers ({rev_status}):** {revs} (self-review prohibited)",
         ]
     )
@@ -154,6 +165,7 @@ def _body_for_persona(rec: dict[str, Any], inputs: dict[str, Any], include_herme
     rt = rec["rt_json"]
     if rt["id"] == "XYN-01":
         parts = [inputs["ritsuka_persona"], inputs["xyn_contract"], _runtime_contract_footer(rt)]
+        parts.append("## Internal Dispatch Roster\n\n" + "\n".join(_roster_lines(inputs["records"])))
         if include_hermes_ext:
             parts.append(inputs["hermes_ext"])
         return "\n\n".join(parts).rstrip() + "\n"
@@ -168,6 +180,13 @@ def _net_cap_value(caps: list[str]) -> str:
     return "net:none"
 
 
+def _roster_lines(records: list[dict[str, Any]]) -> list[str]:
+    return [
+        f"- `{rec['rt_json']['handle']}` / `{rec['rt_json']['id']}` → `{rec['slug']}` ({rec['rt_json']['role']})"
+        for rec in records
+    ]
+
+
 def render_capabilities_md(target: str, records: list[dict[str, Any]]) -> str:
     """Render dist/<target>/CAPABILITIES.md (C1 capability vocabulary & honesty statuses)."""
     target_rationale: dict[str, str] = {
@@ -180,7 +199,7 @@ def render_capabilities_md(target: str, records: list[dict[str, Any]]) -> str:
             "All 5 capabilities are **ADVISORY** at package level; runtime enforcement depends on the adopting host harness."
         ),
         "codex": (
-            "`config.toml` declares `[sandbox] policy = \"workspace-write\"` and `[agents] max_concurrent_threads_per_session = 3, max_depth = 2`. "
+            "`config.toml` declares `sandbox_mode = \"workspace-write\"` and `[agents] max_concurrent_threads_per_session = 3, max_depth = 2`. The depth setting applies to the V1 runtime. "
             "Because native Codex CLI execution of per-persona globs, `shell:test_only`, network filters, and spawn rules is not live-tested in this repo, all 5 capabilities are marked **ADVISORY**."
         ),
         "antigravity-cli": (
@@ -197,11 +216,11 @@ def render_capabilities_md(target: str, records: list[dict[str, Any]]) -> str:
             "`spawn_subagent` is **UNSUPPORTED** at profile level (Observed in `xyn_bridge.py`: `native_delegation: false`, uses `DIRECT_PROFILE` one-shot subprocesses)."
         ),
         "claude-code": (
-            "`.claude/agents/<slug>.md` maps capabilities into frontmatter `tools:` (`Agent` only on `XYN-01`; `WebFetch, WebSearch` only on `XYN-03`). "
-            "Because live Claude Code runtime enforcement is not verified in this repo and `shell:test_only` / `<project-root>/**` are prompt-level, all 5 capabilities are marked **ADVISORY**."
+            "`.claude/agents/<slug>.md` maps capabilities into frontmatter `tools:` (`Agent` on every persona; `WebFetch, WebSearch` only on `XYN-03`). "
+            "`.claude/settings.json` declares native depth and, from Claude Code v2.1.217, a concurrency cap for ordinary `Agent` calls. Ultracode and agent resume are outside that concurrency cap. Per-specialist scope and cardinality rely on governance, so all 5 capabilities are **ADVISORY**."
         ),
         "gemini-cli": (
-            "`GEMINI.md` + `XYN.md` prompt context only; no native per-persona tool allowlist is observed, so all 5 capabilities are **ADVISORY**."
+            "`GEMINI.md`, `XYN.md` and the `xyn` skill supply prompt context. No native per-persona tool allowlist is observed, so all 5 capabilities are **ADVISORY**."
         ),
     }
 
@@ -214,7 +233,7 @@ def render_capabilities_md(target: str, records: list[dict[str, Any]]) -> str:
         "- `fs.write:<glob>` — write scope (Owner D-3: `<project-root>/**`)",
         "- `shell:<none|test_only|full>` — shell execution scope (Owner D-3: `test_only`)",
         "- `net:<none|docs_only|full>` — outbound network scope (Owner D-3 + Module 9: `docs_only` on `XYN-03`, `none` otherwise)",
-        "- `spawn_subagent` — subagent delegation authority (`XYN-01` only)",
+        "- `spawn_subagent` — Ritsuka dispatches up to 1 lead + 2 support per wave. Each specialist may request one depth-2 assistant using a support slot. Assistants cannot delegate.",
         "",
         "## Enforcement Statuses",
         "- `ENFORCED` — native runtime enforcement Observed in config/docs or verified by test",
@@ -245,7 +264,7 @@ def render_capabilities_md(target: str, records: list[dict[str, Any]]) -> str:
             why = "Single prompt only; no host tool sandbox"
         elif target == "claude-code":
             s_spawn = "ADVISORY"
-            why = "Frontmatter `tools:` mapped from `runtime.json`; live Claude Code enforcement unverified"
+            why = "Native depth/concurrency settings declared; per-specialist restrictions advisory"
         elif target == "codex":
             s_spawn = "ADVISORY"
             why = "`config.toml` workspace-write + concurrency cap declared; live CLI per-persona limits unverified"
@@ -279,7 +298,7 @@ def render_capabilities_md(target: str, records: list[dict[str, Any]]) -> str:
 def build_single_file_xyn_md(inputs: dict[str, Any]) -> str:
     records = inputs["records"]
     roster_lines = [
-        f"- `{r['rt_json']['id']}` {r['reg']['first_name']} (`{r['slug']}`) — {r['reg']['role']} [{r['rt_json']['authority_tier']}]"
+        f"- `{r['rt_json']['handle']}` / `{r['rt_json']['id']}` — {r['reg']['role']} [{r['rt_json']['authority_tier']}]"
         for r in records
     ]
 
@@ -318,17 +337,17 @@ def build_single_file_xyn_md(inputs: dict[str, Any]) -> str:
     return "\n\n".join(sections).rstrip() + "\n"
 
 
-def _build_agents_md_doc(inputs: dict[str, Any]) -> str:
+def _build_agents_md_doc(inputs: dict[str, Any], agents_path: str) -> str:
     lines = [
         "<!-- xyn-generated: tools/generators/build_adapters.py -->",
         "# XYN Multi-Agent Governance (`AGENTS.md`)",
         "",
-        "Everything routes through **Ritsuka (`01_xyn_ritsuka-orchestrator`)**. Specialist files live under `.agents/agents/<slug>.md`; governance rules under `.agents/rules/xyn-governance.md`; portable skill entry under `.agents/skills/xyn/SKILL.md`.",
+        f"Ritsuka (`ritsuka`, `XYN-01`) receives every request through `.agents/skills/xyn/SKILL.md`. Internal specialist definitions live under `{agents_path}`.",
         "",
         inputs["xyn_contract"],
         "",
         "## Persona Inventory (21 Personas)",
-        "| ID | Name | Slug | Role | Authority Tier | Reviewers |",
+        "| ID | Handle | Internal profile | Role | Authority Tier | Reviewers |",
         "|---|---|---|---|---|---|",
     ]
     for rec in inputs["records"]:
@@ -337,26 +356,29 @@ def _build_agents_md_doc(inputs: dict[str, Any]) -> str:
         if rt["reviewers_status"] == "PROVISIONAL":
             revs += " (PROVISIONAL)"
         lines.append(
-            f"| `{rt['id']}` | {rt['display_name']} | `{rt['slug']}` | {rt['role']} | `{rt['authority_tier']}` | `{revs}` |"
+            f"| `{rt['id']}` | `{rt['handle']}` | `{rt['slug']}` | {rt['role']} | `{rt['authority_tier']}` | `{revs}` |"
         )
     return "\n".join(lines).rstrip() + "\n"
 
 
-def _build_portable_xyn_skill(harness_label: str, agents_hint: str) -> str:
+def _build_portable_xyn_skill(inputs: dict[str, Any], entry_hint: str) -> str:
     return "\n".join(
         [
             "---",
             "name: xyn",
-            "description: XYN Academy orchestrated engineering entrypoint. Routes requests through Ritsuka (XYN-01) using 3-Tier DAG routing, Build Chains, independent Stage 2 verification, and 3-Output Gate contracts.",
+            "description: Route xyn task, named specialist, review, or status requests through Ritsuka (XYN-01) for tiered dispatch, independent verification, and evidence-based reporting.",
             "---",
             "",
-            f"# XYN Orchestration Skill ({harness_label})",
+            "# XYN",
             "",
-            "1. Always start at **Ritsuka (`01_xyn_ritsuka-orchestrator`)** — never bypass governance gates or self-review.",
-            "2. Select tier (`TIER_1_PATCH`, `TIER_2_FEATURE`, `TIER_3_RELEASE`) and dispatch specialist Build Chains within bounds (max 1 lead + 2 support specialists per wave, depth <= 2, maker != checker).",
-            f"3. Load specialist runtime definitions from `{agents_hint}` using verbatim `slug` filenames.",
-            "4. Enforce Layer 2 built-in operational rubrics inside each specialist runtime if external skills are not installed.",
-            "5. Terminate Stage 4 Final Gate with ONLY `PASS-to-Handler`, `BOUNCE`, or `DECISION-REQUEST` backed by verified evidence.",
+            inputs["front_door"],
+            "",
+            entry_hint,
+            "Dispatch at most one lead and two support specialists per wave. Each specialist may request one depth-2 assistant using a support slot. Assistants cannot delegate. Ritsuka assigns an independent checker outside artifact authorship.",
+            "Use available Layer 1 skills or the Layer 2 built-in rubrics. Ritsuka reads the specialists' technical handoffs, explains results to the owner, and issues `PASS-to-Handler`, `BOUNCE`, or `DECISION-REQUEST` only after checking the evidence.",
+            "",
+            "## Internal Dispatch Roster",
+            *_roster_lines(inputs["records"]),
             "",
         ]
     )
@@ -438,7 +460,6 @@ def collect_expected_files(root: pathlib.Path = ROOT) -> dict[pathlib.Path, str]
     out: dict[pathlib.Path, str] = {}
 
     single_xyn_md = build_single_file_xyn_md(inputs)
-    agents_md_doc = _build_agents_md_doc(inputs)
     gov_rule_doc = "\n".join(
         [
             "<!-- xyn-generated: tools/generators/build_adapters.py -->",
@@ -454,10 +475,10 @@ def collect_expected_files(root: pathlib.Path = ROOT) -> dict[pathlib.Path, str]
     out[pathlib.Path("dist/single-file/CAPABILITIES.md")] = render_capabilities_md("single-file", records)
 
     # 2. agents-md
-    out[pathlib.Path("dist/agents-md/AGENTS.md")] = agents_md_doc
+    out[pathlib.Path("dist/agents-md/AGENTS.md")] = _build_agents_md_doc(inputs, ".agents/agents/<slug>.md")
     out[pathlib.Path("dist/agents-md/.agents/rules/xyn-governance.md")] = gov_rule_doc
     out[pathlib.Path("dist/agents-md/.agents/skills/xyn/SKILL.md")] = _build_portable_xyn_skill(
-        "AGENTS.md", ".agents/agents/<slug>.md"
+        inputs, "Use the Ritsuka contract in `AGENTS.md` and the internal definitions in `.agents/agents/<slug>.md`."
     )
     out[pathlib.Path("dist/agents-md/CAPABILITIES.md")] = render_capabilities_md("agents-md", records)
 
@@ -466,23 +487,30 @@ def collect_expected_files(root: pathlib.Path = ROOT) -> dict[pathlib.Path, str]
         [
             "# xyn-generated: tools/generators/build_adapters.py",
             'project_doc_fallback_filenames = ["AGENTS.md"]',
+            'sandbox_mode = "workspace-write"',
             "",
             "[agents]",
             "max_concurrent_threads_per_session = 3",
             "max_depth = 2",
             'default_subagent_reasoning_effort = "high"',
             "",
-            "[sandbox]",
-            'policy = "workspace-write"',
-            "",
         ]
     )
     for base in (pathlib.Path("adapters/codex"), pathlib.Path(".codex"), pathlib.Path("dist/codex")):
         out[base / "config.toml"] = codex_config
-    out[pathlib.Path("dist/codex/AGENTS.md")] = agents_md_doc
+    out[pathlib.Path("dist/codex/AGENTS.md")] = _build_agents_md_doc(inputs, ".codex/agents/<slug>.toml")
+    out[pathlib.Path("dist/codex/skills/xyn/SKILL.md")] = _build_portable_xyn_skill(
+        inputs, "Use the Ritsuka contract in `AGENTS.md` and registered roles in `.codex/agents/<slug>.toml`."
+    )
     out[pathlib.Path("dist/codex/CAPABILITIES.md")] = render_capabilities_md("codex", records)
 
-    # 4. antigravity-cli CAPABILITIES.md (agents & skills per-persona below)
+    # 4. antigravity-cli skill and internal references (agents below)
+    agy_skill = _build_portable_xyn_skill(
+        inputs,
+        "Use the registered profiles in `.agents/agents/<slug>.md`. The skill-relative `references/persona-<slug>/PROCEDURE.md` describes the internal procedure and points to its runtime files.",
+    )
+    for base in (pathlib.Path("adapters/antigravity-cli"), pathlib.Path("dist/antigravity-cli")):
+        out[base / "skills/xyn/SKILL.md"] = agy_skill
     out[pathlib.Path("dist/antigravity-cli/CAPABILITIES.md")] = render_capabilities_md("antigravity-cli", records)
 
     # 5. antigravity-ide
@@ -493,18 +521,22 @@ def collect_expected_files(root: pathlib.Path = ROOT) -> dict[pathlib.Path, str]
         "Portable governance rules and 21-persona inventory generated from bible runtime files.",
         "",
         "## Personas (21)",
-        "| ID | Slug | Role | Authority Tier |",
+        "| ID | Handle / internal profile | Role | Authority Tier |",
         "|---|---|---|---|",
     ]
     for rec in records:
         rt = rec["rt_json"]
         ide_readme_lines.append(
-            f"| `{rt['id']}` | `{rt['slug']}` ({rt['display_name']}) | {rt['role']} | `{rt['authority_tier']}` |"
+            f"| `{rt['id']}` | `{rt['handle']}` / `{rt['slug']}` | {rt['role']} | `{rt['authority_tier']}` |"
         )
     ide_readme = "\n".join(ide_readme_lines).rstrip() + "\n"
     for base in (pathlib.Path("adapters/antigravity-ide"), pathlib.Path("dist/antigravity-ide")):
         out[base / "README.md"] = ide_readme
         out[base / "rules/xyn-governance.md"] = gov_rule_doc
+        out[base / "skills/xyn/SKILL.md"] = _build_portable_xyn_skill(
+            inputs,
+            "Read the portable contract in `.agents/rules/xyn-governance.md`. Verify native dispatch availability in this host before claiming independent execution.",
+        )
     out[pathlib.Path("dist/antigravity-ide/CAPABILITIES.md")] = render_capabilities_md("antigravity-ide", records)
 
     # 6. hermes extensions + CAPABILITIES
@@ -516,7 +548,7 @@ def collect_expected_files(root: pathlib.Path = ROOT) -> dict[pathlib.Path, str]
         "<!-- xyn-generated: tools/generators/build_adapters.py -->",
         "# XYN Claude Code Adapter",
         "",
-        "Single front door: route every task through **Ritsuka (`01_xyn_ritsuka-orchestrator`)** via `.claude/skills/xyn/SKILL.md`.",
+        "Route every task through **Ritsuka (`ritsuka`, `XYN-01`)** via `.claude/skills/xyn/SKILL.md`.",
         "",
         "- Subagent definitions: `.claude/agents/<slug>.md` (21 personas, verbatim `slug` filenames)",
         "- Capabilities & honest status matrix: `CAPABILITIES.md`",
@@ -527,12 +559,19 @@ def collect_expected_files(root: pathlib.Path = ROOT) -> dict[pathlib.Path, str]
     for rec in records:
         rt = rec["rt_json"]
         claude_md_lines.append(
-            f"- `.claude/agents/{rt['slug']}.md` — `{rt['id']}` {rt['display_name']} ({rt['role']}, `{rt['authority_tier']}`)"
+            f"- `{rt['handle']}` / `{rt['id']}` → `.claude/agents/{rt['slug']}.md` ({rt['role']}, `{rt['authority_tier']}`)"
         )
     out[pathlib.Path("dist/claude-code/CLAUDE.md")] = "\n".join(claude_md_lines).rstrip() + "\n"
     out[pathlib.Path("dist/claude-code/.claude/skills/xyn/SKILL.md")] = _build_portable_xyn_skill(
-        "Claude Code", ".claude/agents/<slug>.md"
+        inputs, "Start in Ritsuka's role and dispatch internally using `.claude/agents/<slug>.md`."
     )
+    claude_settings = {
+        "env": {
+            "CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH": "2",
+            "CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS": "3",
+        }
+    }
+    out[pathlib.Path("dist/claude-code/.claude/settings.json")] = json.dumps(claude_settings, indent=2) + "\n"
     out[pathlib.Path("dist/claude-code/CAPABILITIES.md")] = render_capabilities_md("claude-code", records)
 
     # 8. gemini-cli
@@ -541,7 +580,7 @@ def collect_expected_files(root: pathlib.Path = ROOT) -> dict[pathlib.Path, str]
             "<!-- xyn-generated: tools/generators/build_adapters.py -->",
             "# XYN Gemini CLI Adapter",
             "",
-            "Single entry point: start at **Ritsuka (`01_xyn_ritsuka-orchestrator`)** using the full portable specification below.",
+            "Start at **Ritsuka (`ritsuka`, `XYN-01`)** through the `xyn` skill and the portable contract below.",
             "All tool capabilities in Gemini CLI default to `ADVISORY` — see `CAPABILITIES.md`.",
             "",
             "@./XYN.md",
@@ -550,6 +589,9 @@ def collect_expected_files(root: pathlib.Path = ROOT) -> dict[pathlib.Path, str]
     )
     out[pathlib.Path("dist/gemini-cli/GEMINI.md")] = gemini_md
     out[pathlib.Path("dist/gemini-cli/XYN.md")] = single_xyn_md
+    out[pathlib.Path("dist/gemini-cli/skills/xyn/SKILL.md")] = _build_portable_xyn_skill(
+        inputs, "Read the Ritsuka contract and specialist stance cards in `XYN.md` linked from `GEMINI.md`."
+    )
     out[pathlib.Path("dist/gemini-cli/CAPABILITIES.md")] = render_capabilities_md("gemini-cli", records)
 
     # Per-persona outputs across targets
@@ -602,18 +644,12 @@ def collect_expected_files(root: pathlib.Path = ROOT) -> dict[pathlib.Path, str]
         out[pathlib.Path(".agents/agents") / f"{slug}.md"] = agy_agent_doc
         out[pathlib.Path("dist/antigravity-cli/agents") / f"{slug}.md"] = agy_agent_doc
 
-        # antigravity-cli skills (RUNTIME.md + runtime.json + SKILL.md — NO legacy SOUL/STYLE/ROLE)
+        # Internal Antigravity reference material, outside stand-alone skill discovery.
         sig = reg["semantic_signals"]
-        clean_role = rt["role"].replace(":", " -").strip()
-        skill_md = "\n".join(
+        procedure_md = "\n".join(
             [
-                "---",
-                f"name: persona-{slug}",
-                f"description: Apply {rt['display_name']} ({pid}) runtime contract for {clean_role} tasks under approved workspace scope.",
-                "---",
-                "",
                 f"# {rt['display_name']} ({pid}) — Runtime Procedure",
-                "This skill is procedural guidance, not proof of independent execution.",
+                "Use this procedure during internal dispatch. Verify independent execution with a runtime trace.",
                 "Read `RUNTIME.md` and `runtime.json` in this directory for operational rules, capabilities, and Layer 2 fallback rubrics.",
                 "",
                 "## Procedure",
@@ -629,17 +665,12 @@ def collect_expected_files(root: pathlib.Path = ROOT) -> dict[pathlib.Path, str]
                 "",
             ]
         )
-        runtime_md_for_skill = (
-            (inputs["ritsuka_persona"] + "\n\n" + inputs["xyn_contract"] + "\n")
-            if is_main
-            else (rec["rt_md"] + "\n")
-        )
         for skill_root in (
-            pathlib.Path("adapters/antigravity-cli/skills") / f"persona-{slug}",
-            pathlib.Path("dist/antigravity-cli/skills") / f"persona-{slug}",
+            pathlib.Path("adapters/antigravity-cli/skills/xyn/references") / f"persona-{slug}",
+            pathlib.Path("dist/antigravity-cli/skills/xyn/references") / f"persona-{slug}",
         ):
-            out[skill_root / "SKILL.md"] = skill_md
-            out[skill_root / "RUNTIME.md"] = runtime_md_for_skill
+            out[skill_root / "PROCEDURE.md"] = procedure_md
+            out[skill_root / "RUNTIME.md"] = neutral_body
             out[skill_root / "runtime.json"] = rec["rt_json_raw"]
 
         # hermes profiles (adapters/ + dist/hermes/)
@@ -683,18 +714,19 @@ def collect_expected_files(root: pathlib.Path = ROOT) -> dict[pathlib.Path, str]
     return out
 
 
-def _clean_stale_legacy_skill_files(root: pathlib.Path = ROOT) -> int:
-    removed = 0
-    for base in (root / "adapters" / "antigravity-cli" / "skills", root / "dist" / "antigravity-cli" / "skills"):
-        if not base.is_dir():
-            continue
-        for persona_dir in base.glob("persona-*"):
+def stale_agy_skill_files(root: pathlib.Path):
+    registry = json.loads((root / "personas" / "registry.json").read_text(encoding="utf-8"))
+    wrapper_names = sorted(f"persona-{entry['profile']}" for entry in registry)
+    for target_root in (root / "adapters", root / "dist"):
+        base = target_root / "antigravity-cli" / "skills"
+        for name in wrapper_names:
+            wrapper = base / name
+            if wrapper.resolve() != base.absolute() / name:
+                continue
             for stale_name in STALE_AGY_SKILL_FILES:
-                stale = persona_dir / stale_name
-                if stale.is_file():
-                    stale.unlink()
-                    removed += 1
-    return removed
+                path = wrapper / stale_name
+                if path.is_file():
+                    yield path
 
 
 def content_files():
@@ -720,12 +752,7 @@ def main(argv: list[str] | None = None) -> int:
             target = ROOT / rel
             if not target.is_file() or target.read_text(encoding="utf-8") != txt:
                 errors.append(rel.as_posix())
-        # Also detect stale SOUL/STYLE/ROLE inside antigravity-cli skills
-        for base in (ROOT / "adapters" / "antigravity-cli" / "skills", ROOT / "dist" / "antigravity-cli" / "skills"):
-            if base.is_dir():
-                for stale_name in STALE_AGY_SKILL_FILES:
-                    for stale in base.glob(f"persona-*/{stale_name}"):
-                        errors.append(f"STALE_LEGACY:{stale.relative_to(ROOT).as_posix()}")
+        errors.extend(f"STALE_LEGACY:{stale.relative_to(ROOT).as_posix()}" for stale in stale_agy_skill_files(ROOT))
         if errors:
             print(f"DRIFT: {len(errors)} adapter/build mismatches\n" + "\n".join(errors[:25]), file=sys.stderr)
             return 1
@@ -737,8 +764,10 @@ def main(argv: list[str] | None = None) -> int:
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(txt, encoding="utf-8", newline="\n")
 
-    removed = _clean_stale_legacy_skill_files(ROOT)
-    print(f"BUILT {len(expected)} deterministic adapters across {len(TARGETS)} targets (removed {removed} stale legacy skill files)")
+    stale = list(stale_agy_skill_files(ROOT))
+    for path in stale:
+        path.unlink()
+    print(f"BUILT {len(expected)} deterministic adapters across {len(TARGETS)} targets (removed {len(stale)} stale legacy skill files)")
     return 0
 
 

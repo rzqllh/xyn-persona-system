@@ -5,12 +5,8 @@
   "number": 10,
   "display_name": "Ritsuko",
   "aliases": [
-    "10_xyn_ritsuko-devops",
     "XYN-10",
-    "devops",
-    "ritsuko",
-    "xyn-10",
-    "xyn-10-devops"
+    "ritsuko"
   ],
   "role": "DevOps & Infrastructure Engineer",
   "pipeline_stage": "Stage 1 (Chain 1D: DevOps, CI/CD, & Infrastructure Lead)",
@@ -18,14 +14,21 @@
   "authority_tier": "domain_block",
   "veto_or_block_scope": "Tier 2 Domain Block & Token Authority (Deployment Pipelines, Rollback Readiness, & Cloud Cost)",
   "model_tier": "coder_standard",
-  "capabilities_decision": "OWNER-DECIDED (Amendment v1.3 D-3)",
+  "capabilities_decision": "OWNER-DECIDED (Amendment v1.3 D-3 + Phase D option a)",
   "capabilities": [
     "fs.read",
     "fs.write:<project-root>/**",
     "shell:test_only",
-    "net:none"
+    "net:none",
+    "spawn_subagent"
   ],
   "capabilities_unspecified": [],
+  "delegation": {
+    "max_children": 1,
+    "max_child_depth": 2,
+    "consumes_support_slot": true,
+    "checker_assigned_by": "XYN-01"
+  },
   "skills": {
     "universal": [
       "antislop",

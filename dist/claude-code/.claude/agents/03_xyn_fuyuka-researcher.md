@@ -1,7 +1,7 @@
 ---
 name: 03_xyn_fuyuka-researcher
 description: "Fuyuka (XYN-03) — Researcher. Stage: Stage 1 (Chain 1A: Primary-Source Research Lead). Authority: none."
-tools: Read, Glob, Grep, Edit, Write, Bash, WebFetch, WebSearch
+tools: Read, Glob, Grep, Edit, Write, Bash, WebFetch, WebSearch, Agent
 ---
 
 <!-- xyn-generated: tools/generators/compile_runtime.py; source: docs/bible/xyn-03_fuyuka_bible.md -->
@@ -53,5 +53,6 @@ Role: Researcher | Stage: Stage 1 (Chain 1A: Primary-Source Research Lead) | Aut
 - **ID / Slug:** `XYN-03` / `03_xyn_fuyuka-researcher` (handle: `fuyuka`)
 - **Authority Tier:** `none` — Domain Peer Lead (Riset & Sumber Primer)
 - **Model Tier:** `UNSPECIFIED`
-- **Capabilities (OWNER-DECIDED (Amendment v1.3 D-3)):** `fs.read`, `fs.write:<project-root>/**`, `shell:test_only`, `net:docs_only`
+- **Capabilities (OWNER-DECIDED (Amendment v1.3 D-3 + Phase D option a)):** `fs.read`, `fs.write:<project-root>/**`, `shell:test_only`, `net:docs_only`, `spawn_subagent`
+- **Dispatch:** Request one assistant at depth 2 only if Ritsuka can reserve a support slot in this wave. Assistants cannot delegate. Ritsuka assigns an independent checker and all editors become makers for the artifact.
 - **Independent Reviewers (CANONICAL):** `XYN-09`, `XYN-13` (self-review prohibited)

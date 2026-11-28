@@ -9,7 +9,7 @@
 - **chain:** Chain 1E
 - **authority_tier:** `none` — Domain Maker Lead (Documentation Fidelity & Verification Steps)
 - **model_tier:** `fast_local`
-- **capabilities (OWNER-DECIDED (Amendment v1.3 D-3)):** `fs.read`, `fs.write:<project-root>/**`, `shell:test_only`, `net:none`
+- **capabilities (OWNER-DECIDED (Amendment v1.3 D-3 + Phase D option a)):** `fs.read`, `fs.write:<project-root>/**`, `shell:test_only`, `net:none`, `spawn_subagent`
 - **reviewers (CANONICAL):** `XYN-05`, `XYN-08`, `XYN-13`
 
 ## Skills

@@ -5,12 +5,8 @@
   "number": 12,
   "display_name": "Mayu",
   "aliases": [
-    "12_xyn_mayu-debugger",
     "XYN-12",
-    "dbg",
-    "mayu",
-    "xyn-12",
-    "xyn-12-dbg"
+    "mayu"
   ],
   "role": "Debugger",
   "pipeline_stage": "Forensic Incident Branch (Stage 1 & Stage 2 Dynamic Call)",
@@ -18,14 +14,21 @@
   "authority_tier": "none",
   "veto_or_block_scope": "Domain Specialist Lead (Forensic Root-Cause Debugging)",
   "model_tier": "coder_standard",
-  "capabilities_decision": "OWNER-DECIDED (Amendment v1.3 D-3)",
+  "capabilities_decision": "OWNER-DECIDED (Amendment v1.3 D-3 + Phase D option a)",
   "capabilities": [
     "fs.read",
     "fs.write:<project-root>/**",
     "shell:test_only",
-    "net:none"
+    "net:none",
+    "spawn_subagent"
   ],
   "capabilities_unspecified": [],
+  "delegation": {
+    "max_children": 1,
+    "max_child_depth": 2,
+    "consumes_support_slot": true,
+    "checker_assigned_by": "XYN-01"
+  },
   "skills": {
     "universal": [
       "antislop",

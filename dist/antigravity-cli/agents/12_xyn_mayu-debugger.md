@@ -56,5 +56,6 @@ Role: Debugger | Stage: Forensic Incident Branch (Stage 1 & Stage 2 Dynamic Call
 - **ID / Slug:** `XYN-12` / `12_xyn_mayu-debugger` (handle: `mayu`)
 - **Authority Tier:** `none` — Domain Specialist Lead (Forensic Root-Cause Debugging)
 - **Model Tier:** `coder_standard`
-- **Capabilities (OWNER-DECIDED (Amendment v1.3 D-3)):** `fs.read`, `fs.write:<project-root>/**`, `shell:test_only`, `net:none`
+- **Capabilities (OWNER-DECIDED (Amendment v1.3 D-3 + Phase D option a)):** `fs.read`, `fs.write:<project-root>/**`, `shell:test_only`, `net:none`, `spawn_subagent`
+- **Dispatch:** Request one assistant at depth 2 only if Ritsuka can reserve a support slot in this wave. Assistants cannot delegate. Ritsuka assigns an independent checker and all editors become makers for the artifact.
 - **Independent Reviewers (CANONICAL):** `XYN-13`, `XYN-14` (self-review prohibited)

@@ -56,5 +56,6 @@ Role: API Engineer | Stage: Stage 1 (Chain 1C / 1D: API Contracts & Cross-Servic
 - **ID / Slug:** `XYN-06` / `06_xyn_kotone-api` (handle: `kotone`)
 - **Authority Tier:** `domain_block` — Tier 2 Domain Block (API Contracts, Schema Versioning, & SemVer Compliance)
 - **Model Tier:** `coder_standard`
-- **Capabilities (OWNER-DECIDED (Amendment v1.3 D-3)):** `fs.read`, `fs.write:<project-root>/**`, `shell:test_only`, `net:none`
+- **Capabilities (OWNER-DECIDED (Amendment v1.3 D-3 + Phase D option a)):** `fs.read`, `fs.write:<project-root>/**`, `shell:test_only`, `net:none`, `spawn_subagent`
+- **Dispatch:** Request one assistant at depth 2 only if Ritsuka can reserve a support slot in this wave. Assistants cannot delegate. Ritsuka assigns an independent checker and all editors become makers for the artifact.
 - **Independent Reviewers (CANONICAL):** `XYN-05`, `XYN-13` (self-review prohibited)

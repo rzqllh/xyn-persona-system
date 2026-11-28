@@ -1,7 +1,7 @@
 ---
 name: 07_xyn_hibiki-frontend
 description: "Hibiki (XYN-07) — Frontend Engineer. Stage: Stage 1 (Chain 1B: Modern Web Frontend Engineer). Authority: none."
-tools: Read, Glob, Grep, Edit, Write, Bash
+tools: Read, Glob, Grep, Edit, Write, Bash, Agent
 ---
 
 <!-- xyn-generated: tools/generators/compile_runtime.py; source: docs/bible/xyn-07_hibiki_bible.md -->
@@ -53,5 +53,6 @@ Role: Frontend Engineer | Stage: Stage 1 (Chain 1B: Modern Web Frontend Engineer
 - **ID / Slug:** `XYN-07` / `07_xyn_hibiki-frontend` (handle: `hibiki`)
 - **Authority Tier:** `none` — Domain Maker Lead (Web UI Implementation)
 - **Model Tier:** `coder_standard`
-- **Capabilities (OWNER-DECIDED (Amendment v1.3 D-3)):** `fs.read`, `fs.write:<project-root>/**`, `shell:test_only`, `net:none`
+- **Capabilities (OWNER-DECIDED (Amendment v1.3 D-3 + Phase D option a)):** `fs.read`, `fs.write:<project-root>/**`, `shell:test_only`, `net:none`, `spawn_subagent`
+- **Dispatch:** Request one assistant at depth 2 only if Ritsuka can reserve a support slot in this wave. Assistants cannot delegate. Ritsuka assigns an independent checker and all editors become makers for the artifact.
 - **Independent Reviewers (CANONICAL):** `XYN-21`, `XYN-13` (self-review prohibited)

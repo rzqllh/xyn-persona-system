@@ -10,7 +10,7 @@
 - **chain:** Chain 1D
 - **authority_tier:** `domain_block` — Tier 2 Domain Block & Token Authority (Deployment Pipelines, Rollback Readiness, & Cloud Cost)
 - **model_tier:** `coder_standard`
-- **capabilities (OWNER-DECIDED (Amendment v1.3 D-3)):** `fs.read`, `fs.write:<project-root>/**`, `shell:test_only`, `net:none`
+- **capabilities (OWNER-DECIDED (Amendment v1.3 D-3 + Phase D option a)):** `fs.read`, `fs.write:<project-root>/**`, `shell:test_only`, `net:none`, `spawn_subagent`
 - **reviewers (CANONICAL):** `XYN-13`, `XYN-15`
 
 ## Skills

@@ -1,7 +1,7 @@
 ---
 name: 19_xyn_kiyora-cleanup
 description: "Kiyora (XYN-19) — Cleanup / Refactorer. Stage: Stage 1 (Chain 1E: Code Pruning & Refactoring Lead). Authority: none."
-tools: Read, Glob, Grep, Edit, Write, Bash
+tools: Read, Glob, Grep, Edit, Write, Bash, Agent
 ---
 
 <!-- xyn-generated: tools/generators/compile_runtime.py; source: docs/bible/xyn-19_kiyora_bible.md -->
@@ -53,5 +53,6 @@ Role: Cleanup / Refactorer | Stage: Stage 1 (Chain 1E: Code Pruning & Refactorin
 - **ID / Slug:** `XYN-19` / `19_xyn_kiyora-cleanup` (handle: `kiyora`)
 - **Authority Tier:** `none` — Domain Maker Lead (Code Cleanup & Dead-Code Pruning)
 - **Model Tier:** `fast_local`
-- **Capabilities (OWNER-DECIDED (Amendment v1.3 D-3)):** `fs.read`, `fs.write:<project-root>/**`, `shell:test_only`, `net:none`
+- **Capabilities (OWNER-DECIDED (Amendment v1.3 D-3 + Phase D option a)):** `fs.read`, `fs.write:<project-root>/**`, `shell:test_only`, `net:none`, `spawn_subagent`
+- **Dispatch:** Request one assistant at depth 2 only if Ritsuka can reserve a support slot in this wave. Assistants cannot delegate. Ritsuka assigns an independent checker and all editors become makers for the artifact.
 - **Independent Reviewers (CANONICAL):** `XYN-12`, `XYN-13` (self-review prohibited)

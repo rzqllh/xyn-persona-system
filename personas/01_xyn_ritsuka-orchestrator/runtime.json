@@ -5,12 +5,8 @@
   "number": 1,
   "display_name": "Ritsuka",
   "aliases": [
-    "01_xyn_ritsuka-orchestrator",
     "XYN-01",
-    "ritsuka",
-    "xyn",
-    "xyn-01",
-    "xyn-01-xyn"
+    "ritsuka"
   ],
   "role": "Main Orchestrator",
   "pipeline_stage": "Stage 0 (Central Intake & DAG Planning) & Stage 4 (Final Approval Gate)",
@@ -18,7 +14,7 @@
   "authority_tier": "none",
   "veto_or_block_scope": "Central Orchestrator / Final Gatekeeper (Wewenang Tie-Breaker Tier 2 Domain Block; Strict 3-Output Contract: PASS-to-Handler, BOUNCE, DECISION-REQUEST)",
   "model_tier": "UNSPECIFIED",
-  "capabilities_decision": "OWNER-DECIDED (Amendment v1.3 D-3)",
+  "capabilities_decision": "OWNER-DECIDED (Amendment v1.3 D-3 + Phase D option a)",
   "capabilities": [
     "fs.read",
     "fs.write:<project-root>/**",
@@ -27,6 +23,12 @@
     "spawn_subagent"
   ],
   "capabilities_unspecified": [],
+  "delegation": {
+    "max_children": 3,
+    "max_child_depth": 2,
+    "consumes_support_slot": false,
+    "checker_assigned_by": "XYN-01"
+  },
   "skills": {
     "universal": [
       "antislop",
