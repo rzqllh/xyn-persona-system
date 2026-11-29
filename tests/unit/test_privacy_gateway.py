@@ -374,7 +374,7 @@ class TestSaeEdgeCaseHardening:
 
     def test_base64_with_padding_blocked(self):
         import base64
-        secret_raw = "sk-1234567890abcdef12345678"
+        secret_raw = "sk-" + "1234567890abcdef12345678"
         b64_str = base64.b64encode(secret_raw.encode("utf-8")).decode("utf-8")
         msg = f"Tolong simpan token ini: {b64_str} terima kasih"
         cat, reason = PrivacyClassifier.classify(msg)

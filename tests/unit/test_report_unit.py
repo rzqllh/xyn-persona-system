@@ -101,11 +101,11 @@ def test_create_run_report_redacts_confidential_secrets():
         controller="01_xyn_ritsuka-orchestrator",
         execution_mode="STANDARD",
         routing={"token": "Bearer test_bearer_token_xyz_123"},
-        specialist_runs=[{"output": "Found ghp_1234567890abcdef1234567890abcdef1234 in repo"}],
+        specialist_runs=[{"output": "Found ghp_" + "1234567890abcdef1234567890abcdef1234 in repo"}],
         qa_runs=[{"reviewer": "13_xyn_rinne-tester", "verdict": "PASS"}],
         synthesis="Deployment completed with kata sandi: supersecret",
         status="SUCCESS",
-        error="Failed on sk-1234567890abcdef12345678",
+        error="Failed on sk-" + "1234567890abcdef12345678",
     )
 
     # Verify no raw secrets survive
