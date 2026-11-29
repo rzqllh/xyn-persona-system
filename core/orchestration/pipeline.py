@@ -5,19 +5,21 @@ bounded revision/clarification recovery, overclaim prevention, and evidence gene
 """
 from __future__ import annotations
 
-import concurrent.futures
 import json
 import re
+import sqlite3
 import subprocess
 from pathlib import Path
 from typing import Any, Callable, Dict, List, Optional, Tuple
 
+from ..evidence.ledger import Ledger
 from ..evidence.overclaim import enforce_evidence_boundaries
-from ..evidence.report import create_run_report, save_run_report
+from ..evidence.report import create_run_report, get_default_runs_dir, save_run_report
+from ..governance.engine import BOUNCE, STAGE4_PASS, GovernanceEngine, GovernanceError
 from ..governance.policy import ExecutionMode, SIDE_EFFECT_KINDS
 from ..qa.maker_checker import MakerCheckerViolation
-from ..qa.verifier import QACoordinator
-from ..routing.front_door import Invocation, parse_invocation, select_tier
+from ..qa.ledger_review import review_admissions, review_artifact
+from ..routing.front_door import Invocation, Tier, parse_invocation, select_tier
 from ..routing.roster import (
     CONTROLLER, HANDLE_TO_ID, ID_TO_HANDLE, QA_PRIMARY, RITSUKA_CONTEXT, ROSTER, normalize_profile_id,
 )
@@ -29,7 +31,7 @@ from ..routing.router import (
     validate_routing_plan,
 )
 from .dispatch import DispatchWave
-from .inspection import current_diff, read_runs
+from .inspection import artifact_fingerprint, current_diff, read_runs
 from .runner import Runner, classify_failure
 from .watchdog import ChildWatchdog
 
@@ -213,11 +215,25 @@ class OrchestrationPipeline:
             lead = normalize_profile_id(lead)
             support = [normalize_profile_id(profile) for profile in support]
         routing = {"lead": lead, "support": support, "reasoning": reasoning}
-        if invocation and lead:
-            tier = select_tier(invocation, len(support)).value
+        tier = select_tier(invocation or Invocation("task", task), len(support)).value
+        if side_effects:
+            tier = Tier.RELEASE.value
+        if lead:
             routing["tier"] = tier
-            routing["tier_source"] = "owner" if invocation.tier_override else "auto"
-            self.announce(f"Ritsuka · {tier}")
+            routing["tier_source"] = "owner" if invocation and invocation.tier_override else "auto"
+            if invocation:
+                self.announce(f"Ritsuka · {tier}")
+
+        if not lead and (side_effects or tier == Tier.RELEASE.value):
+            routing["tier"] = tier
+            routing["governance"] = {"verdict": BOUNCE, "release_authorized": False}
+            report = create_run_report(
+                task=task, controller=CONTROLLER, execution_mode=execution_mode, routing=routing,
+                specialist_runs=[], qa_runs=[], synthesis="Gerbang diblokir. Perlu build chain dan verifikasi.",
+                status="BLOCKED", error="GOVERNANCE_CHAIN_REQUIRED",
+            )
+            save_run_report(report, self.runs_dir)
+            return report
 
         # Case A: Casual conversation or direct controller answer
         if lead is None:
@@ -241,7 +257,8 @@ class OrchestrationPipeline:
             save_run_report(report, self.runs_dir)
             return report
 
-        # Case B: Specialist dispatch
+        # Case B: Prepare evidence through a specialist. Stage 5/6 execution is separate.
+        dispatch_task = f"Prepare the request for independent checks. Do not execute it: {task}" if side_effects else task
         dispatch_group = [lead] + support
         specialist_runs: List[Dict[str, Any]] = []
         wave = DispatchWave(lead, support) if invocation else None
@@ -257,9 +274,8 @@ class OrchestrationPipeline:
                     wave.complete_specialist(profile)
 
         def run_spec_within_wave(profile: str) -> Dict[str, Any]:
-            prompt = build_specialist_prompt(task, profile)
+            prompt = build_specialist_prompt(dispatch_task, profile) + SHARED_WORKSPACE_RULE
             if wave:
-                prompt += SHARED_WORKSPACE_RULE
                 if self.assistant_dispatch:
                     prompt += (
                         '\nTo request one optional assistant through Ritsuka, return only '
@@ -271,7 +287,7 @@ class OrchestrationPipeline:
             if wave and sc == 0:
                 request = self._assistant_request(so)
                 if request:
-                    sc, so, se, assistant = self._run_assistant(wave, profile, task, request)
+                    sc, so, se, assistant = self._run_assistant(wave, profile, dispatch_task, request)
             result = {
                 "profile": profile,
                 "exit_code": sc,
@@ -283,13 +299,7 @@ class OrchestrationPipeline:
                 result["assistant"] = assistant
             return result
 
-        if wave:
-            specialist_runs = [run_spec(profile) for profile in dispatch_group]
-        else:
-            with concurrent.futures.ThreadPoolExecutor(max_workers=min(3, len(dispatch_group))) as pool:
-                futures = [pool.submit(run_spec, profile) for profile in dispatch_group]
-                for future in concurrent.futures.as_completed(futures):
-                    specialist_runs.append(future.result())
+        specialist_runs = [run_spec(profile) for profile in dispatch_group]
 
         # Check for specialist failures
         for s in specialist_runs:
@@ -308,63 +318,74 @@ class OrchestrationPipeline:
                 save_run_report(report, self.runs_dir)
                 return report
 
-        # 3. Independent QA Phase (serialized execution)
-        qa_coordinator = QACoordinator(lambda prof, p: self.runner.run(prof, p, timeout=120))
-        qa_runs: List[Dict[str, Any]] = []
-        all_passed = True
-
-        for s in specialist_runs:
-            assistant = s.get("assistant", {})
-            # A callback can write before it returns or fails.
-            contributors = (assistant["profile"],) if "exit_code" in assistant else ()
-            try:
-                qa_trace = qa_coordinator.review_deliverable(
-                    task=task,
-                    specialist=s["profile"],
-                    deliverable=s["output"],
-                    allow_revision=True,
-                    contributors=contributors,
-                )
-            except MakerCheckerViolation as exc:
-                qa_trace = {
-                    "specialist": s["profile"], "reviewer": None,
-                    "final_verdict": "BLOCKED", "is_approved": False, "error": str(exc),
-                }
-            qa_runs.append(qa_trace)
-            if not qa_trace["is_approved"]:
-                all_passed = False
-
-        if not all_passed:
-            # Rejection or unresolvable failure
-            rejection_notes = [
-                f"{q['reviewer']} rejected {q['specialist']}: {q['final_verdict']}"
-                for q in qa_runs
-                if not q["is_approved"]
-            ]
+        # Review the combined workspace package, with every participating maker in provenance.
+        contributors = []
+        for specialist in specialist_runs:
+            contributors.append(specialist["profile"])
+            assistant = specialist.get("assistant", {})
+            if "exit_code" in assistant:
+                contributors.append(assistant["profile"])
+        bundle = "\n\n".join(
+            f"### {self._handle(specialist['profile'])}\n{specialist['output']}"
+            for specialist in specialist_runs
+        )
+        trace, governance = self._governed_review(
+            tier, task, bundle, tuple(contributors), artifact_id="workspace-package",
+            allow_revision=len(specialist_runs) == 1 and not side_effects,
+        )
+        routing["governance"] = governance
+        qa_runs = [trace]
+        if governance["verdict"] != STAGE4_PASS:
             report = create_run_report(
-                task=task,
-                controller=CONTROLLER,
-                execution_mode=execution_mode,
-                routing=routing,
-                specialist_runs=specialist_runs,
-                qa_runs=qa_runs,
-                synthesis="Deliverable ditolak oleh QA independen: " + "; ".join(rejection_notes),
-                status="NOT_TESTED",
-                error="QA_REJECTED",
+                task=task, controller=CONTROLLER, execution_mode=execution_mode, routing=routing,
+                specialist_runs=specialist_runs, qa_runs=qa_runs,
+                synthesis="Deliverable dikembalikan oleh gate independen. " + trace.get("error", "Admission belum lengkap."),
+                status="NOT_TESTED", error="QA_REJECTED",
             )
             save_run_report(report, self.runs_dir)
             return report
 
+        if trace.get("revision_done") and len(specialist_runs) == 1:
+            specialist_runs[0]["output"] = trace["final_deliverable"]
         # 4. Final Synthesis by Ritsuka
         synth_prompt = build_synthesis_prompt(task, specialist_runs, qa_runs)
-        sc, raw_synth, se = self.runner.run(None, synth_prompt, timeout=90)
+        sc, raw_synth, se = self.runner.run(
+            None, synth_prompt + "\nDo not modify the reviewed workspace.", timeout=90,
+        )
+        snapshot_error = None
+        try:
+            if artifact_fingerprint(self.workspace) != governance["workspace_fingerprint"]:
+                snapshot_error = "Workspace changed after the final gate."
+        except (OSError, subprocess.SubprocessError):
+            snapshot_error = "Workspace fingerprint unavailable after synthesis."
+        if snapshot_error:
+            ledger = Ledger(self._governance_db())
+            try:
+                GovernanceEngine(ledger).invalidate_run(governance["run_id"], reason=snapshot_error)
+            finally:
+                ledger.close()
+            governance.update(verdict=BOUNCE, reason=snapshot_error)
 
         # 5. Overclaim detection & evidence boundary enforcement
-        clean_synth, had_overclaim, warnings = enforce_evidence_boundaries(task, raw_synth)
+        clean_synth, had_overclaim, _ = enforce_evidence_boundaries(task, raw_synth)
+        if sc or had_overclaim or snapshot_error:
+            status = "FAILED" if sc else "NOT_TESTED"
+            error = classify_failure(sc, raw_synth, se) if sc else "SYNTHESIS_EVIDENCE_BOUNDARY"
+            if snapshot_error:
+                error = "SYNTHESIS_ARTIFACT_CHANGED"
+            report = create_run_report(
+                task=task, controller=CONTROLLER, execution_mode=execution_mode, routing=routing,
+                specialist_runs=specialist_runs, qa_runs=qa_runs, status=status, error=error,
+                synthesis="Paket sudah diperiksa, tetapi Ritsuka belum bisa menerbitkan sintesis yang terverifikasi.",
+            )
+            save_run_report(report, self.runs_dir)
+            return report
 
         # 6. Append clean attribution credits
         spec_names = ", ".join(self._handle(s["profile"]) for s in specialist_runs)
-        reviewer_names = ", ".join(dict.fromkeys(self._handle(q["reviewer"]) for q in qa_runs))
+        reviewer_names = ", ".join(dict.fromkeys(
+            self._handle(check["reviewer"]) for check in trace["history"] if check.get("accepted")
+        ))
         attribution = f"\n\n_(Alur: Ritsuka | Spesialis: {spec_names} | QA: {reviewer_names})_"
         final_answer = clean_synth + attribution
 
@@ -380,6 +401,49 @@ class OrchestrationPipeline:
         )
         save_run_report(report, self.runs_dir)
         return report
+
+    def _governance_db(self) -> Path:
+        base = Path(self.runs_dir) if self.runs_dir is not None else get_default_runs_dir()
+        return base / "governance.db"
+
+    def _governed_review(
+        self, tier: str, task: str, deliverable: str, makers: tuple[str, ...], *,
+        artifact_id: str, allow_revision: bool = False, tracked_only: bool = False,
+    ) -> tuple[dict, dict]:
+        ledger = None
+        run_id = None
+        try:
+            ledger = Ledger(self._governance_db())
+            engine = GovernanceEngine(ledger)
+            run_id = engine.route(tier, task)["run_id"]
+
+            def run(profile: str, prompt: str) -> tuple[int, str, str]:
+                return self.runner.run(profile, prompt, timeout=120)
+
+            def snapshot() -> str:
+                return artifact_fingerprint(self.workspace, tracked_only=tracked_only)
+
+            def refresh(source: str) -> str:
+                diff = current_diff(self.workspace)
+                return diff if tracked_only else f"{source}\n\nCurrent tracked workspace diff:\n{diff}"
+
+            trace = review_artifact(
+                engine, run_id, artifact_id=artifact_id, makers=makers, task=task,
+                deliverable=deliverable, runner=run, snapshot=snapshot,
+                allow_revision=allow_revision, release=tier == Tier.RELEASE.value,
+                refresh=refresh,
+            )
+            if trace["is_approved"]:
+                review_admissions(engine, run_id, runner=run, task=task, artifacts=[trace], snapshot=snapshot)
+            return trace, {"run_id": run_id, "workspace_fingerprint": snapshot(), **engine.finalize(run_id)}
+        except (GovernanceError, OSError, sqlite3.Error, subprocess.SubprocessError) as exc:
+            return (
+                {"reviewer": None, "final_verdict": "BLOCKED", "is_approved": False, "error": str(exc)},
+                {"run_id": run_id, "verdict": BOUNCE, "release_authorized": False},
+            )
+        finally:
+            if ledger is not None:
+                ledger.close()
 
     @staticmethod
     def _handle(profile: str) -> str:
@@ -446,6 +510,7 @@ class OrchestrationPipeline:
         tier = select_tier(Invocation("review", "")).value
         qa_runs = []
         error = None
+        governance = {"verdict": BOUNCE, "release_authorized": False}
         try:
             if any(normalize_profile_id(maker) is None for maker in makers):
                 raise MakerCheckerViolation("Review maker provenance contains an unknown profile.")
@@ -474,24 +539,17 @@ class OrchestrationPipeline:
                 error = "REVIEW_MAKER_PROVENANCE_REQUIRED"
             else:
                 self.announce(f"Ritsuka · {tier}")
-                coordinator = QACoordinator(lambda profile, prompt: self.runner.run(profile, prompt, timeout=120))
-                trace = coordinator.review_deliverable(
-                    task=(
-                        "Review the supplied tracked workspace diff for defects and regressions. "
-                        "Use only the supplied diff and make no edits."
-                    ),
-                    specialist=makers[0],
-                    deliverable=diff,
-                    allow_revision=False,
-                    contributors=makers[1:],
+                trace, governance = self._governed_review(
+                    tier, "Review the tracked workspace diff for defects and regressions.",
+                    diff, makers, artifact_id="tracked-diff", tracked_only=True,
                 )
                 qa_runs.append(trace)
-                status = "SUCCESS" if trace["is_approved"] else "NOT_TESTED"
+                status = "SUCCESS" if governance["verdict"] == STAGE4_PASS else "NOT_TESTED"
                 synthesis = (
-                    f"{self._handle(trace['reviewer']).capitalize()} memeriksa diff Git. "
-                    f"Verdict {trace['final_verdict']}."
+                    f"Review diff Git menghasilkan {trace['final_verdict']}."
+                    f" Gerbang admission menghasilkan {governance['verdict']}."
                 )
-                if not trace["is_approved"]:
+                if status != "SUCCESS":
                     error = "QA_REJECTED"
         except (OSError, subprocess.SubprocessError, MakerCheckerViolation) as exc:
             synthesis = f"Review diblokir. {exc}"
@@ -500,7 +558,7 @@ class OrchestrationPipeline:
         synthesis += " Cakupan review adalah perubahan Git terlacak. File untracked dan jalur terlindungi di luar cakupan."
         report = create_run_report(
             task="xyn review", controller=CONTROLLER, execution_mode=execution_mode,
-            routing={"lead": None, "support": [], "tier": tier},
+            routing={"lead": None, "support": [], "tier": tier, "governance": governance},
             specialist_runs=[], qa_runs=qa_runs, synthesis=synthesis,
             status=status, error=error,
         )

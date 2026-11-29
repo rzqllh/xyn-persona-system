@@ -8,6 +8,8 @@ import types
 import unittest
 from unittest.mock import patch
 
+from tests.hermes_support import review_output
+
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 PKG = ROOT / 'integrations' / 'hermes' / 'plugin' / 'xyn-orchestrator'
 # Emulate the plugin namespaced import used by Hermes.
@@ -38,12 +40,12 @@ class FakeContext:
 
 class FakeRunner:
     def run(self, prompt, profile=None):
-        if profile == p.xyn_bridge.QA:
-            return {'text':'VERDICT: PASS\nScope matched; no external evidence claimed.', 'seconds':0.01}
+        if profile == 'xyn-09-ai':
+            return {'text':review_output(prompt), 'seconds':0.01}
         if profile is None and 'machine-parsed routing' in prompt:
             return {'text':'{"kind":"specialist","specialists":[{"profile":"03_xyn_fuyuka-researcher","objective":"Assess methodology"}],"parallel":false}', 'seconds':0.01}
         if profile is None:
-            return {'text':'Fuyuka analyzed; Rinne PASS; DIRECT_PROFILE only.', 'seconds':0.01}
+            return {'text':'Fuyuka analyzed', 'seconds':0.01}
         return {'text':'Sample size alone cannot establish survey validity.', 'seconds':0.01}
 
 
@@ -71,7 +73,7 @@ class PluginTests(unittest.TestCase):
             with patch.object(p, '_policy', return_value={'telegram_user_ids':['123456789']}):
                 with patch.object(p, '_legacy_session_context', return_value=('telegram', '123456789', 'dm')):
                     result = p._execute('Compare surveys', platform='', source=None, runner_factory=FakeRunner)
-                    self.assertIn('Rinne', result)
+                    self.assertIn('Kotoha', result)
                 with patch.object(p, '_legacy_session_context', return_value=('telegram', '123456789', 'group')):
                     result = p._execute('Compare surveys', platform='', source=None, runner_factory=FakeRunner)
                     self.assertIn('Akses', result)
@@ -114,7 +116,7 @@ class PluginTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d, patch.dict(os.environ, {'LOCALAPPDATA':d}):
             with patch.object(p, '_policy', return_value={'telegram_user_ids':['123456789']}):
                 response = p._execute('Compare surveys', platform='telegram', source=Source(123456789), runner_factory=FakeRunner)
-            self.assertIn('Rinne', response)
+            self.assertIn('Kotoha', response)
             self.assertNotIn('QA=1/1', response)
             paths = list((pathlib.Path(d) / 'XynPersonaRuns').glob('*.json'))
             self.assertEqual(len(paths), 1)
@@ -126,12 +128,17 @@ class PluginTests(unittest.TestCase):
         class MisattributingRunner(FakeRunner):
             def run(self, prompt, profile=None):
                 res = super().run(prompt, profile)
-                if profile is None and "delivering the controller's final" in prompt:
+                if profile is None and "EXECUTION TRACE:" in prompt:
                     res["text"] = "Trace tidak mencantumkan Rinne atau Reika."
                 return res
         trace = bridge.run_bridge(MisattributingRunner(), "Compare hypothetical survey designs")
         self.assertEqual(trace["state"], "COMPLETED")
-        self.assertIn("13_xyn_rinne-tester (Rinne): PASS", _verified_provenance(trace))
+        self.assertIn("09_xyn_kotoha-ai (Kotoha): PASS", _verified_provenance(trace))
+        reviewed = trace["specialists"][0]["output"]
+        trace["specialists"][0]["output"] = "Unreviewed revision"
+        with self.assertRaises(p.BridgeError):
+            _verified_provenance(trace)
+        trace["specialists"][0]["output"] = reviewed
         trace["verification"]["qa_accepted"] = 0
         with self.assertRaises(p.BridgeError):
             _verified_provenance(trace)
@@ -142,7 +149,7 @@ class PluginTests(unittest.TestCase):
         class ReikaReviewer(FakeRunner):
             def run(self, prompt, profile=None):
                 if profile == bridge.AUDITOR:
-                    return {"text":"VERDICT: PASS\nEvidence is adequate for hypothetical test design.", "seconds":0.01}
+                    return {"text":review_output(prompt), "seconds":0.01}
                 return super().run(prompt, profile)
         trace = bridge.run_bridge(ReikaReviewer(), "Draft test plan", manual_lead=bridge.QA)
         self.assertEqual(trace["state"], "COMPLETED")

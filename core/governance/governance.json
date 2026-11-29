@@ -1,0 +1,317 @@
+{
+  "schema_version": 1,
+  "sources": [
+    "docs/bible/xyn_governance.md",
+    "personas/*/runtime.json",
+    "docs/contract/AMENDMENT-v1.3.md"
+  ],
+  "hard_veto": {
+    "XYN-02": "Veto atas instruksi ambigu, ruang lingkup liar (*scope creep*), atau ketiadaan *acceptance criteria*.",
+    "XYN-15": "Veto atas hardcoded credentials, secret leakage, kerentanan injeksi, dependensi CVE kritis, atau pelanggaran least-privilege.",
+    "XYN-14": "Veto atas diskrepansi hash artefak, klaim `PASS` tanpa lampiran log eksekusi, manipulasi git tree, atau pemalsuan verifikasi.",
+    "XYN-16": "Veto atas pelanggaran SemVer, ketiadaan prosedur rollback yang teruji, atau rilis tanpa verifikasi Stage 2."
+  },
+  "domain_block": {
+    "XYN-05": "Tier 2 Domain Block (ACID Transactions, State Concurrency, & Data Integrity)",
+    "XYN-06": "Tier 2 Domain Block (API Contracts, Schema Versioning, & SemVer Compliance)",
+    "XYN-08": "Tier 2 Domain Block (Storage, Indexing, Migration Rollbacks, & Data Lifecycle)",
+    "XYN-10": "Tier 2 Domain Block & Token Authority (Deployment Pipelines, Rollback Readiness, & Cloud Cost)",
+    "XYN-21": "Tier 2 Domain Block & Token Authority (WCAG AAA Accessibility, Core Web Vitals, & 60 FPS Budget)"
+  },
+  "tiers": {
+    "TIER_1_PATCH": [
+      0,
+      1,
+      4,
+      5
+    ],
+    "TIER_2_FEATURE": [
+      0,
+      1,
+      2,
+      4,
+      5
+    ],
+    "TIER_3_RELEASE": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ]
+  },
+  "build_chains": {
+    "1A": {
+      "label": "Research & AI",
+      "participants": [
+        "XYN-03",
+        "XYN-09"
+      ],
+      "sequence": "Fuyuka (03) ──► Kotoha (09)"
+    },
+    "1B": {
+      "label": "UI, Web, Mobile & Perf",
+      "participants": [
+        "XYN-04",
+        "XYN-07",
+        "XYN-20",
+        "XYN-21"
+      ],
+      "sequence": "Miori (04) ──► Hibiki (07) & Ayumi (20) ──► Suzune (21)"
+    },
+    "1C": {
+      "label": "API, Backend & DB",
+      "participants": [
+        "XYN-06",
+        "XYN-05",
+        "XYN-08",
+        "XYN-06"
+      ],
+      "sequence": "Kotone (06) ──► Kanade (05) ──► Tamaki (08) ──► Kotone (06)"
+    },
+    "1D": {
+      "label": "Infra & Integration",
+      "participants": [
+        "XYN-10",
+        "XYN-13",
+        "XYN-11",
+        "XYN-06"
+      ],
+      "sequence": "Ritsuko (10) ──► Rinne (13 Sandbox)\\nTsumugi (11) ──► Kotone (06)"
+    },
+    "1E": {
+      "label": "Pruning & Docs",
+      "participants": [
+        "XYN-19",
+        "XYN-12",
+        "XYN-13",
+        "XYN-17",
+        "XYN-05",
+        "XYN-08"
+      ],
+      "sequence": "Kiyora (19) ──► Mayu (12) / Rinne (13)\\nFumika (17) ──► Kanade (05) / Tamaki (08)"
+    }
+  },
+  "stage_roles": {
+    "0": [
+      "XYN-01",
+      "XYN-02",
+      "XYN-18"
+    ],
+    "2": [
+      "XYN-13",
+      "XYN-15",
+      "XYN-14"
+    ],
+    "3": [
+      "XYN-16"
+    ],
+    "4": [
+      "XYN-01"
+    ],
+    "6": [
+      "XYN-16",
+      "XYN-14"
+    ],
+    "5": [
+      "HANDLER"
+    ]
+  },
+  "incident_checker": "XYN-12",
+  "stage4_tokens": [
+    "PASS-to-Handler",
+    "BOUNCE",
+    "DECISION-REQUEST"
+  ],
+  "admission_checkers": {
+    "XYN-13": "qa_certificate",
+    "XYN-18": "decision_ledger"
+  },
+  "release_tokens": {
+    "XYN-10": "INFRA_ROLLBACK_READY",
+    "XYN-21": "PERF_A11Y_PASS"
+  },
+  "break_glass": {
+    "approvers": [
+      "XYN-01",
+      "HANDLER"
+    ],
+    "post_hoc_audit_by": "XYN-14",
+    "debt_ledger_by": "XYN-18",
+    "source_rules": [
+      "Override darurat **hanya sah** jika disetujui bersama oleh **`Ritsuka (XYN-01) + Human Handler (MC)`**.",
+      "Segera setelah bypass dilakukan, wajib dijalankan **Audit Pasca-Fakta (Post-Mortem Audit) oleh Reika (`XYN-14`)**.",
+      "Seluruh utang teknis dan risiko yang dilewati dicatat di *Decision Ledger* Yuzuki (`XYN-18`) sebagai *Technical Debt Item* dengan prioritas penyelesaian tertinggi."
+    ]
+  },
+  "reviewers": {
+    "XYN-01": {
+      "chain": "Stage 0 / Stage 4",
+      "candidates": [
+        "XYN-02",
+        "XYN-14"
+      ],
+      "status": "CANONICAL"
+    },
+    "XYN-02": {
+      "chain": "Stage 0",
+      "candidates": [
+        "XYN-14",
+        "XYN-18"
+      ],
+      "status": "CANONICAL"
+    },
+    "XYN-03": {
+      "chain": "Chain 1A",
+      "candidates": [
+        "XYN-09",
+        "XYN-13"
+      ],
+      "status": "CANONICAL"
+    },
+    "XYN-04": {
+      "chain": "Chain 1B",
+      "candidates": [
+        "XYN-21",
+        "XYN-13"
+      ],
+      "status": "CANONICAL"
+    },
+    "XYN-05": {
+      "chain": "Chain 1C",
+      "candidates": [
+        "XYN-08",
+        "XYN-06",
+        "XYN-13"
+      ],
+      "status": "CANONICAL"
+    },
+    "XYN-06": {
+      "chain": "Chain 1C / 1D",
+      "candidates": [
+        "XYN-05",
+        "XYN-13"
+      ],
+      "status": "CANONICAL"
+    },
+    "XYN-07": {
+      "chain": "Chain 1B",
+      "candidates": [
+        "XYN-21",
+        "XYN-13"
+      ],
+      "status": "CANONICAL"
+    },
+    "XYN-08": {
+      "chain": "Chain 1C",
+      "candidates": [
+        "XYN-06",
+        "XYN-13"
+      ],
+      "status": "CANONICAL"
+    },
+    "XYN-09": {
+      "chain": "Chain 1A",
+      "candidates": [
+        "XYN-03",
+        "XYN-13"
+      ],
+      "status": "CANONICAL"
+    },
+    "XYN-10": {
+      "chain": "Chain 1D",
+      "candidates": [
+        "XYN-13",
+        "XYN-15"
+      ],
+      "status": "CANONICAL"
+    },
+    "XYN-11": {
+      "chain": "Chain 1D",
+      "candidates": [
+        "XYN-06",
+        "XYN-13"
+      ],
+      "status": "CANONICAL"
+    },
+    "XYN-12": {
+      "chain": "Stage 2",
+      "candidates": [
+        "XYN-13",
+        "XYN-14"
+      ],
+      "status": "CANONICAL"
+    },
+    "XYN-13": {
+      "chain": "Stage 2",
+      "candidates": [
+        "XYN-14"
+      ],
+      "status": "CANONICAL"
+    },
+    "XYN-14": {
+      "chain": "Stage 2 / Stage 6",
+      "candidates": [
+        "XYN-15",
+        "XYN-16"
+      ],
+      "status": "PROVISIONAL"
+    },
+    "XYN-15": {
+      "chain": "Stage 2",
+      "candidates": [
+        "XYN-14"
+      ],
+      "status": "CANONICAL"
+    },
+    "XYN-16": {
+      "chain": "Stage 3 / Stage 6",
+      "candidates": [
+        "XYN-14"
+      ],
+      "status": "CANONICAL"
+    },
+    "XYN-17": {
+      "chain": "Chain 1E",
+      "candidates": [
+        "XYN-05",
+        "XYN-08",
+        "XYN-13"
+      ],
+      "status": "CANONICAL"
+    },
+    "XYN-18": {
+      "chain": "Stage 0 / Cross-Stage",
+      "candidates": [
+        "XYN-14"
+      ],
+      "status": "CANONICAL"
+    },
+    "XYN-19": {
+      "chain": "Chain 1E",
+      "candidates": [
+        "XYN-12",
+        "XYN-13"
+      ],
+      "status": "CANONICAL"
+    },
+    "XYN-20": {
+      "chain": "Chain 1B",
+      "candidates": [
+        "XYN-21",
+        "XYN-13"
+      ],
+      "status": "CANONICAL"
+    },
+    "XYN-21": {
+      "chain": "Chain 1B",
+      "candidates": [
+        "XYN-13",
+        "XYN-14"
+      ],
+      "status": "CANONICAL"
+    }
+  }
+}

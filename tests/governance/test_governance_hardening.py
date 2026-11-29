@@ -36,7 +36,7 @@ class TestGOV01SideEffectAuthorization:
             assert report["status"] == "BLOCKED"
             assert report["error"] == "APPROVAL_REQUIRED"
 
-    def test_authorized_side_effect_executes_when_approval_granted(self):
+    def test_approved_side_effect_cannot_bypass_required_chain(self):
         with tempfile.TemporaryDirectory() as td:
             db_path = pathlib.Path(td) / "ledger.db"
             runs_path = pathlib.Path(td) / "runs"
@@ -63,8 +63,40 @@ class TestGOV01SideEffectAuthorization:
 
             report = pipeline.run("Deploy backend service", approval_id=aid)
             ledger.con.close()
-            assert report["status"] == "SUCCESS"
-            assert report["error"] is None
+            assert report["status"] == "BLOCKED"
+            assert report["error"] == "GOVERNANCE_CHAIN_REQUIRED"
+            assert report["routing"]["governance"] == {"verdict": "BOUNCE", "release_authorized": False}
+            assert len(runner.calls) == 1
+
+    def test_approved_release_runs_full_verification_without_authorizing_execution(
+        self, tmp_path, governed_workspace, governed_pass,
+    ):
+        ledger = Ledger(tmp_path / "approvals.db")
+        store = ApprovalStore(ledger)
+        approval_id = store.request(scope="task-deploy-001", target="deploy backend service", risk="HIGH")
+        store.grant(approval_id)
+
+        def handler(profile, prompt):
+            if "Ledger evidence_id:" in prompt:
+                return governed_pass(prompt)
+            if profile:
+                assert "Do not execute it" in prompt
+                return 0, "Review-only release package with rollback and accessibility evidence.", ""
+            return 0, "Paket siap diajukan ke Handler.", ""
+
+        pipeline = OrchestrationPipeline(
+            MockRunner(handler), tmp_path, approval_store=store, workspace=governed_workspace,
+        )
+        try:
+            report = pipeline.run("xyn @kanade deploy backend service", approval_id=approval_id)
+        finally:
+            ledger.close()
+        gate = report["routing"]["governance"]
+        assert report["status"] == "SUCCESS"
+        assert gate["verdict"] == "PASS-to-Handler" and not gate["release_authorized"]
+        assert [item["reviewer"] for item in report["qa_runs"][0]["history"]] == [
+            "xyn-08-db", "xyn-13-test", "xyn-15-sec", "xyn-14-aud", "xyn-16-rel",
+        ]
 
     def test_revoked_approval_fails_closed(self):
         with tempfile.TemporaryDirectory() as td:

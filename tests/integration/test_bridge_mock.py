@@ -10,6 +10,8 @@ import time
 import unittest
 from unittest.mock import patch
 
+from tests.hermes_support import review_output
+
 FILE = pathlib.Path(__file__).resolve().parents[2] / "integrations" / "hermes" / "plugin" / "xyn-orchestrator" / "xyn_bridge.py"
 spec = importlib.util.spec_from_file_location("xyn_bridge", FILE)
 b = importlib.util.module_from_spec(spec)
@@ -28,8 +30,8 @@ class MockHermes:
             self.calls.append((profile, prompt))
         if profile in self.broken:
             raise b.BridgeError("mock subprocess failed")
-        if profile in (b.QA, b.AUDITOR):
-            text = "VERDICT: PASS\nChecked the bounded response, limitation: no external data was consulted."
+        if "ARTIFACT EVIDENCE ID: " in prompt:
+            text = review_output(prompt)
         elif profile is None and "machine-parsed routing" in prompt:
             text = self.planner or '{"specialists":[{"profile":"03_xyn_fuyuka-researcher","objective":"Assess methodology"}],"parallel":false}'
         elif profile is None:
@@ -56,6 +58,8 @@ class TestBridge(unittest.TestCase):
         bad = [
             {"specialists":[{"profile":"01_xyn_ritsuka-orchestrator", "objective":"run"}],"parallel":False},
             {"specialists":[{"profile":"03_xyn_fuyuka-researcher", "objective":"test"}, {"profile":"03_xyn_fuyuka-researcher", "objective":"same"}],"parallel":True},
+            {"specialists":[{"profile":"03_xyn_fuyuka-researcher", "objective":"test"}, {"profile":"xyn-03-res", "objective":"same identity"}],"parallel":True},
+            {"specialists":[{"profile":["xyn-03-res"], "objective":"x"}],"parallel":False},
             {"specialists":[{"profile":"03_xyn_fuyuka-researcher", "objective":"x"}],"parallel":"yes"},
             {"specialists":[{"profile":"03_xyn_fuyuka-researcher", "objective":"x"}],"parallel":False, "unknown":1},
             {"specialists":[{"profile":"03_xyn_fuyuka-researcher", "objective":"x"}, {"profile":"04_xyn_miori-designer", "objective":"y"}],"parallel":False},
@@ -77,7 +81,7 @@ class TestBridge(unittest.TestCase):
         trace = b.run_bridge(runner, "Compare the methodology of two sample surveys")
         self.assertEqual(trace["state"], "COMPLETED")
         self.assertFalse(trace["native_delegation"])
-        self.assertEqual([p for p, _ in runner.calls], [None, "03_xyn_fuyuka-researcher", b.QA, None])
+        self.assertEqual([p for p, _ in runner.calls], [None, "03_xyn_fuyuka-researcher", "xyn-09-ai", None])
         self.assertEqual(trace["specialists"][0]["qa_verdict"], "PASS")
         self.assertEqual(trace["specialists"][0]["mode"], "DIRECT_PROFILE")
 
@@ -91,7 +95,8 @@ class TestBridge(unittest.TestCase):
         trace = b.run_bridge(runner, "Read-only UX and performance assessment")
         self.assertEqual(trace["state"], "COMPLETED")
         self.assertEqual(len(trace["specialists"]), 3)
-        self.assertEqual(sum(1 for p, _ in runner.calls if p == b.QA), 3)
+        self.assertCountEqual([p for p, prompt in runner.calls if "ARTIFACT EVIDENCE ID: " in prompt],
+                              ["xyn-21-perf", "xyn-21-perf", b.QA])
         self.assertEqual(sum(1 for p, _ in runner.calls if p is None), 2)
 
     def test_rinne_as_lead_reika_reviews(self):
@@ -105,13 +110,50 @@ class TestBridge(unittest.TestCase):
         trace = b.run_bridge(runner, "test", manual_lead="03_xyn_fuyuka-researcher")
         self.assertEqual(trace["state"], "PARTIAL_NOT_VERIFIED")
         self.assertEqual(trace["specialists"][0]["mode"], "UNAVAILABLE")
-        self.assertFalse(any(p == b.QA for p, _ in runner.calls))
+        self.assertFalse(any("ARTIFACT EVIDENCE ID: " in prompt for _, prompt in runner.calls))
 
     def test_qa_failure_blocks_verification(self):
-        runner = MockHermes(broken={b.QA})
+        runner = MockHermes(broken={"xyn-09-ai"})
         trace = b.run_bridge(runner, "test", manual_lead="03_xyn_fuyuka-researcher")
         self.assertEqual(trace["state"], "PARTIAL_NOT_VERIFIED")
         self.assertEqual(trace["specialists"][0]["qa_verdict"], "NOT_TESTED")
+
+    def test_unknown_evidence_and_limited_pass_block_final_synthesis(self):
+        class InvalidReview(MockHermes):
+            def __init__(self, verdict):
+                super().__init__()
+                self.verdict = verdict
+
+            def run(self, prompt, profile=None):
+                output = super().run(prompt, profile)
+                if "ARTIFACT EVIDENCE ID: " in prompt:
+                    review = json.loads(review_output(prompt, self.verdict))
+                    if self.verdict == "PASS":
+                        review["evidence_ids"] = ["E-unlogged"]
+                    output["text"] = json.dumps(review)
+                return output
+
+        for verdict in ("PASS", "PASS_WITH_LIMITATIONS"):
+            with self.subTest(verdict=verdict):
+                runner = InvalidReview(verdict)
+                trace = b.run_bridge(runner, "Compare survey methods", manual_lead="xyn-03-res")
+                self.assertEqual(trace["state"], "PARTIAL_NOT_VERIFIED")
+                self.assertEqual(trace["verification"]["qa_accepted"], 0)
+                self.assertFalse(any("EXECUTION TRACE:" in prompt for _, prompt in runner.calls))
+
+    def test_valid_review_cannot_authorize_an_empirical_overclaim(self):
+        class Overclaim(MockHermes):
+            def run(self, prompt, profile=None):
+                output = super().run(prompt, profile)
+                if "EXECUTION TRACE:" in prompt:
+                    output["text"] = "The result was verified against the raw dataset."
+                return output
+
+        trace = b.run_bridge(Overclaim(), "Compare survey methods", manual_lead="xyn-03-res")
+        self.assertEqual(trace["verification"]["qa_accepted"], 1)
+        self.assertEqual(trace["state"], "PARTIAL_NOT_VERIFIED")
+        self.assertTrue(trace["controller"]["overclaim_warnings"])
+        self.assertNotIn("raw dataset", trace["controller"]["final"])
 
     def test_ordinary_chat_remains_direct(self):
         runner = MockHermes(planner='{"kind":"direct","specialists":[],"parallel":false}')
@@ -158,12 +200,13 @@ profile=args[args.index('-p')+1] if '-p' in args else None
 prompt=args[args.index('-z')+1]
 if profile == '03_xyn_fuyuka-researcher':
     print('Samples are different; check response rates and timing.')
-elif profile == '13_xyn_rinne-tester':
-    print('VERDICT: PASS\\nText is adequate for a hypothetical question.')
+elif profile == '09_xyn_kotoha-ai':
+    evidence = next(line.split(': ', 1)[1] for line in prompt.splitlines() if line.startswith('ARTIFACT EVIDENCE ID: '))
+    print(json.dumps({'verdict':'PASS', 'evidence_ids':[evidence], 'rationale':'Written evidence is adequate for a hypothetical question.'}))
 elif 'machine-parsed routing' in prompt:
     print(json.dumps({'specialists':[{'profile':'03_xyn_fuyuka-researcher','objective':'Compare sample methods'}], 'parallel':False}))
 else:
-    print('Ritsuka reports Fuyuka comparison and Rinne QA PASS under DIRECT_PROFILE.')
+    print('Ritsuka reports Fuyuka comparison and Kotoha QA PASS under DIRECT_PROFILE.')
 """, encoding="utf-8")
             command = [sys.executable, str(FILE)]
             if os.name == "nt":
@@ -199,7 +242,7 @@ runpy.run_path(sys.argv[0], run_name="__main__")
             self.assertEqual(len(report), 1)
             trace = json.loads(report[0].read_text('utf-8'))
             self.assertFalse(trace['native_delegation'])
-            self.assertEqual(trace['specialists'][0]['qa_profile'], b.QA)
+            self.assertEqual(trace['specialists'][0]['qa_profile'], 'xyn-09-ai')
             self.assertEqual(trace['specialists'][0]['qa_verdict'], 'PASS')
 
 

@@ -13,7 +13,7 @@ import uuid
 from contextlib import contextmanager
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Any, Dict, Iterable, List, Optional
+from typing import Any, Callable, Dict, Iterable, List, Optional
 
 UTC_NOW = lambda: datetime.now(timezone.utc).isoformat(timespec="seconds")
 
@@ -194,14 +194,20 @@ class Ledger:
         task_id: str,
         actor: str,
         event: str,
-        detail: str = "",
+        detail: str | Callable[[], str] = "",
         evidence_ref: str = "",
+        *,
+        validate: Callable[[List[Dict[str, Any]]], None] | None = None,
     ) -> None:
+        """Append an event, optionally validating history in the same write transaction."""
         with self.tx():
+            if validate is not None:
+                validate(self.list_events(task_id))
+            body = detail() if callable(detail) else detail
             self.con.execute(
                 "INSERT INTO ledger_events(task_id, at, actor, event, detail, evidence_ref)"
                 " VALUES(?,?,?,?,?,?)",
-                (task_id, UTC_NOW(), actor, event, detail[:3000], evidence_ref[:1000]),
+                (task_id, UTC_NOW(), actor, event, body[:3000], evidence_ref[:1000]),
             )
 
     # -- tasks ------------------------------------------------------------

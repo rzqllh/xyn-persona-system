@@ -8,6 +8,8 @@ import pathlib
 import subprocess
 import unittest
 from unittest.mock import patch
+
+from tests.hermes_support import review_output
 ROOT=pathlib.Path(__file__).resolve().parents[2]
 PATH=ROOT/'integrations'/'hermes'/'plugin'/'xyn-orchestrator'/'xyn_bridge.py'
 spec=importlib.util.spec_from_file_location('xyn_controller_contract',PATH)
@@ -74,22 +76,22 @@ class EndToEndMockCLITests(unittest.TestCase):
                 return subprocess.CompletedProcess(argv,0,'{"kind":"specialist","specialists":[{"profile":"03_xyn_fuyuka-researcher","objective":"Survey sampling analysis"}],"parallel":false}','')
             if argv[1:3]==['-p','03_xyn_fuyuka-researcher']:
                 return subprocess.CompletedProcess(argv,0,'With comparable designs, the larger sample has lower sampling error, not automatically lower selection bias.','')
-            if argv[1:3]==['-p','13_xyn_rinne-tester']:
-                return subprocess.CompletedProcess(argv,0,'VERDICT: PASS_WITH_LIMITATIONS\nConditional reasoning is correct; real sampling methods remain unknown.','')
+            if argv[1:3]==['-p','09_xyn_kotoha-ai']:
+                return subprocess.CompletedProcess(argv,0,review_output(prompt),'')
             if 'EXECUTION TRACE:' in prompt and argv[1]=='-t':
-                return subprocess.CompletedProcess(argv,0,'Survei B lebih presisi secara sampling bila metodenya sebanding; bukan otomatis lebih tepercaya.','')
+                return subprocess.CompletedProcess(argv,0,'Dalam analisis konseptual, survei B lebih presisi secara sampling bila metodenya sebanding; bukan otomatis lebih tepercaya.','')
             return subprocess.CompletedProcess(argv,1,'','Unexpected invocation')
         with patch.object(bridge.subprocess,'run',side_effect=fake_hermes):
             trace=bridge.run_bridge(bridge.HermesRunner(exe='C:/Hermes/hermes.exe'), 'Bandingkan dua survei hipotetis')
         self.assertEqual(trace['state'],'COMPLETED',trace)
         self.assertEqual(trace['mode'],'DIRECT_PROFILE')
         self.assertEqual(trace['verification']['qa_accepted'],1)
-        self.assertEqual(trace['specialists'][0]['qa_profile'],bridge.QA)
-        self.assertEqual(trace['specialists'][0]['qa_verdict'],'PASS_WITH_LIMITATIONS')
+        self.assertEqual(trace['specialists'][0]['qa_profile'],'xyn-09-ai')
+        self.assertEqual(trace['specialists'][0]['qa_verdict'],'PASS')
         self.assertEqual(len(seen),4)
         self.assertEqual(seen[0][:3],['C:/Hermes/hermes.exe','-t','search'])
         self.assertEqual(seen[1][1:3],['-p','03_xyn_fuyuka-researcher'])
-        self.assertEqual(seen[2][1:3],['-p','13_xyn_rinne-tester'])
+        self.assertEqual(seen[2][1:3],['-p','09_xyn_kotoha-ai'])
         self.assertEqual(seen[3][:3],['C:/Hermes/hermes.exe','-t','search'])
 
     def test_package_install_contract_has_034_exact_tag(self):

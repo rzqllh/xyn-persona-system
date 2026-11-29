@@ -1,4 +1,4 @@
-"""Run the XYN management CLI as a module."""
+"""Run the XYN CLI as a module."""
 from .cli import main
 
 

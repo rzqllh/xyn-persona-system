@@ -20,7 +20,7 @@ Eight prebuilt targets provide the XYN prompts and adapter files. Consult each t
 
 ### Portable installation
 
-Run `python -m xyn list` from the XYN checkout to see the eight targets. The module and `xyn.py` expose the same four commands. The example uses `xyn.py` from the destination project so the checkout can stay elsewhere. It requires Python 3.10 or newer and uses the standard library.
+Run `python -m xyn list` from the XYN checkout to see the eight targets. Both entry points expose the four adapter-management commands `install`, `doctor`, `uninstall`, and `list`, plus `gate` for governance evidence. See the [governance commands](USAGE.md#governance-commands). The example uses `xyn.py` from the destination project so the checkout can stay elsewhere. It requires Python 3.10 or newer and uses the standard library.
 
 ```sh
 python /path/to/xyn.py install --target agents-md --dry-run

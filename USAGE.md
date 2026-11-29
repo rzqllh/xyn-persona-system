@@ -24,3 +24,13 @@ Override the task tier with `xyn --tier TIER_2_FEATURE Add CSV export with a set
 Ritsuka can assign one lead and up to two support slots per wave. Each specialist can use one assistant at depth 2 if a support slot is available and the host supports it. Ritsuka assigns an independent checker separately.
 
 `python -m xyn` manages adapter files with `install`, `doctor`, `uninstall` and `list`. See [installation](README.md#portable-installation) and the chosen target's `CAPABILITIES.md`.
+
+## Governance commands
+
+Run these from the project directory. Use `python /path/to/xyn.py` when the XYN checkout is elsewhere. All three commands share the project's `.xyn/governance.db`.
+
+1. `python -m xyn gate route --tier TIER_1_PATCH --task "Fix worker retry"` records a run and returns its `run_id` and review stages.
+2. `python -m xyn gate log-evidence --run RUN_ID --cmd "pytest -q" --exit 0 --summary "Worker retry tests passed"` records a completed command and returns an `evidence_id`. Supply the actual exit code. The CLI stores the command text without executing it.
+3. `python -m xyn gate check-verdict --run RUN_ID --verdict verdict.json` accepts a JSON object inline or from a file, for example `{"verdict":"PASS","evidence_id":"EVIDENCE_ID"}`. It exits nonzero for a blocked verdict, missing or invalid evidence, or invalid input.
+
+A successful evidence check validates the verdict for that run. Release authorization requires its own approvals.

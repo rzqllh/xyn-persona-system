@@ -8,6 +8,8 @@ import threading
 import time
 import unittest
 
+from tests.hermes_support import review_output
+
 FILE = pathlib.Path(__file__).resolve().parents[2] / "integrations" / "hermes" / "plugin" / "xyn-orchestrator" / "xyn_bridge.py"
 spec = importlib.util.spec_from_file_location("xyn_bridge_v02", FILE)
 b = importlib.util.module_from_spec(spec)
@@ -24,11 +26,11 @@ class SerialReviewer:
         self.reviewed = []
 
     def run(self, prompt, profile=None):
-        if profile in {"04_xyn_miori-designer", "07_xyn_hibiki-frontend", "21_xyn_suzune-performance"}:
+        if "ARTIFACT EVIDENCE ID: " not in prompt and profile in {"04_xyn_miori-designer", "07_xyn_hibiki-frontend", "21_xyn_suzune-performance"}:
             self.authors_started.wait()
             self.authors.append(profile)
             return {"text": f"Result from {profile}", "seconds": 0.01}
-        if profile == b.QA:
+        if "ARTIFACT EVIDENCE ID: " in prompt:
             if not self.review_lock.acquire(blocking=False):
                 self.qa_parallel_violation = True
                 raise b.BridgeError("concurrent reviewer")
@@ -37,13 +39,13 @@ class SerialReviewer:
                 self.reviewed.append(prompt)
             finally:
                 self.review_lock.release()
-            return {"text": "VERDICT: PASS_WITH_LIMITATIONS\nNo user data was inspected.", "seconds": 0.01}
+            return {"text": review_output(prompt), "seconds": 0.01}
         assert profile is None
         return {"text": "Ritsuka final synthesis", "seconds": 0.01}
 
 
 class TestV02(unittest.TestCase):
-    def test_three_authors_parallel_but_one_rinne_at_a_time(self):
+    def test_three_authors_parallel_but_reviewers_are_serial(self):
         r = SerialReviewer()
         trace = b.run_bridge(r, "Hypothetical onboarding", manual_lead="04_xyn_miori-designer",
                              manual_support=["07_xyn_hibiki-frontend", "21_xyn_suzune-performance"])
@@ -83,8 +85,8 @@ class TestV02(unittest.TestCase):
             def run(self, prompt, profile=None):
                 if profile == "07_xyn_hibiki-frontend":
                     raise b.BridgeError("subprocess returned exit 1")
-                if profile == b.QA:
-                    return {"text":"VERDICT: PASS\nReviewed", "seconds":0}
+                if "ARTIFACT EVIDENCE ID: " in prompt:
+                    return {"text":review_output(prompt), "seconds":0}
                 return {"text":"Some response", "seconds":0}
         trace = b.run_bridge(FailsOne(), "Scenario", manual_lead="04_xyn_miori-designer", manual_support=["07_xyn_hibiki-frontend"])
         self.assertEqual(trace["state"], "PARTIAL_NOT_VERIFIED")

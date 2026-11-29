@@ -11,16 +11,13 @@ import pathlib
 import threading
 
 from .xyn_bridge import (
-    AUDITOR,
     ID_TO_SLUG,
     MAX_TASK,
-    QA,
     ROSTER,
     SLUG_TO_ID,
     BridgeError,
     HermesRunner,
-    explicit_qa_verdict,
-    qa_has_reasoning,
+    has_accepted_review,
     run_bridge,
     save_report,
 )
@@ -125,14 +122,9 @@ def _verified_provenance(trace: dict) -> str:
         profile = item.get("profile")
         reviewer = item.get("qa_profile")
         verdict = item.get("qa_verdict")
-        expected = AUDITOR if profile in (QA, ID_TO_SLUG.get(QA)) else QA
-        detail = str(item.get("qa_detail", ""))
-        if (item.get("status") != "COMPLETED" or item.get("mode") != "DIRECT_PROFILE"
-                or item.get("qa_mode") != "DIRECT_PROFILE" or not str(item.get("output", "")).strip()
-                or reviewer != expected or verdict not in {"PASS", "PASS_WITH_LIMITATIONS"}
-                or explicit_qa_verdict(detail) != verdict or not qa_has_reasoning(detail)):
+        if not has_accepted_review(item):
             raise BridgeError("Completed orchestration lacks actual independent QA evidence")
-        reviewer_name = "Reika" if reviewer in (AUDITOR, ID_TO_SLUG.get(AUDITOR)) else "Rinne"
+        reviewer_name = _profile_name(reviewer)
         reviewer_slug = ID_TO_SLUG.get(reviewer, reviewer)
         attested.append(f"{profile} -> {reviewer_slug} ({reviewer_name}): {verdict}")
     if (verification.get("qa_accepted") != len(items)
@@ -143,40 +135,45 @@ def _verified_provenance(trace: dict) -> str:
     return "XYN_PROVENANCE=" + "; ".join(attested)
 
 
+def _profile_name(profile: str) -> str:
+    stable = SLUG_TO_ID.get(profile, profile)
+    return ROSTER.get(stable, profile).split(" - ", 1)[0]
+
+
 def _human_attribution(trace: dict) -> str:
-    """Factual, human-scale credits; detailed QA metadata remains in the JSON trace."""
+    """Factual credits, with detailed QA metadata kept in the JSON trace."""
     entries = []
     for item in trace.get("specialists", []):
-        prof = item.get("profile", "")
-        stable = SLUG_TO_ID.get(prof, prof)
-        name = ROSTER.get(stable, prof).split(" — ")[0]
-        reviewer = "Reika" if item.get("qa_profile") == AUDITOR else "Rinne"
-        verdict = item.get("qa_verdict")
-        quality = "lolos" if verdict == "PASS" else "lolos dengan catatan"
-        entries.append(f"{name} mengerjakan bagiannya; {reviewer} memeriksa dan menyatakan {quality}")
-    return "Yang terlibat: " + "; ".join(entries) + "." if entries else ""
+        name = _profile_name(item["profile"])
+        reviewer = _profile_name(item["qa_profile"])
+        entries.append(f"{name} mengerjakan bagiannya. {reviewer} memeriksa dan menyatakan hasilnya lolos")
+    return "Yang terlibat: " + ". ".join(entries) + "." if entries else ""
 
 
 def _friendly_blocker(trace: dict) -> str:
     """Fail closed without sending stack traces or implementation internals to Telegram."""
     specialists = trace.get("specialists") or []
+    if trace.get("controller", {}).get("overclaim_warnings"):
+        return "Gua tahan jawaban akhir karena ada klaim yang belum didukung bukti terverifikasi. Catatannya tersimpan secara lokal."
     if not specialists:
         return "Gua belum berhasil menyiapkan pembagian tugasnya, jadi belum ada hasil yang layak gua kirim. Catatan kegagalannya gua simpan untuk diperiksa."
     for item in specialists:
         prof = item.get("profile", "")
-        stable = SLUG_TO_ID.get(prof, prof)
-        name = ROSTER.get(stable, prof).split(" — ")[0]
+        name = _profile_name(prof)
+        reviewer = _profile_name(item.get("qa_profile", "pemeriksa"))
         if item.get("status") != "COMPLETED":
             return f"Bagian {name} belum berhasil dijalankan. Gua tahan kesimpulan akhir supaya nggak ada hasil yang cuma seolah-olah sudah dikerjakan. Detailnya tersimpan di catatan lokal."
         if item.get("qa_error"):
             return f"{name} sudah mengerjakan bagiannya, tapi pemeriksaan independen belum berhasil selesai. Gua belum akan menyebut jawabannya terverifikasi. Detailnya tersimpan di catatan lokal."
         verdict = item.get("qa_verdict")
+        if verdict == "PASS_WITH_LIMITATIONS":
+            return f"{reviewer} mencatat batasan yang masih menghalangi hasil {name} untuk dinyatakan lolos. Catatannya tersimpan secara lokal."
         if verdict in {"FAIL", "BLOCKED"}:
-            return f"{name} sudah mengerjakan analisisnya, tapi Rinne menemukan masalah yang belum lolos pemeriksaan. Gua tahan kesimpulannya daripada menyajikan jawaban yang belum layak dipercaya."
+            return f"{name} sudah mengerjakan analisisnya, tapi {reviewer} menemukan masalah yang belum lolos pemeriksaan. Gua tahan kesimpulannya daripada menyajikan jawaban yang belum layak dipercaya."
         if verdict == "NOT_TESTED":
             if item.get("qa_format_clarification_attempted") and not item.get("qa_format_valid"):
-                return f"{name} sudah mengerjakan analisisnya. Rinne juga merespons, tetapi verdict-nya tetap tidak terbaca jelas setelah satu kali klarifikasi. Gua tahan kesimpulan, bukan mengarang tanda lulus."
-            return f"{name} sudah mengerjakan analisisnya, tapi Rinne belum bisa memastikannya dari bukti yang tersedia. Gua tandai bagian itu belum terverifikasi, bukan gagal total."
+                return f"{name} sudah mengerjakan analisisnya. {reviewer} juga merespons, tetapi verdict-nya tetap tidak terbaca jelas setelah satu kali klarifikasi. Gua tahan kesimpulan, bukan mengarang tanda lulus."
+            return f"{name} sudah mengerjakan analisisnya, tapi {reviewer} belum bisa memastikannya dari bukti yang tersedia. Gua tandai bagian itu belum terverifikasi, bukan gagal total."
     return "Gua belum bisa menyelesaikan pemeriksaan dengan bukti yang konsisten. Kesimpulan akhirnya gua tahan dan catatannya tersimpan secara lokal."
 
 
@@ -238,9 +235,9 @@ def command(raw_args: str, *, platform: str = "", source=None, **kwargs) -> str:
         return "Akses XYN belum dikonfigurasi dengan benar. Gua nggak akan menjalankan tugas tanpa otorisasi."
     raw = raw_args.strip() if isinstance(raw_args, str) else ""
     if raw in {"", "help"}:
-        return "Tulis /xyn diikuti tugas lu. Gua yang pilih siapa perlu turun tangan, Rinne yang periksa hasilnya. Sekarang kita fokus ke analisis dan rencana dulu, bukan mengubah file atau sistem."
+        return "Tulis /xyn diikuti tugas lu. Gua yang pilih siapa perlu turun tangan dan siapa yang memeriksa hasilnya. Sekarang kita fokus ke analisis dan rencana dulu, bukan mengubah file atau sistem."
     if raw == "status":
-        return "Gua siap. Kasih tugasnya ke gua; kalau perlu spesialis, gua yang atur. Rinne bakal memeriksa hasil mereka sebelum gua menyampaikan kesimpulan ke lu."
+        return "Gua siap. Kasih tugasnya ke gua; kalau perlu spesialis, gua yang atur. Pemeriksa independen bakal memeriksa hasil mereka sebelum gua menyampaikan kesimpulan ke lu."
     return _execute(raw, platform=platform, source=source)
 
 
@@ -261,7 +258,7 @@ _TOOL_SCHEMA = {
     "name": "xyn_delegate",
     "description": (
         "For a specialist-owned read-only request, dispatch actual XYN specialist profiles and "
-        "independent Rinne QA via guarded external DIRECT_PROFILE subprocesses; not native Hermes delegation. "
+        "independent governance-assigned QA via guarded external DIRECT_PROFILE subprocesses; not native Hermes delegation. "
         "Use only for authorized owner requests. Never for changes, deployment or secret retrieval. "
         "Call once per task and report exact returned status."
     ),

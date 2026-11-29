@@ -7,6 +7,7 @@ import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
+from .gate import add_gate_parser
 from .state import (
     BACKUP,
     MARKER,
@@ -405,7 +406,7 @@ def list_targets(_args: argparse.Namespace) -> int:
 
 
 def _parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(prog="xyn", description="Manage prebuilt XYN persona adapters.")
+    parser = argparse.ArgumentParser(prog="xyn", description="Manage prebuilt XYN persona adapters and apply governance gates.")
     parser.add_argument("--dist", type=Path, default=DEFAULT_DIST, help="prebuilt targets directory")
     commands = parser.add_subparsers(dest="command", required=True)
     for name, action in (
@@ -424,6 +425,7 @@ def _parser() -> argparse.ArgumentParser:
         if name == "install":
             command.add_argument("--dry-run", action="store_true")
             command.add_argument("--force", action="store_true")
+    add_gate_parser(commands)
     return parser
 
 

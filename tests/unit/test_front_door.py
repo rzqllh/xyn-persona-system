@@ -60,7 +60,7 @@ def test_invalid_invocation_fails_before_dispatch(command):
     "xyn --tier TIER_1_PATCH @kanade fix a typo",
     "xyn fix a typo",
 ])
-def test_tier_is_announced_before_first_specialist_dispatch(tmp_path, command):
+def test_tier_is_announced_before_first_specialist_dispatch(tmp_path, command, governed_workspace, governed_pass):
     actions = []
 
     def handler(profile, prompt):
@@ -69,21 +69,21 @@ def test_tier_is_announced_before_first_specialist_dispatch(tmp_path, command):
             assert "- kanade:" in prompt
             assert "05_xyn_kanade-backend" not in prompt
             return 0, '{"lead":"kanade","support":[],"reasoning":"locally scoped fix"}', ""
-        if profile == HANDLE_TO_ID["rinne"]:
-            return 0, "The supplied change covers the spelling issue.\nVERDICT: PASS", ""
+        if "Ledger evidence_id:" in prompt:
+            return governed_pass(prompt)
         return 0, "Local text correction.", ""
 
     runner = MockRunner(handler)
-    pipeline = OrchestrationPipeline(runner, tmp_path, announce=actions.append)
+    pipeline = OrchestrationPipeline(runner, tmp_path, workspace=governed_workspace, announce=actions.append)
     report = pipeline.run(command)
     assert report["status"] == "SUCCESS"
     assert report["routing"]["tier"] == Tier.PATCH.value
     assert actions.index("Ritsuka · TIER_1_PATCH") < actions.index(HANDLE_TO_ID["kanade"])
-    assert "Spesialis: kanade | QA: rinne" in report["synthesis"]
+    assert "Spesialis: kanade | QA: tamaki" in report["synthesis"]
     assert ("controller" == actions[0]) is ("@kanade" not in command)
 
 
-def test_explicit_task_dispatch_serializes_shared_workspace_writers(tmp_path):
+def test_explicit_task_dispatch_serializes_shared_workspace_writers(tmp_path, governed_workspace, governed_pass):
     lead, support = (HANDLE_TO_ID[name] for name in ("kanade", "tamaki"))
     caller = get_ident()
     dispatches = []
@@ -91,16 +91,16 @@ def test_explicit_task_dispatch_serializes_shared_workspace_writers(tmp_path):
     def handler(profile, prompt):
         if profile is None and not dispatches:
             return 0, json.dumps({"lead": lead, "support": [support], "reasoning": "Two domains"}), ""
+        if "Ledger evidence_id:" in prompt:
+            return governed_pass(prompt)
         if profile in (lead, support):
             assert get_ident() == caller
             assert "serializes these assignments in the shared workspace" in prompt
             dispatches.append(profile)
             return 0, "Scoped edits finished before the assignment returned.", ""
-        if profile == HANDLE_TO_ID["rinne"]:
-            return 0, "The scoped edits address the fixtures.\nVERDICT: PASS", ""
         return 0, "The edits passed independent review.", ""
 
-    pipeline = OrchestrationPipeline(MockRunner(handler), tmp_path)
+    pipeline = OrchestrationPipeline(MockRunner(handler), tmp_path, workspace=governed_workspace)
     report = pipeline.run("xyn update backend and schema fixtures")
     assert report["status"] == "SUCCESS"
     assert report["routing"]["dispatch"] == "SERIAL_SHARED_WORKSPACE"
@@ -128,18 +128,20 @@ def test_dispatch_shared_capacity_and_one_child_per_specialist():
 
 
 @pytest.mark.parametrize(("dispatch_raises", "child_status"), [(False, "COMPLETED"), (True, "ERROR")])
-def test_assistant_contributor_cannot_check_and_status_uses_evidence(tmp_path, dispatch_raises, child_status):
+def test_assistant_contributor_cannot_check_and_status_uses_evidence(
+    tmp_path, dispatch_raises, child_status, governed_workspace, governed_pass,
+):
     parent = HANDLE_TO_ID["kanade"]
     helper = HANDLE_TO_ID["rinne"]
-    reviewer = HANDLE_TO_ID["reika"]
+    reviewer = HANDLE_TO_ID["tamaki"]
     events = []
 
     def handler(profile, prompt):
         events.append(profile)
         if profile == parent and "Return your deliverable" not in prompt:
             return 0, '{"assistant":"rinne","task":"Check fixture assumptions"}', ""
-        if profile == reviewer:
-            return 0, "The updated fixture captures the expected input.\nVERDICT: PASS", ""
+        if "Ledger evidence_id:" in prompt:
+            return governed_pass(prompt)
         return 0, "A focused delivery reflecting the fixture observations.", ""
 
     def dispatch(profile, prompt):
@@ -150,10 +152,14 @@ def test_assistant_contributor_cannot_check_and_status_uses_evidence(tmp_path, d
             raise OSError("Dispatcher failed after writing")
         return 0, "fixture observation", ""
 
-    pipeline = OrchestrationPipeline(MockRunner(handler), tmp_path, assistant_dispatch=dispatch)
-    report = pipeline.run("xyn @kanade probe fixture assumptions")
+    pipeline = OrchestrationPipeline(
+        MockRunner(handler), tmp_path, workspace=governed_workspace, assistant_dispatch=dispatch,
+    )
+    report = pipeline.run("xyn --tier TIER_1_PATCH @kanade probe fixture assumptions")
     assert report["status"] == "SUCCESS"
-    assert events == [parent, helper, parent, reviewer, None]
+    assert events == [
+        parent, helper, parent, reviewer, HANDLE_TO_ID["rinne"], HANDLE_TO_ID["yuzuki"], None,
+    ]
     assert report["qa_runs"][0]["reviewer"] == reviewer
     assert report["specialist_runs"][0]["assistant"]["depth"] == 2
 
@@ -163,13 +169,15 @@ def test_assistant_contributor_cannot_check_and_status_uses_evidence(tmp_path, d
     assert summary["evidence_id"] == report["evidence_id"]
     assert summary["specialists"] == ["kanade"]
     assert summary["assistants"] == [{"profile": "rinne", "status": child_status}]
-    assert summary["gates"] == [{"checker":"reika","verdict":"PASS","open":False}]
+    assert summary["gates"] == [{"checker":"tamaki","verdict":"PASS","open":False}]
     assert status["child_telemetry"] == "UNAVAILABLE"
     assert list(tmp_path.glob("xyn-*.json")) == prior_run_paths
-    assert events == [parent, helper, parent, reviewer, None]
+    assert events == [
+        parent, helper, parent, reviewer, HANDLE_TO_ID["rinne"], HANDLE_TO_ID["yuzuki"], None,
+    ]
 
 
-def test_missing_host_dispatcher_declines_assistant(tmp_path):
+def test_missing_host_dispatcher_declines_assistant(tmp_path, governed_workspace, governed_pass):
     parent = HANDLE_TO_ID["kanade"]
 
     def handler(profile, prompt):
@@ -177,17 +185,19 @@ def test_missing_host_dispatcher_declines_assistant(tmp_path):
             if "declined" in prompt:
                 return 0, "I examined the fixture directly.", ""
             return 0, '{"assistant":"hibiki","task":"Inspect fixture"}', ""
-        return 0, "The expected fixture assumptions were all addressed.\nVERDICT: PASS", ""
+        if "Ledger evidence_id:" in prompt:
+            return governed_pass(prompt)
+        return 0, "The expected fixture assumptions were all addressed.", ""
 
     runner = MockRunner(handler)
-    report = OrchestrationPipeline(runner, tmp_path).run("xyn @kanade inspect fixture")
+    report = OrchestrationPipeline(runner, tmp_path, workspace=governed_workspace).run("xyn @kanade inspect fixture")
     assert report["routing"]["assistant_dispatch"] == "UNAVAILABLE"
     assert report["specialist_runs"][0]["assistant"]["status"] == "DENIED"
     assert HANDLE_TO_ID["hibiki"] not in [call["profile"] for call in runner.calls]
 
 
 @pytest.mark.parametrize("maker", [None, "rinne"])
-def test_review_reads_current_diff_and_requires_makers_for_verification(tmp_path, maker):
+def test_review_reads_current_diff_and_requires_makers_for_verification(tmp_path, maker, governed_pass):
     workspace = tmp_path / "workspace"
     workspace.mkdir()
 
@@ -208,16 +218,20 @@ def test_review_reads_current_diff_and_requires_makers_for_verification(tmp_path
     (workspace / "new.txt").write_text("untracked sentinel\n", encoding="utf-8")
 
     def handler(profile, prompt):
+        if "administrative admission" in prompt:
+            return governed_pass(prompt)
         assert profile == HANDLE_TO_ID["reika" if maker else "rinne"]
         assert "+after" in prompt
         assert "excluded sentinel" not in prompt
         assert "untracked sentinel" not in prompt
+        if maker:
+            return governed_pass(prompt)
         return 0, "The tracked line changed from before to after.\nVERDICT: PASS", ""
 
     runner = MockRunner(handler)
     pipeline = OrchestrationPipeline(runner, tmp_path / "reports", workspace=workspace)
     report = pipeline.run("xyn review", review_makers=(maker,)) if maker else pipeline.run("xyn review")
-    assert len(runner.calls) == 1
+    assert len(runner.calls) == (3 if maker else 1)
     assert "untracked" in report["synthesis"]
     review = report["qa_runs"][0]
     if maker:
