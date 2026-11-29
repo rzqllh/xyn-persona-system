@@ -1,3 +1,15 @@
+# XYN Portable v3 · Handoff sementara
+
+**Observed.** Branch aktif `portable/v3` di `_sandbox/persona-agent-project`. Phase D selesai dengan `PASS_WITH_LIMITATIONS`. Phase E menambah katalog governance, aturan core, bridge Hermes, dan CLI `xyn gate`. Status, commit yang diuji, angka gate Windows, dan verdict QA ada di laporan Phase E. [Phase D](../audits/PHASE-D.md) · [Phase E](../audits/PHASE-E.md)
+
+**Unknown.** Dispatch governance native Antigravity dan Hermes live masih `NOT_VERIFIED`. Preflight Stage 0 dan eksekusi Stage 5–6 masih membutuhkan handoff. Owner perlu menetapkan checker independen saat Reika menjadi maker. [Keputusan runtime](../audits/RUNTIME-DECISIONS.md)
+
+**Berikutnya.** Phase F memverifikasi tree akhir, meregenerasi manifest, memindai rilis, mengulang matrix instalasi, dan mengganti handoff sementara ini. [Kontrak Phase F](../contract/XYN-PORTABLE-CONTRACT.md#8-phase-f--verify-and-handoff)
+
+Waiting for: GO phase=F
+
+---
+
 # XYN Persona Agent System — Handoff Document
 
 **Date:** 2026-11-01  
