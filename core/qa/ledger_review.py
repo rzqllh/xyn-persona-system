@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+from subprocess import SubprocessError
 from typing import Callable
 
 from ..evidence.ledger import digest_of
@@ -63,7 +64,19 @@ def review_artifact(
         prompt = _prompt(task, deliverable, evidence_id, checker)
         for attempt in range(2):
             code, output, _ = runner(checker, prompt)
-            current = refresh(source) if refresh else deliverable
+            try:
+                current = refresh(source) if refresh else deliverable
+            except (OSError, SubprocessError):
+                # An unreadable rendering still invalidates the checker if its mutation can be observed.
+                try:
+                    revised_fingerprint = fingerprint(deliverable)
+                except (OSError, SubprocessError):
+                    pass
+                else:
+                    engine.observe_artifact(
+                        run_id, artifact_id=artifact_id, checker=checker, fingerprint=revised_fingerprint,
+                    )
+                raise
             if engine.observe_artifact(
                 run_id, artifact_id=artifact_id, checker=checker, fingerprint=fingerprint(current),
             ):

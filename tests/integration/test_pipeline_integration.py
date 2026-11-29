@@ -1,10 +1,18 @@
 """Integration tests for the consolidated OrchestrationPipeline with MockRunner."""
 from __future__ import annotations
 
-import tempfile
+import json
 import pathlib
+import stat
+import subprocess
+import tempfile
+from types import SimpleNamespace
+
+import pytest
+
 from core.evidence.ledger import Ledger
 from core.governance.engine import GovernanceEngine
+from core.orchestration.inspection import MAX_UNTRACKED_FILE_BYTES
 from core.orchestration.pipeline import OrchestrationPipeline
 from core.orchestration.runner import MockRunner
 
@@ -140,5 +148,136 @@ def test_pipeline_invalidates_run_if_synthesis_edits_reviewed_workspace(tmp_path
     try:
         assert GovernanceEngine(ledger).finalize(gate["run_id"])["verdict"] == "BOUNCE"
         assert any(event["event"] == "RUN_INVALIDATED" for event in ledger.list_events(gate["run_id"]))
+    finally:
+        ledger.close()
+
+
+
+def test_pipeline_checker_and_admissions_inspect_new_workspace_text(tmp_path, governed_workspace, governed_pass):
+    observed = {"checkpoint": [], "admission": []}
+    artifact = {"path": "new-artifact.txt", "content": "New artifact content\n[REDACTED_CONFIDENTIAL]\n"}
+
+    def handler(profile, prompt):
+        if "independent governance checkpoint" in prompt:
+            evidence = prompt.split("Current untracked text artifacts (JSON path and content):\n", 1)[1]
+            observed["checkpoint"].append(json.loads(evidence))
+        elif "Observed checkpoint summary: " in prompt:
+            summary = json.loads(prompt.split("Observed checkpoint summary: ", 1)[1])
+            evidence = summary[0]["final_deliverable"].split(
+                "Current untracked text artifacts (JSON path and content):\n", 1,
+            )[1]
+            observed["admission"].append(json.loads(evidence))
+        if "Ledger evidence_id:" in prompt:
+            assert "Staged changes (HEAD to index):" in prompt
+            assert "+Staged edit hidden by the worktree" in prompt
+            assert "Unstaged changes (index to workspace):" in prompt
+            assert "-Staged edit hidden by the worktree" in prompt
+            assert "demo-credential-value" not in prompt
+            assert "protected fixture" not in prompt
+            return governed_pass(prompt)
+        if profile is not None:
+            tracked = governed_workspace / "artifact.txt"
+            original = tracked.read_bytes()
+            tracked.write_text("Staged edit hidden by the worktree\n", encoding="utf-8")
+            subprocess.run(["git", "add", tracked.name], cwd=governed_workspace, check=True)
+            tracked.write_bytes(original)
+            (governed_workspace / artifact["path"]).write_text(
+                "New artifact content\npassword: demo-credential-value\n", encoding="utf-8", newline="\n",
+            )
+            (governed_workspace / ".env.test").write_text("protected fixture", encoding="utf-8")
+            protected = governed_workspace / "credentials"
+            protected.mkdir()
+            (protected / "hidden.txt").write_text("protected fixture", encoding="utf-8")
+        return 0, "The specialist created an artifact.", ""
+
+    pipeline = OrchestrationPipeline(MockRunner(handler), tmp_path, workspace=governed_workspace)
+    report = pipeline.run("xyn @kanade fix a typo")
+    assert report["status"] == "SUCCESS"
+    assert observed == {"checkpoint": [[artifact]], "admission": [[artifact], [artifact]]}
+
+
+@pytest.mark.parametrize(
+    ("kind", "reason"),
+    [
+        ("untracked-binary", "contains binary data"),
+        ("untracked-oversize", "per-file review byte limit"),
+        ("untracked-symlink", "symlink or reparse point"),
+        ("tracked-binary", "contains a binary change"),
+        ("staged-binary-net-clean", "contains a binary change"),
+    ],
+)
+def test_pipeline_bounces_when_artifact_cannot_be_reviewed(
+    tmp_path, governed_workspace, monkeypatch, kind, reason,
+):
+    artifact = governed_workspace / "new-artifact"
+    if kind == "untracked-symlink":
+        outside = tmp_path / "outside.txt"
+        outside.write_text("Outside workspace", encoding="utf-8")
+        try:
+            artifact.symlink_to(outside)
+        except OSError:
+            # Windows may withhold symlink creation privileges from the test process.
+            # Exercise the reparse-point branch against a Git-visible fixture on that host.
+            artifact.write_text("Fixture for reparse metadata", encoding="utf-8")
+            original_lstat = pathlib.Path.lstat
+
+            def fixture_lstat(path, *args, **kwargs):
+                if path == artifact:
+                    return SimpleNamespace(st_mode=stat.S_IFREG, st_file_attributes=stat.FILE_ATTRIBUTE_REPARSE_POINT)
+                return original_lstat(path, *args, **kwargs)
+
+            monkeypatch.setattr(pathlib.Path, "lstat", fixture_lstat)
+
+    def handler(profile, prompt):
+        assert "Ledger evidence_id:" not in prompt
+        assert profile is not None
+        if kind == "untracked-oversize":
+            artifact.write_bytes(b"a" * (MAX_UNTRACKED_FILE_BYTES + 1))
+        elif kind == "staged-binary-net-clean":
+            tracked = governed_workspace / "artifact.txt"
+            original = tracked.read_bytes()
+            tracked.write_bytes(b"\0\x01")
+            subprocess.run(["git", "add", tracked.name], cwd=governed_workspace, check=True)
+            tracked.write_bytes(original)
+        elif kind != "untracked-symlink":
+            artifact.write_bytes(b"\0\x01")
+        if kind == "tracked-binary":
+            subprocess.run(["git", "add", "new-artifact"], cwd=governed_workspace, check=True)
+        return 0, "The specialist claims the artifact is correct.", ""
+
+    pipeline = OrchestrationPipeline(MockRunner(handler), tmp_path, workspace=governed_workspace)
+    report = pipeline.run("xyn @kanade fix a typo")
+    gate = report["routing"]["governance"]
+    assert report["status"] == "NOT_TESTED"
+    assert gate["verdict"] == "BOUNCE"
+    assert report["qa_runs"][0]["final_verdict"] == "BLOCKED"
+    assert reason in report["qa_runs"][0]["error"]
+    ledger = Ledger(tmp_path / "governance.db")
+    try:
+        assert any(event["event"] == "RUN_INVALIDATED" for event in ledger.list_events(gate["run_id"]))
+    finally:
+        ledger.close()
+
+
+
+def test_pipeline_invalidates_if_checker_creates_unreviewable_artifact(tmp_path, governed_workspace, governed_pass):
+    def handler(profile, prompt):
+        if "independent governance checkpoint" in prompt:
+            (governed_workspace / "unreviewable.bin").write_bytes(b"\0\x01")
+            return governed_pass(prompt)
+        assert "Ledger evidence_id:" not in prompt
+        return 0, "Observed workspace and fixture summary.", ""
+
+    pipeline = OrchestrationPipeline(MockRunner(handler), tmp_path, workspace=governed_workspace)
+    report = pipeline.run("xyn @kanade fix a typo")
+    gate = report["routing"]["governance"]
+    assert report["status"] == "NOT_TESTED"
+    assert "contains binary data" in report["qa_runs"][0]["error"]
+    ledger = Ledger(tmp_path / "governance.db")
+    try:
+        assert GovernanceEngine(ledger).finalize(gate["run_id"])["verdict"] == "BOUNCE"
+        event_names = {event["event"] for event in ledger.list_events(gate["run_id"])}
+        assert "RUN_INVALIDATED" in event_names
+        assert "CHECKER_BECAME_MAKER" in event_names
     finally:
         ledger.close()

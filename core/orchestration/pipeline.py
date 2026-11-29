@@ -31,7 +31,14 @@ from ..routing.router import (
     validate_routing_plan,
 )
 from .dispatch import DispatchWave
-from .inspection import artifact_fingerprint, current_diff, read_runs
+from .inspection import (
+    MAX_REVIEW_BYTES,
+    ReviewEvidenceError,
+    artifact_fingerprint,
+    current_diff,
+    read_runs,
+    untracked_text_evidence,
+)
 from .runner import Runner, classify_failure
 from .watchdog import ChildWatchdog
 
@@ -425,7 +432,15 @@ class OrchestrationPipeline:
 
             def refresh(source: str) -> str:
                 diff = current_diff(self.workspace)
-                return diff if tracked_only else f"{source}\n\nCurrent tracked workspace diff:\n{diff}"
+                if tracked_only:
+                    return diff
+                untracked = untracked_text_evidence(
+                    self.workspace, byte_budget=MAX_REVIEW_BYTES - len(diff.encode("utf-8")),
+                )
+                return (
+                    f"{source}\n\nCurrent tracked workspace diff:\n{diff}"
+                    f"\n\nCurrent untracked text artifacts (JSON path and content):\n{json.dumps(untracked)}"
+                )
 
             trace = review_artifact(
                 engine, run_id, artifact_id=artifact_id, makers=makers, task=task,
@@ -437,6 +452,8 @@ class OrchestrationPipeline:
                 review_admissions(engine, run_id, runner=run, task=task, artifacts=[trace], snapshot=snapshot)
             return trace, {"run_id": run_id, "workspace_fingerprint": snapshot(), **engine.finalize(run_id)}
         except (GovernanceError, OSError, sqlite3.Error, subprocess.SubprocessError) as exc:
+            if run_id is not None and isinstance(exc, ReviewEvidenceError):
+                engine.invalidate_run(run_id, reason=str(exc))
             return (
                 {"reviewer": None, "final_verdict": "BLOCKED", "is_approved": False, "error": str(exc)},
                 {"run_id": run_id, "verdict": BOUNCE, "release_authorized": False},
