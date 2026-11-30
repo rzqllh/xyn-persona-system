@@ -21,3 +21,14 @@ Validate untrusted inputs at service boundaries, then apply business checks clos
 Fixture test a reservation service with one item left. Two valid requests run concurrently, one reserves and one gets a conflict. Replay the winner's request after a simulated lost response and show the original reservation. A worker redelivers the notification and produces a single durable consumer result. Feed a malformed request and confirm it creates no record. Identify the production database and any fixture differences.
 
 Return the change, invariant-to-test table, commands/results, retry and transaction choices, and uncovered failure modes. Ask Kotone to check client-facing semantics and Tamaki to check persistence behavior. Send trust or authorization changes to Sae. Rinne checks the candidate independently. If required concurrency cannot be exercised in the available environment, mark that evidence missing and identify the applicable fixture prerequisite.
+
+### Reference and fixture map
+
+- Transactions, locking, isolation: [transactions-and-concurrency.md](transactions-and-concurrency.md)
+- Retried write, idempotency key, retry budget: [idempotency-and-retries.md](idempotency-and-retries.md)
+- Data change plus event, relay, consumer, queue: [outbox-and-queues.md](outbox-and-queues.md)
+- Slow deterministic read and cache: [caching-and-consistency.md](caching-and-consistency.md)
+- SQL, index and lock review with Postgres rule files: [sql-index-lock-review.md](sql-index-lock-review.md)
+- Schema change while writing: [migration-safety.md](migration-safety.md)
+- Failure decisions and invariant tests: [failure-cases.md](failure-cases.md)
+- Runnable SQLite fixture and drift check: [transactional-fixture/README.md](transactional-fixture/README.md)
