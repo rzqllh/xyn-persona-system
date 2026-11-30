@@ -22,11 +22,13 @@ class MockReviewer:
         self.profiles = []
     def run(self, prompt, profile=None):
         self.profiles.append(profile)
-        if profile == 'xyn-09-ai':
+        if profile in ('xyn-09-ai', 'xyn-03-res'):
             response = self.outputs.pop(0)
             return {'text': response(prompt) if callable(response) else response, 'seconds': 0.01}
         if profile is None and 'machine-parsed routing' in prompt:
             return {'text': json.dumps({'specialists':[{'profile':'03_xyn_fuyuka-researcher','objective':'Compare hypothetical survey methods'}], 'parallel':False}), 'seconds':0.01}
+        if profile is not None and 'ARTIFACT EVIDENCE ID: ' in prompt:
+            return {'text': review_output(prompt), 'seconds': 0.01}
         if profile is None:
             return {'text':'With comparable design, the larger sample has less sampling variance, but not necessarily less bias.', 'seconds':0.01}
         return {'text':'Under simple random sampling, the standard error decreases as 1/sqrt(n). It cannot establish reliability without the methods.', 'seconds':0.01}
@@ -149,7 +151,9 @@ class TestOwnerChat(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp, patch.dict(os.environ, {'LOCALAPPDATA':tmp}):
             response=p._execute('Compare two survey designs',platform='local',runner_factory=lambda:MockReviewer([review_output]))
             self.assertIn('Fuyuka',response)
-            self.assertIn('Kotoha',response)
+            # The real bridge adds Reika after Rinne (D-5 provisional checker).
+            self.assertIn('Reika',response)
+            self.assertIn('lolos',response)
             self.assertNotIn('XYN_STATUS',response)
             self.assertNotIn('EVIDENCE_ID',response)
             self.assertNotIn('DIRECT_PROFILE',response)

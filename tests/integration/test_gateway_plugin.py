@@ -40,7 +40,7 @@ class FakeContext:
 
 class FakeRunner:
     def run(self, prompt, profile=None):
-        if profile == 'xyn-09-ai':
+        if profile is not None and 'ARTIFACT EVIDENCE ID: ' in prompt:
             return {'text':review_output(prompt), 'seconds':0.01}
         if profile is None and 'machine-parsed routing' in prompt:
             return {'text':'{"kind":"specialist","specialists":[{"profile":"03_xyn_fuyuka-researcher","objective":"Assess methodology"}],"parallel":false}', 'seconds':0.01}
@@ -73,7 +73,7 @@ class PluginTests(unittest.TestCase):
             with patch.object(p, '_policy', return_value={'telegram_user_ids':['123456789']}):
                 with patch.object(p, '_legacy_session_context', return_value=('telegram', '123456789', 'dm')):
                     result = p._execute('Compare surveys', platform='', source=None, runner_factory=FakeRunner)
-                    self.assertIn('Kotoha', result)
+                    self.assertIn('Fuyuka', result)
                 with patch.object(p, '_legacy_session_context', return_value=('telegram', '123456789', 'group')):
                     result = p._execute('Compare surveys', platform='', source=None, runner_factory=FakeRunner)
                     self.assertIn('Akses', result)
@@ -116,7 +116,8 @@ class PluginTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d, patch.dict(os.environ, {'LOCALAPPDATA':d}):
             with patch.object(p, '_policy', return_value={'telegram_user_ids':['123456789']}):
                 response = p._execute('Compare surveys', platform='telegram', source=Source(123456789), runner_factory=FakeRunner)
-            self.assertIn('Kotoha', response)
+            self.assertIn('Reika', response)
+            self.assertIn('lolos', response)
             self.assertNotIn('QA=1/1', response)
             paths = list((pathlib.Path(d) / 'XynPersonaRuns').glob('*.json'))
             self.assertEqual(len(paths), 1)
@@ -133,7 +134,7 @@ class PluginTests(unittest.TestCase):
                 return res
         trace = bridge.run_bridge(MisattributingRunner(), "Compare hypothetical survey designs")
         self.assertEqual(trace["state"], "COMPLETED")
-        self.assertIn("09_xyn_kotoha-ai (Kotoha): PASS", _verified_provenance(trace))
+        self.assertIn("03_xyn_fuyuka-researcher -> 14_xyn_reika-auditor (Reika): PASS", _verified_provenance(trace))
         reviewed = trace["specialists"][0]["output"]
         trace["specialists"][0]["output"] = "Unreviewed revision"
         with self.assertRaises(p.BridgeError):
@@ -146,14 +147,15 @@ class PluginTests(unittest.TestCase):
     def test_provenance_reika_independent_qa_when_rinne_is_author(self):
         from xyn_testpkg.gateway import _verified_provenance
         from xyn_testpkg.gateway import xyn_bridge as bridge
-        class ReikaReviewer(FakeRunner):
-            def run(self, prompt, profile=None):
-                if profile == bridge.AUDITOR:
-                    return {"text":review_output(prompt), "seconds":0.01}
-                return super().run(prompt, profile)
-        trace = bridge.run_bridge(ReikaReviewer(), "Draft test plan", manual_lead=bridge.QA)
-        self.assertEqual(trace["state"], "COMPLETED")
-        self.assertIn("14_xyn_reika-auditor (Reika): PASS", _verified_provenance(trace))
+        trace = bridge.run_bridge(FakeRunner(), "Draft test plan", manual_lead=bridge.QA)
+        # Owner decision D-5 still marks Reika's checker mapping PROVISIONAL.
+        self.assertEqual(trace["state"], "PARTIAL_NOT_VERIFIED")
+        item = trace["specialists"][0]
+        self.assertTrue(item["qa_reviews"][-1].get("qa_accepted"))
+        self.assertFalse(p.has_accepted_review(item))
+        self.assertEqual(item["qa_profile"], bridge.AUDITOR)
+        self.assertEqual(item["qa_reviews"][0]["qa_profile"], bridge.AUDITOR)
+        self.assertFalse(p.has_accepted_review(item))
 
     def test_ordinary_chat_remains_direct(self):
         class Direct(FakeRunner):

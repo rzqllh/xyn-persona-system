@@ -38,8 +38,9 @@ def _probe(root: Path) -> None:
 
     def fake_hermes(argv, **kwargs):
         assert kwargs["shell"] is False
-        prompts.append(argv[-1])
-        prompt = argv[-1]
+        assert argv[-2:] == ["--query-file", "-"]
+        prompt = kwargs["input"]
+        prompts.append(prompt)
         if "machine-parsed routing" in prompt:
             response = json.dumps({
                 "specialists": [{"profile": "xyn-04-des", "objective": "Critique the layout",
@@ -51,7 +52,8 @@ def _probe(root: Path) -> None:
             response = json.dumps({"verdict": "PASS", "evidence_ids": [line.split(": ", 1)[1]],
                                    "rationale": "The scoped critique addresses the brief."})
         elif "-p" in argv:
-            assert argv[1:5] == ["-p", "04_xyn_miori-designer", "-t", "search"]
+            assert argv[1:3] == ["-p", "04_xyn_miori-designer"]
+            assert argv[argv.index("-t"):][:2] == ["-t", "search"]
             response = "The central heading needs a clearer relationship to its controls."
         else:
             response = "Clarify the visual grouping between the title and its controls."
@@ -89,7 +91,7 @@ def _probe(root: Path) -> None:
             assert item == {"path": item["path"], "sha256": hashlib.sha256(data).hexdigest(),
                             "byte_count": len(data)}, item
             assert data.decode("utf-8") in prompts[1]
-        assert process.call_count == 4
+        assert process.call_count == 6, [a[:3] for a, _ in process.call_args_list]
 
         process.reset_mock()
         (root / ".xyn-resources").rename(root / ".xyn-resources-missing")

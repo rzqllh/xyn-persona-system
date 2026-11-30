@@ -48,7 +48,10 @@ DOMAINS = {
 
 def rows(name: str) -> list[dict[str, str]]:
     with (DATA / f"{name}.csv").open(encoding="utf-8-sig", newline="") as handle:
-        result = list(csv.DictReader(handle, strict=True))
+        reader = csv.DictReader(handle, strict=True)
+        if reader.fieldnames is not None and len(set(reader.fieldnames)) != len(reader.fieldnames):
+            raise ValueError(f"Duplicate column header in {name}.csv")
+        result = list(reader)
     if not result or any(None in row or None in row.values() for row in result):
         raise ValueError(f"Invalid design data in {name}.csv")
     return result

@@ -520,6 +520,19 @@ def _one_qa(runner: HermesRunner, task: str, item: dict[str, Any]) -> dict[str, 
                 _record_qa(item, out, review, accepted)
                 if not accepted:
                     return item
+                if reviewer == QA:
+                    # Rinne authored this review, so Reika must audit it before
+                    # synthesis can treat the artifact as independently verified.
+                    out = _invoke(runner, review_prompt(task, item, QA), AUDITOR, phase="review")
+                    _record_invocation(item, out)
+                    review = parse_review_verdict(out["text"])
+                    accepted = _review_matches_artifact(review, evidence_id)
+                    if not accepted and review.get("verdict") not in ("FAIL", "BLOCKED", "NOT_TESTED", "PASS_WITH_LIMITATIONS"):
+                        review = {}
+                    item["qa_profile"] = AUDITOR
+                    _record_qa(item, out, review, accepted)
+                    if not accepted:
+                        return item
     except (BridgeError, GovernanceError) as exc:
         item.update({"qa_verdict": "NOT_TESTED", "qa_accepted": False, "qa_error": str(exc)})
     return item
@@ -543,11 +556,14 @@ def has_accepted_review(item: dict[str, Any]) -> bool:
             or not isinstance(evidence_id, str) or not evidence_id
             or item.get("artifact_sha256") != digest_of(output)):
         return False
+    receipts = item.get("qa_reviews")
     try:
         reviewers = _reviewers_for(item["profile"])
     except (BridgeError, GovernanceError, KeyError):
         return False
-    receipts = item.get("qa_reviews")
+    if isinstance(receipts, list) and [r.get("qa_profile") for r in receipts if isinstance(r, dict)] != reviewers:
+        # Rinne's own verdict is authored work, so Reika audits it as an extra receipt.
+        reviewers = [*reviewers, AUDITOR]
     if not isinstance(receipts, list) or len(receipts) != len(reviewers):
         return False
     for reviewer, receipt in zip(reviewers, receipts):

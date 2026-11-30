@@ -87,10 +87,10 @@ class TestBridge(unittest.TestCase):
         self.assertFalse(trace["native_delegation"])
         self.assertEqual([p for p, _ in runner.calls],
                          [None, "03_xyn_fuyuka-researcher", "xyn-09-ai", "xyn-13-test",
-                          "xyn-15-sec", "xyn-14-aud", None])
+                          "xyn-14-aud", None])
         self.assertEqual(trace["specialists"][0]["qa_profile"], "xyn-14-aud")
         self.assertEqual([receipt["qa_profile"] for receipt in trace["specialists"][0]["qa_reviews"]],
-                         ["xyn-09-ai", "xyn-13-test", "xyn-15-sec", "xyn-14-aud"])
+                         ["xyn-09-ai", "xyn-13-test", "xyn-14-aud"])
         self.assertEqual(trace["specialists"][0]["qa_verdict"], "PASS")
         self.assertEqual(trace["specialists"][0]["mode"], "DIRECT_PROFILE")
 
@@ -105,8 +105,10 @@ class TestBridge(unittest.TestCase):
         self.assertEqual(trace["state"], "COMPLETED")
         self.assertEqual(len(trace["specialists"]), 3)
         self.assertCountEqual([p for p, prompt in runner.calls if "ARTIFACT EVIDENCE ID: " in prompt],
-                              ["xyn-21-perf", "xyn-21-perf"] + [b.QA, b.SECURITY, b.AUDITOR] * 3)
-        self.assertTrue(all(len(item["qa_reviews"]) == 4 for item in trace["specialists"]))
+                              ["xyn-21-perf", "xyn-21-perf"] + [b.QA, b.AUDITOR] * 3)
+        # Rinne is followed by Reika because Rinne's own review must be independently audited.
+        self.assertTrue(all([r["qa_profile"] for r in item["qa_reviews"]][-2:] == [b.QA, b.AUDITOR]
+                            for item in trace["specialists"]))
         self.assertEqual(sum(1 for p, _ in runner.calls if p is None), 2)
 
     def test_rinne_as_lead_reika_reviews(self):
@@ -221,7 +223,7 @@ class TestBridge(unittest.TestCase):
                 maker_command = mock.call_args.args[0]
                 self.assertIn("Bundled entry XYN-04", mock.call_args.kwargs["input"])
                 self.assertIn(reference_bytes.decode("utf-8"), mock.call_args.kwargs["input"])
-                self.assertEqual(maker_command[-6:-4], ["-t", "search"])
+                self.assertEqual(maker_command[maker_command.index("-t"):][:2], ["-t", "search"])
                 invocation, = maker["competency_invocations"]
                 self.assertEqual(invocation["requested_profile"], "04_xyn_miori-designer")
                 self.assertEqual(invocation["selection"], "visual-review")
@@ -272,7 +274,7 @@ profile=args[args.index('-p')+1] if '-p' in args else None
 prompt=sys.stdin.read()
 if profile == '03_xyn_fuyuka-researcher':
     print('Samples are different; check response rates and timing.')
-elif profile == '09_xyn_kotoha-ai':
+elif '-p' in args and 'ARTIFACT EVIDENCE ID: ' in prompt:
     evidence = next(line.split(': ', 1)[1] for line in prompt.splitlines() if line.startswith('ARTIFACT EVIDENCE ID: '))
     print(json.dumps({'verdict':'PASS', 'evidence_ids':[evidence], 'rationale':'Written evidence is adequate for a hypothetical question.'}))
 elif 'machine-parsed routing' in prompt:
@@ -307,19 +309,22 @@ runpy.run_path(sys.argv[0], run_name="__main__")
 
             output = pathlib.Path(d) / "runs"
             command.extend(["--hermes", str(fake), "--task", "Compare survey methods", "--output-dir", str(output)])
-            proc = subprocess.run(command, capture_output=True, text=True)
+            env = dict(os.environ, PYTHONPATH=str(FILE.parents[2]))
+            proc = subprocess.run(command, capture_output=True, text=True, env=env)
             self.assertEqual(proc.returncode, 0, proc.stderr)
             self.assertIn('XYN_STATUS=COMPLETED', proc.stderr)
             report = list(output.glob('xyn-*.json'))
             self.assertEqual(len(report), 1)
             trace = json.loads(report[0].read_text('utf-8'))
             self.assertFalse(trace['native_delegation'])
-            self.assertEqual(trace['specialists'][0]['qa_profile'], 'xyn-09-ai')
+            self.assertEqual(trace['specialists'][0]['qa_profile'], 'xyn-14-aud')
+            self.assertEqual([r['qa_profile'] for r in trace['specialists'][0]['qa_reviews']],
+                             ['xyn-09-ai', 'xyn-13-test', 'xyn-14-aud'])
             self.assertEqual(trace['specialists'][0]['qa_verdict'], 'PASS')
             self.assertEqual([event["phase"] for event in trace["controller"]["competency_invocations"]],
                              ["routing", "reconciliation"])
             self.assertEqual([event["persona"] for event in trace["specialists"][0]["competency_invocations"]],
-                             ["XYN-03", "XYN-09"])
+                             ["XYN-03", "XYN-09", "XYN-13", "XYN-14"])
 
 
 if __name__ == "__main__":

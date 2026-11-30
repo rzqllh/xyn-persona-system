@@ -17,6 +17,8 @@ assert spec.loader
 spec.loader.exec_module(b)
 
 
+AUTHOR_SLUGS = ("04_xyn_miori-designer", "07_xyn_hibiki-frontend", "21_xyn_suzune-performance")
+
 class SerialReviewer:
     def __init__(self):
         self.authors_started = threading.Barrier(3, timeout=10)
@@ -26,7 +28,7 @@ class SerialReviewer:
         self.reviewed = []
 
     def run(self, prompt, profile=None):
-        if "ARTIFACT EVIDENCE ID: " not in prompt and profile in {"04_xyn_miori-designer", "07_xyn_hibiki-frontend", "21_xyn_suzune-performance"}:
+        if "ARTIFACT EVIDENCE ID: " not in prompt and any(profile in (slug, stable) for slug in AUTHOR_SLUGS for stable in (slug, b.SLUG_TO_ID.get(slug))):
             self.authors_started.wait()
             self.authors.append(profile)
             return {"text": f"Result from {profile}", "seconds": 0.01}
@@ -40,7 +42,7 @@ class SerialReviewer:
             finally:
                 self.review_lock.release()
             return {"text": review_output(prompt), "seconds": 0.01}
-        assert profile is None
+        assert profile is None, profile
         return {"text": "Ritsuka final synthesis", "seconds": 0.01}
 
 
@@ -51,10 +53,14 @@ class TestV02(unittest.TestCase):
                              manual_support=["07_xyn_hibiki-frontend", "21_xyn_suzune-performance"])
         self.assertEqual(trace["state"], "COMPLETED")
         self.assertEqual(len(r.authors), 3)
-        self.assertEqual(len(r.reviewed), 3)
+        self.assertEqual(len(r.reviewed), sum(len([p for p in item["qa_reviews"]]) for item in trace["specialists"]))
         self.assertFalse(r.qa_parallel_violation)
         self.assertEqual(trace["verification"], {"specialists_completed": 3, "specialists_total": 3,
                                                   "qa_accepted": 3, "qa_total": 3})
+        for item in trace["specialists"]:
+            receipts = [r["qa_profile"] for r in item["qa_reviews"]]
+            self.assertEqual(receipts[:len(b._reviewers_for(item["profile"]))], list(b._reviewers_for(item["profile"])))
+            self.assertTrue(all(r["qa_accepted"] for r in item["qa_reviews"]))
 
     def test_diagnose_only_status_no_owner_content(self):
         with tempfile.TemporaryDirectory() as d:
