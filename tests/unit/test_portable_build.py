@@ -23,6 +23,31 @@ def test_portable_validator_passes_on_repo():
     assert stats["single_file_ok"] is True
 
 
+def test_build_rejects_a_renamed_competency_resource_before_writing(tmp_path, monkeypatch, capsys):
+    marker = pathlib.Path("dist/codex/CAPABILITIES.md")
+    resources = pathlib.Path("dist/codex/.xyn-resources/codex/XYN-04")
+    outdated = resources / "old-method.md"
+    renamed = resources / "new-method.md"
+    (tmp_path / resources).mkdir(parents=True)
+    (tmp_path / "personas").mkdir()
+    (tmp_path / "personas" / "registry.json").write_text("[]", encoding="utf-8")
+    (tmp_path / marker).write_text("old marker", encoding="utf-8")
+    (tmp_path / outdated).write_bytes(b"old method")
+    monkeypatch.setattr(build_adapters, "ROOT", tmp_path)
+    monkeypatch.setattr(build_adapters, "collect_expected_files", lambda root: {
+        marker: "new marker",
+        renamed: b"new method",
+    })
+
+    assert build_adapters.main([]) == 1
+    assert outdated.as_posix() in capsys.readouterr().err
+    assert (tmp_path / marker).read_text(encoding="utf-8") == "old marker"
+    assert (tmp_path / outdated).read_bytes() == b"old method"
+    assert not (tmp_path / renamed).exists()
+    assert build_adapters.main(["--check"]) == 1
+    assert f"STALE_RESOURCE:{outdated.as_posix()}" in capsys.readouterr().err
+
+
 def test_exact_eight_dist_targets_and_capabilities_md():
     dist_dir = ROOT / "dist"
     found = sorted(d.name for d in dist_dir.iterdir() if d.is_dir())

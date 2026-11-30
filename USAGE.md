@@ -21,9 +21,35 @@ Ritsuka announces the tier before dispatch.
 
 Override the task tier with `xyn --tier TIER_2_FEATURE Add CSV export with a settings page`.
 
-Ritsuka can assign one lead and up to two support slots per wave. Each specialist can use one assistant at depth 2 if a support slot is available and the host supports it. Ritsuka assigns an independent checker separately.
+Ritsuka can assign one lead and up to two support slots per wave. Each specialist can use one assistant at depth 2 if a support slot is available and the host supports it. Ritsuka passes the assigned persona's local competency entry and assigns an independent checker separately. Native delegation requires a host that can perform and record it.
 
 `python -m xyn` manages adapter files with `install`, `doctor`, `uninstall` and `list`. See [installation](README.md#portable-installation) and the chosen target's `CAPABILITIES.md`.
+
+## Read a local competency
+
+From the XYN checkout root, run:
+
+```text
+python -m xyn competency XYN-04
+python -m xyn competency XYN-04 visual-review.md
+python -m xyn competency XYN-04 --target codex
+```
+
+The first command prints the persona's `SKILL.md` from `personas/<profile>/competencies/`. The second prints a named file relative to that entry. The third reads the prebuilt Codex bundle in `dist/codex/`. Use the canonical uppercase ID from the [roster](README.md#3-canonical-21-persona-roster).
+
+To read from an installed target, pass its install scope root and the target name. For a project-scope Codex install, point `--root` to the project directory that contains `.xyn-resources/codex/`.
+
+```text
+python /path/to/xyn.py competency XYN-04 visual-review.md --target codex --root /path/to/project
+```
+
+The command prints UTF-8 text. Use paths listed by the kit. Missing resources return a nonzero exit code. Supply the relevant files as attachments when the agent session lacks filesystem access. Keep using `xyn @miori <task>` in the agent session to request work through Ritsuka.
+
+## Stage the Hermes gateway plugin
+
+From a source checkout with the Hermes adapter built, run `python -m xyn.hermes_plugin <new-stage-directory>` with Python 3.10 or newer. The stage contains the gateway plugin, its Python modules and data, and the local Hermes competency bundle. Staging requires no running Hermes gateway. The fresh Windows gateway installer uses the same stage. The historical three-file updater lacks support for this layout.
+
+The gateway command and model tool resolve selected Markdown resources from the installed plugin directory. The guarded bridge passes those resources to Hermes direct-profile subprocesses using the existing search-only toolset. The detached package test substitutes Hermes responses and checks resource paths, hashes and missing-resource behavior. Live gateway registration, Telegram transport, model behavior and execution of linked local scripts still require separate host evidence.
 
 ## Governance commands
 

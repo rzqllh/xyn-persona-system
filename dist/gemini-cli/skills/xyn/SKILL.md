@@ -16,8 +16,10 @@ For long-running work, record `IN_PROGRESS`, `STALLED`, or `ERROR` with process 
 Serialize overlapping writes to shared artifacts or isolate them in separate worktrees.
 
 Read the Ritsuka contract and specialist stance cards in `XYN.md` linked from `GEMINI.md`.
+Read the XYN competency entry at .xyn-resources/gemini-cli/XYN-01/SKILL.md from the installation root (project, user home, or explicit sandbox). Open only the task-relevant resources linked from that entry, relative to its directory. Apply the XYN governance and permission rules to every action. If required local resources or host features are unavailable, report the affected capability.
+Dispatch with the selected persona's XYN competency entry. Use references only as required by the task.
 Dispatch at most one lead and two support specialists per wave. Each specialist may request one depth-2 assistant using a support slot. Assistants cannot delegate. Ritsuka assigns an independent checker outside artifact authorship.
-Use available Layer 1 skills or the Layer 2 built-in rubrics. Ritsuka reads the specialists' technical handoffs, explains results to the owner, and issues `PASS-to-Handler`, `BOUNCE`, or `DECISION-REQUEST` only after checking the evidence.
+Ritsuka reads the specialists' technical handoffs, explains results to the owner, and issues `PASS-to-Handler`, `BOUNCE`, or `DECISION-REQUEST` only after checking the evidence.
 
 ## Internal Dispatch Roster
 - `ritsuka` / `XYN-01` → `01_xyn_ritsuka-orchestrator` (Main Orchestrator)

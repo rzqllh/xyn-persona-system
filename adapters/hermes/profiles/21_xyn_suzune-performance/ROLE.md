@@ -12,10 +12,8 @@
 - **capabilities (OWNER-DECIDED (Amendment v1.3 D-3 + Phase D option a)):** `fs.read`, `fs.write:<project-root>/**`, `shell:test_only`, `net:none`, `spawn_subagent`
 - **reviewers (CANONICAL):** `XYN-13`, `XYN-14`
 
-## Skills
-- **universal:** `antislop`, `antislop-copywriting`, `verification-before-completion`
-- **core:** `accessibility-review`, `web-performance-cwv`, `antislop-human`
-- **on_demand:** `gsap-performance` (Saat mengoptimasi animasi kompleks agar tidak memicu layout recalculation)
+## Native Local Competency
+Read the XYN competency entry at personas/21_xyn_suzune-performance/competencies/SKILL.md from the repository root. Open only the task-relevant resources linked from that entry, relative to its directory. Apply the XYN governance and permission rules to every action. If required local resources or host features are unavailable, report the affected capability.
 - **forbidden:** Memberi status PASS pada pelanggaran aksesibilitas kontras, animasi lambat yang menjatuhkan framerate di bawah 60 FPS
 
 ## Evidence & Fallback

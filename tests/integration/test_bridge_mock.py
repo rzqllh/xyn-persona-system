@@ -1,5 +1,6 @@
 """No external Hermes calls: deterministic contracts for XYN direct-profile bridge."""
 from __future__ import annotations
+import hashlib
 import importlib.util
 import json
 import pathlib
@@ -38,6 +39,9 @@ class MockHermes:
             text = "Ritsuka: Fuyuka contributed the comparison, Rinne PASS. DIRECT_PROFILE, no native dispatch."
         else:
             text = "The reports need a matched population and sampling design; no reports were read."
+        if profile == b.AUDITOR:
+            parsed = json.loads(text)
+            text = json.dumps({**parsed, "rationale": "The independent response check is supported by the recorded written evidence."})
         return {"profile": profile or b.CONTROLLER, "mode": "DIRECT_PROFILE" if profile else "CONTROLLER_ONESHOT", "text": text, "seconds": 0.01, "exit_code": 0}
 
 
@@ -81,7 +85,12 @@ class TestBridge(unittest.TestCase):
         trace = b.run_bridge(runner, "Compare the methodology of two sample surveys")
         self.assertEqual(trace["state"], "COMPLETED")
         self.assertFalse(trace["native_delegation"])
-        self.assertEqual([p for p, _ in runner.calls], [None, "03_xyn_fuyuka-researcher", "xyn-09-ai", None])
+        self.assertEqual([p for p, _ in runner.calls],
+                         [None, "03_xyn_fuyuka-researcher", "xyn-09-ai", "xyn-13-test",
+                          "xyn-15-sec", "xyn-14-aud", None])
+        self.assertEqual(trace["specialists"][0]["qa_profile"], "xyn-14-aud")
+        self.assertEqual([receipt["qa_profile"] for receipt in trace["specialists"][0]["qa_reviews"]],
+                         ["xyn-09-ai", "xyn-13-test", "xyn-15-sec", "xyn-14-aud"])
         self.assertEqual(trace["specialists"][0]["qa_verdict"], "PASS")
         self.assertEqual(trace["specialists"][0]["mode"], "DIRECT_PROFILE")
 
@@ -96,14 +105,16 @@ class TestBridge(unittest.TestCase):
         self.assertEqual(trace["state"], "COMPLETED")
         self.assertEqual(len(trace["specialists"]), 3)
         self.assertCountEqual([p for p, prompt in runner.calls if "ARTIFACT EVIDENCE ID: " in prompt],
-                              ["xyn-21-perf", "xyn-21-perf", b.QA])
+                              ["xyn-21-perf", "xyn-21-perf"] + [b.QA, b.SECURITY, b.AUDITOR] * 3)
+        self.assertTrue(all(len(item["qa_reviews"]) == 4 for item in trace["specialists"]))
         self.assertEqual(sum(1 for p, _ in runner.calls if p is None), 2)
 
     def test_rinne_as_lead_reika_reviews(self):
         runner = MockHermes()
         trace = b.run_bridge(runner, "Test plan", manual_lead=b.QA)
         self.assertEqual(trace["specialists"][0]["qa_profile"], b.AUDITOR)
-        self.assertEqual(trace["state"], "COMPLETED")
+        self.assertEqual(trace["specialists"][0]["qa_reviews"][-1]["qa_profile"], b.AUDITOR)
+        self.assertEqual(trace["state"], "PARTIAL_NOT_VERIFIED")
 
     def test_subprocess_specialist_failed_is_not_claimed(self):
         runner = MockHermes(broken={"03_xyn_fuyuka-researcher"})
@@ -178,7 +189,68 @@ class TestBridge(unittest.TestCase):
             self.assertEqual(result["text"], 'valid text')
             cmd = mock.call_args.args[0]
             self.assertFalse(mock.call_args.kwargs["shell"])
-            self.assertEqual(cmd, ["C:/stub/hermes.exe", "-p", "03_xyn_fuyuka-researcher", "-t", "search", "-z", 'foo "bar" $(danger)'])
+            self.assertEqual(cmd, ["C:/stub/hermes.exe", "-p", "03_xyn_fuyuka-researcher",
+                                   "chat", "--cli", "-Q", "-t", "search", "--query-file", "-"])
+            self.assertEqual(mock.call_args.kwargs["input"][-len('foo "bar" $(danger)'):], 'foo "bar" $(danger)')
+            self.assertNotIn('foo "bar" $(danger)', " ".join(cmd))
+            self.assertIn("XYN native competency for XYN-03", mock.call_args.kwargs["input"])
+
+    def test_bundle_can_supply_a_selected_reference_to_one_persona(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = pathlib.Path(directory)
+            bundle = root / ".xyn-resources" / "hermes"
+            for persona_id in ("XYN-04", "XYN-13"):
+                profile_dir = bundle / persona_id
+                profile_dir.mkdir(parents=True)
+                (profile_dir / "SKILL.md").write_text(f"Bundled entry {persona_id}", encoding="utf-8")
+            reference = bundle / "XYN-04" / "visual-review.md"
+            reference_bytes = "Scoped reference contents\r\nSecond line: Miōri\r\n".encode("utf-8")
+            reference.write_bytes(reference_bytes)
+            (bundle / "XYN-13" / "evidence.md").write_text("Scoped reviewer procedure", encoding="utf-8")
+            runner = b.HermesRunner(
+                exe="C:/stub/hermes.exe", competency_root=root,
+            )
+            response = subprocess.CompletedProcess([], 0, "valid text", "")
+            with patch.object(b.subprocess, "run", return_value=response) as mock:
+                task = "Review a design."
+                plan = b.validate_plan({"parallel": False, "specialists": [{
+                    "profile": "04_xyn_miori-designer", "objective": "Critique the layout",
+                    "competency": "visual-review",
+                }]})
+                maker = b._one_specialist(runner, task, plan[0])
+                maker_command = mock.call_args.args[0]
+                self.assertIn("Bundled entry XYN-04", mock.call_args.kwargs["input"])
+                self.assertIn(reference_bytes.decode("utf-8"), mock.call_args.kwargs["input"])
+                self.assertEqual(maker_command[-6:-4], ["-t", "search"])
+                invocation, = maker["competency_invocations"]
+                self.assertEqual(invocation["requested_profile"], "04_xyn_miori-designer")
+                self.assertEqual(invocation["selection"], "visual-review")
+                self.assertEqual(invocation["delivery"], "SUBPROCESS_RETURNED")
+                self.assertEqual(invocation["resources"][1], {
+                    "path": ".xyn-resources/hermes/XYN-04/visual-review.md",
+                    "sha256": hashlib.sha256(reference_bytes).hexdigest(),
+                    "byte_count": len(reference_bytes),
+                })
+                runner.run("Check the review.", profile=b.QA, phase="review")
+                self.assertIn("Bundled entry XYN-13", mock.call_args.kwargs["input"])
+                self.assertIn("Scoped reviewer procedure", mock.call_args.kwargs["input"])
+                self.assertNotIn("Scoped reference contents", mock.call_args.kwargs["input"])
+
+                mock.reset_mock()
+                reference.write_text("x" * b.MAX_COMPETENCY, encoding="utf-8")
+                with self.assertRaisesRegex(b.BridgeError, "exceeds"):
+                    runner.run(task, profile="04_xyn_miori-designer", competency="visual-review")
+                reference.unlink()
+                with self.assertRaisesRegex(b.BridgeError, "resource not found"):
+                    runner.run(task, profile="04_xyn_miori-designer", competency="visual-review")
+                mock.assert_not_called()
+
+    def test_routing_rejects_a_path_or_another_personas_competency(self):
+        for profile, competency in (("xyn-04-des", "visual-review.md"), ("xyn-03-res", "visual-review")):
+            with self.subTest(profile=profile, competency=competency), self.assertRaises(b.BridgeError):
+                b.validate_plan({"parallel": False, "specialists": [{
+                    "profile": profile, "objective": "Assess the artifact", "competency": competency,
+                }]})
 
     def test_local_report_saved_private(self):
         with tempfile.TemporaryDirectory() as d:
@@ -197,7 +269,7 @@ class TestBridge(unittest.TestCase):
 import json, sys
 args=sys.argv[1:]
 profile=args[args.index('-p')+1] if '-p' in args else None
-prompt=args[args.index('-z')+1]
+prompt=sys.stdin.read()
 if profile == '03_xyn_fuyuka-researcher':
     print('Samples are different; check response rates and timing.')
 elif profile == '09_xyn_kotoha-ai':
@@ -244,6 +316,10 @@ runpy.run_path(sys.argv[0], run_name="__main__")
             self.assertFalse(trace['native_delegation'])
             self.assertEqual(trace['specialists'][0]['qa_profile'], 'xyn-09-ai')
             self.assertEqual(trace['specialists'][0]['qa_verdict'], 'PASS')
+            self.assertEqual([event["phase"] for event in trace["controller"]["competency_invocations"]],
+                             ["routing", "reconciliation"])
+            self.assertEqual([event["persona"] for event in trace["specialists"][0]["competency_invocations"]],
+                             ["XYN-03", "XYN-09"])
 
 
 if __name__ == "__main__":

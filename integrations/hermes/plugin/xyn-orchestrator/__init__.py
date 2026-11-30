@@ -205,7 +205,7 @@ def _execute(task: str, *, platform: str | None, source=None, runner_factory=Non
     if not _LOCK.acquire(blocking=False):
         return "Gua masih mengoordinasikan tugas sebelumnya. Gua selesaikan yang itu dulu supaya hasilnya nggak bertabrakan."
     try:
-        runner = runner_factory() if runner_factory is not None else HermesRunner(timeout=150)
+        runner = runner_factory() if runner_factory is not None else HermesRunner(timeout=150, competency_root=_ROOT)
         trace = run_bridge(runner, task.strip())
         save_report(trace, pathlib.Path(os.environ.get("LOCALAPPDATA", str(pathlib.Path.home()))) / "XynPersonaRuns")
         # Only valid structured reviewer provenance can authorize a success reply.

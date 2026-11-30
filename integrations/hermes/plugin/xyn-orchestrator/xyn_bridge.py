@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """XYN Hermes compatibility bridge: real direct-profile one-shot runs, never native delegation.
 
-Stdlib-only, no Hermes source/config changes. Python >=3.10. Read-only toolset selection
-is limited to Hermes 'search' (web_search) by default; terminal/file tools not exposed.
+Stdlib-only, no Hermes source/config changes. Python >=3.10. Requests the Hermes
+'search' toolset. Effective extensions and approvals are controlled by the host.
 No credentials are read or copied. Dedicated profile identity is selected with -p.
 """
 from __future__ import annotations
@@ -20,29 +20,52 @@ import sys
 import time
 import uuid
 from contextlib import closing
+from importlib import import_module
 from typing import Any
 
-# Running this file directly starts Python on the plugin directory rather than
-# the repository root. Resolve only the checkout that contains this bridge.
-if __name__ == "__main__" and len(pathlib.Path(__file__).resolve().parents) > 4:
-    repository = pathlib.Path(__file__).resolve().parents[4]
-    if (repository / "core" / "routing" / "router.py").is_file():
-        sys.path.insert(0, str(repository))
-from core.evidence.ledger import Ledger, digest_of
-from core.evidence.overclaim import detect_overclaims
-from core.governance.engine import GovernanceEngine, GovernanceError, parse_review_verdict, reviewer_chain
-from core.qa.verdict import Verdict, explicit_qa_verdict as parse_legacy_verdict
-from core.routing import router
-from core.routing.front_door import Tier
-from core.routing.roster import (
-    CONTROLLER,
-    ID_TO_SLUG,
-    QA_AUDITOR as AUDITOR,
-    QA_PRIMARY as QA,
-    ROSTER,
-    SLUG_TO_ID,
-    normalize_profile_id,
+_PLUGIN_ROOT = pathlib.Path(__file__).resolve().parent
+_RUNTIME_ROOT = _PLUGIN_ROOT / "_runtime"
+_INSTALLED = _RUNTIME_ROOT.is_dir()
+_SOURCE_ROOT = (
+    _PLUGIN_ROOT.parents[3]
+    if _PLUGIN_ROOT.parts[-4:] == ("integrations", "hermes", "plugin", "xyn-orchestrator")
+    else None
 )
+
+# Detached gateway imports stay private to the plugin namespace. Only standalone
+# script mode needs an import path because it has no parent plugin package.
+if _SOURCE_ROOT is None and not _INSTALLED:
+    raise ImportError("XYN Hermes plugin runtime is missing")
+if __name__ == "__main__":
+    sys.path.insert(0, str(_RUNTIME_ROOT if _INSTALLED else _SOURCE_ROOT))
+
+
+def _runtime_module(name: str):
+    if _INSTALLED and __package__:
+        return import_module(f"._runtime.{name}", __package__)
+    return import_module(name)
+
+
+_ledger = _runtime_module("core.evidence.ledger")
+Ledger, digest_of = _ledger.Ledger, _ledger.digest_of
+detect_overclaims = _runtime_module("core.evidence.overclaim").detect_overclaims
+_governance = _runtime_module("core.governance.engine")
+GovernanceEngine, GovernanceError = _governance.GovernanceEngine, _governance.GovernanceError
+parse_review_verdict, reviewer_chain = _governance.parse_review_verdict, _governance.reviewer_chain
+_transport = _runtime_module("core.hermes_transport")
+HermesTransportError, chat_invocation = _transport.HermesTransportError, _transport.chat_invocation
+_verdict = _runtime_module("core.qa.verdict")
+Verdict, parse_legacy_verdict = _verdict.Verdict, _verdict.explicit_qa_verdict
+router = _runtime_module("core.routing.router")
+Tier = _runtime_module("core.routing.front_door").Tier
+_roster = _runtime_module("core.routing.roster")
+CONTROLLER, AUDITOR, QA = _roster.CONTROLLER, _roster.QA_AUDITOR, _roster.QA_PRIMARY
+ROSTER, ID_TO_SLUG, SLUG_TO_ID = _roster.ROSTER, _roster.ID_TO_SLUG, _roster.SLUG_TO_ID
+normalize_profile_id = _roster.normalize_profile_id
+get_reviewer_for = _roster.get_reviewer_for
+_competencies = _runtime_module("xyn.competencies")
+CompetencyError = _competencies.CompetencyError
+bundle_entry, load_resource = _competencies.bundle_entry, _competencies.load_resource
 
 # Installer intentionally excludes xyn-01-xyn from Hermes profiles to preserve the
 # owner's live main SOUL. Controller calls therefore use default Hermes runtime,
@@ -57,11 +80,42 @@ RITSUKA_CONTEXT = (
 )
 
 VERDICTS = {v.value for v in Verdict}
+# This bridge reviews read-only responses without issuing Stage 2 release evidence.
 REVIEW_TIER = Tier.PATCH.value
 REVIEW_SCHEMA = '{"verdict":"PASS","evidence_ids":["<supplied ID>"],"rationale":"why the submitted evidence supports this verdict"}'
 MAX_TASK = 2400
 MAX_OUTPUT = 6500
 MAX_PROMPT = 50000
+MAX_COMPETENCY = 6000
+_MIORI_REFERENCES = {
+    "design-system": "design-system.md",
+    "art-direction": "research-and-direction.md",
+    "motion": "interaction-and-motion.md",
+    "visual-review": "visual-review.md",
+}
+_COMPETENCY_REFERENCES = {
+    "XYN-01": "orchestrate.md",
+    "XYN-02": "specify.md",
+    "XYN-03": "evidence.md",
+    "XYN-04": _MIORI_REFERENCES["design-system"],
+    "XYN-05": "WORKFLOW.md",
+    "XYN-06": "WORKFLOW.md",
+    "XYN-07": "WORKFLOW.md",
+    "XYN-08": "WORKFLOW.md",
+    "XYN-09": "WORKFLOW.md",
+    "XYN-10": "WORKFLOW.md",
+    "XYN-11": "WORKFLOW.md",
+    "XYN-12": "diagnose.md",
+    "XYN-13": "strategy.md",
+    "XYN-14": "audit.md",
+    "XYN-15": "WORKFLOW.md",
+    "XYN-16": "WORKFLOW.md",
+    "XYN-17": "document.md",
+    "XYN-18": "handoff.md",
+    "XYN-19": "refactor.md",
+    "XYN-20": "WORKFLOW.md",
+    "XYN-21": "WORKFLOW.md",
+}
 
 
 class BridgeError(Exception):
@@ -105,7 +159,7 @@ def validate_plan(obj: dict[str, Any]) -> list[dict[str, str]]:
         raise BridgeError("Dependent multi-agent waves not supported: fail closed")
     result = []
     for idx, job in enumerate(jobs):
-        if not isinstance(job, dict) or set(job) != {"profile", "objective"}:
+        if not isinstance(job, dict) or set(job) not in ({"profile", "objective"}, {"profile", "objective", "competency"}):
             raise BridgeError("Invalid specialist entry")
         profile, objective = job["profile"], job["objective"]
         if not isinstance(profile, str):
@@ -113,6 +167,11 @@ def validate_plan(obj: dict[str, Any]) -> list[dict[str, str]]:
         if not isinstance(objective, str) or not objective.strip() or len(objective) > 600:
             raise BridgeError("Invalid specialist objective")
         result.append({"profile": profile, "objective": objective.strip(), "role": "lead" if idx == 0 else "support"})
+        if "competency" in job:
+            competency = job["competency"]
+            if not isinstance(competency, str) or competency not in _MIORI_REFERENCES:
+                raise BridgeError("Unknown routing competency")
+            result[-1]["competency"] = competency
     profiles = [job["profile"] for job in result]
     try:
         lead, support, _ = router.validate_routing_plan({"lead": profiles[0], "support": profiles[1:]})
@@ -124,6 +183,8 @@ def validate_plan(obj: dict[str, Any]) -> list[dict[str, str]]:
         # Preserve existing Hermes profile names, mapping other exact registry aliases.
         value = job["profile"]
         job["profile"] = value if value in ROSTER or value in SLUG_TO_ID else normalize_profile_id(value)
+        if "competency" in job and not SLUG_TO_ID.get(job["profile"], job["profile"]).startswith("xyn-04-"):
+            raise BridgeError("Routing competency is outside the assigned profile")
     return result
 
 
@@ -149,7 +210,10 @@ def _has_review_reasoning(rationale: Any) -> bool:
 
 
 def expected_reviewer(profile: str) -> str:
-    return reviewer_chain((profile,), REVIEW_TIER)[0]
+    maker = normalize_profile_id(profile)
+    if maker not in ROSTER:
+        raise BridgeError("Unknown specialist author")
+    return get_reviewer_for(maker)
 
 
 def require_limited(text: str, label: str, cap: int) -> str:
@@ -159,35 +223,94 @@ def require_limited(text: str, label: str, cap: int) -> str:
 
 
 class HermesRunner:
-    def __init__(self, exe: str | None = None, timeout: int = 240, toolsets: str = "search"):
+    def __init__(self, exe: str | None = None, timeout: int = 240, toolsets: str = "search", *,
+                 competency_root: pathlib.Path | None = None,
+                 competency_resources: tuple[str, ...] = ()):
         self.exe = exe or shutil.which("hermes.exe") or shutil.which("hermes") or ""
         self.timeout = timeout
         self.toolsets = toolsets
+        self.competency_root = _PLUGIN_ROOT if competency_root is None and _INSTALLED else competency_root
+        self.competency_resources: dict[str, list[str]] = {}
+        for selection in competency_resources:
+            persona_id, separator, resource = selection.partition("=")
+            if not separator or not resource.endswith(".md") or resource == "SKILL.md":
+                raise BridgeError("Select a Markdown reference as XYN-04=visual-review.md")
+            try:
+                bundle_entry("hermes", persona_id)
+            except CompetencyError as exc:
+                raise BridgeError(str(exc)) from exc
+            resources = self.competency_resources.setdefault(persona_id, [])
+            if resource in resources:
+                raise BridgeError(f"Duplicate competency reference for {persona_id}: {resource}")
+            resources.append(resource)
         if not self.exe:
             raise BridgeError("Hermes executable not found in PATH")
-        # Never route through a .cmd/.bat shell wrapper: Windows quoting of arbitrary prompts is unsafe.
-        if os.name == "nt" and pathlib.Path(self.exe).suffix.lower() in {".cmd", ".bat", ".ps1"}:
-            raise BridgeError("Hermes must resolve to a native .exe; .cmd wrappers are refused")
         if self.toolsets != "search":
             raise BridgeError("Only search toolset supported in guarded read-only bridge")
 
-    def run(self, prompt: str, profile: str | None = None) -> dict[str, Any]:
+    def _competency_context(self, persona_id: str, phase: str, competency: str | None) -> tuple[str, dict[str, Any]]:
+        root = self.competency_root or _SOURCE_ROOT
+        target = "hermes" if self.competency_root is not None else None
+        reference = _COMPETENCY_REFERENCES[persona_id]
+        if competency is not None:
+            if persona_id != "XYN-04" or competency not in _MIORI_REFERENCES:
+                raise BridgeError("Routing competency is outside the assigned profile")
+            reference = _MIORI_REFERENCES[competency]
+        if persona_id == "XYN-01" and phase == "reconciliation":
+            reference = "reconcile.md"
+        if persona_id == "XYN-13" and phase in {"review", "review_clarification"}:
+            reference = "evidence.md"
+        references = self.competency_resources.get(persona_id, [] if phase == "direct_answer" else [reference])
+        paths = ["SKILL.md", *references]
+        resources = []
+        context = []
+        try:
+            for path in paths:
+                resource = load_resource(root, persona_id, path, target=target, max_bytes=MAX_COMPETENCY * 4)
+                require_limited(resource.text, "Native competency resource", MAX_COMPETENCY)
+                context.append(resource.text if path == "SKILL.md" else f"Local competency reference ({path}):\n{resource.text}")
+                require_limited("\n\n".join(context), "Native competency context", MAX_COMPETENCY)
+                resources.append({"path": resource.path, "sha256": resource.sha256, "byte_count": resource.byte_count})
+        except CompetencyError as exc:
+            raise BridgeError(f"Native competency unavailable for {persona_id}: {exc}") from exc
+        return "\n\n".join(context), {
+            "target": "hermes", "persona": persona_id, "phase": phase,
+            "root_scope": "installed" if target else "checkout",
+            "selection": "explicit_override" if persona_id in self.competency_resources else (competency or reference if references else "entrypoint"),
+            "resources": resources,
+        }
+
+    def run(self, prompt: str, profile: str | None = None, *, phase: str = "default",
+            competency: str | None = None) -> dict[str, Any]:
         require_limited(prompt, "Prompt", MAX_PROMPT)
         if profile is not None and profile not in ROSTER and profile not in SLUG_TO_ID:
             raise BridgeError("Profile not in XYN allowlist")
+        stable_id = CONTROLLER if profile is None else SLUG_TO_ID.get(profile, profile)
+        persona_id = stable_id[:6].upper()
+        context, invocation = self._competency_context(persona_id, phase, competency)
+        prompt = require_limited(
+            f"XYN native competency for {persona_id}:\n{context}\n\n"
+            "Use search only. Follow the supplied entry within the XYN profile rules and disclose "
+            "when a required linked resource is unavailable.\n\n"
+            f"{prompt}",
+            "Prompt with native competency", MAX_PROMPT,
+        )
         # The official XYN v2 installer deliberately skips xyn-01-xyn in Hermes
         # profiles (main controller SOUL is owner-owned). Using -p xyn-01-xyn
         # therefore fails at controller routing before any specialist can run.
         # The default Hermes controller is the existing owner-owned main SOUL;
         # use RITSUKA_CONTEXT to express v2 orchestration style without editing it.
-        command = [self.exe]
-        if profile is not None:
-            cli_profile = ID_TO_SLUG.get(profile, profile)
-            command.extend(["-p", cli_profile])
-        command.extend(["-t", self.toolsets, "-z", prompt])
+        cli_profile = ID_TO_SLUG.get(profile, profile) if profile is not None else None
+        try:
+            command, env = chat_invocation(self.exe, cli_profile, self.toolsets)
+        except HermesTransportError as exc:
+            raise BridgeError(str(exc)) from exc
         start = time.monotonic()
         try:
-            proc = subprocess.run(command, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=self.timeout, shell=False, check=False)
+            proc = subprocess.run(
+                command, input=prompt, env=env, capture_output=True, text=True,
+                encoding="utf-8", errors="replace", timeout=self.timeout, shell=False, check=False,
+            )
         except (subprocess.TimeoutExpired, OSError) as exc:
             raise BridgeError(f"Hermes {profile or 'controller'} failed to launch/finish: {type(exc).__name__}") from exc
         elapsed = round(time.monotonic() - start, 2)
@@ -205,7 +328,21 @@ class HermesRunner:
                 category = "PROCESS_EXIT"
             raise BridgeError(f"Hermes {profile or 'controller'} returned exit {proc.returncode} ({category}); see local Hermes logs")
         result = require_limited(proc.stdout, "Hermes final response", MAX_OUTPUT)
-        return {"profile": profile or "owner-main-controller", "mode": "DIRECT_PROFILE" if profile else "CONTROLLER_ONESHOT", "text": result, "seconds": elapsed, "exit_code": proc.returncode}
+        invocation.update({"requested_profile": cli_profile, "transport": "HERMES_CHAT_STDIN",
+                           "delivery": "SUBPROCESS_RETURNED", "exit_code": proc.returncode})
+        return {"profile": profile or "owner-main-controller", "mode": "DIRECT_PROFILE" if profile else "CONTROLLER_ONESHOT", "text": result, "seconds": elapsed, "exit_code": proc.returncode, "competency_invocation": invocation}
+
+
+def _invoke(runner: HermesRunner, prompt: str, profile: str | None = None, *, phase: str,
+            competency: str | None = None) -> dict[str, Any]:
+    if isinstance(runner, HermesRunner):
+        return runner.run(prompt, profile, phase=phase, competency=competency)
+    return runner.run(prompt, profile)
+
+
+def _record_invocation(trace: dict[str, Any], out: dict[str, Any]) -> None:
+    if "competency_invocation" in out:
+        trace.setdefault("competency_invocations", []).append(out["competency_invocation"])
 
 
 def routing_prompt(task: str) -> str:
@@ -224,7 +361,8 @@ def routing_prompt(task: str) -> str:
         '{"kind":"direct","specialists":[],"parallel":false} or '
         '{"kind":"specialist","specialists":[{"profile":"xyn-03-res","objective":"Specific scoped research"}],"parallel":false}. '
         "Use parallel:true only if 2-3 independent tasks are present. Allowed roster:\n"
-        f"{roster}\n\nUSER TASK:\n{task}"
+        f"{roster}\nFor Miori (xyn-04-des) only, use optional competency to focus the resource context on one of "
+        f"{', '.join(_MIORI_REFERENCES)}. Other profiles use their default competency.\n\nUSER TASK:\n{task}"
     )
 
 
@@ -308,91 +446,118 @@ def synthesis_prompt(task: str, evidence: list[dict[str, Any]]) -> str:
 
 def _one_specialist(runner: HermesRunner, task: str, job: dict[str, str]) -> dict[str, Any]:
     result: dict[str, Any] = {"profile": job["profile"], "objective": job["objective"], "role": job["role"], "mode": "UNAVAILABLE", "status": "FAILED", "qa_verdict": "NOT_TESTED"}
+    if "competency" in job:
+        result["competency"] = job["competency"]
     try:
-        out = runner.run(specialist_prompt(task, job), job["profile"])
+        out = _invoke(runner, specialist_prompt(task, job), job["profile"], phase="specialist",
+                      competency=job.get("competency"))
+        _record_invocation(result, out)
         result.update({"mode": "DIRECT_PROFILE", "status": "COMPLETED", "output": out["text"], "seconds": out["seconds"]})
     except BridgeError as exc:
         result["error"] = str(exc)
     return result
 
 
-def _one_qa(runner: HermesRunner, task: str, item: dict[str, Any]) -> dict[str, Any]:
-    if item["status"] != "COMPLETED":
-        return item
-    try:
-        with closing(Ledger(":memory:")) as ledger:
-            engine = GovernanceEngine(ledger)
-            run_id = engine.route(REVIEW_TIER, task)["run_id"]
-            fingerprint = digest_of(item["output"])
-            artifact_id = f"{item['profile']}:{fingerprint}"
-            engine.bind_artifact(run_id, artifact_id=artifact_id, makers=(item["profile"],), fingerprint=fingerprint)
-            reviewer = engine.next_checker(run_id, artifact_id)
-            if reviewer is None:
-                raise BridgeError("No independent checker was available")
-            item["qa_profile"] = reviewer
-            # The subprocess response is evidence for the text being reviewed.
-            logged = engine.log_evidence(
-                run_id, command="Hermes direct-profile specialist response", exit_code=0,
-                summary=f"Written response sha256={fingerprint}", artifact_id=artifact_id,
-                actor=item["profile"],
-            )
-            item.update({"artifact_evidence_id": logged["evidence_id"], "artifact_sha256": fingerprint})
-            out = runner.run(review_prompt(task, item, reviewer), reviewer)
-            for attempt in range(2):
-                review = parse_review_verdict(out["text"])
-                token = review.get("verdict")
-                if token == "MALFORMED":
-                    token = explicit_qa_verdict(out["text"])
-                    review = {"verdict": token, "evidence_ids": []}
-                if token in ("FAIL", "BLOCKED", "NOT_TESTED", "PASS_WITH_LIMITATIONS"):
-                    _record_qa(item, out, review, False)
-                    return item
-                if review.get("verdict") == "PASS" and _has_review_reasoning(review.get("rationale")):
-                    decision = engine.check_verdict(run_id, {
-                        **review, "artifact_id": artifact_id, "checker": reviewer,
-                    })
-                    if decision["accepted"] and engine.next_checker(run_id, artifact_id) is None:
-                        _record_qa(item, out, review, True)
-                        return item
-                if attempt == 0:
-                    item["qa_format_clarification_attempted"] = True
-                    out = runner.run(qa_clarification_prompt(task, item, out["text"], reviewer), reviewer)
-            _record_qa(item, out, {}, False)
-    except (BridgeError, GovernanceError) as exc:
-        item["qa_verdict"] = "NOT_TESTED"
-        item["qa_error"] = str(exc)
-    return item
-
-
-def _record_qa(item: dict[str, Any], out: dict[str, Any], review: dict[str, Any], accepted: bool) -> None:
-    item.update({"qa_mode": "DIRECT_PROFILE", "qa_verdict": review.get("verdict", "NOT_TESTED"),
-                 "qa_detail": out["text"], "qa_seconds": out["seconds"],
-                 "qa_format_valid": bool(review), "qa_accepted": accepted,
-                 "qa_evidence_ids": _review_evidence_ids(review),
-                 "qa_rationale": review.get("rationale", "")})
+def _reviewers_for(profile: str) -> tuple[str, ...]:
+    peer_reviewers = reviewer_chain((profile,), REVIEW_TIER)
+    mandatory = expected_reviewer(profile)
+    return tuple(dict.fromkeys((*peer_reviewers, mandatory)))
 
 
 def _review_evidence_ids(review: dict[str, Any]) -> Any:
     return review.get("evidence_ids", [review["evidence_id"]] if "evidence_id" in review else [])
 
 
+def _review_matches_artifact(review: dict[str, Any], evidence_id: str) -> bool:
+    # This bridge logs one response per artifact. Any other cited ID is unverified.
+    return (review.get("verdict") == "PASS"
+            and _has_review_reasoning(review.get("rationale"))
+            and _review_evidence_ids(review) == [evidence_id])
+
+
+def _one_qa(runner: HermesRunner, task: str, item: dict[str, Any]) -> dict[str, Any]:
+    if item["status"] != "COMPLETED":
+        return item
+    try:
+        reviewers = _reviewers_for(item["profile"])
+        with closing(Ledger(":memory:")) as ledger:
+            engine = GovernanceEngine(ledger)
+            run_id = engine.route(REVIEW_TIER, task)["run_id"]
+            fingerprint = digest_of(item["output"])
+            artifact_id = f"{item['profile']}:{fingerprint}"
+            engine.bind_artifact(run_id, artifact_id=artifact_id, makers=(item["profile"],), fingerprint=fingerprint)
+            peer = engine.next_checker(run_id, artifact_id)
+            if peer != reviewers[0]:
+                raise BridgeError("Independent peer review order disagrees with the ledger")
+            logged = engine.log_evidence(
+                run_id, command="Hermes direct-profile specialist response", exit_code=0,
+                summary=f"Written response sha256={fingerprint}", artifact_id=artifact_id,
+                actor=item["profile"],
+            )
+            evidence_id = logged["evidence_id"]
+            item.update({"artifact_evidence_id": evidence_id, "artifact_sha256": fingerprint, "qa_reviews": []})
+            for reviewer in reviewers:
+                item["qa_profile"] = reviewer
+                out = _invoke(runner, review_prompt(task, item, reviewer), reviewer, phase="review")
+                _record_invocation(item, out)
+                review = parse_review_verdict(out["text"])
+                if review.get("verdict") == "MALFORMED" or (
+                    review.get("verdict") == "PASS" and not _review_matches_artifact(review, evidence_id)
+                ):
+                    item["qa_format_clarification_attempted"] = True
+                    prompt = qa_clarification_prompt(task, item, out["text"], reviewer)
+                    out = _invoke(runner, prompt, reviewer, phase="review_clarification")
+                    _record_invocation(item, out)
+                    review = parse_review_verdict(out["text"])
+                accepted = _review_matches_artifact(review, evidence_id)
+                if accepted and reviewer == peer:
+                    decision = engine.check_verdict(run_id, {
+                        **review, "artifact_id": artifact_id, "checker": reviewer,
+                    })
+                    accepted = decision["accepted"]
+                if not accepted and review.get("verdict") not in ("FAIL", "BLOCKED", "NOT_TESTED", "PASS_WITH_LIMITATIONS"):
+                    review = {}
+                _record_qa(item, out, review, accepted)
+                if not accepted:
+                    return item
+    except (BridgeError, GovernanceError) as exc:
+        item.update({"qa_verdict": "NOT_TESTED", "qa_accepted": False, "qa_error": str(exc)})
+    return item
+
+
+def _record_qa(item: dict[str, Any], out: dict[str, Any], review: dict[str, Any], accepted: bool) -> None:
+    receipt = {"qa_profile": item["qa_profile"], "qa_mode": "DIRECT_PROFILE",
+               "qa_verdict": review.get("verdict", "NOT_TESTED"), "qa_detail": out["text"],
+               "qa_seconds": out["seconds"], "qa_format_valid": bool(review), "qa_accepted": accepted,
+               "qa_evidence_ids": _review_evidence_ids(review), "qa_rationale": review.get("rationale", "")}
+    item["qa_reviews"].append(receipt)
+    item.update(receipt)
+
+
 def has_accepted_review(item: dict[str, Any]) -> bool:
-    """Check review trace consistency for synthesis and gateway attribution."""
+    """Check every required reviewer receipt before synthesis and gateway attribution."""
+    output = item.get("output")
+    evidence_id = item.get("artifact_evidence_id")
     if (item.get("status") != "COMPLETED" or item.get("mode") != "DIRECT_PROFILE"
-            or item.get("qa_mode") != "DIRECT_PROFILE" or item.get("qa_verdict") != "PASS"
-            or item.get("qa_accepted") is not True or not item.get("output")
-            or not isinstance(item.get("qa_detail"), str)
-            or not item.get("artifact_evidence_id") or item.get("artifact_sha256") != digest_of(item["output"])):
+            or not isinstance(output, str) or not output
+            or not isinstance(evidence_id, str) or not evidence_id
+            or item.get("artifact_sha256") != digest_of(output)):
         return False
     try:
-        review = parse_review_verdict(item.get("qa_detail", ""))
-        refs = _review_evidence_ids(review)
-        return (item.get("qa_profile") == expected_reviewer(item["profile"])
-                and review.get("verdict") == "PASS" and _has_review_reasoning(review.get("rationale"))
-                and isinstance(refs, list) and item.get("qa_evidence_ids") == refs
-                and item["artifact_evidence_id"] in refs)
-    except (GovernanceError, KeyError):
+        reviewers = _reviewers_for(item["profile"])
+    except (BridgeError, GovernanceError, KeyError):
         return False
+    receipts = item.get("qa_reviews")
+    if not isinstance(receipts, list) or len(receipts) != len(reviewers):
+        return False
+    for reviewer, receipt in zip(reviewers, receipts):
+        if (not isinstance(receipt, dict) or receipt.get("qa_profile") != reviewer
+                or receipt.get("qa_mode") != "DIRECT_PROFILE" or receipt.get("qa_accepted") is not True
+                or receipt.get("qa_verdict") != "PASS" or receipt.get("qa_evidence_ids") != [evidence_id]
+                or not isinstance(receipt.get("qa_detail"), str)
+                or not _review_matches_artifact(parse_review_verdict(receipt["qa_detail"]), evidence_id)):
+            return False
+    return all(item.get(key) == value for key, value in receipts[-1].items())
 
 
 def _repair_rejected_analysis(runner: HermesRunner, task: str, item: dict[str, Any]) -> dict[str, Any]:
@@ -408,6 +573,7 @@ def _repair_rejected_analysis(runner: HermesRunner, task: str, item: dict[str, A
         return item
     old = {"output": item["output"], "qa_profile": item.get("qa_profile"),
            "qa_verdict": item.get("qa_verdict"), "qa_detail": item.get("qa_detail"),
+           "qa_reviews": item.get("qa_reviews", []), "artifact_sha256": item.get("artifact_sha256"),
            "artifact_evidence_id": item.get("artifact_evidence_id")}
     item["revision_history"] = [old]
     reviewer_feedback = item["qa_rationale"]
@@ -424,7 +590,9 @@ def _repair_rejected_analysis(runner: HermesRunner, task: str, item: dict[str, A
         f"FIRST DRAFT:\n{item['output']}\nINDEPENDENT QA FEEDBACK:\n{reviewer_feedback}"
     )
     try:
-        out = runner.run(correction, item["profile"])
+        out = _invoke(runner, correction, item["profile"], phase="specialist_correction",
+                      competency=item.get("competency"))
+        _record_invocation(item, out)
     except BridgeError as exc:
         item["revision_error"] = str(exc)
         return item
@@ -434,7 +602,7 @@ def _repair_rejected_analysis(runner: HermesRunner, task: str, item: dict[str, A
     item["output"] = out["text"]
     item["revision_attempted"] = True
     # Reset stale QA fields before authentic new reviewer call.
-    for k in ("qa_profile", "qa_verdict", "qa_detail", "qa_mode", "qa_seconds",
+    for k in ("qa_profile", "qa_verdict", "qa_detail", "qa_mode", "qa_seconds", "qa_reviews",
               "qa_format_valid", "qa_format_clarification_attempted", "qa_error",
               "qa_accepted", "qa_evidence_ids", "qa_rationale", "artifact_evidence_id", "artifact_sha256"):
         item.pop(k, None)
@@ -451,13 +619,15 @@ def run_bridge(runner: HermesRunner, task: str, manual_lead: str | None = None, 
         trace["controller"]["routing"] = "OWNER_EXPLICIT"
     else:
         try:
-            route = runner.run(routing_prompt(task))
+            route = _invoke(runner, routing_prompt(task), phase="routing")
+            _record_invocation(trace["controller"], route)
             try:
                 parsed = parse_json_object(route["text"])
             except BridgeError:
                 # One bounded format repair by the SAME controller profile.
                 trace["controller"]["routing_format_clarification_attempted"] = True
-                route = runner.run(routing_format_repair_prompt(task, route["text"]))
+                route = _invoke(runner, routing_format_repair_prompt(task, route["text"]), phase="routing_repair")
+                _record_invocation(trace["controller"], route)
                 parsed = parse_json_object(route["text"])
             jobs = validate_plan(parsed)
             trace["controller"]["routing"] = "RITSUKA_ONESHOT"
@@ -471,8 +641,10 @@ def run_bridge(runner: HermesRunner, task: str, manual_lead: str | None = None, 
         # Ordinary chat: controller answers directly, no specialist/QA artificially invented.
         trace["mode"] = "CONTROLLER_DIRECT"
         try:
-            direct = runner.run(RITSUKA_CONTEXT + " Be brief and answer the owner directly, "
-                                "no specialist work, metadata, tools or invented dispatch.\n" + task)
+            direct = _invoke(runner, RITSUKA_CONTEXT + " Be brief and answer the owner directly, "
+                             "no specialist work, metadata, tools or invented dispatch.\n" + task,
+                             phase="direct_answer")
+            _record_invocation(trace["controller"], direct)
             _record_controller_answer(trace, task, direct["text"])
         except BridgeError as exc:
             trace["state"] = "BLOCKED"
@@ -513,7 +685,8 @@ def run_bridge(runner: HermesRunner, task: str, manual_lead: str | None = None, 
         )
         return trace
     try:
-        synthesized = runner.run(synthesis_prompt(task, traces))
+        synthesized = _invoke(runner, synthesis_prompt(task, traces), phase="reconciliation")
+        _record_invocation(trace["controller"], synthesized)
         trace["controller"]["synthesis_seconds"] = synthesized["seconds"]
         _record_controller_answer(trace, task, synthesized["text"])
     except BridgeError as exc:
@@ -619,6 +792,11 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--timeout", type=int, default=240, help="Per Hermes call timeout seconds")
     parser.add_argument("--output-dir", type=pathlib.Path, default=default_run_path(), help="Local private evidence output directory")
     parser.add_argument("--hermes", help="Full path to native Hermes executable (never .cmd)")
+    parser.add_argument("--competency-root", type=pathlib.Path, help="explicit installed Hermes sandbox containing the bundled competencies")
+    parser.add_argument(
+        "--competency-resource", action="append", default=[], metavar="XYN-NN=PATH.md",
+        help="include a task-relevant local Markdown reference in the named persona's context (repeatable)",
+    )
     parser.add_argument("--check", action="store_true", help="Check CLI path and known roster without calling inference")
     parser.add_argument("--diagnose", type=pathlib.Path, help="Read one local evidence JSON, print status only; never call Hermes")
     args = parser.parse_args(argv)
@@ -636,7 +814,10 @@ def main(argv: list[str] | None = None) -> int:
         if args.diagnose:
             print(json.dumps(report_diagnosis(args.diagnose), ensure_ascii=False, indent=2))
             return 0
-        runner = HermesRunner(args.hermes, args.timeout)
+        runner = HermesRunner(
+            args.hermes, args.timeout, competency_root=args.competency_root,
+            competency_resources=tuple(args.competency_resource),
+        )
         if args.check:
             print(json.dumps({"bridge": "ready-for-live-probe", "hermes_exe": runner.exe, "profiles_registered": len(ROSTER), "tools": "search only", "requires_live_validation": True}, ensure_ascii=False, indent=2))
             return 0

@@ -6,7 +6,6 @@ captures exit codes and outputs, and provides in-memory mock execution for testi
 from __future__ import annotations
 
 import abc
-import os
 import re
 import shutil
 import subprocess
@@ -14,7 +13,8 @@ import tempfile
 import time
 from typing import Callable, Dict, List, Optional, Tuple
 
-from ..routing.roster import CONTROLLER
+from ..hermes_transport import HermesTransportError, chat_invocation
+from ..routing.roster import CONTROLLER, get_profile_slug, normalize_profile_id
 
 
 def classify_failure(code: int, stdout: str, stderr: str) -> str:
@@ -70,17 +70,15 @@ class SubprocessRunner(Runner):
         timeout: int = 120,
         tools: str = "search",
     ) -> Tuple[int, str, str]:
-        # Controller calls use default Hermes SOUL without -p
-        cmd = [self.hermes_bin]
-        if profile and profile != CONTROLLER:
-            cmd.extend(["-p", profile])
-        if tools:
-            cmd.extend(["-t", tools])
-        cmd.extend(["-z", prompt])
-
         try:
+            cli_profile = get_profile_slug(profile) or profile if profile else None
+            if normalize_profile_id(profile) == CONTROLLER:
+                cli_profile = None
+            cmd, env = chat_invocation(self.hermes_bin, cli_profile, tools)
             res = subprocess.run(
                 cmd,
+                input=prompt,
+                env=env,
                 capture_output=True,
                 text=True,
                 timeout=timeout,
@@ -88,9 +86,12 @@ class SubprocessRunner(Runner):
                 errors="replace",
             )
             return res.returncode, res.stdout, res.stderr
+        except HermesTransportError as exc:
+            return 1, "", str(exc)
         except subprocess.TimeoutExpired as exc:
-            out = exc.stdout or ""
-            err = (exc.stderr or "") + f"\nProcess timed out after {timeout}s"
+            out = (exc.stdout or b"").decode("utf-8", errors="replace")
+            err = (exc.stderr or b"").decode("utf-8", errors="replace")
+            err += f"\nProcess timed out after {timeout}s"
             return 124, out, err
         except FileNotFoundError:
             return 127, "", f"Binary '{self.hermes_bin}' not found in PATH"

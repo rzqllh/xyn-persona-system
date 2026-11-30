@@ -7,6 +7,8 @@ import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
+from . import dispatch_gate
+from .competencies import RESOURCE_DIR, TARGETS, CompetencyError, read_resource
 from .gate import add_gate_parser
 from .state import (
     BACKUP,
@@ -25,16 +27,6 @@ from .state import (
 )
 
 
-TARGETS = (
-    "single-file",
-    "agents-md",
-    "codex",
-    "antigravity-cli",
-    "antigravity-ide",
-    "hermes",
-    "claude-code",
-    "gemini-cli",
-)
 DEFAULT_DIST = Path(__file__).resolve().parents[1] / "dist"
 POINTERS = {"AGENTS.md", "CLAUDE.md", "GEMINI.md"}
 TEXT_MARKERS = (b"<!-- xyn-managed -->", b"# xyn-managed")
@@ -46,6 +38,8 @@ STATUSES = ("ENFORCED", "ADVISORY", "UNSUPPORTED")
 
 def _destination(target: str, scope: str, name: str) -> str:
     first = name.split("/", 1)[0]
+    if first == RESOURCE_DIR:
+        return name
     if target == "codex" and first == "skills":
         return f".agents/{name}"
     if target == "codex" and (scope == "user" or first in {"agents", "config.toml"}):
@@ -359,14 +353,14 @@ def _report_skills(scope: str, root: Path, ledger: dict) -> None:
                 if os.path.normcase(skill_file.relative_to(root).as_posix()) in managed:
                     continue
                 if skill_file.is_file():
-                    print(f"{scope} Layer 1: {skill.name} [{name}]")
+                    print(f"{scope} host skills (informational): {skill.name} [{name}]")
                     found = True
         except FileNotFoundError:
             continue
         except OSError as error:
-            print(f"{scope} Layer 1: unable to inspect {name}: {error}")
+            print(f"{scope} host skills (informational): unable to inspect {name}: {error}")
     if not found:
-        print(f"{scope} Layer 1: none found")
+        print(f"{scope} host skills (informational): none found")
 
 
 def doctor(args: argparse.Namespace) -> int:
@@ -395,13 +389,21 @@ def doctor(args: argparse.Namespace) -> int:
             valid = _report_target(scope, root, target, entry) and valid
         if scope != "dest":
             _report_skills(scope, root, ledger)
-    print("Missing external skills use Layer 2 built-in rubrics.")
+    print("Native XYN competencies use bundled local resources.")
     return 0 if valid else 1
 
 
 def list_targets(_args: argparse.Namespace) -> int:
     for target in TARGETS:
         print(target)
+    return 0
+
+
+def competency(args: argparse.Namespace) -> int:
+    """Print a local persona competency or one of its repository resources."""
+    default_root = args.dist / args.target if args.target else DEFAULT_DIST.parent
+    root = args.root or default_root
+    print(read_resource(root, args.persona_id, args.resource, target=args.target), end="")
     return 0
 
 
@@ -426,6 +428,13 @@ def _parser() -> argparse.ArgumentParser:
             command.add_argument("--dry-run", action="store_true")
             command.add_argument("--force", action="store_true")
     add_gate_parser(commands)
+    dispatch_gate.add_parser(commands)
+    competency_command = commands.add_parser("competency", help="read a locally bundled persona competency")
+    competency_command.add_argument("persona_id", help="canonical ID, for example XYN-04")
+    competency_command.add_argument("resource", nargs="?", default="SKILL.md", help="relative resource path")
+    competency_command.add_argument("--target", choices=TARGETS, help="read from a prebuilt or installed target bundle")
+    competency_command.add_argument("--root", type=Path, help="explicit XYN repository or distribution root")
+    competency_command.set_defaults(action=competency)
     return parser
 
 
@@ -433,6 +442,6 @@ def main(argv: list[str] | None = None) -> int:
     args = _parser().parse_args(argv)
     try:
         return args.action(args)
-    except (InstallError, OSError, UnicodeError, RuntimeError) as error:
+    except (InstallError, CompetencyError, OSError, UnicodeError, RuntimeError) as error:
         print(f"xyn: {error}", file=sys.stderr)
         return 1

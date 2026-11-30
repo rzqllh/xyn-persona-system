@@ -171,6 +171,24 @@ def _extract_field(m9_text: str, field_name: str) -> str:
     return m.group(1).strip().rstrip(".")
 
 
+def native_module_9(m9_text: str) -> str:
+    """Keep canonical rules in runtime prose and emit historical skill names as JSON metadata."""
+    text = re.sub(
+        r"(?m)^  - (?:Alokasi skill.*|\*(?:Universal Layer|Core External Skills|On-Demand Skills):\*.*)\n",
+        "",
+        m9_text,
+    )
+    return (
+        text.replace("UPSTREAM SKILL FALLBACK", "NATIVE COMPETENCIES")
+        .replace("External Skills / Rubrics", "XYN Native Competencies / Operational Rubrics")
+        .replace("Skill Bindings & Invariants (Layer 1 - Jika Terinstal)", "Domain Invariants")
+        .replace(
+            "Upstream Built-in Operational Rubric (Layer 2 - Fallback Mandiri Tanpa External Skills)",
+            "XYN Built-in Operational Rubric",
+        )
+    )
+
+
 def _parse_skill_list(raw: str) -> list[str]:
     cleaned = re.sub(r"`", "", raw).strip().rstrip(".")
     items: list[str] = []
@@ -415,7 +433,7 @@ def build_ritsuka_split(
             "- **Assistants:** One per specialist at depth 2, using a support slot in the same wave. Assistants cannot delegate. Ritsuka assigns a separate independent checker. Every contributor who edits an artifact becomes a maker for it. Request an assistant only when the host can dispatch one within those bounds.",
             "- **Handoff:** Specialists send evidence and artifact references with their domain verdict to Ritsuka. Ritsuka explains the outcome to the owner in natural language and issues the official gate status.",
             "",
-            m9_filtered,
+            native_module_9(m9_filtered),
             "",
         ]
     )
@@ -511,7 +529,7 @@ def collect_expected_outputs(
                 f"Role: {reg['role']} | Stage: {rt_json['pipeline_stage']} | Authority: {rt_json['authority_tier']}",
             ]
         )
-        rt_md = "\n\n".join([header, m2, m4, m9]).rstrip() + "\n"
+        rt_md = "\n\n".join([header, m2, m4, native_module_9(m9)]).rstrip() + "\n"
 
         rel_dir = pathlib.Path("personas") / slug
         expected[rel_dir / "persona.runtime.md"] = rt_md

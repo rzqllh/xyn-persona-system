@@ -16,11 +16,13 @@ Send `xyn status` for progress, evidence, and open gates. See [usage](USAGE.md) 
 
 Ritsuka (`XYN-01`) receives every request, chooses the tier and needed specialists, and reports the results to the owner. The 20 specialists execute workspace tasks within their domains. Rinne performs independent QA, and Reika audits work authored by Rinne.
 
-Eight prebuilt targets provide the XYN prompts and adapter files. Consult each target's `CAPABILITIES.md` for what its host enforces.
+Each persona starts with its local XYN-authored competency. Ritsuka passes the assigned specialist's entry with the task. The specialist reads the relevant workflow and resources under the existing scope, permissions, and review rules. Development references are tracked in `upstream/manifest.json`. Core competency loading uses the bundled files and requires no external skill installation.
+
+Eight prebuilt targets provide the XYN prompts, adapter files, and competency bundles. A filesystem-capable host can read the bundle where installed. For a chat-only host, attach the persona's entry and the task-relevant resources alongside the prompt. Consult each target's `CAPABILITIES.md` for host enforcement and the [competency acceptance report](docs/audits/native-competency-acceptance.md) for verification scope.
 
 ### Portable installation
 
-Run `python -m xyn list` from the XYN checkout to see the eight targets. Both entry points expose the four adapter-management commands `install`, `doctor`, `uninstall`, and `list`, plus `gate` for governance evidence. See the [governance commands](USAGE.md#governance-commands). The example uses `xyn.py` from the destination project so the checkout can stay elsewhere. It requires Python 3.10 or newer and uses the standard library.
+Run `python -m xyn list` from the XYN checkout to see the eight targets. The Python CLI requires Python 3.10 or newer and uses the standard library. Use `python -m xyn competency XYN-04` to read Miori's entry, or add a resource name to read one file from the kit. See [competency commands](USAGE.md#read-a-local-competency) and [governance commands](USAGE.md#governance-commands). The install example runs `xyn.py` from the destination project while the XYN checkout stays elsewhere.
 
 ```sh
 python /path/to/xyn.py install --target agents-md --dry-run
@@ -31,7 +33,7 @@ python /path/to/xyn.py uninstall --target agents-md
 
 Project scope is the default and uses the current working directory. `--scope user` uses your home directory. Use the same scope for install and uninstall. For a test install with user scope, point your home and app-data environment variables at a sandbox. Run `doctor --scope project` or `doctor --scope user` to examine one scope. By default, `doctor` checks both. `--dry-run` previews the install without writing files.
 
-The installer reads `dist/` next to the XYN CLI. Pass `--dist /path/to/dist` to use a different prebuilt distribution. To install without Python, copy the contents of `dist/<target>/` to the locations below. For a fresh destination, the copied adapter files have the same bytes as the CLI's installed adapter files.
+The installer reads `dist/` next to the XYN CLI. Pass `--dist /path/to/dist` to use a different prebuilt distribution. To install without Python, use the layout below. For every target, copy the hidden `.xyn-resources/<target>/` directory to that same relative path at the install scope root, including the explicit staging root for Hermes. The table describes where the other files go.
 
 | Target | Project-scope destinations | User-scope destinations relative to home |
 |---|---|---|
@@ -54,7 +56,7 @@ python /path/to/xyn.py uninstall --target hermes --dest ./hermes-staging
 
 The CLI records installed paths and SHA-256 hashes in `.xyn/installed.json` at the scope root. A repeat install with the same files leaves them intact. To overwrite an unmanaged file, pass `--force`. The CLI saves its previous bytes under `.xyn-backup/<timestamp>/` before the overwrite. For a preexisting `AGENTS.md`, `CLAUDE.md`, or `GEMINI.md`, the CLI appends a managed block and removes only that block on uninstall. Uninstall reports and retains edited files.
 
-`doctor` reports installed targets, hash integrity, and the capability statuses declared in `CAPABILITIES.md`. It detects external Layer 1 skills under `.agents/skills`, `.claude/skills`, and `.codex/skills` in the project and user scopes. When an external skill is unavailable, XYN uses the corresponding Layer 2 rubric. A missing external skill leaves doctor successful.
+`doctor` reports installed targets, hash integrity, and capability statuses declared in `CAPABILITIES.md`. Host skill discovery under `.agents/skills`, `.claude/skills`, and `.codex/skills` in the project and user scopes is informational. Competency loading starts with the bundled XYN resources.
 
 ---
 
@@ -72,7 +74,8 @@ persona-agent-project/
 │       ├── SOUL.md                      # Identity, ethics, authentic voice
 │       ├── STYLE.md                     # Linguistic style & Indonesian conventions
 │       ├── ROLE.md                      # Domain scope & acceptance criteria
-│       └── PERSONA.json                 # DNA, kanji, kana, semantic signals
+│       ├── PERSONA.json                 # DNA, kanji, kana, semantic signals
+│       └── competencies/                # Local entry, procedures, and provenance
 ├── core/                                # Consolidated, modular Python core engine
 │   ├── routing/                         # Controller routing, prompt builder, JSON repair
 │   ├── orchestration/                   # Runner interface, parallel workers, relay, recovery

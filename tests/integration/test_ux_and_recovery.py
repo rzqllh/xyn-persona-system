@@ -130,7 +130,7 @@ class TestQARecovery(unittest.TestCase):
             runner=bridge.HermesRunner(exe='C:/fake/hermes.exe')
             runner.run('What is the plan?')
         cmd=mock.call_args.args[0]
-        self.assertEqual(cmd[:3], ['C:/fake/hermes.exe','-t','search'])
+        self.assertEqual(cmd[:6], ['C:/fake/hermes.exe','chat','--cli','-Q','-t','search'])
         self.assertNotIn('01_xyn_ritsuka-orchestrator', cmd[:4])
 
 

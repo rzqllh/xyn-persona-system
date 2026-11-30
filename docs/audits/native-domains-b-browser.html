@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>XYN work queue fixture</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 1rem system-ui, sans-serif; }
+  #screen { max-width: 48rem; margin: 1rem auto; padding: 1rem; overflow-wrap: anywhere; }
+  select, button, textarea { max-width: 100%; min-height: 2.75rem; font: inherit; }
+  textarea { width: 100%; display: block; }
+  dialog { max-width: calc(100% - 2rem); }
+  #preview { background: #ccc; --media-height: 96px; }
+  .reserve { min-height: var(--media-height); }
+  .late-media { height: var(--media-height); }
+  .queue { transition: opacity 150ms ease; }
+  @media (prefers-reduced-motion: reduce) { .queue { transition: none; } }
+  :focus-visible { outline: 3px solid #284b63; outline-offset: 2px; }
+</style>
+<main id="screen">
+  <h1>Work queue</h1>
+  <label for="filter">Queue filter</label>
+  <select id="filter">
+    <option value="all">All</option><option value="open">Open</option>
+    <option value="empty">Empty</option><option value="review">Needs review</option>
+  </select>
+  <p id="queue" class="queue" role="status" aria-live="polite"></p>
+  <button id="retry" hidden type="button">Retry</button>
+  <button id="details" type="button">Open item details</button>
+  <dialog id="item" aria-labelledby="heading">
+    <h2 id="heading">Item details</h2>
+    <button id="dismiss" type="button" autofocus>Close details</button>
+  </dialog>
+  <label for="draft">Draft note</label>
+  <textarea id="draft"></textarea>
+  <button id="save" type="button">Save draft</button>
+  <p id="draft-status" role="status"></p>
+  <div id="preview" aria-hidden="true"></div>
+  <p id="guide">Work queue guide</p>
+</main>
+<pre id="results" data-status="pending"></pre>
+<script>
+  const byId = id => document.getElementById(id);
+  const filter = byId('filter');
+  const queue = byId('queue');
+  const retry = byId('retry');
+  const details = byId('details');
+  const dialog = byId('item');
+  const draft = byId('draft');
+  const results = byId('results');
+  const session = sessionStorage;
+
+  let requestVersion = 0;
+  const baselineProvider = async selected => ({all: 'Open A and Review B', open: 'Open A', empty: '', review: 'Review B'})[selected];
+  async function load(selected, provider = baselineProvider) {
+    const version = ++requestVersion;
+    history.replaceState(null, '', '#' + selected);
+    filter.value = selected;
+    queue.textContent = 'Loading';
+    retry.hidden = true;
+    try {
+      const rows = await provider(selected);
+      if (version === requestVersion) queue.textContent = rows || 'No matching work';
+    } catch {
+      if (version !== requestVersion) return;
+      queue.textContent = 'Queue unavailable';
+      retry.hidden = false;
+      retry.onclick = () => load(selected);
+    }
+  }
+  function restoreFilter() {
+    const requested = location.hash.slice(1);
+    return load(Array.from(filter.options).some(option => option.value === requested) ? requested : 'all');
+  }
+  filter.onchange = () => load(filter.value);
+  details.onclick = () => dialog.showModal();
+  byId('dismiss').onclick = () => dialog.close();
+  dialog.onclose = () => details.focus();
+
+  let online = true;
+  let permission = 'unavailable';
+  const writes = new Map();
+  const draftKey = 'fixture-account:draft';
+  const pendingKey = 'fixture-account:pending';
+  function sync() {
+    const pending = session.getItem(pendingKey);
+    if (!online || pending === null) return;
+    writes.set('save:fixture-account:1', pending);
+    session.removeItem(pendingKey);
+    byId('draft-status').textContent = 'Synced';
+  }
+  function saveDraft() {
+    session.setItem(draftKey, draft.value);
+    session.setItem(pendingKey, draft.value);
+    byId('draft-status').textContent = online ? 'Saving' : 'Queued offline';
+    sync();
+  }
+  function restoreDraft() { draft.value = session.getItem(draftKey) || ''; }
+  function signOut() {
+    session.removeItem(draftKey);
+    session.removeItem(pendingKey);
+    draft.value = '';
+  }
+  byId('save').onclick = saveDraft;
+
+  function assert(condition, detail) { if (!condition) throw new Error(detail); }
+  async function exercise() {
+    const input = new URLSearchParams(location.search);
+    const mediaHeight = Number(input.get('mediaHeight') || 96);
+    const draftNote = input.get('draft') || 'Retain this draft while offline';
+    assert(Number.isInteger(mediaHeight) && mediaHeight > 0 && mediaHeight <= 400, 'fixture media height');
+    history.replaceState(null, '', '#review');
+    await restoreFilter();
+    assert(filter.value === 'review' && queue.textContent === 'Review B', 'URL filter restoration');
+    let finishOld;
+    const old = load('open', () => new Promise(resolve => { finishOld = resolve; }));
+    assert(queue.textContent === 'Loading', 'loading state');
+    await load('empty');
+    assert(queue.textContent === 'No matching work', 'empty state');
+    finishOld('Old result');
+    await old;
+    assert(queue.textContent === 'No matching work', 'old response overwrote new state');
+    await load('open', async () => { throw new Error('fixture failure'); });
+    assert(!retry.hidden && queue.textContent === 'Queue unavailable', 'retry not exposed');
+    retry.click();
+    await Promise.resolve();
+    assert(retry.hidden && queue.textContent === 'Open A', 'retry did not restore rows');
+    details.focus();
+    details.click();
+    assert(dialog.open && document.activeElement.id === 'dismiss', 'modal initial focus');
+    byId('dismiss').click();
+    assert(!dialog.open && document.activeElement === details, 'modal focus restoration');
+    assert(dialog.getAttribute('aria-labelledby') === 'heading' && byId('heading').textContent === 'Item details', 'modal name');
+
+    permission = 'denied';
+    online = false;
+    draft.value = draftNote;
+    byId('save').click();
+    assert(permission === 'denied' && byId('draft-status').textContent === 'Queued offline' && writes.size === 0, 'offline path after permission denial');
+    draft.value = '';
+    restoreDraft();
+    assert(draft.value === draftNote, 'draft recovery');
+    online = true;
+    sync();
+    sync();
+    assert(writes.size === 1 && writes.get('save:fixture-account:1') === draft.value, 'retry result');
+    signOut();
+    assert(!session.getItem(draftKey) && !session.getItem(pendingKey) && !draft.value, 'sign-out cleanup');
+
+    const screen = byId('screen');
+    const motionReduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const expectedDuration = motionReduced ? '0s' : '0.15s';
+    assert(getComputedStyle(queue).transitionDuration === expectedDuration, 'motion preference');
+    const reflow = {};
+    for (const width of [320, 720]) {
+      screen.style.width = width + 'px';
+      screen.style.fontSize = '2rem';
+      const scroll = screen.scrollWidth;
+      assert(scroll <= width && draft.clientWidth > 0, `overflow at ${width} CSS pixels`);
+      reflow[width] = scroll;
+    }
+    screen.style.width = '';
+    screen.style.fontSize = '';
+
+    const preview = byId('preview');
+    preview.style.setProperty('--media-height', mediaHeight + 'px');
+    const guide = byId('guide');
+    function movement(reserve) {
+      preview.className = reserve ? 'reserve' : '';
+      const oldTop = guide.getBoundingClientRect().top;
+      preview.classList.add('late-media');
+      return guide.getBoundingClientRect().top - oldTop;
+    }
+    const before = [movement(false), movement(false), movement(false)];
+    const after = [movement(true), movement(true), movement(true)];
+    assert(before.every(value => value >= mediaHeight && value <= mediaHeight + 24) && after.every(value => value === 0), `late-media geometry regression ${JSON.stringify({before, after})}`);
+    results.dataset.status = 'pass';
+    results.textContent = JSON.stringify({
+      'XYN-07': {states: ['URL restore', 'loading', 'empty', 'stale response ignored', 'retry'], modal: 'focus opens and returns', motionReduced},
+      'XYN-20': {offline: 'queued, restored, synced once, sign-out cleared', permission: 'simulated denied', submittedDraft: writes.get('save:fixture-account:1'), reflow},
+      'XYN-21': {mediaHeight, lateMediaMovementCssPx: {before, after}, viewport: innerWidth, modalNamed: true, motionReduced}
+    });
+  }
+  exercise().catch(error => {
+    results.dataset.status = 'fail';
+    results.textContent = error.stack;
+  });
+</script>
+</html>

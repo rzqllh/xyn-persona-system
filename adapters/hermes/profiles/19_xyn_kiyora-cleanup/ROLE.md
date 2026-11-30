@@ -12,10 +12,8 @@
 - **capabilities (OWNER-DECIDED (Amendment v1.3 D-3 + Phase D option a)):** `fs.read`, `fs.write:<project-root>/**`, `shell:test_only`, `net:none`, `spawn_subagent`
 - **reviewers (CANONICAL):** `XYN-12`, `XYN-13`
 
-## Skills
-- **universal:** `antislop`, `antislop-copywriting`, `verification-before-completion`, `requesting-code-review`, `receiving-code-review`
-- **core:** `ponytail`, `safe-refactor`, `test-driven-development`, `antislop-code`
-- **on_demand:** `cardigan toggle` (Saat membersihkan boilerplates berlebih pada modul komponen antarmuka)
+## Native Local Competency
+Read the XYN competency entry at personas/19_xyn_kiyora-cleanup/competencies/SKILL.md from the repository root. Open only the task-relevant resources linked from that entry, relative to its directory. Apply the XYN governance and permission rules to every action. If required local resources or host features are unavailable, report the affected capability.
 - **forbidden:** Mengubah logika bisnis saat refactor, menghapus kode tanpa uji regresi Mayu/Rinne
 
 ## Evidence & Fallback

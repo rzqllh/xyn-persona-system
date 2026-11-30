@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>East Quay station closure · Harbor Line</title>
+<style>
+:root {
+  --canvas: #faf6ef;
+  --text: #202624;
+  --muted: #495452;
+  --accent: #08463f;
+  --on-action: #ffffff;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 2rem;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--canvas); color: var(--text); font: 1rem/1.55 system-ui, sans-serif; }
+main { max-width: 64rem; margin: auto; padding: clamp(1rem, 5vw, 4rem); }
+.route { border-top: 0.35rem solid var(--accent); padding-top: var(--space-md); font-weight: 700; }
+h1 { max-width: 14ch; margin: var(--space-md) 0; font-size: clamp(2.5rem, 7vw, 4.5rem); line-height: 1.03; }
+.lead { max-width: 42ch; margin-bottom: var(--space-lg); font-size: 1.125rem; }
+.boarding { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: var(--space-md) var(--space-lg); }
+.boarding h2 { font-size: 1.125rem; margin: 0; }
+.boarding p { margin: var(--space-sm) 0 var(--space-md); color: var(--muted); }
+details { margin-top: var(--space-md); }
+summary { width: fit-content; padding: 0.65rem var(--space-md); color: var(--on-action); background: var(--accent); cursor: pointer; }
+summary:focus-visible { outline: 0.2rem solid var(--accent); outline-offset: 0.2rem; }
+</style>
+<main>
+  <p class="route">Harbor Line</p>
+  <h1>East Quay station closed Saturday</h1>
+  <p class="lead">Trains skip East Quay from 06:00 to 18:00. Take the replacement bus from Pier Road.</p>
+  <section class="boarding" aria-label="Replacement bus boarding points">
+    <div>
+      <h2>Toward Central</h2>
+      <p>Pier Road, stop B beside the quay entrance.</p>
+    </div>
+    <div>
+      <h2>Toward Bay Market</h2>
+      <p>Pier Road, stop E opposite the quay entrance.</p>
+    </div>
+  </section>
+  <details>
+    <summary>Replacement bus departure times</summary>
+    <p>Buses leave every 15 minutes in both directions. First bus 06:00, last bus 18:00.</p>
+  </details>
+</main>
+</html>

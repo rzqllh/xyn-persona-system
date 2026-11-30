@@ -149,6 +149,7 @@ def validate_portable(
 
     # Non-Hermes strict leak scan
     scanned_files = 0
+    binary_resources = 0
     for rel_scan in NON_HERMES_SCAN_PATHS:
         target_path = root / rel_scan
         if not target_path.exists():
@@ -156,11 +157,19 @@ def validate_portable(
             continue
         files = [target_path] if target_path.is_file() else sorted(p for p in target_path.rglob("*") if p.is_file())
         for fp in files:
-            scanned_files += 1
             rel = fp.relative_to(root).as_posix()
-            txt = fp.read_text(encoding="utf-8")
+            try:
+                txt = fp.read_text(encoding="utf-8")
+            except UnicodeError:
+                if build_adapters.RESOURCE_DIR in fp.relative_to(root).parts and fp.suffix.lower() in {".png", ".jpg", ".jpeg", ".webp", ".woff2"}:
+                    binary_resources += 1
+                    continue
+                errors.append(f"{rel}: expected UTF-8 text")
+                continue
+            scanned_files += 1
             errors.extend(check_non_hermes_leaks(txt, rel))
     stats["non_hermes_files_scanned"] = scanned_files
+    stats["non_hermes_binary_resources"] = binary_resources
 
     for stale in build_adapters.stale_agy_skill_files(root):
         errors.append(f"Stale legacy skill file present: {stale.relative_to(root).as_posix()}")

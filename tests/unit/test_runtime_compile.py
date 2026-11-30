@@ -16,6 +16,31 @@ from tools.generators import compile_runtime
 from tools.validators import verify_runtime
 
 
+def test_native_runtime_removes_global_skill_governance_but_keeps_domain_rubrics():
+    registry = json.loads((ROOT/"personas"/"registry.json").read_text(encoding="utf-8"))
+    for entry in registry:
+        slug = entry["profile"]
+        runtime = (ROOT/"personas"/slug/"persona.runtime.md").read_text(encoding="utf-8")
+        for stale in (
+            "Layer 1 - Jika Terinstal", "Core External Skills",
+            "On-Demand Skills", "External Skills / Rubrics",
+        ):
+            assert stale not in runtime
+        assert "XYN Native Competencies" in runtime
+        assert "XYN Built-in Operational Rubric" in runtime
+    miori=(ROOT/"personas"/"04_xyn_miori-designer"/"persona.runtime.md").read_text(encoding="utf-8")
+    assert "3-Layer Token Architecture" in miori
+    assert "Comprehensive Component Contract" in miori
+    ritsuka=(ROOT/"personas"/"01_xyn_ritsuka-orchestrator"/"xyn-orchestrate.contract.md").read_text(encoding="utf-8")
+    assert "Strict 3-Output Contract" in ritsuka
+    codex_miori=(ROOT/"dist"/"codex"/"agents"/"04_xyn_miori-designer.toml").read_text(encoding="utf-8")
+    for stale in ("Layer 1 - Jika Terinstal", "Core External Skills", "External Skills / Rubrics"):
+        assert stale not in codex_miori
+    assert ".xyn-resources/codex/XYN-04/SKILL.md" in codex_miori
+    single_file = (ROOT / "dist" / "single-file" / "XYN.md").read_text(encoding="utf-8")
+    assert "Verdicts: DESIGN_SPEC" in single_file
+
+
 def test_runtime_validation_passes_on_repo():
     errors, rows = verify_runtime.validate_runtime(ROOT, run_compile_check=True)
     assert errors == [], f"Unexpected runtime validation errors: {errors}"

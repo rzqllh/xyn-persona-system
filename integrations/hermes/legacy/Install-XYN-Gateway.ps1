@@ -11,7 +11,8 @@ $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version Latest
 if ($Apply -and $Rollback) { throw 'Choose -Apply or -Rollback, not both.' }
 if ($Rollback -and $TelegramUserId) { throw 'TelegramUserId has no meaning with -Rollback.' }
-$root = Split-Path -Parent $MyInvocation.MyCommand.Path
+$root = Split-Path -Parent $PSScriptRoot
+$repository = Split-Path -Parent (Split-Path -Parent $root)
 $source = Join-Path $root 'plugin\xyn-orchestrator'
 $pluginDir = Join-Path $HermesHome 'plugins'
 $target = Join-Path $pluginDir 'xyn-orchestrator'
@@ -79,8 +80,13 @@ Write-Host 'XYN v0.3.4 GATEWAY PLUGIN — owner ID found (not printed).'
 Write-Host 'Target plugin directory:' $target
 Write-Host 'No Hermes engine, gateway source, SOUL, 9Router or bot token changes planned.'
 Write-Host 'Read-only source test suite:'
-& $py.Source -3.13 -m unittest discover -s (Join-Path $root 'tests') -p 'test_*.py' -q
-if ($LASTEXITCODE -ne 0) { throw 'Source tests failed; no installation.' }
+Push-Location -LiteralPath $repository
+try {
+    & $py.Source -3.13 -m unittest tests.integration.test_hermes_plugin_install tests.integration.test_bridge_mock -q
+    if ($LASTEXITCODE -ne 0) { throw 'Source tests failed; no installation.' }
+} finally {
+    Pop-Location
+}
 if (-not (Get-Command hermes -ErrorAction SilentlyContinue)) { throw 'Hermes CLI not found.' }
 & hermes plugins --help | Out-Null
 if ($LASTEXITCODE -ne 0) { throw 'This Hermes runtime does not report plugin CLI support.' }
@@ -102,9 +108,12 @@ if (Test-Path -LiteralPath $cfg -PathType Leaf) {
 New-Item -Path $pluginDir -ItemType Directory -Force | Out-Null
 $staged = Join-Path $pluginDir ('xyn-orchestrator-installing-' + [guid]::NewGuid().ToString('N'))
 try {
-    Copy-Item -LiteralPath $source -Destination $staged -Recurse -ErrorAction Stop
-    if (-not (Test-Path -LiteralPath (Join-Path $staged 'plugin.yaml') -PathType Leaf)) {
-        throw 'Plugin source copy is not in the expected layout; refused.'
+    Push-Location -LiteralPath $repository
+    try {
+        & $py.Source -3.13 -m xyn.hermes_plugin $staged
+        if ($LASTEXITCODE -ne 0) { throw 'Detached plugin staging failed; no installation.' }
+    } finally {
+        Pop-Location
     }
     $json = '{"telegram_user_ids":["' + $id + '"]}'
     $encoder = New-Object System.Text.UTF8Encoding($false)
@@ -129,5 +138,11 @@ catch {
     throw
 }
 finally {
-    if (Test-Path -LiteralPath $staged) { Remove-Item -LiteralPath $staged -Recurse -Force -ErrorAction SilentlyContinue }
+    if (Test-Path -LiteralPath $staged) {
+        NoReparse $staged
+        $resolved = (Resolve-Path -LiteralPath $staged).ProviderPath
+        $resolvedParent = (Resolve-Path -LiteralPath $pluginDir).ProviderPath
+        if ((Split-Path -Parent $resolved) -ne $resolvedParent) { throw 'Unexpected staging directory; cleanup refused.' }
+        Remove-Item -LiteralPath $resolved -Recurse -Force -ErrorAction SilentlyContinue
+    }
 }

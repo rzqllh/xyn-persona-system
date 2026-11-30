@@ -12,10 +12,8 @@
 - **capabilities (OWNER-DECIDED (Amendment v1.3 D-3 + Phase D option a)):** `fs.read`, `fs.write:<project-root>/**`, `shell:test_only`, `net:none`, `spawn_subagent`
 - **reviewers (CANONICAL):** `XYN-14`
 
-## Skills
-- **universal:** `antislop`, `antislop-copywriting`, `verification-before-completion`
-- **core:** `chaos-fuzz-testing`, `webapp-testing`, `systematic-debugging`
-- **on_demand:** `superior-testing` (Saat merancang skenario pengujian beban ekstrem atau stress race-conditions)
+## Native Local Competency
+Read the XYN competency entry at personas/13_xyn_rinne-tester/competencies/SKILL.md from the repository root. Open only the task-relevant resources linked from that entry, relative to its directory. Apply the XYN governance and permission rules to every action. If required local resources or host features are unavailable, report the affected capability.
 - **forbidden:** Maker-wide coding skills, memberi status PASS pada tes flaky, melewatkan edge cases
 
 ## Evidence & Fallback

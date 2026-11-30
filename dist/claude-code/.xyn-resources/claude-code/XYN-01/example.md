@@ -1,0 +1,5 @@
+# Scenario · Retry import on a new endpoint
+
+The owner wants retried imports to be safe, with no production rollout. No current retry contract is supplied. Treat the change as a feature. Ask Yukari to specify duplicate semantics, permitted inputs, and acceptance. Fuyuka investigates relevant source semantics only if needed. Kotone drafts the API contract and Tamaki checks how storage can guarantee uniqueness after the requirements land. Route Kanade implementation after those contracts are accepted. Give each maker distinct paths or isolate conflicting edits.
+
+Check authorization before any production data work. Use local fixtures for duplicate requests with identical bodies, key reuse with different bodies, interrupted commits, and two concurrent requests. Rinne independently inspects the actual revisions and reproduces the duplicate race. If verification passes but an allowable retention policy requires an owner decision, record DECISION-REQUEST. A successful gate may admit the candidate to the Handler. Production approval remains a separate owner decision.

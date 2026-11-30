@@ -29,6 +29,8 @@ MARKER_END = b"<!-- xyn-managed:end -->"
 def installed_path(target: str, scope: str, path: Path) -> Path:
     """Expected host paths, independently defined from the source file paths."""
     top = path.parts[0]
+    if top == ".xyn-resources":
+        return path
     if target == "codex" and top == "skills":
         return Path(".agents") / path
     if target == "codex" and (scope == "user" or top in {"agents", "config.toml"}):
@@ -167,7 +169,8 @@ class PortableInstallMatrix(unittest.TestCase):
         for path, source in expected.items():
             raw = (destination / path).read_bytes()
             self.assertEqual(raw, source.read_bytes(), str(path))
-            self.assert_native_formats(path, raw)
+            if path.parts[0] != ".xyn-resources":
+                self.assert_native_formats(path, raw)
             entry = record["files"][path.as_posix()]
             self.assertEqual(entry["marker"], "xyn-managed")
             self.assertEqual(entry["sha256"], hashlib.sha256(raw).hexdigest(), str(path))
@@ -210,8 +213,8 @@ class PortableInstallMatrix(unittest.TestCase):
                     doctor_output = self.invoke(label, project, env, "doctor", *doctor_args)
                     self.assertIn(f"{doctor_scope} {target}: integrity OK", doctor_output)
                     if target != "hermes":
-                        self.assertIn("Layer 1: none found", doctor_output)
-                    self.assertIn("Layer 2", doctor_output)
+                        self.assertIn("host skills (informational): none found", doctor_output)
+                    self.assertIn("Native XYN competencies use bundled local resources.", doctor_output)
                     self.assert_capabilities(doctor_output, target, doctor_scope)
 
                     before = state(base, directory_mtime=False)
@@ -348,8 +351,8 @@ class PortableInstallMatrix(unittest.TestCase):
             output = self.invoke(label, project, env, "doctor")
             for scope in ("project", "user"):
                 for vendor in ("agents", "claude", "codex"):
-                    self.assertIn(f"{scope} Layer 1: matrix-{scope}-{vendor}", output)
-            self.assertIn("Layer 2", output)
+                    self.assertIn(f"{scope} host skills (informational): matrix-{scope}-{vendor}", output)
+            self.assertIn("Native XYN competencies use bundled local resources.", output)
             artifact = project / "XYN.md"
             edited = b"User-edited after install\n"
             artifact.write_bytes(edited)

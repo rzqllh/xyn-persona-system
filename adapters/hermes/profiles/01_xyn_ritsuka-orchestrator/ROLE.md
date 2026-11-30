@@ -12,10 +12,8 @@
 - **capabilities (OWNER-DECIDED (Amendment v1.3 D-3 + Phase D option a)):** `fs.read`, `fs.write:<project-root>/**`, `shell:test_only`, `net:none`, `spawn_subagent`
 - **reviewers (CANONICAL):** `XYN-02`, `XYN-14`
 
-## Skills
-- **universal:** `antislop`, `antislop-copywriting`, `verification-before-completion`
-- **core:** `xyeena-orchestrate`, `xyeena-core`, `superior-code-review`
-- **on_demand:** `systematic-debugging` (Saat pipeline mengalami deadlock atau eskalasi sengketa lintas-spesialis)
+## Native Local Competency
+Read the XYN competency entry at personas/01_xyn_ritsuka-orchestrator/competencies/SKILL.md from the repository root. Open only the task-relevant resources linked from that entry, relative to its directory. Apply the XYN governance and permission rules to every action. If required local resources or host features are unavailable, report the affected capability.
 - **forbidden:** writing-plans (saat aktif di Stage 4 Final Gate), using-superpowers, caveman, self-review plan tanpa verifikasi Yukari
 
 ## Evidence & Fallback

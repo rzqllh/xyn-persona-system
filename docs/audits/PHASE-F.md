@@ -1,6 +1,6 @@
 # Phase F · Verification and handoff
 
-**Status: PARTIAL.** Phase F verifies the portable package. Production authorization and independent acceptance are still open. The external verification record identifies the current candidate by Git tree and archive SHA-256.
+**Status: PARTIAL.** This report records verification of the Phase F portable export from commit `bb2fd9db73d519b08525680a09354cf1198ce503`. Production authorization and independent acceptance remained open. See the [current handoff](../handoff/CURRENT.md) for the active competency candidate.
 
 ## Status per check
 
@@ -16,7 +16,7 @@
 | Independent QA | `PASS_WITH_LIMITATIONS` | Rinne independently audited the final handoff and matching archive. Verdict and provenance notes are in external `VERIFICATION.txt`. |
 | Production release authorization | `NOT_VERIFIED` | `PASS-to-Handler` does not authorize release. The engine records `release_authorized: false`. |
 
-The current verified archive is identified by its Git tree and SHA-256 in the external `VERIFICATION.txt` record. Both Windows and Ubuntu WSL matrices and the full suite were run from that candidate archive. The evidence directory is under the current user's `%TEMP%` and is not part of the portable package.
+The external `VERIFICATION.txt` in the evidence directory above identifies the Phase F archive by its Git tree and SHA-256. Both Windows and Ubuntu WSL matrices and the full suite ran from that archive. The evidence directory is under the current user's `%TEMP%` and is not part of the portable package.
 
 ## Token estimate
 

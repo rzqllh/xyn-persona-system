@@ -22,4 +22,4 @@ Consider authors of an artifact, including assistants, makers. Assign the checke
 
 Before cancelling a slow child, collect interval-separated observations of its exact run ID. Check output, CPU or I/O where available, and active descendants. Keep waiting when evidence is insufficient. Confirm the run again before cancelling and record the reason and outcome.
 
-For work in the XYN checkout, use the internal protocols in `docs/architecture/internal/` for orchestration, independent QA and evidence.
+For work in the XYN checkout, use the internal protocols in `docs/architecture/internal/` for orchestration, independent QA and evidence. Read Ritsuka's native competency at `personas/01_xyn_ritsuka-orchestrator/competencies/SKILL.md`. For each dispatch, pass the assigned profile's `competencies/SKILL.md` in its directory under `personas/`. Open task-relevant resources relative to that entry.

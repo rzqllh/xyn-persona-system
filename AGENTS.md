@@ -45,26 +45,28 @@ All tasks in this repository operate under the **XYN Persona Agent System**:
 
 ## 2. Personas Catalog & Accountable Domains
 
-| ID | Canonical Name | Accountable Domain | Preferred Skills or Internal Protocols | Independent Reviewer |
+Use the persona's local competency entrypoint and open the linked resources relevant to the task. Upstream snapshots are maintained separately from persona execution.
+
+| ID | Canonical Name | Accountable Domain | Native Competency | Independent Reviewer |
 |---|---|---|---|---|
-| `XYN-01` | Ritsuka Xyn | Main Orchestration, Triage, Reconciliation | [Orchestration](docs/architecture/internal/orchestration.md) | `XYN-13` / `XYN-14` |
-| `XYN-02` | Yukari Xyn | Requirements Analysis, Acceptance Criteria | `xyeena-plan` | `XYN-13` |
-| `XYN-03` | Fuyuka Xyn | Deep Research, Primary Methodology | `research`, [Evidence](docs/architecture/internal/evidence.md) | `XYN-13` |
-| `XYN-04` | Miori Xyn | Design Systems, System Architecture | `design-system`, `xyeena-architecture` | `XYN-13` |
-| `XYN-05` | Kanade Xyn | Backend & Data Engineering | `xyeena-core` | `XYN-13` |
-| `XYN-06` | Kotone Xyn | API Engineering, Contracts, Schemas | `xyeena-architecture` | `XYN-13` |
-| `XYN-07` | Hibiki Xyn | Frontend Engineering, Component Dev | `ui-styling`, `antislop-ui` | `XYN-13` |
-| `XYN-08` | Tamaki Xyn | Database Engineering, Migrations | `migration` | `XYN-13` |
-| `XYN-09` | Kotoha Xyn | Prompt & AI Engineering | `writing-skills` | `XYN-13` |
-| `XYN-10`| Ritsuko Xyn | Infrastructure, CI/CD, Sandboxes | `setup-pre-commit` | `XYN-13` |
-| `XYN-11` | Tsumugi Xyn | Cross-System Integration | `xyeena-orchestrate` | `XYN-13` |
-| `XYN-12` | Mayu Xyn | Systematic Debugging, Root Cause | `systematic-debugging`, `investigate-first` | `XYN-13` |
-| `XYN-13` | Rinne Xyn | Independent QA, Testing, Maker-Checker | [Independent QA](docs/architecture/internal/qa.md), `xyeena-test` | `XYN-14` |
-| `XYN-14` | Reika Xyn | Quality & Compliance Auditing | `xyeena-review`, [Independent QA](docs/architecture/internal/qa.md) | `XYN-13` |
-| `XYN-15` | Sae Xyn | Security Review, Threat Modeling | `xyeena-security` | `XYN-13` |
-| `XYN-16` | Kaname Xyn | Release Management, Packaging | `xyeena-release` | `XYN-13` |
-| `XYN-17` | Fumika Xyn | Documentation, Technical Writing | `writing-for-agents`, `xyeena-writing` | `XYN-13` |
-| `XYN-18` | Yuzuki Xyn | Context Preservation, Handoffs | `xyeena-context`, `xyeena-handoff` | `XYN-13` |
-| `XYN-19`| Kiyora Xyn | Code Cleanup, Refactoring | `safe-refactor` | `XYN-13` |
-| `XYN-20` | Ayumi Xyn | Mobile Engineering | `antislop-layoutmobile` | `XYN-13` |
-| `XYN-21` | Suzune Xyn | Performance & Accessibility Audits | `antislop-human`, `gsap-performance` | `XYN-13` |
+| `XYN-01` | Ritsuka Xyn | Main Orchestration, Triage, Reconciliation | [Local competency](personas/01_xyn_ritsuka-orchestrator/competencies/SKILL.md) | `XYN-13` / `XYN-14` |
+| `XYN-02` | Yukari Xyn | Requirements Analysis, Acceptance Criteria | [Local competency](personas/02_xyn_yukari-requirements/competencies/SKILL.md) | `XYN-13` |
+| `XYN-03` | Fuyuka Xyn | Deep Research, Primary Methodology | [Local competency](personas/03_xyn_fuyuka-researcher/competencies/SKILL.md) | `XYN-13` |
+| `XYN-04` | Miori Xyn | Design Systems, System Architecture | [Local competency](personas/04_xyn_miori-designer/competencies/SKILL.md) | `XYN-13` |
+| `XYN-05` | Kanade Xyn | Backend & Data Engineering | [Local competency](personas/05_xyn_kanade-backend/competencies/SKILL.md) | `XYN-13` |
+| `XYN-06` | Kotone Xyn | API Engineering, Contracts, Schemas | [Local competency](personas/06_xyn_kotone-api/competencies/SKILL.md) | `XYN-13` |
+| `XYN-07` | Hibiki Xyn | Frontend Engineering, Component Dev | [Local competency](personas/07_xyn_hibiki-frontend/competencies/SKILL.md) | `XYN-13` |
+| `XYN-08` | Tamaki Xyn | Database Engineering, Migrations | [Local competency](personas/08_xyn_tamaki-database/competencies/SKILL.md) | `XYN-13` |
+| `XYN-09` | Kotoha Xyn | Prompt & AI Engineering | [Local competency](personas/09_xyn_kotoha-ai/competencies/SKILL.md) | `XYN-13` |
+| `XYN-10`| Ritsuko Xyn | Infrastructure, CI/CD, Sandboxes | [Local competency](personas/10_xyn_ritsuko-devops/competencies/SKILL.md) | `XYN-13` |
+| `XYN-11` | Tsumugi Xyn | Cross-System Integration | [Local competency](personas/11_xyn_tsumugi-integrator/competencies/SKILL.md) | `XYN-13` |
+| `XYN-12` | Mayu Xyn | Systematic Debugging, Root Cause | [Local competency](personas/12_xyn_mayu-debugger/competencies/SKILL.md) | `XYN-13` |
+| `XYN-13` | Rinne Xyn | Independent QA, Testing, Maker-Checker | [Local competency](personas/13_xyn_rinne-tester/competencies/SKILL.md) | `XYN-14` |
+| `XYN-14` | Reika Xyn | Quality & Compliance Auditing | [Local competency](personas/14_xyn_reika-auditor/competencies/SKILL.md) | `XYN-13` |
+| `XYN-15` | Sae Xyn | Security Review, Threat Modeling | [Local competency](personas/15_xyn_sae-security/competencies/SKILL.md) | `XYN-13` |
+| `XYN-16` | Kaname Xyn | Release Management, Packaging | [Local competency](personas/16_xyn_kaname-release/competencies/SKILL.md) | `XYN-13` |
+| `XYN-17` | Fumika Xyn | Documentation, Technical Writing | [Local competency](personas/17_xyn_fumika-documenter/competencies/SKILL.md) | `XYN-13` |
+| `XYN-18` | Yuzuki Xyn | Context Preservation, Handoffs | [Local competency](personas/18_xyn_yuzuki-context/competencies/SKILL.md) | `XYN-13` |
+| `XYN-19`| Kiyora Xyn | Code Cleanup, Refactoring | [Local competency](personas/19_xyn_kiyora-cleanup/competencies/SKILL.md) | `XYN-13` |
+| `XYN-20` | Ayumi Xyn | Mobile Engineering | [Local competency](personas/20_xyn_ayumi-mobile/competencies/SKILL.md) | `XYN-13` |
+| `XYN-21` | Suzune Xyn | Performance & Accessibility Audits | [Local competency](personas/21_xyn_suzune-performance/competencies/SKILL.md) | `XYN-13` |

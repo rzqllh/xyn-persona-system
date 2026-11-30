@@ -1,0 +1,1015 @@
+{
+  "schema_version": 1,
+  "sources": {
+    "hallmark": {
+      "repository": "Nutlope/hallmark",
+      "url": "https://github.com/Nutlope/hallmark",
+      "owner": "Nutlope",
+      "commit": "04977e15f3dfd6ee4b74c887dac3eb52665d6c92",
+      "release": null,
+      "retrieved": "2026-11-29",
+      "license": "MIT",
+      "attribution": [
+        "LICENSE",
+        "skills/hallmark/LICENSE"
+      ],
+      "persona_consumers": [
+        "XYN-04"
+      ],
+      "integration_rationale": "Art direction, critique and design system selection",
+      "runtime_dependency": false,
+      "source_audit": "Pinned UTF-8 reference selection; no upstream installation or execution. File-level verification and independent review recorded separately.",
+      "files": {
+        "LICENSE": {
+          "kind": "license",
+          "sha256": "06088a8b94598626f27612dea42300154bf7be967c85d9d3eee4490cb056af7d"
+        },
+        "skills/hallmark/LICENSE": {
+          "kind": "license",
+          "sha256": "06088a8b94598626f27612dea42300154bf7be967c85d9d3eee4490cb056af7d"
+        },
+        "skills/hallmark/SKILL.md": {
+          "kind": "reference",
+          "sha256": "25a1ff92d925b2389e8409f42fb8ad7e033fceca8b5d1f07ed4ca4c28da53dc3"
+        },
+        "skills/hallmark/references/direction.md": {
+          "kind": "reference",
+          "sha256": "19e00099e95be52df2ae893881e29a23cd7a5ee5dc8434a87588376818851642"
+        },
+        "skills/hallmark/references/gates.md": {
+          "kind": "reference",
+          "sha256": "63ad234a1acab5e081dfe8ecf2331518a43cbf42760dc5c6ababfb24d7b3e50c"
+        },
+        "skills/hallmark/references/responsive.md": {
+          "kind": "reference",
+          "sha256": "7ed0cd54fda3351be9e7b5514ebf4a5306a837cf3d893b31e96c7fd490b348ea"
+        }
+      },
+      "observed_default_branch": "main",
+      "matching_git_tags": []
+    },
+    "impeccable": {
+      "repository": "pbakaus/impeccable",
+      "url": "https://github.com/pbakaus/impeccable",
+      "owner": "pbakaus",
+      "commit": "d41d9860b0094dcb68030657da63461212835aaa",
+      "release": null,
+      "retrieved": "2026-11-29",
+      "license": "Apache-2.0",
+      "attribution": [
+        "LICENSE",
+        "NOTICE.md"
+      ],
+      "persona_consumers": [
+        "XYN-04"
+      ],
+      "integration_rationale": "UI refinement and anti-pattern review",
+      "runtime_dependency": false,
+      "source_audit": "Pinned UTF-8 reference selection; no upstream installation or execution. File-level verification and independent review recorded separately.",
+      "files": {
+        "LICENSE": {
+          "kind": "license",
+          "sha256": "02bb8c3b4e70190e3986c0404ad2fd8d639b4f534252d82379cc1b502b6d1812"
+        },
+        "NOTICE.md": {
+          "kind": "license",
+          "sha256": "c60a093c2845fd9fb82f9c6f742ece31f379f8190b535309d32d66c45ccffdcb"
+        },
+        ".agents/skills/impeccable/SKILL.md": {
+          "kind": "reference",
+          "sha256": "12d15997482e6d0734c5f2dcc4f62cea7bcba19953940214cffa5c6a7758aa93"
+        }
+      },
+      "observed_default_branch": "main",
+      "matching_git_tags": [
+        "loop-v0.2.0"
+      ]
+    },
+    "ui-ux-pro-max": {
+      "repository": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+      "owner": "nextlevelbuilder",
+      "commit": "7436a6e0b6dc3add7c12d5b6ef1ccd3d410dd7fd",
+      "release": null,
+      "retrieved": "2026-11-29",
+      "license": "MIT",
+      "attribution": [
+        "LICENSE"
+      ],
+      "persona_consumers": [
+        "XYN-04"
+      ],
+      "integration_rationale": "Design system constraints and domain search methodology",
+      "runtime_dependency": false,
+      "source_audit": "Pinned UTF-8 reference selection; no upstream installation or execution. File-level verification and independent review recorded separately.",
+      "files": {
+        "LICENSE": {
+          "kind": "license",
+          "sha256": "738f69dfa83db5c347c678fb9d90e560877059f0de93a327c39001bff92dc014"
+        },
+        ".claude/skills/ui-ux-pro-max/SKILL.md": {
+          "kind": "reference",
+          "sha256": "af9cf89efd1eac29495fb44f25b3fae8b96bf9ddbaaa2a47c6e835d9aa568a6f"
+        },
+        ".claude/skills/design-system/SKILL.md": {
+          "kind": "reference",
+          "sha256": "8aa5ff93320559a6e5289d37b6b06b3307737dbfb4a6f3fc44135c705613c511"
+        }
+      },
+      "observed_default_branch": "main",
+      "matching_git_tags": []
+    },
+    "taste-skill": {
+      "repository": "Leonxlnx/taste-skill",
+      "url": "https://github.com/Leonxlnx/taste-skill",
+      "owner": "Leonxlnx",
+      "commit": "f6b76575f949707b4e3c37cd86cb44b0b98643e8",
+      "release": null,
+      "retrieved": "2026-11-29",
+      "license": "MIT",
+      "attribution": [
+        "LICENSE"
+      ],
+      "persona_consumers": [
+        "XYN-04"
+      ],
+      "integration_rationale": "Art direction, layout composition and visual defaults",
+      "runtime_dependency": false,
+      "source_audit": "Pinned UTF-8 reference selection; no upstream installation or execution. File-level verification and independent review recorded separately.",
+      "files": {
+        "LICENSE": {
+          "kind": "license",
+          "sha256": "4575a543ab88dad12ccea7d97e563d0bce5b448b06072e65d3264497dad326df"
+        },
+        "skills/taste-skill/SKILL.md": {
+          "kind": "reference",
+          "sha256": "0c7a5852a5217be79cab422c6d58329b776f0c25bd6da8a7a01707ce75be6206"
+        }
+      },
+      "observed_default_branch": "main",
+      "matching_git_tags": [
+        "v2.5.1"
+      ]
+    },
+    "huashu-design": {
+      "repository": "alchaincyf/huashu-design",
+      "url": "https://github.com/alchaincyf/huashu-design",
+      "owner": "alchaincyf",
+      "commit": "59065698ad63f87ea1532c126c87f488d4f93fd6",
+      "release": null,
+      "package_version": "3.5.0",
+      "retrieved": "2026-11-29",
+      "license": "MIT",
+      "attribution": [
+        "LICENSE"
+      ],
+      "persona_consumers": [
+        "XYN-04"
+      ],
+      "integration_rationale": "Content-led art direction and visual critique",
+      "runtime_dependency": false,
+      "source_audit": "Pinned UTF-8 reference selection; no upstream installation or execution. File-level verification and independent review recorded separately.",
+      "files": {
+        "LICENSE": {
+          "kind": "license",
+          "sha256": "6d6a2a9caf2e6d2b76974050427053b2892d8aa4c33fd168ce63a537fcee9d96"
+        },
+        "SKILL.md": {
+          "kind": "reference",
+          "sha256": "b7cbdeccff28c339673457bcab7cc5a8961b45cef65f1dda32e3f8b27b370bde"
+        },
+        "package.json": {
+          "kind": "reference",
+          "sha256": "0b8f16b6069d8018f440bbc1c3f0554fb4618109206ad3c1af90685455bda049"
+        }
+      },
+      "observed_default_branch": "master",
+      "matching_git_tags": []
+    },
+    "anti-slop": {
+      "repository": "miqdadbadjuber/anti-slop",
+      "url": "https://github.com/miqdadbadjuber/anti-slop",
+      "owner": "miqdadbadjuber",
+      "commit": "57b92d497a67c226b060b71c6f263c8631f37da4",
+      "release": null,
+      "retrieved": "2026-11-29",
+      "license": "MIT",
+      "attribution": [
+        "LICENSE",
+        "skills/antislop-ui/LICENSE-web-quality-skills"
+      ],
+      "persona_consumers": [
+        "XYN-01",
+        "XYN-04",
+        "XYN-07",
+        "XYN-17",
+        "XYN-19"
+      ],
+      "integration_rationale": "Purpose checks and domain-specific critique",
+      "runtime_dependency": false,
+      "source_audit": "Pinned UTF-8 reference selection; no upstream installation or execution. File-level verification and independent review recorded separately.",
+      "files": {
+        "LICENSE": {
+          "kind": "license",
+          "sha256": "9fd83fb1fda52ca0094b96e2ed5a3d6c42a81b95a6c6326553f5bbe570f443de"
+        },
+        "skills/antislop-ui/LICENSE-web-quality-skills": {
+          "kind": "license",
+          "sha256": "c122223ac43e86421958e18623979942c21b642951e2e3736dcb63eff13587c3"
+        },
+        "skills/antislop/SKILL.md": {
+          "kind": "reference",
+          "sha256": "7f6f6396ef7f4d5f6b76d585d143c7da6c3d949247b6f8d1666c4c093cfe5697"
+        },
+        "skills/antislop-ui/SKILL.md": {
+          "kind": "reference",
+          "sha256": "31d2cafe672545cb21d67d2d609b0809854ca88705af05c3867db651bd67aa82"
+        },
+        "skills/antislop-copywriting/SKILL.md": {
+          "kind": "reference",
+          "sha256": "568efd8c763ce95a6ea123288e80f9a1ffdf1883143c1fad6e546a45a17659fc"
+        }
+      },
+      "observed_default_branch": "main",
+      "matching_git_tags": [],
+      "research_candidates_for": [
+        "XYN-14"
+      ]
+    },
+    "gsap-skills": {
+      "repository": "greensock/gsap-skills",
+      "url": "https://github.com/greensock/gsap-skills",
+      "owner": "greensock",
+      "commit": "aed9cfd3277740755f6bfc1155c7aa645403b760",
+      "release": null,
+      "retrieved": "2026-11-29",
+      "license": "MIT",
+      "attribution": [
+        "LICENSE"
+      ],
+      "persona_consumers": [
+        "XYN-04",
+        "XYN-07",
+        "XYN-21"
+      ],
+      "integration_rationale": "Motion lifecycle, reduced motion and performance",
+      "runtime_dependency": false,
+      "source_audit": "Pinned UTF-8 reference selection; no upstream installation or execution. File-level verification and independent review recorded separately.",
+      "files": {
+        "LICENSE": {
+          "kind": "license",
+          "sha256": "51b04b06556662dd817e8f4aa6d06bc7139dc73739e1319a7233cfde3e147b90"
+        },
+        "skills/gsap-core/SKILL.md": {
+          "kind": "reference",
+          "sha256": "3887b47e050ab5afbe2a9a820f23d39fa02ab785e06a343be44c6f91d84d12b3"
+        },
+        "skills/gsap-performance/SKILL.md": {
+          "kind": "reference",
+          "sha256": "cb5408d6fba707aabcbfe3320317a14c1f8fca6070074e5261047930f50d441e"
+        }
+      },
+      "observed_default_branch": "main",
+      "matching_git_tags": []
+    },
+    "design-md": {
+      "repository": "google-labs-code/design.md",
+      "url": "https://github.com/google-labs-code/design.md",
+      "owner": "google-labs-code",
+      "commit": "db977b3c1d1f309269f43d5d17ae828d54bd6ae3",
+      "release": null,
+      "retrieved": "2026-11-29",
+      "license": "Apache-2.0",
+      "attribution": [
+        "LICENSE"
+      ],
+      "persona_consumers": [
+        "XYN-04"
+      ],
+      "integration_rationale": "Design-token and design-intent document structure",
+      "runtime_dependency": false,
+      "source_audit": "Pinned UTF-8 reference selection; no upstream installation or execution. File-level verification and independent review recorded separately.",
+      "files": {
+        "LICENSE": {
+          "kind": "license",
+          "sha256": "1bdd03995456d191707e379eb06ceac20cf30d520bec90c97c2b6d220906c66e"
+        },
+        "README.md": {
+          "kind": "reference",
+          "sha256": "c809b71af045b4d326c506ec1efe01199e45e15a2134637d5a525b02ab65b9b6"
+        },
+        "packages/cli/package.json": {
+          "kind": "reference",
+          "sha256": "c57d878c11ba59ab1892da90f2bc7737a3963e7d12e29ddd743231e5463fc92f"
+        }
+      },
+      "observed_default_branch": "main",
+      "matching_git_tags": []
+    },
+    "awesome-design-md": {
+      "repository": "VoltAgent/awesome-design-md",
+      "url": "https://github.com/VoltAgent/awesome-design-md",
+      "owner": "VoltAgent",
+      "commit": "fcc70284932276d085f01ef9f83edde90b1258cb",
+      "release": null,
+      "retrieved": "2026-11-29",
+      "license": "MIT",
+      "attribution": [
+        "LICENSE"
+      ],
+      "persona_consumers": [],
+      "integration_rationale": "Design system reference index",
+      "runtime_dependency": false,
+      "source_audit": "Pinned UTF-8 reference selection; no upstream installation or execution. File-level verification and independent review recorded separately.",
+      "files": {
+        "LICENSE": {
+          "kind": "license",
+          "sha256": "6d4bdc9a9cf30e7beb593475fdcdbf29f981ea6bd7923f202866145409f87b44"
+        },
+        "README.md": {
+          "kind": "reference",
+          "sha256": "ba50d84d7cfb4b607958e75549eec2cc0db8ef27bd6ce768de1a64c2d51d7e85"
+        }
+      },
+      "observed_default_branch": "main",
+      "matching_git_tags": [],
+      "research_candidates_for": [
+        "XYN-04"
+      ]
+    },
+    "superpowers": {
+      "repository": "obra/superpowers",
+      "url": "https://github.com/obra/superpowers",
+      "owner": "obra",
+      "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+      "release": null,
+      "retrieved": "2026-11-29",
+      "license": "MIT",
+      "attribution": [
+        "LICENSE"
+      ],
+      "persona_consumers": [
+        "XYN-01",
+        "XYN-02",
+        "XYN-03",
+        "XYN-12",
+        "XYN-13",
+        "XYN-14",
+        "XYN-18",
+        "XYN-19"
+      ],
+      "integration_rationale": "Dependency-aware planning, reproduction, test design and fresh evidence",
+      "runtime_dependency": false,
+      "source_audit": "Pinned UTF-8 reference selection; no upstream installation or execution. File-level verification and independent review recorded separately.",
+      "files": {
+        "LICENSE": {
+          "kind": "license",
+          "sha256": "a37e0e9697144819e1d965176ac4ae5bc3fa02d11e7812036bbcadf6dafe2400"
+        },
+        "skills/writing-plans/SKILL.md": {
+          "kind": "reference",
+          "sha256": "a6c67c1900064347c2a329990dd3c555657c51c3ec53b259a08aa01a2c26139a"
+        },
+        "skills/systematic-debugging/SKILL.md": {
+          "kind": "reference",
+          "sha256": "51c6435d98c83c42c96ba7c35725a0b2c376cd487fb1a4e6bd0ddbe7e33ef202"
+        },
+        "skills/test-driven-development/SKILL.md": {
+          "kind": "reference",
+          "sha256": "64b03fce4aee5a97a93160cea8111f3ba13a17b7c001db4bd5836d67fd10705d"
+        },
+        "skills/verification-before-completion/SKILL.md": {
+          "kind": "reference",
+          "sha256": "2befe7fc55bcadaa3d97dd9e8efeb633d2561c0ebe74c5a8b17c4d9e7e4520b3"
+        },
+        "skills/requesting-code-review/SKILL.md": {
+          "kind": "reference",
+          "sha256": "2180e14a448e9410bec88e6646a2d1f0ce7fdd58de27388c1e052e929679d2bc"
+        }
+      },
+      "observed_default_branch": "main",
+      "matching_git_tags": [
+        "v7.0.2"
+      ]
+    },
+    "xyeena": {
+      "repository": "rzqllh/xyeena",
+      "url": "https://github.com/rzqllh/xyeena",
+      "owner": "rzqllh",
+      "commit": "f4d80365f78b355c8bc59598af958ae6bbb38a1d",
+      "release": null,
+      "retrieved": "2026-11-29",
+      "license": "MIT",
+      "attribution": [
+        "LICENSE",
+        "NOTICE.md"
+      ],
+      "persona_consumers": [
+        "XYN-01",
+        "XYN-02",
+        "XYN-03",
+        "XYN-14",
+        "XYN-17",
+        "XYN-18"
+      ],
+      "integration_rationale": "Bounded task DAG, domain delivery and evidence methods",
+      "runtime_dependency": false,
+      "source_audit": "Pinned UTF-8 reference selection; no upstream installation or execution. File-level verification and independent review recorded separately.",
+      "files": {
+        "LICENSE": {
+          "kind": "license",
+          "sha256": "0a3002443f2f28fb518c3077b6ebaa91ebc9b34e91e8e850b8f05561eb8120ca"
+        },
+        "NOTICE.md": {
+          "kind": "license",
+          "sha256": "28436acde719ada545ba17d3e9b6e342405e404534fbd44b187b87c78cb36ced"
+        },
+        "skills/xyeena-orchestrate/references/procedure.md": {
+          "kind": "reference",
+          "sha256": "507ad1f7bb14432e327453b587c4dc7132cfd90330de5f3214961b1108e2bf76"
+        },
+        "skills/xyeena-context/references/procedure.md": {
+          "kind": "reference",
+          "sha256": "03d33594385297ebe99bec3e719a56328361310534e3fde290fe6d62c82cee79"
+        },
+        "skills/xyeena-release/references/procedure.md": {
+          "kind": "reference",
+          "sha256": "3977728be1a9ddaabec1560b5ec4e0e230fd3b9b7447f3e2f8d5a43e35b4735a"
+        }
+      },
+      "observed_default_branch": "main",
+      "matching_git_tags": [],
+      "research_candidates_for": [
+        "XYN-05",
+        "XYN-06",
+        "XYN-10",
+        "XYN-11",
+        "XYN-15",
+        "XYN-16"
+      ]
+    },
+    "mattpocock-skills": {
+      "repository": "mattpocock/skills",
+      "url": "https://github.com/mattpocock/skills",
+      "owner": "mattpocock",
+      "commit": "5863806dd4e15c63174bee4e7515a4256792ecfa",
+      "release": null,
+      "retrieved": "2026-11-29",
+      "license": "MIT",
+      "attribution": [
+        "LICENSE"
+      ],
+      "persona_consumers": [
+        "XYN-02",
+        "XYN-03",
+        "XYN-04",
+        "XYN-05",
+        "XYN-12",
+        "XYN-13",
+        "XYN-17",
+        "XYN-18"
+      ],
+      "integration_rationale": "Requirements, research, modular engineering, debugging, and handoff",
+      "runtime_dependency": false,
+      "source_audit": "Pinned UTF-8 reference selection; no upstream installation or execution. File-level verification and independent review recorded separately.",
+      "files": {
+        "LICENSE": {
+          "kind": "license",
+          "sha256": "0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5"
+        },
+        "skills/engineering/diagnosing-bugs/SKILL.md": {
+          "kind": "reference",
+          "sha256": "849198df88cdb65fd0d97236604c1fca7ff2f22d2f705f9724a800d0266b118d"
+        },
+        "skills/engineering/domain-modeling/SKILL.md": {
+          "kind": "reference",
+          "sha256": "7b925d7b1e341a2eeae33ad68a8a8c0ab889a38ddd22a7598e4c240e5a7556a3"
+        },
+        "skills/engineering/research/SKILL.md": {
+          "kind": "reference",
+          "sha256": "1f629e18ab899412683bc6a1c4efb4339999e27c2fdac328f26ee10a8c031d33"
+        },
+        "skills/productivity/grill-me/SKILL.md": {
+          "kind": "reference",
+          "sha256": "caaf8b8de1684f96e26b28f3c29189db5c89cce4b73e1c93d86164f66ef88637"
+        },
+        "skills/productivity/handoff/SKILL.md": {
+          "kind": "reference",
+          "sha256": "4cbb043950dad2ffd3662ff1a5a0b51ae676004b5cae10e3787e8ee7a4ee69d3"
+        },
+        "skills/productivity/writing-for-agents/SKILL.md": {
+          "kind": "reference",
+          "sha256": "551adca942227b44192edba88acd4e8db911f0121ce58ad16944ccf6a896a74a"
+        }
+      },
+      "observed_default_branch": "main",
+      "matching_git_tags": [],
+      "research_candidates_for": [
+        "XYN-14",
+        "XYN-19"
+      ]
+    },
+    "ponytail": {
+      "repository": "DietrichGebert/ponytail",
+      "url": "https://github.com/DietrichGebert/ponytail",
+      "owner": "DietrichGebert",
+      "commit": "96608e078b2d5ea607c5c3b8b5a54d1c1fba6846",
+      "release": null,
+      "retrieved": "2026-11-29",
+      "license": "MIT",
+      "attribution": [
+        "LICENSE"
+      ],
+      "persona_consumers": [
+        "XYN-14",
+        "XYN-19"
+      ],
+      "integration_rationale": "Avoid abstraction and installation without concrete need",
+      "runtime_dependency": false,
+      "source_audit": "Pinned UTF-8 reference selection; no upstream installation or execution. File-level verification and independent review recorded separately.",
+      "files": {
+        "LICENSE": {
+          "kind": "license",
+          "sha256": "fb1bc6909ac3ef82d5c22106e32ef682b0cff66788fa915fb9b53b15c9d2f3ab"
+        },
+        "skills/ponytail/SKILL.md": {
+          "kind": "reference",
+          "sha256": "9badd22a32e19cb884e46dfa8d3aae82bb81dfa5484105b8b4f0262df823a509"
+        },
+        "skills/ponytail-review/SKILL.md": {
+          "kind": "reference",
+          "sha256": "33fe4ebe22a460924e5d4a261e223df22e409cc94ab76182bee9fb91a3ef022e"
+        },
+        "skills/ponytail-gain/SKILL.md": {
+          "kind": "reference",
+          "sha256": "231034a896d6762e4b5c8468287083422c56b499119976ec9f76821f7d083090"
+        }
+      },
+      "observed_default_branch": "main",
+      "matching_git_tags": [],
+      "research_candidates_for": [
+        "XYN-01",
+        "XYN-02",
+        "XYN-12"
+      ]
+    },
+    "superior-skills": {
+      "repository": "KodekaTeam/superior-skills",
+      "url": "https://github.com/KodekaTeam/superior-skills",
+      "owner": "KodekaTeam",
+      "commit": "b600920ec07a4f3f426405882c42f77d5c245ad9",
+      "release": null,
+      "retrieved": "2026-11-29",
+      "license": "MIT",
+      "attribution": [
+        "LICENSE"
+      ],
+      "persona_consumers": [],
+      "integration_rationale": "Code review and UI specialist methodology",
+      "runtime_dependency": false,
+      "source_audit": "Pinned UTF-8 reference selection; no upstream installation or execution. File-level verification and independent review recorded separately.",
+      "files": {
+        "LICENSE": {
+          "kind": "license",
+          "sha256": "3df07c0cd972317e4afdef8bd7abfffbbf6a50045d1912e6c8c022216d27b303"
+        },
+        "skills/superior-code-review/SKILL.md": {
+          "kind": "reference",
+          "sha256": "367911132e2d959b8eab866036036ece15946faf5eeeca1bf01c86e9ee0cb163"
+        },
+        "skills/superior-ui/SKILL.md": {
+          "kind": "reference",
+          "sha256": "ff456b24de964a20634564f95b8739c844e71108a18cde80e74e537ad8ca97af"
+        }
+      },
+      "observed_default_branch": "main",
+      "matching_git_tags": [],
+      "research_candidates_for": [
+        "XYN-01",
+        "XYN-04",
+        "XYN-14"
+      ]
+    },
+    "simpul": {
+      "repository": "rzqllh/SubagentBridge",
+      "url": "https://github.com/rzqllh/SubagentBridge",
+      "owner": "rzqllh",
+      "commit": "9c754b6075dfa96863c7b4cb6e5aeb5002101eeb",
+      "release": null,
+      "retrieved": "2026-11-29",
+      "license": "MIT",
+      "attribution": [
+        "LICENSE"
+      ],
+      "persona_consumers": [],
+      "integration_rationale": "Interop, task ownership and transport tradeoffs",
+      "runtime_dependency": false,
+      "source_audit": "Pinned UTF-8 reference selection; no upstream installation or execution. File-level verification and independent review recorded separately.",
+      "files": {
+        "LICENSE": {
+          "kind": "license",
+          "sha256": "6a2973245acc6a05e659096cf8e4c833f5415907a692c30455ebfe9d6229048e"
+        },
+        "README.md": {
+          "kind": "reference",
+          "sha256": "1bc2ab2ae953ddf4ef07c63d5d172f34854b0de00d2ee27370747c754b81beb0"
+        }
+      },
+      "observed_default_branch": "main",
+      "matching_git_tags": [],
+      "research_candidates_for": [
+        "XYN-01",
+        "XYN-11",
+        "XYN-18"
+      ]
+    },
+    "anthropic-skills": {
+      "repository": "anthropics/skills",
+      "url": "https://github.com/anthropics/skills",
+      "owner": "anthropics",
+      "commit": "e4bb5d960d87126ff3b3a8af1a104b7db67560ba",
+      "release": null,
+      "retrieved": "2026-11-29",
+      "license": "Apache-2.0 (selected skills)",
+      "attribution": [
+        "THIRD_PARTY_NOTICES.md",
+        "skills/frontend-design/LICENSE.txt",
+        "skills/mcp-builder/LICENSE.txt",
+        "skills/webapp-testing/LICENSE.txt",
+        "skills/skill-creator/LICENSE.txt"
+      ],
+      "persona_consumers": [
+        "XYN-04",
+        "XYN-07",
+        "XYN-09",
+        "XYN-11",
+        "XYN-13"
+      ],
+      "integration_rationale": "Design, prompt resources, adapter design and browser evaluation",
+      "runtime_dependency": false,
+      "source_audit": "Pinned UTF-8 reference selection; no upstream installation or execution. File-level verification and independent review recorded separately.",
+      "files": {
+        "THIRD_PARTY_NOTICES.md": {
+          "kind": "license",
+          "sha256": "a8ff7a84dee9dfb42ab448de281784387ceafdf63881b7c070ee2de7f6ed865c"
+        },
+        "skills/frontend-design/LICENSE.txt": {
+          "kind": "license",
+          "sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594"
+        },
+        "skills/mcp-builder/LICENSE.txt": {
+          "kind": "license",
+          "sha256": "bc6b3af2f331cbc7fb0da1344efb2cbe5877a31498b4d70dbc7000f3405a1362"
+        },
+        "skills/webapp-testing/LICENSE.txt": {
+          "kind": "license",
+          "sha256": "bc6b3af2f331cbc7fb0da1344efb2cbe5877a31498b4d70dbc7000f3405a1362"
+        },
+        "skills/skill-creator/LICENSE.txt": {
+          "kind": "license",
+          "sha256": "bc6b3af2f331cbc7fb0da1344efb2cbe5877a31498b4d70dbc7000f3405a1362"
+        },
+        "skills/frontend-design/SKILL.md": {
+          "kind": "reference",
+          "sha256": "d91970639e9f5c37682ac7ab60094d35f1c7c1f38d731bd56396563aee10c1d3"
+        },
+        "skills/mcp-builder/SKILL.md": {
+          "kind": "reference",
+          "sha256": "b483b56d6673134497e45489c317f26ae0f1429c194db0297e43073e17e6748c"
+        },
+        "skills/webapp-testing/SKILL.md": {
+          "kind": "reference",
+          "sha256": "51b7349e77ec63b7744a6f63647e7566a0b4d2e301121cc10e8c2113af6556a2"
+        },
+        "skills/skill-creator/SKILL.md": {
+          "kind": "reference",
+          "sha256": "dcd4803e61e913e6fc27294184cd3a71f09f5e924ff20c8a9a20173e7b3c2bcf"
+        }
+      },
+      "observed_default_branch": "main",
+      "matching_git_tags": []
+    },
+    "supabase-agent-skills": {
+      "repository": "supabase/agent-skills",
+      "url": "https://github.com/supabase/agent-skills",
+      "owner": "supabase",
+      "commit": "c9be0e931b7930f7d02126d04774d904c381e7d7",
+      "release": null,
+      "retrieved": "2026-11-29",
+      "license": "MIT",
+      "attribution": [
+        "LICENSE"
+      ],
+      "persona_consumers": [
+        "XYN-05",
+        "XYN-08"
+      ],
+      "integration_rationale": "Index, concurrency and migration guidance",
+      "runtime_dependency": false,
+      "source_audit": "Pinned UTF-8 reference selection; no upstream installation or execution. File-level verification and independent review recorded separately.",
+      "files": {
+        "LICENSE": {
+          "kind": "license",
+          "sha256": "b65e575eb4f04a13c187d64e958321298e2ab84d67aa8428819f362056ba292c"
+        },
+        "skills/supabase-postgres-best-practices/SKILL.md": {
+          "kind": "reference",
+          "sha256": "ad65e776f45e761bafc609d3f506c77c1032225aa65e0c4c02f241b8071e5855"
+        }
+      },
+      "observed_default_branch": "main",
+      "matching_git_tags": []
+    },
+    "openapi": {
+      "repository": "OAI/OpenAPI-Specification",
+      "url": "https://github.com/OAI/OpenAPI-Specification",
+      "owner": "OAI",
+      "commit": "4f86429f134f7e48b6351563549b4502fc69de52",
+      "release": null,
+      "retrieved": "2026-11-29",
+      "license": "Apache-2.0",
+      "attribution": [
+        "LICENSE"
+      ],
+      "persona_consumers": [
+        "XYN-06",
+        "XYN-11"
+      ],
+      "integration_rationale": "API schema and contract semantics",
+      "runtime_dependency": false,
+      "source_audit": "Pinned UTF-8 reference selection; no upstream installation or execution. File-level verification and independent review recorded separately.",
+      "files": {
+        "LICENSE": {
+          "kind": "license",
+          "sha256": "4948367c65e1ce06690e2cadc6e86fce1a6a6db55ef874ce4b78c0f472ce5f13"
+        },
+        "README.md": {
+          "kind": "reference",
+          "sha256": "f82aa230dc9a2c4485b3bd289bf6be60220712036f605bdcba6221259e4b5449"
+        }
+      },
+      "observed_default_branch": "main",
+      "matching_git_tags": []
+    },
+    "expo-skills": {
+      "repository": "expo/skills",
+      "url": "https://github.com/expo/skills",
+      "owner": "expo",
+      "commit": "8f2b6c0c65533e695243aa401eaa1cb6f1fe86c2",
+      "release": null,
+      "retrieved": "2026-11-29",
+      "license": "MIT",
+      "attribution": [
+        "LICENSE"
+      ],
+      "persona_consumers": [
+        "XYN-20"
+      ],
+      "integration_rationale": "Navigation and mobile UI lifecycle",
+      "runtime_dependency": false,
+      "source_audit": "Pinned UTF-8 reference selection; no upstream installation or execution. File-level verification and independent review recorded separately.",
+      "files": {
+        "LICENSE": {
+          "kind": "license",
+          "sha256": "49c5f9c7097c9a940ff663a54c27a4c60e379df6cc2b3052df0d37a09a85df93"
+        },
+        "plugins/expo/skills/expo-native-ui/SKILL.md": {
+          "kind": "reference",
+          "sha256": "7250962e166a8f4f7e36a359ff020bc852aeda5dd46679d5e261c6edc5fbb97e"
+        },
+        "plugins/expo/skills/expo-router/SKILL.md": {
+          "kind": "reference",
+          "sha256": "876ce36e44c6d8d63faf8ffe20eca460339f0157a78479afdcf8fae1b24dd678"
+        }
+      },
+      "observed_default_branch": "main",
+      "matching_git_tags": []
+    },
+    "react-native-agent-skills": {
+      "repository": "callstackincubator/agent-skills",
+      "url": "https://github.com/callstackincubator/agent-skills",
+      "owner": "callstackincubator",
+      "commit": "59e9d17446a248b21d86f078fcd0bd2d36db1ca4",
+      "release": null,
+      "retrieved": "2026-11-29",
+      "license": "MIT",
+      "attribution": [
+        "LICENSE"
+      ],
+      "persona_consumers": [
+        "XYN-20",
+        "XYN-21"
+      ],
+      "integration_rationale": "Mobile performance and navigation checks",
+      "runtime_dependency": false,
+      "source_audit": "Pinned UTF-8 reference selection; no upstream installation or execution. File-level verification and independent review recorded separately.",
+      "files": {
+        "LICENSE": {
+          "kind": "license",
+          "sha256": "6b4d67d192cedc90cabeac71e2fc1e24f158638192b8bf93d639b28bc42b62f1"
+        },
+        "skills/react-native-best-practices/SKILL.md": {
+          "kind": "reference",
+          "sha256": "abdbb7fc34ad739420fe43632e0baa1d646a01d097c6905211aa8b5b41957bf1"
+        },
+        "skills/react-navigation/SKILL.md": {
+          "kind": "reference",
+          "sha256": "f127331ac68f2966168c5c12bb65217eac310804b91d2210f447672d1cbd0f1c"
+        }
+      },
+      "observed_default_branch": "main",
+      "matching_git_tags": []
+    },
+    "web-vitals": {
+      "repository": "GoogleChrome/web-vitals",
+      "url": "https://github.com/GoogleChrome/web-vitals",
+      "owner": "GoogleChrome",
+      "commit": "94b3b4bced9d63b4ff6bfb8290bf1f505daa00bb",
+      "release": null,
+      "retrieved": "2026-11-29",
+      "license": "Apache-2.0",
+      "attribution": [
+        "LICENSE"
+      ],
+      "persona_consumers": [
+        "XYN-21"
+      ],
+      "integration_rationale": "Measurement conditions and Core Web Vitals",
+      "runtime_dependency": false,
+      "source_audit": "Pinned UTF-8 reference selection; no upstream installation or execution. File-level verification and independent review recorded separately.",
+      "files": {
+        "LICENSE": {
+          "kind": "license",
+          "sha256": "bfdeded4040e05da31ca9b6239dc83bd23fa26ac8db87342a7ca4363f68916ff"
+        },
+        "README.md": {
+          "kind": "reference",
+          "sha256": "b2d8889df1ddb4b4b2cbd53de47c76697be4971452dd62a2ce0e3c1f1be68cba"
+        }
+      },
+      "observed_default_branch": "main",
+      "matching_git_tags": []
+    },
+    "actions-starter-workflows": {
+      "repository": "actions/starter-workflows",
+      "url": "https://github.com/actions/starter-workflows",
+      "owner": "actions",
+      "commit": "e3c451d60f119b71caebf13c98ac45da6e15b4b7",
+      "release": null,
+      "retrieved": "2026-11-29",
+      "license": "MIT",
+      "attribution": [
+        "LICENSE"
+      ],
+      "persona_consumers": [
+        "XYN-10",
+        "XYN-16"
+      ],
+      "integration_rationale": "Workflow structure and reproducible build gates",
+      "runtime_dependency": false,
+      "source_audit": "Pinned UTF-8 reference selection; no upstream installation or execution. File-level verification and independent review recorded separately.",
+      "files": {
+        "LICENSE": {
+          "kind": "license",
+          "sha256": "d78930d559f68ee1b8d5c69df99c42a223921b1953e9bb59d7ef1785acb81fb3"
+        },
+        "README.md": {
+          "kind": "reference",
+          "sha256": "8f08f9447a99e70982ef77123941a88f204d7b31ab336340966c3c10227e9e99"
+        }
+      },
+      "observed_default_branch": "main",
+      "matching_git_tags": []
+    },
+    "changesets": {
+      "repository": "changesets/changesets",
+      "url": "https://github.com/changesets/changesets",
+      "owner": "changesets",
+      "commit": "e7b07117723c9c24568a48a35638aa582958315e",
+      "release": null,
+      "retrieved": "2026-11-29",
+      "license": "MIT",
+      "attribution": [
+        "LICENSE"
+      ],
+      "persona_consumers": [
+        "XYN-16"
+      ],
+      "integration_rationale": "Change intent and release note maintenance",
+      "runtime_dependency": false,
+      "source_audit": "Pinned UTF-8 reference selection; no upstream installation or execution. File-level verification and independent review recorded separately.",
+      "files": {
+        "LICENSE": {
+          "kind": "license",
+          "sha256": "e39132f5537ddee680881e318c4d2b34b44077f2db24fdd5d437a9c3095c376f"
+        },
+        "README.md": {
+          "kind": "reference",
+          "sha256": "e329435714879ba189de905281aa828a33e4933c1d378aad8cfb153359919880"
+        }
+      },
+      "observed_default_branch": "main",
+      "matching_git_tags": [
+        "@changesets/apply-release-plan@8.2.0",
+        "@changesets/assemble-release-plan@7.1.0",
+        "@changesets/changelog-git@1.0.1",
+        "@changesets/changelog-github@2.0.0",
+        "@changesets/cli@3.1.0",
+        "@changesets/config@4.1.0",
+        "@changesets/get-dependents-graph@3.0.1",
+        "@changesets/get-release-plan@5.0.3",
+        "@changesets/git@4.0.2",
+        "@changesets/parse@1.1.0",
+        "@changesets/pre@3.0.1",
+        "@changesets/read@1.1.0",
+        "@changesets/release-utils@1.0.2",
+        "@changesets/should-skip-package@1.0.1",
+        "@changesets/types@7.1.0",
+        "@changesets/write@1.1.0"
+      ]
+    },
+    "openai-skills": {
+      "repository": "openai/skills",
+      "url": "https://github.com/openai/skills",
+      "owner": "openai",
+      "commit": "49f948faa9258a0c61caceaf225e179651397431",
+      "release": null,
+      "retrieved": "2026-11-29",
+      "license": "Apache-2.0 (selected skills)",
+      "attribution": [
+        "skills/.curated/gh-fix-ci/LICENSE.txt",
+        "skills/.curated/security-threat-model/LICENSE.txt",
+        "skills/.curated/security-best-practices/LICENSE.txt"
+      ],
+      "persona_consumers": [
+        "XYN-10",
+        "XYN-15"
+      ],
+      "integration_rationale": "CI diagnostics and defensive threat modeling",
+      "runtime_dependency": false,
+      "source_audit": "Pinned UTF-8 reference selection; no upstream installation or execution. File-level verification and independent review recorded separately.",
+      "files": {
+        "skills/.curated/gh-fix-ci/LICENSE.txt": {
+          "kind": "license",
+          "sha256": "4dd13869245e356246a5b770723247bbb80a8f07a181d1d3d873a1734297cdb9"
+        },
+        "skills/.curated/security-threat-model/LICENSE.txt": {
+          "kind": "license",
+          "sha256": "4dd13869245e356246a5b770723247bbb80a8f07a181d1d3d873a1734297cdb9"
+        },
+        "skills/.curated/security-best-practices/LICENSE.txt": {
+          "kind": "license",
+          "sha256": "4dd13869245e356246a5b770723247bbb80a8f07a181d1d3d873a1734297cdb9"
+        },
+        "skills/.curated/gh-fix-ci/SKILL.md": {
+          "kind": "reference",
+          "sha256": "7b326b4a2f0f5f85122144628ec02077e48841e0e0e82efce88b3415bcfb7c26"
+        },
+        "skills/.curated/security-threat-model/SKILL.md": {
+          "kind": "reference",
+          "sha256": "1283c0dd62a8104d9edda4583569b5d8510b4ddaa45120687c999250fd96bad2"
+        },
+        "skills/.curated/security-best-practices/SKILL.md": {
+          "kind": "reference",
+          "sha256": "7b3dae1ffc5434d890f3c65c8f552af52d0307fab3b35dec13013c9ca3844c4f"
+        }
+      },
+      "observed_default_branch": "main",
+      "matching_git_tags": [],
+      "research_candidates_for": [
+        "XYN-12"
+      ]
+    },
+    "promptfoo": {
+      "repository": "promptfoo/promptfoo",
+      "url": "https://github.com/promptfoo/promptfoo",
+      "owner": "promptfoo",
+      "commit": "42ee857e75b63b8423b58beaa24ba0bc9f07602c",
+      "release": null,
+      "retrieved": "2026-11-29",
+      "license": "MIT",
+      "attribution": [
+        "LICENSE"
+      ],
+      "persona_consumers": [
+        "XYN-09",
+        "XYN-13"
+      ],
+      "integration_rationale": "Provider-independent eval assertions and fixtures",
+      "runtime_dependency": false,
+      "source_audit": "Pinned UTF-8 reference selection; no upstream installation or execution. File-level verification and independent review recorded separately.",
+      "files": {
+        "LICENSE": {
+          "kind": "license",
+          "sha256": "bf813686553f451e1b833fbd827488aee49b60b189626915bf3108d10b754e44"
+        },
+        "README.md": {
+          "kind": "reference",
+          "sha256": "7fd57809624e22da73bf6b6feb027c9e09aec74e0099bdea711fe2e276e87c4a"
+        }
+      },
+      "observed_default_branch": "main",
+      "matching_git_tags": []
+    }
+  }
+}

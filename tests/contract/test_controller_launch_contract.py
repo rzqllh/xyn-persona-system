@@ -22,18 +22,18 @@ class ControllerLaunchContract(unittest.TestCase):
             runner=bridge.HermesRunner(exe='C:/Hermes/hermes.exe')
             result=runner.run(bridge.routing_prompt('Compare two surveys'))
         args=mocked.call_args.args[0]
-        self.assertEqual(args[:4],['C:/Hermes/hermes.exe','-t','search','-z'])
+        self.assertEqual(args[:4],['C:/Hermes/hermes.exe','chat','--cli','-Q','-t','search','--query-file','-'])
         self.assertEqual(result['mode'],'CONTROLLER_ONESHOT')
         self.assertEqual(result['profile'],'owner-main-controller')
-        self.assertIn('Ritsuka Xyn',args[-1])
-        self.assertIn('Quinella',args[-1])
-        self.assertNotIn('dedicated 01_xyn_ritsuka-orchestrator profile',args[-1])
+        self.assertIn('Ritsuka Xyn',mocked.call_args.kwargs['input'])
+        self.assertIn('Quinella',mocked.call_args.kwargs['input'])
+        self.assertNotIn('dedicated 01_xyn_ritsuka-orchestrator profile',mocked.call_args.kwargs['input'])
     def test_specialist_and_reviewers_continue_using_real_profiles(self):
         for name in ('03_xyn_fuyuka-researcher','13_xyn_rinne-tester','14_xyn_reika-auditor'):
             with self.subTest(profile=name),patch.object(bridge.subprocess,'run',return_value=subprocess.CompletedProcess([],0,'OK','')) as mocked:
                 runner=bridge.HermesRunner(exe='C:/Hermes/hermes.exe')
                 result=runner.run('Read only task',name)
-            self.assertEqual(mocked.call_args.args[0][:4],['C:/Hermes/hermes.exe','-p',name,'-t'])
+            self.assertEqual(mocked.call_args.args[0][:6],['C:/Hermes/hermes.exe','-p',name,'chat','--cli','-Q'])
             self.assertEqual(result['mode'],'DIRECT_PROFILE')
     def test_preexisting_xyn_profiles_are_not_required_for_controller(self):
         self.assertNotIn(bridge.CONTROLLER,bridge.ROSTER)
@@ -71,14 +71,18 @@ class EndToEndMockCLITests(unittest.TestCase):
             # XYN v2 doesn't install 01_xyn_ritsuka-orchestrator: reproduces failed v0.3.3 argv.
             if argv[:3] == ['C:/Hermes/hermes.exe','-p','01_xyn_ritsuka-orchestrator']:
                 return subprocess.CompletedProcess(argv,1,'','Unknown profile 01_xyn_ritsuka-orchestrator')
-            prompt=argv[-1]
-            if 'machine-parsed routing decision' in prompt:
+            prompt=kwargs['input']
+            if 'machine-parsed routing' in prompt:
                 return subprocess.CompletedProcess(argv,0,'{"kind":"specialist","specialists":[{"profile":"03_xyn_fuyuka-researcher","objective":"Survey sampling analysis"}],"parallel":false}','')
             if argv[1:3]==['-p','03_xyn_fuyuka-researcher']:
                 return subprocess.CompletedProcess(argv,0,'With comparable designs, the larger sample has lower sampling error, not automatically lower selection bias.','')
             if argv[1:3]==['-p','09_xyn_kotoha-ai']:
                 return subprocess.CompletedProcess(argv,0,review_output(prompt),'')
-            if 'EXECUTION TRACE:' in prompt and argv[1]=='-t':
+            if argv[1:3]==['-p','13_xyn_rinne-tester']:
+                return subprocess.CompletedProcess(argv,0,review_output(prompt),'')
+            if argv[1:3]==['-p','14_xyn_reika-auditor']:
+                return subprocess.CompletedProcess(argv,0,review_output(prompt),'')
+            if 'EXECUTION TRACE:' in prompt and argv[1]=='chat':
                 return subprocess.CompletedProcess(argv,0,'Dalam analisis konseptual, survei B lebih presisi secara sampling bila metodenya sebanding; bukan otomatis lebih tepercaya.','')
             return subprocess.CompletedProcess(argv,1,'','Unexpected invocation')
         with patch.object(bridge.subprocess,'run',side_effect=fake_hermes):
@@ -86,13 +90,13 @@ class EndToEndMockCLITests(unittest.TestCase):
         self.assertEqual(trace['state'],'COMPLETED',trace)
         self.assertEqual(trace['mode'],'DIRECT_PROFILE')
         self.assertEqual(trace['verification']['qa_accepted'],1)
-        self.assertEqual(trace['specialists'][0]['qa_profile'],'xyn-09-ai')
+        self.assertEqual(trace['specialists'][0]['qa_profile'],'xyn-13-test')
         self.assertEqual(trace['specialists'][0]['qa_verdict'],'PASS')
         self.assertEqual(len(seen),4)
-        self.assertEqual(seen[0][:3],['C:/Hermes/hermes.exe','-t','search'])
+        self.assertEqual(seen[0][:6],['C:/Hermes/hermes.exe','chat','--cli','-Q','-t','search'])
         self.assertEqual(seen[1][1:3],['-p','03_xyn_fuyuka-researcher'])
         self.assertEqual(seen[2][1:3],['-p','09_xyn_kotoha-ai'])
-        self.assertEqual(seen[3][:3],['C:/Hermes/hermes.exe','-t','search'])
+        self.assertEqual(seen[3][:6],['C:/Hermes/hermes.exe','chat','--cli','-Q','-t','search'])
 
     def test_package_install_contract_has_034_exact_tag(self):
         deploy=(ROOT/'integrations'/'hermes'/'legacy'/'Deploy-XYN-Gateway.ps1').read_text('utf8')

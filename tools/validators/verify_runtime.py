@@ -2,7 +2,7 @@
 
 Stdlib-only validator verifying:
 - compile_runtime.py --check (21/21 emitted + exact Module 1-9 headings B-a)
-- Every skill named in runtime.json is backed by a Layer 2 rubric in persona.runtime.md
+- Every persona has a built-in rubric in persona.runtime.md
 - Size budgets: specialists <= 2,000 tokens; Ritsuka split <= 4,000 tokens (bytes/3.5 & bytes/3.0)
 - Zero leakage of forbidden tokens (LOADOUT_, Visual Bible, Visual DNA, Module 3/5/6/7/8, dropped M4, Hermes-only)
 """
@@ -169,19 +169,10 @@ def validate_runtime(
         if not {slug, f"{pid.lower()}-{reg['code']}", reg["code"]}.issubset(aliases):
             errors.append(f"{slug}/registry.json missing historical alias")
 
-        # Skill fallback check: every named external skill must have a non-empty Layer 2 rubric section
-        skills_obj = rj.get("skills", {})
-        named_skills = (
-            list(skills_obj.get("universal", []))
-            + list(skills_obj.get("core", []))
-            + [x["skill"] for x in skills_obj.get("on_demand", []) if isinstance(x, dict)]
-        )
-        rubric_match = re.search(
-            r"Upstream Built-in Operational Rubric.*?\n((?:\s+\d+\.\s+.+\n?)+)",
-            md_text,
-        )
-        if named_skills and (not rubric_match or not rubric_match.group(1).strip()):
-            errors.append(f"{slug}/persona.runtime.md missing Layer 2 rubric for skills {named_skills}")
+        if not re.search(r"XYN Built-in Operational Rubric.*?\n\s+1\.\s+\S", md_text):
+            errors.append(f"{slug}/persona.runtime.md missing built-in operational rubric")
+        if re.search(r"Layer 1 - Jika Terinstal|Core External Skills|Alokasi skill dan resolusi 2-layer", md_text):
+            errors.append(f"{slug}/persona.runtime.md still instructs use of external skills")
 
         # Leak checks (B-c)
         errors.extend(check_leaks(md_text, f"{slug}/persona.runtime.md"))

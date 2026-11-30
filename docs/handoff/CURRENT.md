@@ -1,6 +1,18 @@
 # XYN Portable v3 · Current handoff
 
-**Kandidat:** branch `portable/v3`, checkout `persona-agent-project`. Phase F menguji paket ekspor dan mencatat syarat otorisasi produksi. Lihat [Phase F](../audits/PHASE-F.md).
+**Kandidat aktif** berada di branch `portable/v3` pada checkout `persona-agent-project`. Kandidat ini membawa competency lokal untuk 21 persona ke delapan target portable. Matriks mencatat seluruh kit sebagai `INCOMPLETE` untuk evaluasi persona di host. Bukti task mencakup fixture lokal, termasuk enam tangkapan layar Miori. Ledger kandidat ini berada di `build/xyn-release-candidate-20261129-r2/VERIFICATION.txt` relatif terhadap root checkout. Cocokkan Git tree dan SHA-256 arsip sebelum memakai hasilnya. Hasil historis di bawah merujuk pada ekspor yang tercantum di laporan Phase F. [Penerimaan native competency](../audits/native-competency-acceptance.md) · [Indeks bukti Miori](../audits/miori-reference-case/README.md) · [Phase F](../audits/PHASE-F.md)
+
+## Alur kerja competency
+
+Ritsuka menerima tugas, meneruskan entry `competencies/SKILL.md` milik spesialis yang ditugaskan, lalu menunjuk checker independen. Spesialis membaca prosedur dan resource sesuai tugas dari checkout atau bundle `.xyn-resources/<target>/<ID>/`. Host chat-only memerlukan lampiran resource yang relevan. Sumber upstream yang dipin berfungsi sebagai referensi pengembangan. Pemuatan competency memakai file lokal.
+
+```powershell
+python -m xyn competency XYN-04
+python -m xyn competency XYN-04 visual-review.md
+python -m xyn competency XYN-04 --target codex
+```
+
+Perintah tersebut membaca resource. Untuk menugaskan pekerjaan desain, kirim `xyn @miori Propose a dashboard layout` lewat sesi agent. Lihat [cara membaca bundle yang terpasang](../../USAGE.md#read-a-local-competency).
 
 ## Fase dan gate
 
@@ -8,13 +20,13 @@
 - **D · PARTIAL.** Jalur satu pintu dan adapter diuji. Dispatch Antigravity CLI live tidak terverifikasi setelah probe terdahulu berakhir karena kuota HTTP 429. [Phase D](../audits/PHASE-D.md)
 - **E · PARTIAL · PASS_WITH_LIMITATIONS.** Governance core, CLI, bridge, dan tesnya tercakup. `PASS-to-Handler` tetap menghasilkan `release_authorized: false`. Preflight Stage 0, keputusan bisnis Stage 4, dan otorisasi serta eksekusi Handler Stage 5–6 belum dibuktikan live. [Phase E](../audits/PHASE-E.md)
 - **F · PARTIAL · PASS_WITH_LIMITATIONS.** Pytest mengumpulkan dan meluluskan 325 tes serta 65 subtes unittest, total 390 hasil tanpa failure/error/skip. Matrix Windows dan Ubuntu WSL masing-masing meluluskan tujuh metode tes pada 16 sel. Rinne menerima handoff dengan batasan yang tercatat. Pemeriksaan statis memverifikasi generator, manifest, governance, persona, portable targets, dan scan publik. [Phase F](../audits/PHASE-F.md)
-- **Enterprise release · NOT AUTHORIZED.** Gate produksi tetap tertutup sampai bukti sertifikat, token rollback dan performa, pemeriksaan owner, serta keputusan eksplisit Handler tersedia.
+- **Enterprise release · NOT AUTHORIZED.** Gate produksi tetap tertutup sampai exact candidate menerima seluruh pemeriksaan yang diperlukan, tersedia sertifikat Stage 2 serta token `INFRA_ROLLBACK_READY` dan `PERF_A11Y_PASS`, pemeriksaan operasional yang disyaratkan owner terlaksana, dan Handler mengeluarkan keputusan eksplisit. Status engine `PASS-to-Handler` sendiri tetap bukan otorisasi rilis. Receipt paket kandidat dilacak secara eksternal di `VERIFICATION.txt`, mencakup Git tree, hash arsip, hash manifest, dan hasil gate. [Phase E](../audits/PHASE-E.md) · [Phase F](../audits/PHASE-F.md)
 
 ## Bukti dan batas klaim
 
-**Observed.** Git tree, archive SHA-256, test logs, and static-check logs for the current candidate are recorded together in the external `%TEMP%/xyn-phase-f-evidence-b4318dcddccf443b8d7a7013b09b0168/VERIFICATION.txt`. Pytest collected and passed 325 tests plus 65 unittest subtests, with zero failures/errors/skips and exit 0. Windows and Ubuntu WSL matrices each passed seven test methods across 16 target/scope cells. Static output records a 1,212-file manifest, a public scan of 1,184 files with no credentials detected, 46 runtime artifacts, 494 adapters across eight targets, 21/21 personas, zero governance drift, and 8/8 portable targets verified.
+**Observed · Phase F sebelumnya.** Bukti Git tree, SHA-256 arsip, suite, matrix, dan pemeriksaan statis untuk ekspor sebelumnya tercatat dalam `VERIFICATION.txt`. Angka tersebut berlaku untuk ekspor yang diidentifikasi di laporan Phase F. [Phase F](../audits/PHASE-F.md)
 
-**Observed · AGY.** Windows Terminal ran AGY CLI 1.5.20 with `WT_SESSION=True`. Two read-only prompt turns exited 0 and their transcript is in `agy-dialogue.txt` in the external evidence directory. A separate preliminary inspection attempt timed out with exit 3, as recorded in `agy-consultation.txt`. The successful turns establish consultation only. Native specialist dispatch and governance enforcement remain `NOT_VERIFIED`.
+**Observed · AGY pada Phase F sebelumnya.** Dua putaran konsultasi terekam dari AGY CLI 1.5.20 di Windows Terminal. Dispatch spesialis dan penegakan governance live untuk kandidat competency masih berstatus `NOT_VERIFIED`. [Bukti Phase F](../audits/PHASE-F.md)
 
 **Static evidence.** Pemeriksaan file, generator, dan paket tanpa trace sesi host diberi label `STATIC_PASS`, bukan `LIVE_PASS`.
 
@@ -43,7 +55,7 @@ python -m xyn gate check-verdict --run RUN_ID --verdict verdict.json
 
 ## Token single-file
 
-Baseline tercatat **7.625 / 8.896 token**. Ekspor final berukuran 23.288 byte, estimasi **6.654 / 7.763 token**. Angka menggunakan pembagian byte UTF-8 dengan 3,5 dan 3,0, bukan hitungan tokenizer. [C-build](../audits/C-BUILD.md#stance-card-dan-budget)
+Baseline tercatat **7.625 / 8.896 token**. Ekspor Phase F sebelumnya berukuran 23.288 byte, estimasi **6.654 / 7.763 token**. Angka menggunakan pembagian byte UTF-8 dengan 3,5 dan 3,0. Pengukuran ekspor kandidat competency menunggu gate akhir. [C-build](../audits/C-BUILD.md#stance-card-dan-budget) · [Phase F](../audits/PHASE-F.md)
 
 ## Pemeriksaan owner sebelum rilis
 
