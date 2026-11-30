@@ -1,0 +1,4 @@
+service:
+  name: billing-worker
+  database_password: "SyntheticDbPassw0rd!"
+  signing_secret: "anothersyntheticsecret0123456789"

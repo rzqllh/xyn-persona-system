@@ -1,0 +1,3 @@
+{"client_id":"fixture-client",
+ "client_secret":"synthetic-client-secret-0123456789abcdef",
+ "redirect_uri":"https://app.example.invalid/callback"}
