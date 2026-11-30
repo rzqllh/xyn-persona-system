@@ -1,0 +1,165 @@
+{
+  "schemaVersion": 1,
+  "upstreams": {
+    "superpowers": {
+      "url": "https://github.com/obra/superpowers.git",
+      "revision": "22f0b463e7a5e579904dd6211a520321035526f7",
+      "skills": [
+        "skills/*"
+      ],
+      "legal": [
+        "LICENSE"
+      ],
+      "exclude": [
+        "using-superpowers"
+      ]
+    },
+    "superior-skills": {
+      "url": "https://github.com/KodekaTeam/superior-skills.git",
+      "revision": "b600920ec07a4f3f426405882c42f77d5c245ad9",
+      "skills": [
+        "skills/*"
+      ],
+      "legal": [
+        "LICENSE"
+      ]
+    },
+    "anti-slop": {
+      "url": "https://github.com/miqdadbadjuber/anti-slop.git",
+      "revision": "57b92d497a67c226b060b71c6f263c8631f37da4",
+      "skills": [
+        "skills/*"
+      ],
+      "legal": [
+        "LICENSE"
+      ]
+    },
+    "ponytail": {
+      "url": "https://github.com/DietrichGebert/ponytail.git",
+      "revision": "96608e078b2d5ea607c5c3b8b5a54d1c1fba6846",
+      "skills": [
+        "skills/*"
+      ],
+      "legal": [
+        "LICENSE"
+      ]
+    },
+    "caveman": {
+      "url": "https://github.com/JuliusBrussee/caveman.git",
+      "revision": "a192894723a8f47e7f504c7b5041967ff1f18e55",
+      "skills": [
+        "skills/investigate-first",
+        "skills/lean-build",
+        "skills/migration",
+        "skills/safe-refactor"
+      ],
+      "legal": [
+        "LICENSE",
+        "LICENSE-MIT",
+        "NOTICE",
+        "LICENSING.md"
+      ]
+    },
+    "impeccable": {
+      "url": "https://github.com/pbakaus/impeccable.git",
+      "revision": "d41d9860b0094dcb68030657da63461212835aaa",
+      "skills": [
+        ".agents/skills/impeccable"
+      ],
+      "legal": [
+        "LICENSE",
+        "NOTICE.md"
+      ]
+    },
+    "mattpocock-skills": {
+      "url": "https://github.com/mattpocock/skills.git",
+      "revision": "5863806dd4e15c63174bee4e7515a4256792ecfa",
+      "skills": [
+        "skills/engineering/diagnosing-bugs",
+        "skills/engineering/domain-modeling",
+        "skills/engineering/research",
+        "skills/productivity/grill-me",
+        "skills/productivity/handoff",
+        "skills/productivity/writing-for-agents"
+      ],
+      "legal": [
+        "LICENSE"
+      ]
+    },
+    "hallmark": {
+      "url": "https://github.com/Nutlope/hallmark.git",
+      "revision": "04977e15f3dfd6ee4b74c887dac3eb52665d6c92",
+      "skills": [
+        "skills/hallmark"
+      ],
+      "legal": [
+        "LICENSE"
+      ]
+    },
+    "taste-skill": {
+      "url": "https://github.com/Leonxlnx/taste-skill.git",
+      "revision": "f6b76575f949707b4e3c37cd86cb44b0b98643e8",
+      "skills": [
+        "skills/taste-skill"
+      ],
+      "legal": [
+        "LICENSE"
+      ]
+    },
+    "ui-ux-pro-max": {
+      "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill.git",
+      "revision": "7436a6e0b6dc3add7c12d5b6ef1ccd3d410dd7fd",
+      "skills": [
+        ".claude/skills/design-system",
+        ".claude/skills/ui-ux-pro-max",
+        ".claude/skills/ui-styling"
+      ],
+      "legal": [
+        "LICENSE"
+      ]
+    },
+    "anthropic-skills": {
+      "url": "https://github.com/anthropics/skills.git",
+      "revision": "e4bb5d960d87126ff3b3a8af1a104b7db67560ba",
+      "skills": [
+        "skills/frontend-design",
+        "skills/mcp-builder",
+        "skills/webapp-testing"
+      ],
+      "legal": [
+        "THIRD_PARTY_NOTICES.md"
+      ]
+    },
+    "gsap-skills": {
+      "url": "https://github.com/greensock/gsap-skills.git",
+      "revision": "aed9cfd3277740755f6bfc1155c7aa645403b760",
+      "skills": [
+        "skills/*"
+      ],
+      "legal": [
+        "LICENSE"
+      ]
+    },
+    "supabase-agent-skills": {
+      "url": "https://github.com/supabase/agent-skills.git",
+      "revision": "c9be0e931b7930f7d02126d04774d904c381e7d7",
+      "skills": [
+        "skills/supabase-postgres-best-practices"
+      ],
+      "legal": [
+        "LICENSE"
+      ]
+    },
+    "xyeena": {
+      "url": "https://github.com/rzqllh/xyeena.git",
+      "revision": "f4d80365f78b355c8bc59598af958ae6bbb38a1d",
+      "skills": [
+        "skills/*"
+      ],
+      "legal": [
+        "LICENSE",
+        "NOTICE.md"
+      ]
+    }
+  }
+}
