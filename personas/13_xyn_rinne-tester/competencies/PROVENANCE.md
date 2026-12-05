@@ -37,7 +37,7 @@ Original doc hashes for this revision: `SKILL.md` `981d0f980a1fc9cb3bca4e23705a6
 
 ## Executed evidence
 
-Run offline on Python 3.13.13 from `personas/13_xyn_rinne-tester/competencies/` with `PYTHONDONTWRITEBYTECODE=1`. Source `upstream/` lives at the repository root; the target repo is `C:\Users\Hafizh Rizqullah\Documents\Code\_sandbox\persona-agent-project` on branch `portable/v3`.
+Run offline on Python 3.13.13 from `personas/13_xyn_rinne-tester/competencies/` with `PYTHONDONTWRITEBYTECODE=1`. Source `upstream/` lives at the repository root. The checked-out target is the canonical repository on branch `portable/v3`.
 
 Byte-exact check against repo-root `upstream/`:
 
@@ -54,7 +54,7 @@ py -3.13 tools/qa_report_lint.py tools/fixtures/defective_review.md --evidence-r
 ```text
 review: tools\fixtures\defective_review.md
 verdict: PASS  maker: 13_xyn_rinne-tester  reviewer: 13_xyn_rinne-tester  rows: 6
-  [FAIL] row: line 19 criterion 'C4 the same behavior holds in isolated user scope': evidence '`evidence/missing_c4.log`' does not reference a file under C:\Users\Hafizh Rizqullah\Documents\Code\_sandbox\persona-agent-project\personas\13_xyn_rinne-tester\competencies\tools\fixtures or a recorded command output block
+  [FAIL] row: line 19 criterion 'C4 the same behavior holds in isolated user scope': evidence '`evidence/missing_c4.log`' does not reference a file under `personas/13_xyn_rinne-tester/competencies/tools/fixtures` or a recorded command output block
   [FAIL] row: line 20 criterion 'C5 concurrent installs do not duplicate the managed block': result '`OK`' is not one of PASS, FAIL, BLOCKED, NOT_TESTED
   [FAIL] row: line 21 criterion 'C6 a duplicate submit creates one reservation': evidence cell is empty
   [FAIL] rows-valid: lines with problems: [19, 20, 21]

@@ -2,6 +2,8 @@
 
 `SKILL.md`, `WORKFLOW.md`, the reference docs under `references/`, `tools/` and the fixtures are original XYN procedural synthesis. The pinned upstream texts below are integrated byte-exact under `upstream/` as decision-rule references only. Nothing upstream runs at runtime; `tools/evidence_ledger.py` depends only on the Python standard library. Revisions come from `upstream/sources.lock.json` and hashes from `upstream/manifest.json`.
 
+The portable runtime also includes a selected Huashu Design reference under `references/huashu-design/`: `SKILL.md`, `package.json`, and `LICENSE`. These three small files are byte-identical to the pinned selection at `59065698ad63f87ea1532c126c87f488d4f93fd6`, with SHA-256 values recorded in `source-record.json`. The Huashu software is MIT licensed. No unselected package data, scripts, or example assets are included. The selection provides audit evidence for the XYN-03 evaluation case and is not a runtime dependency.
+
 | Source | Repository | Revision | License (legal file under `upstream/licenses/`) | Files integrated | How used |
 |---|---|---|---|---|---|
 | Xyeena | https://github.com/rzqllh/xyeena.git | `f4d80365f78b355c8bc59598af958ae6bbb38a1d` | MIT + NOTICE (`xyeena/LICENSE` sha256 `0a3002443f2f28fb518c3077b6ebaa91ebc9b34e91e8e850b8f05561eb8120ca`, `NOTICE.md` `28436acde719ada545ba17d3e9b6e342405e404534fbd44b187b87c78cb36ced`) | `upstream/skills/xyeena-research/` (SKILL, capability.json, references/procedure.md) | Falsifiable questions ranked by decision impact; pinned-SHA/source distinction (README vs implementation vs tests); license audit before copying; "absence of contrary data is not proof"; `BLOCKED`/`UNKNOWN` recovery branches and result envelope |
@@ -106,3 +108,7 @@ files=17 mismatches=0
 Exit status `0`. The walk reports 17 files: `skills/xyeena-research/` (3), `skills/research/` (2), `skills/brainstorming/` (8: SKILL, builder-check-prompt.md, visual-companion.md, scripts/* x5), `licenses/xyeena/LICENSE`, `licenses/xyeena/NOTICE.md`, `licenses/mattpocock-skills/LICENSE`, `licenses/superpowers/LICENSE` (4). The walk confirms the total; the per-folder split is enumerated from the copy listing. Representative SHA-256 values match `upstream/manifest.json` exactly (listed above).
 
 Evidence limits: the checker validates structure and labels only. It does not judge whether a quote supports a claim, does not fetch locators, and the fixtures are fictional. The central `py -3.13 tools/maintenance/upstream.py check` fails on a pre-existing untracked `upstream/licenses/ui-styling/LICENSE.txt` left by an unrelated persona; that path is outside this kit and was not modified.
+
+## Portable runtime selection
+
+The portable generator retains the root `upstream/` tree for maintenance and copies only the upstream method files explicitly routed by this competency, their linked Markdown references within the same skill, and the source license attribution. These selected resources are byte-identical to the central snapshot. The remaining competency-local upstream tree is maintenance provenance and is not bundled.

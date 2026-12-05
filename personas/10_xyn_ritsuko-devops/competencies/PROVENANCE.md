@@ -37,3 +37,7 @@ Per-file sha256 of the integrated copies (all byte-identical to `upstream/`):
 ## Local tool
 
 `tools/ci_lint.py` is original XYN code (sha256 `a0f6930460b0d5c3f8bb2971e49c9c0a889e3ced8b33d49950788c33ece2b404`). Fixtures: `tools/fixtures/defective-workflow.yml` sha256 `3386f770d8b78ceab953cdb778579022d76ad75a2011afe7d909571113315f5d`, `tools/fixtures/clean-workflow.yml` sha256 `0936f5e7aa6b221e41da133fe36bdca8ecf0d04e7d192e7a3d8af7de689dac30`. The tool reads a limited YAML subset (documented in [tools/README.md](tools/README.md)) and checks: missing job `timeout-minutes`, mutable `uses:` refs, `pull_request_target` checking out the PR head, expression interpolation and secret expansion inside `run:`, and missing `permissions:`. It is offline, stdlib-only, and never edits workflows.
+
+## Portable runtime selection
+
+The portable generator retains the root `upstream/` tree for maintenance and copies only the upstream method files explicitly routed by this competency, their linked Markdown references within the same skill, and the source license attribution. These selected resources are byte-identical to the central snapshot. The remaining competency-local upstream tree is maintenance provenance and is not bundled.

@@ -44,3 +44,7 @@ FAIL: 5 error(s), 2 warning(s) in fixtures\defective.skill.md
 `defective.skill.md` findings: `NAME-002` bad name `Bad_Fixture Skill`; `DESC-003` description 1239 chars; `SIZE-001` 21866 bytes over the 16384-byte budget; `PLACE-001` `TODO` (line 4); `LINK-001` broken `fixture-schema.json`; `PLACE-001` `TBD` (line 8); `VOICE-001` second-person `You` (line 8).
 
 All integrated and local content here is for XYN's own agent use. The upstream licenses and the Xyeena `NOTICE.md` are preserved alongside the copied text; comply with them before redistributing this directory.
+
+## Portable runtime selection
+
+The portable generator retains the root `upstream/` tree for maintenance and copies only the upstream method files explicitly routed by this competency, their linked Markdown references within the same skill, and the source license attribution. These selected resources are byte-identical to the central snapshot. The remaining competency-local upstream tree is maintenance provenance and is not bundled.

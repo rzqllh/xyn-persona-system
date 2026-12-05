@@ -23,3 +23,7 @@ Every integrated file is byte-identical to its snapshot under `upstream/` (SHA-2
 `tools/spec_lint.py` is original XYN code (sha256 `45ae91bbd3bde860b0bbc79f6a6326726d0febfa241cd5e7d57664e368c324e6`). Its determinism and expected results are documented in [tools/README.md](tools/README.md). Fixtures are fictional; they demonstrate the linter on one clean and one degraded spec and are not evidence that any real project's requirements were verified.
 
 All integrated and local content here is for XYN's own agent use. The upstream licenses and the Xyeena `NOTICE.md` are preserved alongside the copied text; comply with them before redistributing this directory.
+
+## Portable runtime selection
+
+The portable generator retains the root `upstream/` tree for maintenance and copies only the upstream method files explicitly routed by this competency, their linked Markdown references within the same skill, and the source license attribution. These selected resources are byte-identical to the central snapshot. The remaining competency-local upstream tree is maintenance provenance and is not bundled.

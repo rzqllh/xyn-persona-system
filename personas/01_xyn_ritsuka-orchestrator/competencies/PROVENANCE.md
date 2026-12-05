@@ -97,3 +97,7 @@ files=30 mismatches=0
 - D-5 / Reika PROVISIONAL remains open; this kit reports it and does not close it.
 
 All integrated and local content is for XYN's own agent use. The upstream licenses and the Xyeena `NOTICE.md` are preserved alongside the copied text; comply with them before redistributing this directory.
+
+## Portable runtime selection
+
+The portable generator retains the root `upstream/` tree for maintenance and copies only the upstream method files explicitly routed by this competency, their linked Markdown references within the same skill, and the source license attribution. These selected resources are byte-identical to the central snapshot. The remaining competency-local upstream tree is maintenance provenance and is not bundled.

@@ -51,3 +51,7 @@ It declares its limits in [tools/README.md](tools/README.md) and is exercised by
 - `superior-reliability` references `objectives-and-risk-model.md` and `resilience-and-graceful-degradation.md` are shipped as part of the byte-exact skill but no Tamaki reference routes to them; the only routed decision is restore-verified backups (`recovery-observability-and-operations.md`).
 - `superior-logic`, `superior-performance`, `superior-debugging`, `superior-api-security`, `xyeena-*`: borrowed as method only through XYN governance and handoff; their bodies are not shipped because Kanade, Suzune, Mayu and Sae own those domains and shipping them here would duplicate ownership.
 - `Squawk` and PostgreSQL documentation source (referenced in earlier metadata) are not integrated; they are upstream references outside the `upstream/` snapshot and no body is shipped.
+
+## Portable runtime selection
+
+The portable generator retains the root `upstream/` tree for maintenance and copies only the upstream method files explicitly routed by this competency, their linked Markdown references within the same skill, and the source license attribution. These selected resources are byte-identical to the central snapshot. The remaining competency-local upstream tree is maintenance provenance and is not bundled.

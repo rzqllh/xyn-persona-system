@@ -51,3 +51,7 @@ Representative hashes (lowercase sha256):
 ## Local tool
 
 `tools/openapi_lint.py` is original XYN code (sha256 `2a039bb12e276f903a4d23aa3929d5e7d65459d6b1ce4301ad9af42733a1bf5`). Fixtures: `fixtures/billing-api.clean.json` sha256 `542d4a10cc08ea76341e2102485efbb565df7c230908b9274c1aef885a14601f`, `fixtures/billing-api.defects.json` sha256 `0e724d6082a72def91a7f00b64f72f7448de1822772038b3f53ca89bbfc2c3a5`. Its determinism, expected results and limits are documented in [tools/README.md](tools/README.md). Fixtures are fictional and demonstrate the linter on one clean and one degraded spec; they are not evidence about any real service.
+
+## Portable runtime selection
+
+The portable generator retains the root `upstream/` tree for maintenance and copies only the upstream method files explicitly routed by this competency, their linked Markdown references within the same skill, and the source license attribution. These selected resources are byte-identical to the central snapshot. The remaining competency-local upstream tree is maintenance provenance and is not bundled.

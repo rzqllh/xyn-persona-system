@@ -28,7 +28,7 @@ Functional acceptance (state transitions, keyboard path, race handling) and visu
 
 Exercise: main path; keyboard and focus journey; loading, empty, error and retry; a rapid-navigation race (second filter or route change before the first resolves); reduced motion; narrow and wide layouts with long content.
 
-Run the repo's type/lint/build and component tests where available, plus the static checker on captured fixtures. Browser-only checks are legitimate prerequisites; without a browser host report them as `NOT_TESTED`, not as passing. With screenshots, compare the same route, states and viewport against design references and record differences in [design recreation terms](upstream/superior-ui/references/design-recreation.md).
+Run the repo's type/lint/build and component tests where available, plus the static checker on captured fixtures. Browser-only checks are legitimate prerequisites; without a browser host report them as `NOT_TESTED`, not as passing. With screenshots, compare the same route, states and viewport against design references and record differences in [design recreation terms](references/design-recreation.md).
 
 Fixture pattern (filterable work queue in `fixtures/`): URL filter restoration, loading and empty rows, retry after rejection, focus restoration after a detail dialog, no stale result after a fast second filter, narrow layout readability.
 

@@ -86,7 +86,9 @@ REVIEW_SCHEMA = '{"verdict":"PASS","evidence_ids":["<supplied ID>"],"rationale":
 MAX_TASK = 2400
 MAX_OUTPUT = 6500
 MAX_PROMPT = 50000
-MAX_COMPETENCY = 6000
+# Some persona entry and workflow pairs exceed 17k characters. Keep a bounded
+# budget that fits the current roster while leaving the full prompt separately capped.
+MAX_COMPETENCY = 20000
 _MIORI_REFERENCES = {
     "design-system": "design-system.md",
     "art-direction": "research-and-direction.md",
