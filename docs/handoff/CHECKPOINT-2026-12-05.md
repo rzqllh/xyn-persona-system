@@ -10,17 +10,8 @@
 
 - **Workspace:** `C:\Users\Hafizh Rizqullah\Documents\Code\_sandbox\persona-agent-project`
 - **Branch:** `portable/v3`
-- **HEAD:** `38bc600` (`38bc600a31609ce187cf0b93add14928000b5c73`)
-- **Commits made in this session:** None (`0` commits; `release_authorized: false`)
-- **Dirty / untracked worktree:** `1,164` paths in `git status --porcelain`:
-  - `dist`: `1,016` (`560` untracked, `456` modified)
-  - `personas`: `133` (`71` deleted, `39` modified, `23` untracked)
-  - `tools`: `6` (`5` modified, `1` untracked)
-  - `tests`: `5` (`3` modified, `2` untracked)
-  - `.xyn`: `1` (untracked)
-  - `docs`: `1` (untracked)
-  - `integrations`: `1` (modified)
-  - `upstream`: `1` (modified)
+- **HEAD:** `2a9208c` (4 logical commits created locally without push: `68441e7`, `4ca2ff8`, `bb86852`, `2a9208c`; `release_authorized: false`)
+- **Worktree state:** Clean prior to this update; only `docs/handoff/CHECKPOINT-2026-12-05.md` updated for `W25-01-B` remediation (`build/` remains gitignored).
 - **Product status:** Development is **not complete** and **no production release is authorized**.
 - **Continuity note:** This checkpoint supersedes `docs/handoff/CHECKPOINT-2026-12-01.md` while preserving all historical `BOUNCE`, `BLOCKED`, `UNKNOWN`, and `NOT_TESTED` statuses accurately unless superseded by newly observed verification.
 
@@ -45,7 +36,7 @@ All blind task artifacts reside under ignored `build/w25-blind/results/`. These 
 
 | Task ID | Persona | Result / Status | Independent QA (Rinne `XYN-13` / Reika `XYN-14`) | Boundary, Limitations, or Preserved Historical Status |
 |---|---|---|---|---|
-| `W25-01-B` | `XYN-01` Ritsuka | `BOUNCE` | Rinne & Reika returned `PASS_WITH_LIMITATIONS` (from 2026-12-01). | **Unchanged from 2026-12-01 (`BOUNCE`).** Caller-forgeable `X-Demo-Role` PATCH returned HTTP 200; cancellation route/fixture absent; Stage 0 incomplete before dispatch; Tier 2 checkpoint rejected `FAIL`; product constraints and external ADR evidence remain `UNKNOWN`. |
+| `W25-01-B` | `XYN-01` Ritsuka | `PASS_WITH_LIMITATIONS` (remediated) | Rinne (`qa-round-3.md`) & Reika (`reika-audit.md` `r2`): `PASS_WITH_LIMITATIONS`. | Historical `2026-12-01` `BOUNCE` remediated via Stage 0–3 chain: HMAC-SHA256 Bearer session token (`forged X-Demo-Role` -> `401`), `POST .../cancel` (`200`/`409`/`412`/`428`) + `shf_125` `cancelled` fixture, `checks.py` 8/8 & `security-boundary-check.py` 5/5 pass. Synthetic local demo only; live browser E2E `NOT_TESTED`; external product constraints/ADRs `UNKNOWN`. |
 | `W25-02-B` | `XYN-02` Yukari | `PASS` | Rinne QA: `PASS` (`spec_lint.py` 0 errors/warnings). | Workshop-specific source inputs and owner decisions remain outside retrospective verification; do not treat retrospective review as live owner approval. |
 | `W25-03-B` | `XYN-03` Fuyuka | `PASS` | Rinne QA: `PASS` (`evidence_ledger.py` 8 claims, 0 contradictions). | Raw CSV and newsletter source absent; root cause remains `UNKNOWN`; calculations conditional on brief-provided figures. |
 | `W25-04-B` | `XYN-04` Miori | `PASS_WITH_LIMITATIONS` | Rinne QA: `PASS_WITH_LIMITATIONS` (`design_lint.py` 0 findings, `check_contrast.py` pass, `node --check` pass). | Live browser render not re-run in QA; reduced-motion, assistive-technology behavior, live hotline feed, and persistence `NOT_TESTED`. |
