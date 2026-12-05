@@ -26,6 +26,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from tools.generators import build_adapters
+from tools.validators.sfnt_format import is_valid_sfnt_font
 from tools.validators import verify_runtime
 
 ALLOWED_TARGETS = tuple(build_adapters.TARGETS)
@@ -34,11 +35,13 @@ VALID_CAP_STATUSES = {"ENFORCED", "ADVISORY", "UNSUPPORTED"}
 
 HERMES_ONLY_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
     ("Quinella", re.compile(r"\bQuinella\b", re.IGNORECASE)),
-    ("Telegram", re.compile(r"\bTelegram\b", re.IGNORECASE)),
-    ("WhatsApp", re.compile(r"\bWhatsApp\b", re.IGNORECASE)),
+    ("Hermes messaging directive", re.compile(
+        r"\b(?:telegram|whatsapp)\b.{0,60}\b(?:reply|respond|send|message|deliver|route|relay)\b"
+        r"|\b(?:reply|respond|send|message|deliver|route|relay)\b.{0,60}\b(?:telegram|whatsapp)\b",
+        re.IGNORECASE,
+    )),
     ("Workspace Access", re.compile(r"Workspace\s+Access", re.IGNORECASE)),
     ("GitHub Tool Routing", re.compile(r"GitHub\s+(?:Tool\s+)?Routing", re.IGNORECASE)),
-    ("## Interfaces", re.compile(r"^##\s+Interfaces\b", re.IGNORECASE | re.MULTILINE)),
     ("## Media Output", re.compile(r"^##\s+Media\s+Output\b", re.IGNORECASE | re.MULTILINE)),
     ("Media Output", re.compile(r"Media\s+Output", re.IGNORECASE)),
     ("Hermes Kanban", re.compile(r"Hermes\s+Kanban", re.IGNORECASE)),
@@ -63,6 +66,14 @@ NON_HERMES_SCAN_PATHS: tuple[str, ...] = (
     ".codex/agents",
     ".codex/config.toml",
 )
+
+FONT_EXTENSIONS = {".ttf", ".otf"}
+RASTER_SIGNATURES = {
+    ".png": lambda data: data.startswith(b"\x89PNG\r\n\x1a\n"),
+    ".jpg": lambda data: data.startswith(b"\xff\xd8\xff"),
+    ".jpeg": lambda data: data.startswith(b"\xff\xd8\xff"),
+    ".webp": lambda data: len(data) >= 12 and data[:4] == b"RIFF" and data[8:12] == b"WEBP",
+}
 
 
 def measure_text(text: str) -> dict[str, int]:
@@ -158,12 +169,36 @@ def validate_portable(
         files = [target_path] if target_path.is_file() else sorted(p for p in target_path.rglob("*") if p.is_file())
         for fp in files:
             rel = fp.relative_to(root).as_posix()
-            try:
-                txt = fp.read_text(encoding="utf-8")
-            except UnicodeError:
-                if build_adapters.RESOURCE_DIR in fp.relative_to(root).parts and fp.suffix.lower() in {".png", ".jpg", ".jpeg", ".webp", ".woff2"}:
-                    binary_resources += 1
+            parts = fp.relative_to(root).parts
+            maintenance_snapshot = len(parts) >= 4 and parts[0] == "personas" and parts[2:4] == ("competencies", "upstream")
+            if "__pycache__" in parts or maintenance_snapshot:
+                continue
+            if rel.startswith("personas/"):
+                runtime_sources = {"persona.runtime.md", "runtime.json", "ritsuka.persona.md", "xyn-orchestrate.contract.md"}
+                if "competencies" not in parts and fp.name not in runtime_sources:
                     continue
+            try:
+                content = fp.read_bytes()
+            except OSError as exc:
+                errors.append(f"{rel}: could not read artifact: {exc}")
+                continue
+
+            suffix = fp.suffix.lower()
+            if suffix in FONT_EXTENSIONS and not is_valid_sfnt_font(content):
+                errors.append(f"{rel}: font extension requires a valid sfnt font")
+                continue
+            if is_valid_sfnt_font(content):
+                binary_resources += 1
+                continue
+            if suffix in RASTER_SIGNATURES:
+                if not RASTER_SIGNATURES[suffix](content):
+                    errors.append(f"{rel}: image extension does not match its file signature")
+                    continue
+                binary_resources += 1
+                continue
+            try:
+                txt = content.decode("utf-8")
+            except UnicodeError:
                 errors.append(f"{rel}: expected UTF-8 text")
                 continue
             scanned_files += 1

@@ -4,6 +4,7 @@ Real expert profiles use -p <profile>, but controller uses owner-owned Hermes ma
 SOUL. No tests here call external Hermes or connect to credentials.
 """
 import importlib.util
+import json
 import pathlib
 import subprocess
 import unittest
@@ -17,6 +18,18 @@ bridge=importlib.util.module_from_spec(spec)
 spec.loader.exec_module(bridge)
 
 class ControllerLaunchContract(unittest.TestCase):
+    def test_registered_persona_contexts_fit_the_configured_limit(self):
+        registry=json.loads((ROOT/'personas'/'registry.json').read_text('utf8'))
+        runner=bridge.HermesRunner(exe='C:/Hermes/hermes.exe')
+        for persona in registry:
+            with self.subTest(persona=persona['id']):
+                context,_=runner._competency_context(persona['id'],'default',None)
+                self.assertLessEqual(len(context),bridge.MAX_COMPETENCY)
+        for persona_id,phase in (('XYN-01','reconciliation'),('XYN-13','review')):
+            with self.subTest(persona=persona_id,phase=phase):
+                context,_=runner._competency_context(persona_id,phase,None)
+                self.assertLessEqual(len(context),bridge.MAX_COMPETENCY)
+
     def test_controller_argv_matches_successful_v02_runtime_without_profile(self):
         with patch.object(bridge.subprocess,'run',return_value=subprocess.CompletedProcess([],0,'{}','')) as mocked:
             runner=bridge.HermesRunner(exe='C:/Hermes/hermes.exe')

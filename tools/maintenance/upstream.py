@@ -59,10 +59,17 @@ def check(manifest: dict) -> int:
             raise ValueError(f"Source lacks files or license texts: {slug}")
         for path, record in source["files"].items():
             relative = ("licenses" if record["kind"] == "license" else "sources", slug, *path_parts(path))
-            file = UPSTREAM.joinpath(*relative)
-            expected.add(PurePosixPath(*relative).as_posix())
-            if file.resolve() != file or not file.is_file() or digest(file.read_bytes()) != record["sha256"]:
-                raise ValueError(f"Missing, redirected or changed snapshot file: {file.relative_to(UPSTREAM)}")
+            targets = [relative]
+            for alias in record.get("aliases", ()):
+                alias_parts = path_parts(alias)
+                if alias_parts[0] not in {"sources", "licenses"}:
+                    raise ValueError(f"Invalid snapshot alias path: {alias!r}")
+                targets.append(alias_parts)
+            for target in targets:
+                file = UPSTREAM.joinpath(*target)
+                expected.add(PurePosixPath(*target).as_posix())
+                if file.resolve() != file or not file.is_file() or digest(file.read_bytes()) != record["sha256"]:
+                    raise ValueError(f"Missing, redirected or changed snapshot file: {file.relative_to(UPSTREAM)}")
     actual = {
         file.relative_to(UPSTREAM).as_posix()
         for folder in ("sources", "licenses")

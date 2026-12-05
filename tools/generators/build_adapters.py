@@ -22,6 +22,7 @@ from __future__ import annotations
 import argparse
 import json
 import pathlib
+import posixpath
 import re
 import sys
 from typing import Any
@@ -123,6 +124,7 @@ def _load_inputs(root: pathlib.Path = ROOT) -> dict[str, Any]:
                 "rt_json_raw": rt_json_raw,
                 "verdicts": _extract_verdict_tokens(rt_md),
                 "competency_files": _load_competency_files(pdir / slug / "competencies", slug),
+                "upstream_files": _collect_runtime_upstream_files(root, pdir / slug / "competencies"),
             }
         )
 
@@ -141,9 +143,10 @@ def _load_competency_files(directory: pathlib.Path, slug: str) -> dict[str, byte
         raise BuildError(f"Invalid competency directory under {slug}")
     files: dict[str, bytes] = {}
     for path in sorted(directory.rglob("*")):
-        relative = path.relative_to(directory).as_posix()
-        if "__pycache__" in path.relative_to(directory).parts:
+        parts = path.relative_to(directory).parts
+        if "__pycache__" in parts or parts[:1] == ("upstream",):
             continue
+        relative = path.relative_to(directory).as_posix()
         try:
             checked_path(directory.absolute(), relative)
             if not path.is_dir():
@@ -157,6 +160,122 @@ def _load_competency_files(directory: pathlib.Path, slug: str) -> dict[str, byte
     if not entry.strip():
         raise BuildError(f"Competency resources under {slug} require a nonempty SKILL.md")
     return files
+
+
+UPSTREAM_REF_PATTERN = re.compile(r"(?:\.\./)*upstream/(skills|sources|licenses)/([^\s`\])>,;|]+)")
+SKILL_NAME_PATTERN = re.compile(r"\b(?:skills/)?([a-z0-9][a-z0-9-]{1,80})/")
+MARKDOWN_LINK_PATTERN = re.compile(r"\[[^\]]*\]\(([^)]+)\)")
+SKILL_RESOURCE_PATTERN = re.compile(r"(?:references|reference|data|scripts|templates|assets)/[A-Za-z0-9_.@/+-]+")
+
+
+def _collect_runtime_upstream_files(root: pathlib.Path, competency_dir: pathlib.Path) -> dict[str, bytes]:
+    """Return only upstream files needed by local competency instructions and linked method files."""
+    manifest_path = root / "upstream" / "manifest.json"
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    central_upstream = root / "upstream"
+    dependencies: set[str] = set()
+    skill_names: set[str] = set()
+
+    for path in sorted(competency_dir.rglob("*")):
+        relative_parts = path.relative_to(competency_dir).parts
+        if not path.is_file() or relative_parts[0] in {"upstream", "__pycache__"} or path.name == "PROVENANCE.md":
+            continue
+        if path.suffix.lower() not in {".md", ".py", ".json", ".yaml", ".yml"}:
+            continue
+        try:
+            text = path.read_text(encoding="utf-8")
+        except UnicodeError as exc:
+            raise BuildError(f"Competency reference must be UTF-8: {path}") from exc
+        for match in UPSTREAM_REF_PATTERN.finditer(text):
+            tree, resource = match.groups()
+            resource = resource.lstrip('./')
+            while resource and resource[-1] in ".,;:)]":
+                resource = resource[:-1]
+            if "<" in resource or ">" in resource:
+                continue
+            if resource.endswith("/references/"):
+                continue
+            dependencies.add(f"{tree}/{resource}")
+        for skill_name in SKILL_NAME_PATTERN.findall(text):
+            if skill_name in manifest.get("skills", {}):
+                skill_names.add(skill_name)
+
+    for skill_name in skill_names:
+        dependencies.add(f"skills/{skill_name}/SKILL.md")
+
+    selected: dict[str, bytes] = {}
+    pending = sorted(dependencies)
+    while pending:
+        relative = pending.pop()
+        relative_path = pathlib.PurePosixPath(relative)
+        if relative_path.is_absolute() or ".." in relative_path.parts:
+            continue
+        source = central_upstream.joinpath(*relative_path.parts)
+        if source.is_dir():
+            if relative_path.parts[:1] == ("skills",) and "references" not in relative_path.parts:
+                skill_entry = relative_path / "SKILL.md"
+                pending.append(skill_entry.as_posix())
+            elif relative_path.parts[:1] == ("skills",) and relative_path.parts[-1:] == ("references",):
+                pending.extend(
+                    child.relative_to(central_upstream).as_posix()
+                    for child in sorted(source.rglob("*.md"))
+                    if child.is_file()
+                )
+            continue
+        if not source.is_file():
+            if relative.endswith("/"):
+                continue
+            raise BuildError(f"Missing referenced upstream runtime resource: {relative}")
+        if relative in selected:
+            continue
+        content = source.read_bytes()
+        if relative == "skills/impeccable/SKILL.md":
+            text = content.decode("utf-8")
+            lines = text.splitlines()
+            lines = [
+                "**Detector hooks:** This optional integration is host-specific and is not included in the portable competency."
+                if line.startswith("**Hooks:**") else line
+                for line in lines
+            ]
+            content = ("\n".join(lines) + "\n").encode("utf-8")
+        selected[relative] = content
+
+        if source.suffix.lower() == ".md":
+            text = content.decode("utf-8")
+            skill_root = relative_path.parts[:2] if relative_path.parts[:1] == ("skills",) else ()
+            if skill_root:
+                for resource_path in SKILL_RESOURCE_PATTERN.findall(text):
+                    if resource_path.endswith("reference/hooks.md"):
+                        continue
+                    resolved = posixpath.normpath(posixpath.join("/".join(skill_root), resource_path))
+                    while resolved and resolved[-1] in ".,;:)]":
+                        resolved = resolved[:-1]
+                    if resolved.startswith("/".join(skill_root) + "/"):
+                        target = central_upstream.joinpath(*pathlib.PurePosixPath(resolved).parts)
+                        if target.is_file():
+                            pending.append(resolved)
+            for link in MARKDOWN_LINK_PATTERN.findall(text):
+                link_path = link.split("#", 1)[0].split("?", 1)[0]
+                if not link_path or "://" in link_path or link_path.startswith(("#", "/")):
+                    continue
+                resolved = posixpath.normpath(posixpath.join(posixpath.dirname(relative), link_path))
+                if skill_root and resolved.startswith("/".join(skill_root) + "/"):
+                    if resolved.endswith("/reference/hooks.md"):
+                        continue
+                    target = central_upstream.joinpath(*pathlib.PurePosixPath(resolved).parts)
+                    if target.is_file():
+                        pending.append(resolved)
+
+        if relative_path.parts[:1] == ("skills",) and len(relative_path.parts) >= 2:
+            skill_entry = manifest.get("skills", {}).get(relative_path.parts[1], {})
+            source_id = skill_entry.get("source")
+            source_record = manifest.get("sources", {}).get(source_id, {})
+            for license_name in source_record.get("attribution", []):
+                license_path = f"licenses/{source_id}/{license_name}"
+                if (central_upstream / license_path).is_file():
+                    pending.append(license_path)
+
+    return selected
 
 
 def _runtime_contract_footer(rt: dict[str, Any]) -> str:
@@ -651,6 +770,8 @@ def collect_expected_files(root: pathlib.Path = ROOT) -> dict[pathlib.Path, str 
             resources = pathlib.Path("dist", target, RESOURCE_DIR, target, pid)
             for relative, content in rec["competency_files"].items():
                 out[resources / relative] = content
+            for relative, content in rec["upstream_files"].items():
+                out[resources / "upstream" / relative] = content
 
         # agents-md per persona
         out[pathlib.Path("dist/agents-md/.agents/agents") / f"{slug}.md"] = _body_for_persona(rec, inputs, "agents-md")
@@ -829,13 +950,21 @@ def main(argv: list[str] | None = None) -> int:
         print(f"VERIFY {len(expected)} deterministic adapters across {len(TARGETS)} targets")
         return 0
 
-    if stale_resources:
+    stale_runtime_upstream = [
+        path for path in stale_resources
+        if "/.xyn-resources/" in f"/{path}/" and "/upstream/" in f"/{path}/"
+    ]
+    other_stale_resources = sorted(set(stale_resources) - set(stale_runtime_upstream))
+    if other_stale_resources:
         print(
             "BUILD ERROR: Review and remove stale competency outputs before rebuilding:\n"
-            + "\n".join(stale_resources),
+            + "\n".join(other_stale_resources),
             file=sys.stderr,
         )
         return 1
+
+    for relative in stale_runtime_upstream:
+        checked_path(ROOT, relative).unlink()
 
     for rel, content in expected.items():
         target = ROOT / rel

@@ -56,11 +56,16 @@ def test_adapter_parity_check():
             persona_id = persona["id"]
             assert read_resource(dist, persona_id, target=target) == read_resource(ROOT, persona_id)
             for item in source.rglob("*"):
-                if item.is_file() and "__pycache__" not in item.relative_to(source).parts:
+                parts = item.relative_to(source).parts
+                if item.is_file() and "__pycache__" not in parts and parts[:1] != ("upstream",):
                     relative = item.relative_to(source).as_posix()
                     packaged = f"{prefix}.xyn-resources/{target}/{persona_id}/{relative}"
                     assert (ROOT / packaged).read_bytes() == item.read_bytes(), packaged
                     target_resources.add(packaged)
+            for relative, content in build_runtime_upstream(source).items():
+                packaged = f"{prefix}.xyn-resources/{target}/{persona_id}/upstream/{relative}"
+                assert (ROOT / packaged).read_bytes() == content, packaged
+                target_resources.add(packaged)
         resource_paths.update(target_resources)
         actual_dist = {path.relative_to(ROOT).as_posix() for path in dist.rglob("*") if path.is_file()}
         assert_exact_paths(f"{target} distribution", expected_dist | target_resources, actual_dist)
@@ -84,3 +89,9 @@ def test_adapter_parity_check():
     assert result.stdout.strip() == (
         f"VERIFY {expected_count + len(resource_paths)} deterministic adapters across {len(ADAPTER_COUNTS)} targets"
     )
+
+
+def build_runtime_upstream(competency_dir: pathlib.Path) -> dict[str, bytes]:
+    from tools.generators.build_adapters import _collect_runtime_upstream_files
+
+    return _collect_runtime_upstream_files(ROOT, competency_dir)

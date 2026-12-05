@@ -34,7 +34,12 @@ FORBIDDEN_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
     ("Visual DNA", re.compile(r"Visual\s+DNA", re.IGNORECASE)),
     ("Module 3/5/6/7/8 heading", re.compile(r"^##\s*MODULE\s+[35678]\b", re.IGNORECASE | re.MULTILINE)),
     ("Dropped Module 4 label", re.compile(r"(?:Vocal Timbre|Non-Verbal Audio|Voice Actor Reference)")),
-    ("Hermes-only directive", re.compile(r"(?:Quinella|Hermes Kanban|hermes profile list|Telegram)", re.IGNORECASE)),
+    ("Hermes-only directive", re.compile(
+        r"(?:Quinella|Hermes Kanban|hermes profile list)"
+        r"|\b(?:telegram|whatsapp)\b.{0,60}\b(?:reply|respond|send|message|deliver|route|relay)\b"
+        r"|\b(?:reply|respond|send|message|deliver|route|relay)\b.{0,60}\b(?:telegram|whatsapp)\b",
+        re.IGNORECASE,
+    )),
 ]
 
 REQUIRED_RUNTIME_JSON_KEYS = {

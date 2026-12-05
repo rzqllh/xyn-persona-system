@@ -117,7 +117,10 @@
         },
         "licenses/ui-styling/LICENSE.txt": {
           "kind": "license",
-          "sha256": "58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd"
+          "sha256": "58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd",
+          "aliases": [
+            "licenses/ui-styling/LICENSE.txt"
+          ]
         }
       },
       "observed_default_branch": "main",

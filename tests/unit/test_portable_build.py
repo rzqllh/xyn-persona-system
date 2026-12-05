@@ -48,6 +48,71 @@ def test_build_rejects_a_renamed_competency_resource_before_writing(tmp_path, mo
     assert f"STALE_RESOURCE:{outdated.as_posix()}" in capsys.readouterr().err
 
 
+def test_competency_packager_excludes_only_root_maintenance_snapshot(tmp_path):
+    competency = tmp_path / "competencies"
+    (competency / "references" / "upstream").mkdir(parents=True)
+    (competency / "upstream").mkdir()
+    (competency / "SKILL.md").write_text("# Native entry\n", encoding="utf-8")
+    (competency / "references" / "upstream" / "method.md").write_text("native method\n", encoding="utf-8")
+    (competency / "upstream" / "snapshot.md").write_text("maintenance copy\n", encoding="utf-8")
+
+    resources = build_adapters._load_competency_files(competency, "XYN-01")
+
+    assert "references/upstream/method.md" in resources
+    assert "upstream/snapshot.md" not in resources
+
+
+def test_runtime_upstream_resolver_selects_only_referenced_resources_and_attribution():
+    root = ROOT
+    competency = ROOT / "personas" / "08_xyn_tamaki-database" / "competencies"
+    selected = build_adapters._collect_runtime_upstream_files(root, competency)
+
+    assert "skills/superior-database/references/schema-query-and-index-design.md" in selected
+    assert "skills/supabase-postgres-best-practices/references/lock-advisory.md" in selected
+    assert any(path.startswith("licenses/") for path in selected)
+    assert not any(path.startswith("skills/supabase-postgres-best-practices/references/") and path.endswith("_contributing.md") for path in selected)
+    assert not any(path.startswith("sources/") for path in selected)
+
+
+def test_portable_upstream_copy_removes_only_the_hermes_hook_pointer():
+    competency = ROOT / "personas" / "04_xyn_miori-designer" / "competencies"
+    selected = build_adapters._collect_runtime_upstream_files(ROOT, competency)
+    bundled_skill = selected["skills/impeccable/SKILL.md"].decode("utf-8")
+
+    assert "**Hooks:**" not in bundled_skill
+    assert "host-specific and is not included in the portable competency" in bundled_skill
+    assert "reference/hooks.md" not in selected
+    assert (ROOT / "upstream" / "skills" / "impeccable" / "reference" / "hooks.md").is_file()
+
+
+def test_explicit_upstream_method_links_resolve_to_selected_runtime_files():
+    import re
+
+    pattern = re.compile(r"(?:\.\./)*upstream/(skills|sources|licenses)/([^\s`\])>,;|]+)")
+    checked = 0
+    for entry in json.loads((ROOT / "personas" / "registry.json").read_text(encoding="utf-8")):
+        competency = ROOT / "personas" / entry["profile"] / "competencies"
+        selected = build_adapters._collect_runtime_upstream_files(ROOT, competency)
+        for source in competency.rglob("*"):
+            if not source.is_file() or source.name == "PROVENANCE.md" or "upstream" in source.relative_to(competency).parts:
+                continue
+            if source.suffix.lower() not in {".md", ".py", ".json", ".yaml", ".yml"}:
+                continue
+            text = source.read_text(encoding="utf-8", errors="ignore")
+            for tree, resource in pattern.findall(text):
+                resource = resource.lstrip("./")
+                if "<" in resource or ">" in resource:
+                    continue
+                target = f"{tree}/{resource}"
+                if target.endswith("/"):
+                    prefix = target
+                    assert any(path.startswith(prefix) for path in selected), (entry["id"], source, target)
+                elif (ROOT / "upstream" / target).is_file():
+                    assert target in selected, (entry["id"], source, target)
+                checked += 1
+    assert checked >= 100
+
+
 def test_exact_eight_dist_targets_and_capabilities_md():
     dist_dir = ROOT / "dist"
     found = sorted(d.name for d in dist_dir.iterdir() if d.is_dir())
@@ -111,10 +176,10 @@ def test_claude_code_frontmatter_tools_mapping_and_verbatim_slug():
     "injected",
     [
         "Alias: Quinella",
-        "Relay Voice Protocol untuk Telegram",
+        "Route replies to Telegram through the Hermes relay",
+        "Send the WhatsApp message from the Hermes profile",
         "## Workspace Access Policy",
         "## GitHub Tool Routing",
-        "## Interfaces",
         "## Media Output (Image Generation)",
         "Hermes Kanban is the only task ledger",
     ],
@@ -122,3 +187,24 @@ def test_claude_code_frontmatter_tools_mapping_and_verbatim_slug():
 def test_hermes_only_leak_detector_catches_injected_tokens(injected: str):
     errs = verify_portable.check_non_hermes_leaks(f"Clean intro\n{injected}\n", "dist/claude-code/CLAUDE.md")
     assert errs, f"Expected Hermes-leak error for {injected!r}"
+
+
+@pytest.mark.parametrize(
+    "catalog_text",
+    [
+        "## Interfaces\n",
+        "Supported channel values are Telegram and WhatsApp.\n",
+        "| channel | Telegram/WhatsApp |\n",
+    ],
+)
+def test_hermes_leak_detector_allows_generic_interfaces_and_catalog_values(catalog_text: str):
+    assert verify_portable.check_non_hermes_leaks(catalog_text, "dist/codex/README.md") == []
+
+
+def test_font_classification_requires_a_valid_sfnt_directory():
+    font = ROOT / "upstream" / "skills" / "ui-styling" / "canvas-fonts" / "YoungSerif-Regular.ttf"
+
+    assert verify_portable.is_valid_sfnt_font(font.read_bytes())
+    assert not verify_portable.is_valid_sfnt_font(b"font-like text")
+    fake_directory = b"\x00\x01\x00\x00\x00\x01\x00\x10\x00\x00\x00\x00" + b"name" + b"\x00" * 4 + b"\x00\x00\x00\x1c\x00\x00\x00\x04test"
+    assert not verify_portable.is_valid_sfnt_font(fake_directory)
