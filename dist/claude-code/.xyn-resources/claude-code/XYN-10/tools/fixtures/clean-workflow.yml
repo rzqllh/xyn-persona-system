@@ -1,0 +1,30 @@
+# CLEAN fixture for ci_lint. Should scan with zero errors and zero warnings.
+name: verification
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: verify-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: run tests
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+        run: |
+          py -3.13 -m pytest -q
+          Write-Host "pull request: $env:PR_TITLE"
+      - uses: docker://alpine:3.20
+        with:
+          args: echo container step
+      - uses: ./.github/actions/local-setup

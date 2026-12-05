@@ -1,0 +1,47 @@
+{
+  "task": {
+    "id": "T-bad",
+    "tier": "TIER_2_FEATURE",
+    "reviewer_status": "CANONICAL"
+  },
+  "waves": [
+    {
+      "id": "W-bad",
+      "lead": "kanade",
+      "support": ["hibiki", "tamaki", "sae"],
+      "deliverables": [
+        {
+          "id": "D-kanade",
+          "maker": "kanade",
+          "artifact": "src/api.py@r1",
+          "reviewer": "kanade",
+          "verdict": "PASS"
+        },
+        {
+          "id": "D-hibiki",
+          "maker": "hibiki",
+          "artifact": "web/App.tsx@r1",
+          "reviewer": "kanade",
+          "verdict": "FAIL"
+        },
+        {
+          "id": "D-ghost",
+          "maker": "rinne",
+          "artifact": "tests/x.py@r1",
+          "reviewer": "rinne",
+          "verdict": "NOT_TESTED"
+        }
+      ],
+      "execution": [
+        {"node": "D-kanade", "mode": "NATIVE", "child_thread_id": "01a9bad", "trace_path": ""}
+      ]
+    }
+  ],
+  "reconciliations": [
+    {
+      "deliverable": "D-kanade",
+      "reviewer": "reika",
+      "verdict": "MAYBE"
+    }
+  ]
+}

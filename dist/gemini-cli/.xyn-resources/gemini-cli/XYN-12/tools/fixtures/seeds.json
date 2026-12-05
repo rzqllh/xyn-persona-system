@@ -1,0 +1,17 @@
+{
+  "flaky_sweep": {
+    "module": "flaky_predicate.py",
+    "runs": 40,
+    "seed_base": 0,
+    "expected_fails": 23,
+    "expected_first_failing_seed": 1,
+    "expected_first_passing_seed": 0,
+    "command": "py -3.13 ../bisect_harness.py flaky --module flaky_predicate.py --runs 40 --seed-base 0"
+  },
+  "set_order_probe": {
+    "module": "set_order_probe.py",
+    "observed_failing_hash_seeds": [1, 2, 3, 5],
+    "observed_passing_hash_seed": 0,
+    "command": "$env:PYTHONHASHSEED=1; py -3.13 set_order_probe.py"
+  }
+}

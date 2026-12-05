@@ -1,0 +1,49 @@
+{
+  "sources": [
+    {
+      "id": "S-01",
+      "type": "primary",
+      "locator": "https://github.example.org/acme/toolkitx/releases/tag/v2.4 (accessed 2026-11-30)",
+      "title": "Toolkit X v2.4 release",
+      "date": "2026-03-14",
+      "accessed": "2026-11-30",
+      "license": "MIT"
+    },
+    {
+      "id": "S-02",
+      "type": "secondary",
+      "locator": "https://blog.example.net/toolkitx-2-4-outlook (accessed 2026-11-30)",
+      "title": "Third-party post on Toolkit X 2.4",
+      "date": "2026-04-01",
+      "accessed": "2026-11-30",
+      "license": "unknown"
+    },
+    {
+      "id": "S-03",
+      "type": "vendor-whitepaper",
+      "locator": "",
+      "title": "Toolkit X whitepaper",
+      "date": "2026-02-10",
+      "accessed": "2026-11-30",
+      "license": "unknown"
+    },
+    {
+      "id": "S-04",
+      "type": "secondary",
+      "locator": "https://news.example.org/toolkitx-roadmap (accessed 2026-11-30)",
+      "title": "Roadmap news",
+      "date": "",
+      "accessed": "2026-11-30",
+      "license": "unknown"
+    },
+    {
+      "id": "S-01",
+      "type": "primary",
+      "locator": "https://github.example.org/acme/toolkitx/releases/tag/v2.4 (accessed 2026-11-30)",
+      "title": "Duplicate row for the same release",
+      "date": "2026-03-14",
+      "accessed": "2026-11-30",
+      "license": "MIT"
+    }
+  ]
+}

@@ -1,0 +1,101 @@
+{
+  "task": {
+    "id": "T-2026-11-30-retry-import",
+    "tier": "TIER_2_FEATURE",
+    "outcome": "Retried imports are idempotent on a new endpoint",
+    "reviewer_status": "CANONICAL"
+  },
+  "waves": [
+    {
+      "id": "W0-spec",
+      "lead": "yukari",
+      "support": ["kotone"],
+      "deliverables": [
+        {
+          "id": "D0-requirements",
+          "maker": "yukari",
+          "artifact": "docs/import-retry/requirements.md@r1",
+          "reviewer": "rinne",
+          "reviewer_status": "CANONICAL",
+          "verdict": "PASS"
+        },
+        {
+          "id": "D0-api-contract",
+          "maker": "kotone",
+          "artifact": "docs/import-retry/contract.md@r1",
+          "reviewer": "rinne",
+          "reviewer_status": "CANONICAL",
+          "verdict": "PASS_WITH_LIMITATIONS",
+          "reason": "Contract covers POST /imports but not the batch variant"
+        }
+      ],
+      "execution": [
+        {"node": "D0-requirements", "mode": "NATIVE", "child_thread_id": "01a9c2req", "trace_path": "traces/W0-yukari.json"},
+        {"node": "D0-api-contract", "mode": "NATIVE", "child_thread_id": "01a9c2api", "trace_path": "traces/W0-kotone.json"}
+      ]
+    },
+    {
+      "id": "W1-build",
+      "lead": "kanade",
+      "support": ["tamaki"],
+      "deliverables": [
+        {
+          "id": "D1-import-handler",
+          "maker": "kanade",
+          "artifact": "src/imports/handler.py@r3",
+          "reviewer": "rinne",
+          "reviewer_status": "CANONICAL",
+          "verdict": "PASS"
+        },
+        {
+          "id": "D1-uniqueness",
+          "maker": "tamaki",
+          "artifact": "db/migrations/0042_idem.sql@r2",
+          "reviewer": "rinne",
+          "reviewer_status": "CANONICAL",
+          "verdict": "FAIL",
+          "reason": "Unique index missing on (caller_id, idempotency_key)"
+        }
+      ],
+      "execution": [
+        {"node": "D1-import-handler", "mode": "NATIVE", "child_thread_id": "01a9c2be", "trace_path": "traces/W1-kanade.json"},
+        {"node": "D1-uniqueness", "mode": "DIRECT_PROFILE", "child_thread_id": "", "trace_path": "traces/W1-tamaki.json"}
+      ]
+    },
+    {
+      "id": "W2-rinne-own-work",
+      "lead": "rinne",
+      "support": [],
+      "deliverables": [
+        {
+          "id": "D2-qa-suite",
+          "maker": "rinne",
+          "artifact": "tests/imports/test_idempotency.py@r1",
+          "reviewer": "reika",
+          "reviewer_status": "PROVISIONAL",
+          "verdict": "NOT_TESTED",
+          "reason": "Reika audit is PROVISIONAL per D-5; owner decision pending, suite not verifiable"
+        }
+      ],
+      "execution": [
+        {"node": "D2-qa-suite", "mode": "NATIVE", "child_thread_id": "01a9c2qa", "trace_path": "traces/W2-rinne.json"}
+      ]
+    }
+  ],
+  "reconciliations": [
+    {
+      "deliverable": "D1-import-handler",
+      "reviewer": "rinne",
+      "reviewer_status": "CANONICAL",
+      "verdict": "PASS",
+      "reason": "Re-verified on artifact revision r3 after fix round 1; storage guarantee held only once D1-uniqueness passes"
+    }
+  ],
+  "execution": [
+    {"node": "gate", "mode": "ASSISTED"}
+  ],
+  "gate": {
+    "status": "DECISION-REQUEST",
+    "reason": "D1-uniqueness FAIL on chain 1C and D-5 provisional route for D2-qa-suite"
+  }
+}

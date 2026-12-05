@@ -1,24 +1,20 @@
-# Mobile behavior across platforms
+# Ayumi Xyn · Mobile Engineering Workflow
 
-## Define the supported experience
+## 1. Platform & Constraint Audit
+1. Identify target platforms (iOS / Android / Expo / React Native / responsive mobile web), minimum OS versions, and navigation architecture.
+2. Map device constraints: safe areas, keyboard occlusion, orientation, font-scaling, permissions, and deep-link entry points.
 
-Read the app's stack and Miori's design intent. Identify devices, minimum OS, native/PWA/web targets, offline expectations, permission requests and accessibility requirements. Pick the existing approach that meets requirements, accounting for native modules or platform-specific APIs. Split shared behavior from platform details at a narrow interface. Use a native bridge or dependency only for an observed need and document its maintenance cost.
+## 2. State, Lifecycle & Offline Handling
+1. Define explicit states for loading, empty, offline, stale-cache, retry, and permission-denied flows.
+2. Ensure background/foreground transitions cancel or pause non-critical work, flush pending state safely, and re-sync on resume without duplicate mutations.
+3. Validate deep links and route parameters at the navigation boundary; fail safely to a fallback screen on malformed input.
 
-## Implement navigation, lifecycle and recovery
+## 3. UI & Rendering Discipline
+1. Enforce minimum touch target sizes (`>= 44x44pt` iOS / `>= 48x48dp` Android) and adequate spacing between adjacent targets.
+2. Use virtualized lists for unbounded collections; avoid inline anonymous renderers and heavy synchronous work on the JS/UI thread during transitions.
+3. Verify keyboard-avoiding containers and scroll-to-focused-input behavior on small screens.
 
-| Surface | Implementation and evidence |
-|---|---|
-| Navigation | Map routes, authenticated deep links and restore/back behavior. Verify the user can return after subroutes and system navigation, including Android back. Bound restored state and validate route data. |
-| Layout and input | Respect safe areas, platform system UI and keyboard insets. Use adaptive constraints instead of device widths. Check large text, orientation changes, screen-reader reading order, gestures with accessible alternatives and target sizes. |
-| Lifecycle | Separate foreground, background, resumed and killed states. Cancel or suspend transient work as appropriate. Restore durable state and reconcile server changes on resume. Never assume timed background execution. |
-| Network and offline | Show explicit offline/stale state. Defer safe retries with bounds. Persist only minimum scoped data. For offline writes, queue an idempotent operation, protect at rest, and define resolution and sign-out cleanup. |
-| Permissions | Request permission in context when needed. Explain the optional feature and support denial/revocation without breaking unrelated features. Distinguish unavailable hardware and permanently denied settings. |
-| Performance | Profile on representative lower-tier targets. Bound list rendering, media sizes, background work and animation. Verify reduced motion and prevent stale responses after navigation. |
-
-Use unit/component tests for state and adapters, and run device or simulator checks for lifecycle, keyboard, permissions, safe area, gestures and accessibility where supported. Do not equate PWA/offline fixtures with native support; specify storage/push/background differences by target. For Expo builds, document which behavior needs native build/runtime support and separate it from JavaScript-only changes. Report device or OS gaps.
-
-## Acceptance and handoff
-
-Fixture: an offline-capable draft screen restores the current draft after background/resume, keeps usable navigation and keyboard behavior, queues a safe save when offline, recovers after reconnect, and allows the user to proceed after denying notification permission. Verify narrow/wide layout, large text, and sign-out cleanup. Device checks need observable platform, model or simulator, OS and build.
-
-Return platform and capability matrix, code/fixtures, lifecycle and offline behavior, screenshot/test evidence and known constraints. Coordinate design and tokens with Miori, backend retries with Kanade, integration with Tsumugi, profiling/accessibility with Suzune and verification with Rinne.
+## 4. Verification & Handoff
+1. Run typecheck, unit/component tests, and platform build checks where available.
+2. Verify on simulator/emulator or explicitly report `TOOL_UNAVAILABLE` / `NOT_TESTED` for device-only behaviors.
+3. Hand off to Rinne (`XYN-13`) for independent QA via Ritsuka (`XYN-01`).

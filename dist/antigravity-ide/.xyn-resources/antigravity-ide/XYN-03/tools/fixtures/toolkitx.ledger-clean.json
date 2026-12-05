@@ -1,0 +1,22 @@
+{
+  "sources": [
+    {
+      "id": "S-01",
+      "type": "primary",
+      "locator": "https://github.example.org/acme/toolkitx/releases/tag/v2.4#notes (accessed 2026-11-30)",
+      "title": "Toolkit X v2.4 release page",
+      "date": "2026-03-14",
+      "accessed": "2026-11-30",
+      "license": "MIT"
+    },
+    {
+      "id": "S-02",
+      "type": "primary",
+      "locator": "https://github.example.org/acme/toolkitx@a18:CHANGELOG.md#unreleased (accessed 2026-11-30)",
+      "title": "Toolkit X default-branch changelog at commit a18",
+      "date": "2026-11-20",
+      "accessed": "2026-11-30",
+      "license": "MIT"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "repository": "alchaincyf/huashu-design",
+  "url": "https://github.com/alchaincyf/huashu-design",
+  "commit": "59065698ad63f87ea1532c126c87f488d4f93fd6",
+  "release": null,
+  "package_version": "3.5.0",
+  "retrieved": "2026-11-29",
+  "license": "MIT",
+  "runtime_dependency": false,
+  "selected_files": {
+    "SKILL.md": "b7cbdeccff28c339673457bcab7cc5a8961b45cef65f1dda32e3f8b27b370bde",
+    "package.json": "0b8f16b6069d8018f440bbc1c3f0554fb4618109206ad3c1af90685455bda049",
+    "LICENSE": "6d6a2a9caf2e6d2b76974050427053b2892d8aa4c33fd168ce63a537fcee9d96"
+  }
+}

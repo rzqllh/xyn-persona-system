@@ -1,19 +1,24 @@
-# Release candidate and distribution gate
+# Kaname Xyn · Release Workflow
 
-## Establish release inputs
+## 1. Pre-Flight & Candidate Freeze
+1. Confirm exact target commit/tree SHA, branch state (`git status`), and scope of changes since the previous release.
+2. Verify all required specialist deliverables have independent QA verdicts (`PASS` or `PASS_WITH_LIMITATIONS` with explicit owner acceptance).
+3. Block immediately (`BLOCKED`) if any `FAIL`, `NOT_TESTED`, or unresolved security/migration blocker remains.
 
-Identify prior release tag, exact candidate commit/tree, target platforms, owned distribution surfaces and independent evidence. From the actual change set and project policy propose SemVer: breaking contract change is major, backward-compatible capability is minor, compatible correction is patch, subject to the project's pre-1.0 policy. Cross-check package metadata, docs, generated artifacts and tag intent. Use reviewed user-facing notes for compatibility, upgrade requirements, fixed defects, material limitations and rollback.
+## 2. Candidate Packaging & Integrity
+1. Run deterministic build/adapter generation (`build_adapters.py`) and confirm zero drift (`--check`).
+2. Generate or verify artifact checksums (`MANIFEST_SHA256` / `make_manifest.py`) and public-release secret scans (`scan_public_release.py`).
+3. Verify changelog / release notes match actual commits and breaking changes; no fabricated metrics or unverified claims.
 
-## Build and verify a candidate
+## 3. Fresh Verification Boundary
+1. Execute the full relevant verification suite on the exact frozen candidate (never on an earlier commit).
+2. Confirm clean-environment / install-matrix parity across supported targets.
+3. Record exact command, exit code, and scope in the release packet.
 
-1. Produce distributions from the agreed source and locked build prerequisites, using a clean workspace. Rebuild independently under the same declared conditions where reproducibility is required. Record digests per artifact and any normalization policy when comparing archives. Capture file manifest and license/provenance notices.
-2. Run compatibility/install/uninstall checks on test targets, plus a package smoke test after install. Use preflight, independent stage verdicts, token checks and Handler decision according to XYN governance. Verify evidence ties to the same candidate revision. If candidate bytes, source or affected gate inputs change, refresh the relevant evidence.
-3. Verify signature or attestation when available and required. Confirm artifact digest, expected signer identity and allowed build source. A matching checksum alone verifies content identity against the trusted recorded digest. Signing, publication and deployment follow explicit authorization.
-4. Plan rollback for code, config and schema separately. Identify the last known-good verified artifact, compatibility of data migrations, restoration steps and operator. Name symptoms and thresholds for abort, monitoring and escalation. Keep ambiguous deploy outcomes unresolved until the host supplies evidence.
-5. Assemble a decision packet with version, changes, artifacts, integrity, platforms, QA, provenance, rollback and known limitations. An admission result is input to the Handler. Preserve release state unless the authorized decision and required gate evidence are recorded.
-
-## Acceptance case and handoff
-
-For a patch candidate on Windows and Linux, verify metadata and changelog, compare repeat builds, install/uninstall from the archive, and supply artifact hash and target evidence. Deliberately simulate a mismatched artifact and missing rollback evidence in the fixture; both suspend promotion. Demonstrate where to record the Handler's actual decision without producing a publish action from a test.
-
-Ritsuko supplies infrastructure and recovery evidence, Sae reviews integrity and permission concerns, Rinne provides independent verification and Reika audits the release gates. Send approved changelog context to Fumika. Keep unobserved production steps marked pending. No destructive branch change or publish is implicit in candidate preparation.
+## 4. Rollback Plan & Handler Handoff
+1. Document:
+   - Previous known-good tag/commit SHA.
+   - Exact rollback procedure (revert commit, artifact restore, or migration down-step).
+   - Post-release smoke checks and abort criteria.
+2. Submit the release packet to Rinne (`XYN-13`) for independent QA audit.
+3. Return `PASS-to-Handler` (with `release_authorized: false`) to Ritsuka (`XYN-01`) for owner decision.

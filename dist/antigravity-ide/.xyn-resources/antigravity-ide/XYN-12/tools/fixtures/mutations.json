@@ -1,0 +1,37 @@
+[
+  {
+    "id": "m1-docstring-tighten",
+    "description": "Reword the module docstring; no behaviour change (green control).",
+    "find": "from margin_kind so that a change inside margin_kind is observable.\n",
+    "replace": "from margin_kind so a change inside margin_kind is observable.\n",
+    "explains": "no first-failure change expected (pure prose edit)"
+  },
+  {
+    "id": "m2-comment-only",
+    "description": "Add a clarifying comment to the contract oracle (green control).",
+    "find": "def expected_kind(n):\n",
+    "replace": "def expected_kind(n):  # contract oracle\n",
+    "explains": "no first-failure change expected (pure comment edit)"
+  },
+  {
+    "id": "m3-intdiv-parity",
+    "description": "Replace `n % 2` parity with `n // 2` integer-division parity.",
+    "find": "    return \"even\" if n % 2 == 0 else \"odd\"\n\n\ndef expected_kind",
+    "replace": "    return \"even\" if n // 2 == 0 else \"odd\"\n\n\ndef expected_kind",
+    "explains": "first failing n becomes 1"
+  },
+  {
+    "id": "m4-prime-label",
+    "description": "Label 2 as 'prime', a symptom-visible change that edits an already-wrong value.",
+    "find": "def margin_kind(n):\n",
+    "replace": "def margin_kind(n):\n    if n == 2:\n        return \"prime\"\n",
+    "explains": "first failing n stays 1 (triggers the symptom-change report)"
+  },
+  {
+    "id": "m5-drop-zero-branch",
+    "description": "Delete the n == 0 -> 'zero' branch; 0 falls through to the parity test.",
+    "find": "    if n == 0:\n        return \"zero\"\n",
+    "replace": "",
+    "explains": "first failing n becomes 0 (re-introduces a separate defect)"
+  }
+]

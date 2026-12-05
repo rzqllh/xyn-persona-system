@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Queue</title>
+<style>
+  .icon-btn { width: 20px; height: 20px; }
+  .close { width: 16px; height: 16px; }
+  .chip { width: 18px; height: 18px; }
+  .badge { width: 12px; height: 12px; }
+  @media (pointer: coarse) {
+    .icon-btn { width: 20px; height: 20px; padding: 0; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <h2>Filters</h2>
+  <img src="/brand/hero.png" alt="hero-final-1200x630.png">
+  <img src="/brand/logo.svg">
+</header>
+<nav aria-label="Main">
+  <a href="#missing-section">Contract</a>
+  <span onclick="openDetail()">Open ticket</span>
+</nav>
+<h2>Results</h2>
+<h4>Archived</h4>
+<h1>Queue</h1>
+<h1>Queue (duplicate)</h1>
+<form>
+  <input name="email" type="text">
+  <input type="email" placeholder="you@example.com" autocomplete="email">
+  <textarea name="note"></textarea>
+  <label for="subject">Subject</label>
+  <input id="subject" name="subject" type="text" placeholder="Short subject">
+  <label for="nope">Owner</label>
+</form>
+<div role="tablist" aria-label="Views">
+  <button role="tab" id="tab-open" aria-controls="panel-open">Open</button>
+  <button role="tab" id="tab-closed" aria-selected="true" aria-controls="panel-closed">Closed</button>
+</div>
+<div role="tabpanel" id="panel-open"></div>
+<div id="panel-closed" role="tabpanel" aria-labelledby="tab-closed">No content.</div>
+<div aria-labelledby="ghost-heading" aria-describedby="ghost-help">Summary card</div>
+<button id="search" tabindex="3"><span class="icon-btn" aria-hidden="true">S</span></button>
+<div role="dialog" aria-label="Detail panel" aria-modal="true" open></div>
+<button type="button" aria-haspopup="dialog" onclick="openDetail()">Open detail</button>
+<dialog role="dialog" open>
+  <p>Detail</p>
+  <button class="close">X</button>
+</dialog>
+<h3></h3>
+</body>
+</html>
+

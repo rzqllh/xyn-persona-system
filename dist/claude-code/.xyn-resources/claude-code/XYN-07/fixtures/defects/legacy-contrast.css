@@ -1,0 +1,5 @@
+.queue-row { width: 20px; height: 20px; }
+.queue-badge { font-size: 9px; color: #9a9a9a; }
+@media (pointer: coarse) {
+  .queue-row { width: 22px; height: 22px; padding: 1px; }
+}

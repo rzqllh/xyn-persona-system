@@ -1,22 +1,58 @@
-# Relational modeling and change safety
+# Database design, change and operations workflow
 
-## Identify the data contract
+## Scope the task
 
-Read migration history, supported database versions, schema, tenant/user roles, current query patterns and recovery expectations. List invariants and cardinalities before choosing ORM or SQL names. Use database-level primary/foreign keys, uniqueness, nullability, checks or exclusion to protect invariants across writers. Reconcile lifecycle/cascade decisions with service owners. Index query patterns deliberately, including referencing keys where important; every new index adds write and storage cost.
+Read the migration history, supported engine and version, schema, entity/tenant boundaries, access patterns, current row counts and growth, recovery targets (RTO/RPO) and backup policy. Pull acceptance invariants from Yukari (`02_xyn_req`) and the data contract from Kotone (`06_xyn_kotone-api`). If row counts, cardinality or engine version are absent, record them as assumptions and make the relevant claim conditional. Never run production DDL, a destructive query, or a broad data correction without explicit authorization for that environment.
 
-For multitenant data, apply row security to relevant operations. Decide identity per connection/transaction, the explicit tenant predicate and write policy, and where admin paths need tightly scoped privilege. Test as actual low-privilege roles with owned and unowned rows. Inspect connection pool behavior for leaked session state and set bounded timeouts.
+## Topic map
 
-## Plan a safe migration
+Each row is a decision the assignment activates; open the named reference (or upstream rule file) before deciding.
 
-1. Classify lock and rewrite risk on the supported engine version. Record relation sizes, expected lock duration, concurrent write behavior and rollback cost. Start with additive changes compatible with the previous app version.
-2. Backfill in resumable batches with stable ordering, observable progress and independent counts for missing, invalid or duplicate rows. Decide how old writers and new writers coexist during backfill. Validate constraints and policy before enabling new reads.
-3. Set lock/statement timeouts and circuit criteria suited to deployment. Build indexes with the engine's appropriate online method when applicable and verify the new index is valid. Verify migration syntax and transaction boundaries against the actual database engine.
-4. Defer destructive contraction until old writers are drained, evidence is reviewed and permission exists. Roll back at the application boundary first if its old schema contract still works. For irreversible data changes require a recovery procedure and verified backup/restore inputs.
+| Topic | Key decision | Reference |
+|---|---|---|
+| Schema design | Encode durable invariants in storage; tenant key in keys, uniqueness and access paths | [schema-integrity](schema-integrity.md) |
+| Data types | Integer IDs; `text` over `varchar(n)` unless a real limit; `timestamptz`/epoch, never naive text; `numeric` for money; `boolean`/`int` flags | [schema-integrity](schema-integrity.md) |
+| Constraints as truth | Uniqueness, references, required values, closed domains as DB constraints; app validation is feedback only | [schema-integrity](schema-integrity.md) |
+| Keys | Integer surrogate PK unless the natural key is stable and not null; surrogate keys for mutable natural keys | [schema-integrity](schema-integrity.md) |
+| FK indexes | FK columns are not auto-indexed in Postgres; index the referencing column | [index-and-plan-analysis](index-and-plan-analysis.md) |
+| Index selection | From predicates, joins, ordering and cardinality; equality first, range last; partial for stable filters | [index-and-plan-analysis](index-and-plan-analysis.md) |
+| Query plans | `EXPLAIN (ANALYZE, BUFFERS)` on representative params; compare estimate vs actual; fix query/index before hints | [index-and-plan-analysis](index-and-plan-analysis.md) |
+| Lock analysis | Lock mode, scope and duration per statement; short transactions; stable lock order | [operations](operations.md) |
+| N+1 | Detect at the call site that creates it; batch or join | [index-and-plan-analysis](index-and-plan-analysis.md) |
+| Pagination | Keyset on `(sort_col, id)` with deterministic tie-break; state offset drift/cost if offset is required | [index-and-plan-analysis](index-and-plan-analysis.md) |
+| Vacuum / bloat | Autovacuum thresholds on high-churn tables; bloat as a plan and size input | [operations](operations.md) |
+| Partition | Range by time when scale/retention justifies; not first-line optimization | [operations](operations.md) |
+| Privileges / RLS | Least-privilege roles; RLS predicate columns indexed; test as the real low-privilege role | [operations](operations.md) |
+| Migration phases | Expand → deploy compatibility → migrate → verify → contract | [migration-phases](migration-phases.md) |
+| Backfills | Bounded, deterministic, checkpointed, rate-limited by health, verified by counts + invariants | [backfills-and-rollback](backfills-and-rollback.md) |
+| Rollback | Classify: executable / restore-based / forward-recovery; down migration is not automatically safe | [backfills-and-rollback](backfills-and-rollback.md) |
+| Observability | Lock waits, replication lag, dead tuples, slow statements, migration progress | [operations](operations.md) |
 
-## Compare plans and verify
+## Procedure
 
-On representative data and supported engine, record query, parameters/selectivity, row count/statistics, plan shape and execution baseline. Inspect estimate/actual differences, ordering, join steps, buffer movement and lock waits. Only execute analysis that mutates rows in an authorized fixture. Compare representative high- and low-selectivity executions after the change. A tiny or synthetic dataset may verify correctness but cannot establish production capacity.
+1. **State the invariants and the data.** For each entity: identity, relationships, tenant scope, required fields, closed domains, retention. Identify which invariants must survive every writer (DB constraints) versus which are cross-aggregate policy (domain owner).
+2. **Design schema and access paths together.** Choose types and constraints from the invariants; choose indexes from the top queries with their expected selectivity. Run `py -3.13 tools/schema_review.py <ddl>.sql` on any SQLite-backed DDL as a first static pass.
+3. **Plan the change as a deployment.** Use the phases in [migration-phases](migration-phases.md). For each statement, classify lock, rewrite, validation cost, index-build behavior and cancellation state on the target engine version.
+4. **Plan the data move.** Use [backfills-and-rollback](backfills-and-rollback.md): batches, checkpoint, rate limiting, verification queries and rollback class.
+5. **Gather plan evidence.** Build representative data (or name the gap) and record plans, lock waits and counts before/after. Label hypotheses as hypotheses.
+6. **Verify and hand off.** Run the harness for the linter (`py -3.13 tools/harness.py`) where SQLite DDL is in scope. Return the package in [SKILL.md → Return-to-Ritsuka contract](SKILL.md). Rinne reviews; Sae reviews sensitive data/RLS.
 
-Fixture proposal: make tenant-local order numbers unique. Seed legacy duplicates and cross-tenant matching numbers. Refuse automatic contraction, reconcile intentional duplicates, add a compatible constraint/index and preserve same order numbers across tenants. Test alternate session roles, old writer compatibility, retry/recovery and check an indexed lookup with fixture volumes stated.
+## Consistency matrix
 
-Return SQL/ORM diff, forward and rollback steps, lock and backfill concerns, plan evidence and unresolved limits. Pair with Kanade and Kotone on application compatibility, Sae on access control and Rinne on independent verification. Get owner approval before destructive database changes. Without a real database, limit claims to static schema and test design.
+| Risk | Default | When to deviate | Verification |
+|---|---|---|---|
+| Invariant across concurrent writers | DB constraint + atomic statement | Cross-aggregate policy in domain owner | Force the conflict; assert rejection/conditional |
+| Schema change with live writers | Expand/contract with compatibility window | Single-writer, offline migration, recorded | Old + new writer both pass against migrated schema |
+| FK delete behavior | Explicit `ON DELETE` (CASCADE/RESTRICT/SET NULL) | `NO ACTION` only if a deferred check is needed and justified | Delete parent with children; assert intended outcome |
+| Index addition | Justified by query + plan | — | Plan uses the index on representative data |
+| Large backfill | Batched, checkpointed | Single transaction only if atomic-all is required and safe | Counts + invariant after rerun |
+| Rollback | Executable if reversible; else restore/forward-recovery | Destructive forward step | Class stated; exercised or labelled |
+
+## Reference and tool map
+
+- Schema, keys, types, constraints: [schema-integrity.md](schema-integrity.md)
+- Index selection, FK index, plans, N+1, pagination: [index-and-plan-analysis.md](index-and-plan-analysis.md)
+- Migration phases and lock/rewrite risk: [migration-phases.md](migration-phases.md)
+- Backfills, verification, rollback: [backfills-and-rollback.md](backfills-and-rollback.md)
+- Locks, vacuum/bloat, partitioning, privileges/RLS, observability: [operations.md](operations.md)
+- Runnable linter + harness + limits: [tools/README.md](tools/README.md)

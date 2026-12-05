@@ -1,0 +1,19 @@
+{
+  "engine": "sqlite",
+  "fixture": "reservation-outbox",
+  "tables": [
+    {"name": "items", "columns": {"id": "integer", "reserved": "integer", "reserved_by": "text"},
+     "primary_key": ["id"], "unique": [], "checks": ["reserved in (0, 1)"]},
+    {"name": "reservations", "columns": {"id": "text", "item_id": "integer", "caller": "text"},
+     "primary_key": ["id"], "unique": [["item_id"]],
+     "foreign_keys": [{"column": "item_id", "references": "items.id"}], "checks": []},
+    {"name": "idempotency_records", "columns": {"caller": "text", "operation": "text", "key": "text", "fingerprint": "text", "status_code": "integer", "response": "text"},
+     "primary_key": ["caller", "operation", "key"], "unique": [], "checks": []},
+    {"name": "outbox", "columns": {"id": "integer", "event_id": "text", "topic": "text", "payload": "text", "published": "integer"},
+     "primary_key": ["id"], "unique": [["event_id"]], "checks": ["published in (0, 1)"]},
+    {"name": "consumer_effects", "columns": {"event_id": "text", "effect": "text"},
+     "primary_key": ["event_id"], "unique": [], "checks": []},
+    {"name": "jobs", "columns": {"id": "integer", "status": "text", "payload": "text", "attempts": "integer", "worker": "text", "last_error": "text"},
+     "primary_key": ["id"], "unique": [], "checks": ["attempts >= 0"]}
+  ]
+}

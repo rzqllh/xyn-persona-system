@@ -1,16 +1,24 @@
-# Harbor Line service advisory
+# Worked case and gates
 
-This is a fictional, local reference case. The task is to let a rider tell whether East Quay is accessible during a closure and choose the replacement bus. Compare the [initial mock](before.html) and the [refinement](after.html). Open both locally in a browser with the same viewport, theme, font availability and zoom. Use 1280 × 840 and a 390 × 760 emulated device. Capture screenshots after document load and any layout stabilization. Label each capture with its observed viewport and state.
+A portable design decision at one viewport, with two local standard-library tools and one derivative check. The pair is intentionally small: `before.html` is a plausible-looking page that fails contrast, and `after.html` is the corrected composition. Both are fictional and demonstrate the method; they are not evidence about any real product.
 
-## Direction and tradeoff
+## Files
 
-The mock represents an operator repeating the same template across alerts. It gives a decoration and the text “More information” more emphasis than route, time and next step. It also uses a fixed-width canvas that can move essential content outside the narrow viewport. A printed notice would group place and date clearly, while a map-heavy direction would help geographic discovery. The chosen direction is a short posted station notice with a small timetable. It preserves the operator's operational detail while keeping the destination and boarding information together.
+- `before.html` - low-contrast page (`text`/`muted`/`on-action` pairs fail 4.5:1), wide fixed layout.
+- `after.html` - content-first advisory: named station and window, two boarding points, a native disclosure for the timetable, focus ring against the canvas.
+- `DESIGN.md` - exact token values with intent and use constraints.
+- `check_contrast.py` - WCAG relative-luminance check for the documented text pairs (`text/canvas`, `muted/canvas`, `on-action/accent`).
+- `../design-md/export_css.py` - derives CSS custom properties from `DESIGN.md` and fails on collision or unsupported syntax.
 
-## Review
+## Reproduce it (from the repository root)
 
-1. Confirm the closure heading gives route and location, then find the next valid boarding point. On a narrow viewport confirm the route, stop and direction appear before the disclosure.
-2. Compare the header, action and timetable across viewports. Open the native disclosure with a pointer and with the keyboard. Verify the focus indicator and that the summary communicates what opens.
-3. Read the color and component rationale in [DESIGN.md](DESIGN.md). Run `python check_contrast.py` from this directory for the specified foreground and background pairs. Use `python check_contrast.py before.html` to reproduce the mock's contrast failure.
-4. Run `python check_contrast.py` to measure the actual refined page tokens and `python check_contrast.py before.html` to confirm the initial page fails. Keep the unadorned, instant disclosure for reduced motion. If animated for the product, document start/end state, interruption, focus and reduced-motion behavior before implementation. This case includes no animation.
+```text
+py -3.13 personas/04_xyn_miori-designer/competencies/reference-case/check_contrast.py personas/04_xyn_miori-designer/competencies/reference-case/before.html
+py -3.13 personas/04_xyn_miori-designer/competencies/reference-case/check_contrast.py personas/04_xyn_miori-designer/competencies/reference-case/after.html
+py -3.13 personas/04_xyn_miori-designer/competencies/design_lint.py personas/04_xyn_miori-designer/competencies/reference-case/after.html
+py -3.13 personas/04_xyn_miori-designer/competencies/design-md/export_css.py personas/04_xyn_miori-designer/competencies/reference-case/DESIGN.md
+```
 
-The browser is needed for rendered evidence and actual interaction. Python 3.10 or newer is needed only for the optional static contrast check. No framework, upstream source, remote fonts or images are needed. The mock and refinement are fixtures rather than passenger information.
+`check_contrast.py` exits `1` on any failing pair and prints one `PASS`/`FAIL` line per pair with the ratio and minimum. `design_lint.py` exits `1` on `FAIL` findings only; `REFLEX` and `NOTE` are advisory. Run both: structural gates and contrast are different checks, and neither substitutes for rendering.
+
+Verbatim output of the latest run is recorded under `## Executed evidence` in [PROVENANCE.md](../PROVENANCE.md). A change to any of these scripts, the case files or the derivation script changes the expected output and must be re-recorded.

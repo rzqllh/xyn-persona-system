@@ -1,13 +1,37 @@
 # Design system and architecture
 
-## System contract
+A design system is the contract between design intent and implementation. Specify it in three layers so implementation can reuse and review can audit it. Cite the upstream rule from `upstream/skills/design-system/` (token architecture, component specs, states) rather than paraphrasing it loosely.
 
-Model the hierarchy as primitives → semantic roles → component tokens. Reference the semantic roles from components. Keep values inspectable, group theme overrides at the role layer, and resolve aliases to a concrete type without cycles. Specify names, values, units, intended use, forbidden combinations and fallbacks. Put a human explanation beside machine-readable token definitions. A `DESIGN.md` can express both. Use the repository's existing format where one exists.
+## Three-layer tokens
 
-1. **Color.** Supply foreground/background pairs for body, secondary text, action, focus, error and disabled states. Include non-color cues for meaning. Verify normal text at 4.5:1 and large text at 3:1 under WCAG AA, except where the criterion excludes the content. Check required control and graphical boundaries at 3:1 against adjacent colors. Treat gradients and overlays as separate states and sample the least favorable location.
-2. **Type.** Set a readable body baseline, line heights, and functional type roles. Size display text in relation to content and viewport. Test actual glyphs, long labels, numbers, ligatures, and zoom. Use a stable fallback stack with appropriate script coverage. Avoid loading multiple decorative faces to manufacture hierarchy.
-3. **Composition.** Derive column count, measures and priority from task and content. Use a consistent spacing rhythm and align related content. Let the longest required row determine when to change layout. Keep reading and tab order coherent through reflow. Include rules for small container widths, localization, and text scaling.
-4. **Components.** For each component declare anatomy, semantics, actions, and properties. Map applicable default, hover, focus, active, disabled, loading, empty, error, and success states. State how keyboard inputs, labels, descriptions, focus return and announcements work. Cover asynchronous answers and disabled reasons.
-5. **Evolution.** Identify the source of truth, consumer contract, change owner and compatibility impact. Distinguish value adjustments from renamed, split or retired tokens. Include an adoption example and an acceptance check that Hibiki or Ayumi can reproduce. Keep canonical persona palettes scoped to their own surfaces.
+Record primitive, semantic and component tokens with the role each serves and where it is allowed to appear.
 
-Hand over resolved tokens, example states, a breakpoint rationale, accessibility criteria, and a known-limit list. Review the user-visible artifact independently from the token definitions.
+- **Primitive** - raw scale values: colour ramps, spacing scale, type scale, radii, shadows. No intent, only available values.
+- **Semantic** - role tokens that name use: `surface`, `on-surface`, `action`, `on-action`, `danger`, `focus-ring`, `border`. Components consume these.
+- **Component** - per-component tokens that resolve to semantic tokens (`button-action`, `button-on-action`, `field-border`). Use only when a component genuinely diverges; otherwise reference the semantic layer.
+
+Rules: one canonical name per role; no literal value in component code that is not a token; a divergence that several screens need is fixed at the token layer, not per screen. When a token moves between layers, record the migration so old references are not silently orphaned. See `upstream/skills/design-system/references/token-architecture.md` and `primitive-tokens.md`, `semantic-tokens.md`, `component-tokens.md`.
+
+## Component specification
+
+For each component, specify: purpose and when to use it, anatomy (parts and required labels), tokens per part, all states, and the allowed variants - nothing invented beyond the product.
+
+- States: rest, hover, focus-visible, active/pressed, selected, disabled, loading, error, empty where relevant. Specify the focus ring against the actual surface.
+- Variants: size, density, emphasis, surface. A variant exists only when a real product task needs it.
+- Content: label rules, maximum length, locale and long-string behavior, and what happens to layout when the label grows.
+
+See `upstream/skills/design-system/references/component-specs.md` and `states-and-variants.md`.
+
+## Responsive architecture
+
+Define composition regions and the order they survive at each supported width; breakpoints exist where a composition fails, not on a device list. Pair this with `superior-responsive/references/responsive-composition-patterns.md` and `viewport-input-and-safe-areas.md`, and verify narrow, dense, long-translated, zoomed and coarse-pointer states.
+
+## Validate authored tokens and usage
+
+- `design_lint.py` reads authored CSS/markup for structural gates (for example transitions on layout properties, missing reduced-motion, hidden-at-rest content, untokenised colour). Run it on the artifact before visual review; it does not render, so contrast and viewport claims stay with the contrast gate and the browser.
+- `design-md/export_css.py reference-case/DESIGN.md` derives CSS custom properties from the `DESIGN.md` front matter and errors on collisions or unsupported formats. Use it to check that the documented token set is internally consistent.
+- The upstream `design-system/scripts/validate-tokens.cjs` is copied byte-exact for citation; it is a Node tool and is not executed offline by this kit.
+
+## Architecture boundary
+
+Visual direction and component contracts belong here. Component implementation, data flow and state storage belong to Hibiki; native mobile composition to Ayumi; rendering and accessibility audit to Suzune. Hand off with the token set, the states and the responsive matrix, then verify the implementation against them under the same evidence conditions.

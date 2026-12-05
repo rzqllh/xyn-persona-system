@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Support work queue</title>
+<style>
+  .app { display: grid; gap: 1rem; }
+  .toolbar { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+  .btn { min-height: 44px; padding: 0.5rem 1rem; border-radius: 6px; }
+  .row-form { display: grid; gap: 0.5rem; max-width: 32ch; }
+  .row-form input, .row-form select { min-height: 44px; padding: 0.5rem; }
+  @media (width < 640px) {
+    .toolbar { flex-direction: column; align-items: stretch; }
+    .btn { min-height: 48px; padding: 0.75rem 1rem; }
+  }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+</style>
+</head>
+<body>
+<a class="sr-only" href="#queue">Skip to queue</a>
+<header>
+  <h1>Support work queue</h1>
+</header>
+<main id="queue">
+  <section aria-labelledby="filters-heading">
+    <h2 id="filters-heading">Filters</h2>
+    <form class="toolbar" role="search" aria-label="Filter work queue">
+      <div>
+        <label for="q">Search subjects</label>
+        <input id="q" name="q" type="search" autocomplete="off" aria-describedby="q-help">
+        <p id="q-help">Matches subject text, not customer names.</p>
+      </div>
+      <div>
+        <label for="status">Status</label>
+        <select id="status" name="status">
+          <option value="">All statuses</option>
+          <option value="open">Open</option>
+          <option value="closed">Closed</option>
+        </select>
+      </div>
+      <button class="btn" type="submit">Apply filters</button>
+    </form>
+  </section>
+  <section aria-labelledby="results-heading">
+    <h2 id="results-heading">Results</h2>
+    <p><span id="count" aria-live="polite" aria-busy="false">3 open items</span></p>
+    <ol id="rows">
+      <li><a href="/tickets/101">Password reset loop</a> <span>Open</span></li>
+    </ol>
+    <p id="empty-state" hidden>No tickets match these filters.</p>
+    <p id="error-state" hidden role="alert"><button type="button">Retry</button></p>
+  </section>
+  <button class="btn" type="button" id="open-detail" aria-haspopup="dialog">Open ticket 101</button>
+  <dialog id="ticket-detail" aria-labelledby="ticket-heading" aria-modal="true" data-focus-trap>
+    <h2 id="ticket-heading">Ticket 101</h2>
+    <p>Password reset loop.</p>
+    <form method="dialog"><button class="btn">Close</button></form>
+  </dialog>
+</main>
+<script>
+  document.getElementById("open-detail").addEventListener("click", (e) => {
+    const dialog = document.getElementById("ticket-detail");
+    dialog.showModal();
+  });
+</script>
+</body>
+</html>

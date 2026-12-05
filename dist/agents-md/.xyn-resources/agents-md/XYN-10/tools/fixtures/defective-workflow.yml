@@ -1,0 +1,39 @@
+# DEFECTIVE fixture for ci_lint. Every rule below should fire; expected result: 8 errors, 3 warnings, exit 1.
+# Coverage map (line numbers reflect this file):
+#   permissions.workflow (warning) + permissions.pr_target_write_all (error, no top-level permissions) -> line 13
+#   job.timeout (error) + permissions.job (warning) for job build                                         -> line 19
+#   uses.ref warning, version tag actions/checkout@v4                                                     -> line 22
+#   pr_target.head_checkout error, ref: github.event.pull_request.head.sha                                -> line 24
+#   uses.ref error, branch some-org/setup-tool@main                                                       -> line 25
+#   run.injection, github.event inside run                                                                -> line 27
+#   secret.echo, echo ${{ secrets.NPM_TOKEN }}                                                            -> line 29
+#   permissions.pr_target_write_all (error, job deploy permissions: write-all)                            -> line 33
+#   secret.set_x + secret.echo in the deploy step                                                         -> lines 38-39
+name: release
+on:
+  pull_request_target:
+  push:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - uses: some-org/setup-tool@main
+      - name: run tests
+        run: make test-${{ github.event.pull_request.head.ref }}
+      - name: show token
+        run: echo ${{ secrets.NPM_TOKEN }}
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions: write-all
+    timeout-minutes: 20
+    steps:
+      - name: verbose deploy
+        run: |
+          set -x
+          ./deploy.sh --token ${{ secrets.DEPLOY_TOKEN }}

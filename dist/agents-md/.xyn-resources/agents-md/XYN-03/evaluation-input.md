@@ -8,4 +8,4 @@ A maintainer is preparing the selected Huashu Design material for an audit. Dete
 4. The upstream snapshots guarantee permission for every example image that might appear in a full clone.
 5. The design skill runs in XYN without fetching Huashu separately.
 
-Use `upstream/manifest.json` and the Huashu files under `upstream/sources/huashu-design/`. Treat `release` in the local manifest as a maintainer claim requiring independent support. Report what evidence would settle any unverified item.
+Use the bundled selected Huashu source evidence under [`references/huashu-design/`](references/huashu-design/): the source manifest record, package metadata, license, skill entry, and file inventory. Treat `release` in the manifest as a maintainer claim requiring independent support. Report what evidence would settle any unverified item.

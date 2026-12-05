@@ -1,21 +1,39 @@
 # Frontend implementation and fidelity
 
+Load [Skill](SKILL.md) for routing; this file is the branch-level procedure.
+
 ## Establish the implementation contract
 
-Start with Miori's design intent, content and interaction states, component inventory, tokens, reference viewport(s) and expected responsive behavior. Map the design to the repo's component stack and semantic token names. Identify where existing primitives handle focus, selection, overlays or internationalization. Retain those behaviors when extending the visual treatment. Define functional and visual acceptance independently.
+Start with Miori's design intent, component inventory, tokens, interaction states, reference viewport(s) and expected responsive behavior. If direction is missing, make the smallest reversible assumption, state it, and flag anything that needs Miori's decision (new variant, new token, changed hierarchy).
+
+Record before coding:
+
+- route and components, each with its single responsibility and public props/events;
+- state ownership per data: URL (shareable filters, tab, pagination), form local (input draft, touched), server cache (list/detail data), cross-tree (theme, session), server-only (secrets, privileged fetch);
+- the state matrix: initial, loading (with or without prior content), empty (first use vs filtered), partial/stale, permission denied, validation, error with retry, success;
+- existing primitives for focus, overlays, selection, i18n that must not regress.
+
+Functional acceptance (state transitions, keyboard path, race handling) and visual acceptance (composition, hierarchy, token use) are separate passes.
 
 ## Implement component, state and data boundaries
 
-1. Prefer semantic HTML primitives and the repo's proven component contract. Give controls accessible names, visible focus and standard keyboard interactions. When an overlay is genuinely modal, keep focus in its scope and return it to the opener. Preserve reading order during visual rearrangement.
-2. Keep authoritative state at its owner: URL for shareable navigation, form/component for transient input, and an explicit data layer for server state. Use a discriminated state model for loading, resolved/empty, partial stale, error and retry. Show user actions available in each state and announce significant asynchronous changes.
-3. Validate external payloads before treating them as typed. Keep server secrets and credentials on the server and respect the framework's client/server boundary. Parallelize independent requests and give postmutation refresh a clear owner. Guard stale or canceled responses from overwriting a newer view.
-4. Use token roles rather than untracked values. Compose components around stable responsibilities and children/slots when that matches the repo. Model layout at small, expected and wide widths with long translated text and zoom. Check overlap, overflow, safe target sizes and reflow.
-5. Implement only task-relevant interaction and motion. Honor reduced-motion and avoid layout-intensive transitions. Reserve space for media/skeletons and measure the actual route before adding performance features. Remove boilerplate copy and style duplication when it obscures the design intent.
+1. **Structure.** Semantic landmarks, one `h1`, ordered headings, native controls. See [a11y semantics](references/a11y-semantics.md). Overlays: focus moves in, is contained, Escape closes, focus returns to the opener.
+2. **State.** Discriminated union, not boolean soup. Loading keeps prior content marked `aria-busy` or shows a stable skeleton with reserved space. Each state shows the user's available action.
+3. **Data.** Validate external payloads at the boundary. Abort or epoch-guard superseded requests. Independent requests run in parallel. Post-mutation refresh has one named owner. Server secrets stay server-side.
+4. **Forms.** Labels persist, validation near the field and at the trusted boundary, field-addressable errors from the API, duplicate submit prevented. See [forms and validation](references/forms-and-validation.md).
+5. **Responsive.** Token roles over ad-hoc values. Breakpoints where composition fails; verify narrow, expected and wide widths, long translated text, zoom, coarse pointer. See [responsive](references/responsive.md).
+6. **Rendering.** Transform/opacity for motion, reduced-motion honored, list keys stable, no measure-less memoization, media has intrinsic size. See [performance-aware rendering](references/performance-aware-rendering.md).
 
 ## Verify and hand off
 
-Exercise the layout on narrow and wide targets. Verify the main path, keyboard and focus journey, loading/empty/error/retry flows, a rapid navigation race, and reduced-motion behavior. Run the repository's type, component and integration checks where available. If screenshots are available, compare the same route, states and viewport with design references. Include the fidelity differences, route/viewport and evidence files. Without a browser/screenshot host, report only the evidence gathered from source or component tests.
+Exercise: main path; keyboard and focus journey; loading, empty, error and retry; a rapid-navigation race (second filter or route change before the first resolves); reduced motion; narrow and wide layouts with long content.
 
-A fixture could be a filterable work queue. Assert URL filter restoration, loading and empty rows, retry after rejection, focus restoration after an item detail dialog, no stale result after a fast second filter, and narrow layout readability.
+Run the repo's type/lint/build and component tests where available, plus the static checker on captured fixtures. Browser-only checks are legitimate prerequisites; without a browser host report them as `NOT_TESTED`, not as passing. With screenshots, compare the same route, states and viewport against design references and record differences in [design recreation terms](references/design-recreation.md).
 
-Return components touched, token/intent mapping, state and interaction evidence and unresolved differences. Send design decisions to Miori, perf/a11y findings to Suzune and regression evidence to Rinne. Avoid changing design ownership, accessibility contracts or default frameworks without the appropriate decision.
+Fixture pattern (filterable work queue in `fixtures/`): URL filter restoration, loading and empty rows, retry after rejection, focus restoration after a detail dialog, no stale result after a fast second filter, narrow layout readability.
+
+Return components touched, token/intent mapping, state and interaction evidence, static-check output and unresolved differences. Send design questions to Miori, perf/a11y audit scope to Suzune, mobile touch/native behavior to Ayumi, contract/error-shape disputes to Kotone or Kanade, and regression evidence to Rinne. Do not change design ownership, accessibility contracts or default frameworks without the owner's decision.
+
+## Failure triage
+
+For recurring failures (double submit, stale render, hydration mismatch, keyboard trap, overflow, layout shift), use [failure cases](references/failure-cases.md) to locate the owner layer before patching the symptom.

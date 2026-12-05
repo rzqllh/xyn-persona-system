@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Invite member dialog</title>
+<style>
+  .btn { min-height: 44px; padding: 0.5rem 1rem; }
+  .form-grid { display: grid; gap: 1rem; max-width: 40ch; }
+  .form-grid input, .form-grid select { min-height: 44px; padding: 0.5rem; }
+  .tabs { display: flex; gap: 0.5rem; }
+  .tabs [role="tab"] { min-height: 44px; padding: 0.5rem 1rem; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Team settings</h1>
+  <button class="btn" type="button" id="invite-trigger" aria-haspopup="dialog" data-opens="invite-dialog">Invite member</button>
+  <section aria-labelledby="views-heading">
+    <h2 id="views-heading">Member views</h2>
+    <div class="tabs" role="tablist" aria-label="Member views">
+      <button role="tab" id="tab-active" aria-selected="true" aria-controls="panel-active">Active</button>
+      <button role="tab" id="tab-invited" aria-selected="false" aria-controls="panel-invited" tabindex="-1">Invited</button>
+    </div>
+    <div id="panel-active" role="tabpanel" aria-labelledby="tab-active">
+      <ul>
+        <li>Ada Kim</li>
+      </ul>
+      <p role="status" aria-live="polite" aria-busy="true">Loading active members</p>
+    </div>
+    <div id="panel-invited" role="tabpanel" aria-labelledby="tab-invited" hidden>
+      <p>No pending invitations.</p>
+    </div>
+  </section>
+  <div id="invite-dialog" role="dialog" aria-modal="true" aria-labelledby="invite-heading" aria-describedby="invite-help" data-focus-trap hidden>
+    <h2 id="invite-heading">Invite a member</h2>
+    <p id="invite-help">They receive an email with a 24-hour link.</p>
+    <form class="form-grid">
+      <div>
+        <label for="invite-email">Work email</label>
+        <input id="invite-email" name="email" type="email" autocomplete="email" aria-describedby="invite-help" required>
+      </div>
+      <div>
+        <label for="invite-role">Role</label>
+        <select id="invite-role" name="role">
+          <option value="member">Member</option>
+          <option value="admin">Admin</option>
+        </select>
+      </div>
+      <p role="alert" hidden>Enter a valid work email.</p>
+      <div>
+        <button class="btn" type="submit">Send invite</button>
+        <button class="btn" type="button" id="invite-cancel">Cancel</button>
+      </div>
+    </form>
+  </div>
+  <img src="/avatars/ada.png" alt="Ada Kim">
+</main>
+</body>
+</html>
