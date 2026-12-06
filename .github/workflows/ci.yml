@@ -24,7 +24,7 @@ jobs:
     - name: Install test dependencies
       run: |
         python -m pip install --upgrade pip
-        pip install pytest pytest-subtests
+        pip install pytest pytest-subtests tomli
 
     - name: Verify runtime compilation
       run: python tools/generators/compile_runtime.py --check
