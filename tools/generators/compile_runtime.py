@@ -357,7 +357,7 @@ def build_runtime_json(
         "evidence_tools": ev_tools,
         "fallback_rule": fallback_rule,
         "reviewers": list(DAG_REVIEWERS[pid]),
-        "reviewers_status": "PROVISIONAL" if pid == "XYN-14" else "CANONICAL",
+        "reviewers_status": "CANONICAL",
     }
 
 

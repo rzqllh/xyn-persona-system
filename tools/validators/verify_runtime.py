@@ -144,10 +144,8 @@ def validate_runtime(
             errors.append(f"{slug}/runtime.json invalid model_tier: {rj.get('model_tier')}")
         if pid in rj.get("reviewers", []):
             errors.append(f"{slug}/runtime.json self-review violation: {pid} in reviewers")
-        if rj.get("reviewers_status") not in {"CANONICAL", "PROVISIONAL"}:
-            errors.append(f"{slug}/runtime.json invalid reviewers_status: {rj.get('reviewers_status')}")
-        if pid == "XYN-14" and rj.get("reviewers_status") != "PROVISIONAL":
-            errors.append(f"{slug}/runtime.json XYN-14 reviewers_status must be PROVISIONAL (D-5)")
+        if rj.get("reviewers_status") != "CANONICAL":
+            errors.append(f"{slug}/runtime.json reviewers_status must be CANONICAL, got {rj.get('reviewers_status')}")
 
         # D-3 executor capability contract validation
         caps = rj.get("capabilities", [])

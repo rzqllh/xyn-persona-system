@@ -11,7 +11,7 @@
 - **authority_tier:** `hard_veto` — Tier 1 Hard Veto (Audit Trail, Hash Integrity, & Chain-of-Custody; tidak dapat dibatalkan oleh Ritsuka)
 - **model_tier:** `reasoning_high`
 - **capabilities (OWNER-DECIDED (Amendment v1.3 D-3 + Phase D option a)):** `fs.read`, `fs.write:<project-root>/**`, `shell:test_only`, `net:none`, `spawn_subagent`
-- **reviewers (PROVISIONAL):** `XYN-15`, `XYN-16`
+- **reviewers (CANONICAL):** `XYN-15`, `XYN-16`
 
 ## Native Local Competency
 Read the XYN competency entry at .xyn-resources/hermes/XYN-14/SKILL.md from the installation root (project, user home, or explicit sandbox). Open only the task-relevant resources linked from that entry, relative to its directory. Apply the XYN governance and permission rules to every action. If required local resources or host features are unavailable, report the affected capability.

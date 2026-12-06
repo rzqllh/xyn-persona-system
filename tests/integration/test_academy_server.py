@@ -8,7 +8,7 @@ from apps.academy.server import execute_in_process_request
 
 @pytest.fixture
 def test_bridge():
-    bridge = AcademyBridge()
+    bridge = AcademyBridge(owner_consent_active=True)
     # Transition Ritsuka via Courtyard to Shared Lounge according to room topology
     bridge.world.move_persona("01_xyn_ritsuka-orchestrator", "courtyard")
     bridge.world.move_persona("01_xyn_ritsuka-orchestrator", "shared_lounge", activity="Briefing")
@@ -91,6 +91,78 @@ def test_wave_5_privacy_b_social_chat_and_blocking(test_bridge):
     assert status_bad == 403
     data_bad = json.loads(body_bad.decode("utf-8"))
     assert data_bad["status"] == "BLOCKED"
+
+
+def test_academy_bridge_privacy_defaults_fail_closed(monkeypatch):
+    """Default AcademyBridge must fail closed (owner_consent_active=False) and support config/env."""
+    from core.privacy.transport import LiveGeminiTransport, MockGeminiTransport
+
+    monkeypatch.delenv("XYN_ACADEMY_OWNER_CONSENT", raising=False)
+    monkeypatch.delenv("XYN_ACADEMY_TRANSPORT", raising=False)
+    monkeypatch.delenv("GEMINI_API_KEY", raising=False)
+
+    default_bridge = AcademyBridge()
+    try:
+        assert default_bridge.privacy.owner_consent_active is False
+        assert isinstance(default_bridge.privacy.transport, MockGeminiTransport)
+        blocked = default_bridge.send_social_message(
+            speaker="owner",
+            listener="01_xyn_ritsuka-orchestrator",
+            room="shared_lounge",
+            message="Good morning Ritsuka!",
+        )
+        assert blocked["status"] == "BLOCKED"
+        assert blocked["category"] == "CONSENT_REVOKED"
+        assert blocked["outbound_called"] is False
+    finally:
+        default_bridge.close()
+
+    live_no_consent = AcademyBridge(owner_consent_active=False, transport_mode="live")
+    try:
+        assert isinstance(live_no_consent.privacy.transport, LiveGeminiTransport)
+        blocked_live = live_no_consent.send_social_message(
+            speaker="owner",
+            listener="01_xyn_ritsuka-orchestrator",
+            room="shared_lounge",
+            message="Good morning Ritsuka!",
+        )
+        assert blocked_live["status"] == "BLOCKED"
+        assert blocked_live["category"] == "CONSENT_REVOKED"
+        assert blocked_live["outbound_called"] is False
+    finally:
+        live_no_consent.close()
+
+    live_no_key = AcademyBridge(owner_consent_active=True, transport_mode="live")
+    try:
+        assert isinstance(live_no_key.privacy.transport, LiveGeminiTransport)
+        res = live_no_key.send_social_message(
+            speaker="owner",
+            listener="01_xyn_ritsuka-orchestrator",
+            room="shared_lounge",
+            message="Good morning Ritsuka!",
+        )
+        assert res["status"] == "ERROR"
+        assert "CREDENTIAL NOT AVAILABLE" in res["reason"]
+    finally:
+        live_no_key.close()
+
+    monkeypatch.setenv("XYN_ACADEMY_OWNER_CONSENT", "true")
+    monkeypatch.setenv("XYN_ACADEMY_TRANSPORT", "mock")
+    env_bridge = AcademyBridge()
+    try:
+        assert env_bridge.privacy.owner_consent_active is True
+        ok = env_bridge.send_social_message(
+            speaker="owner",
+            listener="01_xyn_ritsuka-orchestrator",
+            room="shared_lounge",
+            message="Good morning Ritsuka!",
+        )
+        assert ok["status"] == "SUCCESS"
+    finally:
+        env_bridge.close()
+
+    with pytest.raises(ValueError, match="Unsupported academy transport mode"):
+        AcademyBridge(transport_mode="invalid")
 
 
 def test_wave_6_mission_room_read_only_boundary(test_bridge):

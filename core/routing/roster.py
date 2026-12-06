@@ -7,6 +7,8 @@ from typing import Dict, List, Optional
 
 _REGISTRY_PATH = Path(__file__).resolve().parents[2] / "personas" / "registry.json"
 _REGISTRY = json.loads(_REGISTRY_PATH.read_text(encoding="utf-8"))
+_GOVERNANCE_PATH = Path(__file__).resolve().parents[1] / "governance" / "governance.json"
+_GOVERNANCE = json.loads(_GOVERNANCE_PATH.read_text(encoding="utf-8"))
 
 # Stable runtime transport IDs are derived from the generated legacy aliases.
 _ID_BY_NUMBER = {
@@ -29,8 +31,8 @@ _NAME_TO_ID = {
     },
 }
 CONTROLLER = HANDLE_TO_ID["ritsuka"]
-QA_PRIMARY = HANDLE_TO_ID["rinne"]
-QA_AUDITOR = HANDLE_TO_ID["reika"]
+QA_PRIMARY = _ID_BY_NUMBER[_GOVERNANCE["stage_roles"]["2"][0].lower()]
+QA_AUDITOR = _ID_BY_NUMBER[_GOVERNANCE["reviewers"][_GOVERNANCE["stage_roles"]["2"][0]]["candidates"][0].lower()]
 
 ROSTER = {
     _ID_BY_NUMBER[row["id"].lower()]: f"{row['first_name']} - {row['role']}"
@@ -89,17 +91,23 @@ def get_profile_slug(profile: str) -> Optional[str]:
 
 
 def get_reviewer_for(specialist: str) -> str:
-    """Return the independent reviewer profile for a specialist.
-    
-    Rinne reviews specialists and Reika reviews Rinne.
+    """Return the independent Stage 2 QA reviewer profile from governance.json.
+
+    Uses ``core/governance/governance.json`` as the single source of truth:
+    - Stage 2 primary QA (``stage_roles["2"][0]``, Rinne) is reviewed by her
+      first canonical peer candidate (``reviewers[qa_primary]["candidates"][0]``, Reika).
+    - All other specialists are reviewed by the Stage 2 primary QA checker.
     A legacy profile directory input gets a legacy profile directory reviewer.
     """
     stable_id = normalize_profile_id(specialist)
-    is_slug = specialist.strip().lower() in SLUG_TO_ID
-    if stable_id == QA_PRIMARY:
-        reviewer_id = QA_AUDITOR
+    is_slug = isinstance(specialist, str) and specialist.strip().lower() in SLUG_TO_ID
+    qa_primary_key = _GOVERNANCE["stage_roles"]["2"][0]
+    qa_primary_id = _ID_BY_NUMBER[qa_primary_key.lower()]
+    if stable_id == qa_primary_id:
+        auditor_key = _GOVERNANCE["reviewers"][qa_primary_key]["candidates"][0]
+        reviewer_id = _ID_BY_NUMBER[auditor_key.lower()]
     else:
-        reviewer_id = QA_PRIMARY
+        reviewer_id = qa_primary_id
     return ID_TO_SLUG[reviewer_id] if is_slug else reviewer_id
 
 

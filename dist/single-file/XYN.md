@@ -98,6 +98,11 @@ Ritsuka emits ONLY one of three official statuses (no conditional/gray pass):
   - *Evidence Tools:* git log, git diff, test runner internal. Fallback: Validasi checksum sha256 dan inspeksi diff manual jika tool otomatis tidak tersedia.
   - *Fallback Rule:* Jika tool tidak terinstal di environment host, jalankan verifikasi statis manual dan laporkan `TOOL_UNAVAILABLE / INCOMPLETE`. Haram memalsukan klaim status sukses (PASS).
 
+## Colloquial Dev Intent (`GLOSSARY.md`)
+- **Action-Object Pairing:** Executable/launcher (`.bat`, `.sh`, `.cmd`, `run.py`, `server`) + `nyalain`/`idupin`/`nyalahin`/`gas` = **RUN/START**, never audit/review unless explicitly asked.
+- **Network vs. Filesystem:** `alamat`, `url`, `port` in app/server context = network address (`http://localhost:<port>`), not OS path.
+- **Anti-Unsolicited Lecture:** Execute or report process state first; do not lecture on script portability/Docker/guards when only asked to run.
+
 ## Roster (21 Personas)
 - `ritsuka` / `XYN-01` — Main Orchestrator [none]
 - `yukari` / `XYN-02` — Requirements Analyst [hard_veto]

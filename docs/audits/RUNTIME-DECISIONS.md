@@ -18,9 +18,9 @@ Per **Amendment v1.3 D-3**, all 21 personas are workspace executors bounded to `
 | **XYN-03 (Fuyuka)** | `["fs.read", "fs.write:<project-root>/**", "shell:test_only", "net:docs_only"]` | `[]` | Workspace executor; Module 9 Evidence Tools explicitly cite `curl, web search API, RFC/Doc reader` → `net:docs_only`. |
 | **All Other 19 Specialists (`XYN-02`, `04`–`21`)** | `["fs.read", "fs.write:<project-root>/**", "shell:test_only", "net:none"]` | `[]` | Workspace executor (`fs.write:<project-root>/**`, `shell:test_only`); no `spawn_subagent`; Module 9 Evidence Tools do not explicitly require external web lookup → `net:none`. |
 
-### Borderline Network Tools Where Bible Module 9 Is Silent (Kept `net:none` Pending Owner Confirmation)
+### Borderline Network Tools Where Bible Module 9 Is Silent (`OWNER-CONFIRMED: net:none`)
 
-Per D-3 ("Kalau bible diam: tetap `none` + jadikan pertanyaan owner, jangan ngarang"), the following 5 specialists name tools in Module 9 that *can* optionally query external registries/endpoints or fetch assets/pages depending on workflow, without Module 9 stating network permission:
+Per D-3 ("Kalau bible diam: tetap `none` + jadikan pertanyaan owner, jangan ngarang") and subsequent **Owner Confirmation (2026-12-06)**, the following 5 specialists name tools in Module 9 that *can* optionally query external registries/endpoints or fetch assets/pages depending on workflow, without Module 9 stating network permission:
 
 1. **`XYN-15` (Sae):** `osv-scanner` (OSV database query in online mode vs local lockfile audit).
 2. **`XYN-17` (Fumika):** `Markdown link-checker` (external HTTP link checks vs relative repo link checks).
@@ -28,7 +28,7 @@ Per D-3 ("Kalau bible diam: tetap `none` + jadikan pertanyaan owner, jangan ngar
 4. **`XYN-10` (Ritsuko):** `Terraform/Tofu plan, Cost calculator CLI` (provider/pricing lookup vs offline IaC lint).
 5. **`XYN-13` (Rinne):** `K6 / Artillery load tester` and Fallback `curl/CLI` (local test target loopback vs external HTTP; fallback note says `curl/CLI`, not web search/docs).
 
-All 5 remain `net:none` (`OWNER-DECIDED` baseline) unless owner grants `net:docs_only` / `net:full` at a later gate.
+All 5 are **confirmed `net:none` (fail-closed)** (`OWNER-DECIDED`). The open owner question is closed.
 
 ---
 
@@ -65,8 +65,8 @@ Per Addendum v1.1 §5 and **Owner Decision D-2** (`XYN-01`, `XYN-03`, `XYN-04` r
 1. **Strict 3-Value `authority_tier` (`OWNER-DECIDED D-1`):**
    - `hard_veto`: `XYN-02`, `XYN-14`, `XYN-15`, `XYN-16` (`xyn_governance.md` §3.1).
    - `domain_block`: `XYN-05`, `XYN-06`, `XYN-08`, `XYN-10`, `XYN-21` (`xyn_governance.md` §3.2).
-   - `none`: remaining 12 personas (`XYN-01`, `XYN-03`, `XYN-04`, `XYN-07`, `XYN-09`, `XYN-11`, `XYN-12`, `XYN-13`, `XYN-17`, `XYN-18`, `XYN-19`, `XYN-20`). Per **Owner Decision D-1**, `XYN-13` (Rinne) and `XYN-18` (Yuzuki) stay `authority_tier = "none"` and will enter `core/governance/governance.json` in Phase E as Admission Gate checkers (can issue `BOUNCE`). `B-ISSUE-04` remains `OPEN`; bible untouched.
-2. **DAG Reviewers (`reviewers[]`) — `PROVISIONAL` on `XYN-14` (D-5):** Mapped from `xyn_governance.md` §2 & §5.2 instead of the legacy "Rinne reviews all" table. Because §5.2 is silent on who reviews Reika (`XYN-14`) when Reika acts as maker, `XYN-14` carries `"reviewers": ["XYN-15", "XYN-16"]` and **`"reviewers_status": "PROVISIONAL"`** (`CANONICAL` for all other 20 personas) per **Owner Decision D-5**. Re-raise for final owner confirmation at the Phase E gate.
+   - `none`: remaining 12 personas (`XYN-01`, `XYN-03`, `XYN-04`, `XYN-07`, `XYN-09`, `XYN-11`, `XYN-12`, `XYN-13`, `XYN-17`, `XYN-18`, `XYN-19`, `XYN-20`). Per **Owner Decision D-1**, `XYN-13` (Rinne) and `XYN-18` (Yuzuki) stay `authority_tier = "none"` and are encoded in `core/governance/governance.json` as Admission Gate checkers (can issue `BOUNCE`). `B-ISSUE-04` is `RESOLVED` under `D-1`; bible untouched.
+2. **DAG Reviewers (`reviewers[]`) — `XYN-14` Ratified `CANONICAL` (D-5 Closed):** Mapped from `xyn_governance.md` §2 & §5.2 instead of the legacy "Rinne reviews all" table. By **Owner Ratification (2026-12-06)**, `XYN-14` (`Reika`) is confirmed with `"reviewers": ["XYN-15", "XYN-16"]` and **`"reviewers_status": "CANONICAL"`** (matching all other 20 personas).
 3. **Skill Normalization (`runtime.json` & D-4):** Stripped trailing parenthetical prose from `XYN-01` universal skill `antislop-copywriting (khusus deliverable/laporan/verdict)` → `"antislop-copywriting"` for uniform tool lookup; full wording remains in `persona.runtime.md` and `xyn-orchestrate.contract.md`. Per **Owner Decision D-4**, Character Bible precedence applies: `XYN-03` keeps `["research", "deep-research", "research-synthesis"]` and `XYN-17` keeps `Export Docx/PDF` in `on_demand`.
 
 ---
@@ -78,9 +78,9 @@ Per Addendum v1.1 §5 and **Owner Decision D-2** (`XYN-01`, `XYN-03`, `XYN-04` r
    - `D-2`: `XYN-01`, `XYN-03`, `XYN-04` stay `model_tier = "UNSPECIFIED"`.
    - `D-3`: All 21 personas are workspace executors (`fs.write:<project-root>/**`, `shell:test_only`, `net:docs_only` only on `XYN-03`). The original delegation restriction is superseded in Phase D.
    - `D-4`: Character Bible wins over `xyn_skills_matrix.md`; divergencies logged in `BIBLE-ISSUES.md`.
-   - `D-5`: `XYN-14.reviewers = ["XYN-15", "XYN-16"]` marked `PROVISIONAL` until Phase E.
-2. **Open Question (from D-3):** Whether any of the 5 borderline `net:` tools (`XYN-15` `osv-scanner`, `XYN-17` `Markdown link-checker`, `XYN-04` `Figma/Pencil MCP`, `XYN-10` `Terraform/Cost CLI`, `XYN-13` `K6/curl` loopback) should receive `net:docs_only` / `net:local` or remain `net:none`.
-3. **Deferred to Phase E Owner Gate (from D-5):** Confirm permanent reviewer assignment when `XYN-14` (Reika) is maker (`["XYN-15", "XYN-16"]` vs `["XYN-13", "XYN-15"]` vs another peer).
+   - `D-5`: `XYN-14.reviewers = ["XYN-15", "XYN-16"]` ratified as `CANONICAL` (2026-12-06).
+2. **Closed Question (from D-3, 2026-12-06):** All 5 borderline `net:` tools (`XYN-15` `osv-scanner`, `XYN-17` `Markdown link-checker`, `XYN-04` `Figma/Pencil MCP`, `XYN-10` `Terraform/Cost CLI`, `XYN-13` `K6/curl` loopback) are confirmed `net:none` (fail-closed).
+3. **Closed Gate (from D-5, 2026-12-06):** Permanent reviewer assignment when `XYN-14` (Reika) is maker is ratified as `["XYN-15", "XYN-16"]` (`CANONICAL`).
 
 
 ## 6. Amendment v1.4 §4 — Fuyuka network capability

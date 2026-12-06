@@ -19,11 +19,16 @@ def build_manifest_dict() -> dict[str, str]:
         if not f.is_file():
             continue
         p = f.relative_to(ROOT).as_posix()
-        # Skip manifests, git, caches, test databases
+        # Skip manifests, git, caches, build/runtime temp outputs, and SQLite WAL/SHM files
         if (
-            p == "manifests/MANIFEST.json"
-            or any(part in f.parts for part in (".git", "__pycache__", ".pytest_cache"))
-            or f.suffix in (".pyc", ".db", ".bak", ".log")
+            p in ("manifests/MANIFEST.json", "all_visual_specs_dump.json")
+            or any(
+                part in f.parts
+                for part in (".git", "__pycache__", ".pytest_cache", "build", ".playwright-mcp", ".runs", ".venv", "venv")
+            )
+            or f.name == ".coverage"
+            or f.name.startswith(".coverage.")
+            or f.suffix in (".pyc", ".db", ".db-wal", ".db-shm", ".sqlite-wal", ".sqlite-shm", ".bak", ".log")
         ):
             continue
         manifest[p] = hashlib.sha256(f.read_bytes()).hexdigest()

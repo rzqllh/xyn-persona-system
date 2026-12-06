@@ -39,7 +39,7 @@ def installed_path(target: str, scope: str, path: Path) -> Path:
         return Path(".agents") / path
     if target == "antigravity-ide" and top in {"rules", "skills", "README.md"}:
         return Path(".agents") / path
-    if target == "claude-code" and scope == "user" and top in {"CLAUDE.md", "CAPABILITIES.md"}:
+    if target == "claude-code" and scope == "user" and top in {"CLAUDE.md", "CAPABILITIES.md", "GLOSSARY.md"}:
         return Path(".claude") / path
     if target == "gemini-cli" and (scope == "user" or top == "skills"):
         return Path(".gemini") / path

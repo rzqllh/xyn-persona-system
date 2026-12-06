@@ -178,10 +178,14 @@ def test_checker_who_edits_becomes_maker_and_forces_replacement(engine):
     assert json.loads(edited["detail"])["makers"] == ["XYN-05", "XYN-08"]
 
 
-def test_reika_mapping_is_provisional_and_admission_roles_can_bounce(engine):
+def test_reika_mapping_is_canonical_and_provisional_guard_still_blocks(engine, monkeypatch):
+    assert CATALOG["reviewers"]["XYN-14"]["status"] == "CANONICAL"
+    assert CATALOG["reviewers"]["XYN-14"]["candidates"] == ["XYN-15", "XYN-16"]
+    assert reviewer_chain(("reika",), Tier.PATCH.value) == ("xyn-15-sec",)
+    monkeypatch.setitem(CATALOG["reviewers"], "XYN-14", {**CATALOG["reviewers"]["XYN-14"], "status": "PROVISIONAL"})
     with pytest.raises(GovernanceError, match="PROVISIONAL"):
         reviewer_chain(("reika",), Tier.PATCH.value)
-    assert CATALOG["reviewers"]["XYN-14"]["candidates"] == ["XYN-15", "XYN-16"]
+    monkeypatch.undo()
     run_id = route(engine)
     bind(engine, run_id)
     evidence_id = log(engine, run_id, "artifact")

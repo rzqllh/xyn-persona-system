@@ -98,9 +98,7 @@ def test_all_21_runtime_files_and_schema_complete():
             assert "Export Docx/PDF" in on_demand_skills
         if entry["id"] == "XYN-14":
             assert data["reviewers"] == ["XYN-15", "XYN-16"]
-            assert data["reviewers_status"] == "PROVISIONAL"
-        else:
-            assert data["reviewers_status"] == "CANONICAL"
+        assert data["reviewers_status"] == "CANONICAL"
 
 
 def test_ritsuka_split_isolated_from_hermes_and_within_budget():

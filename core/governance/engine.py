@@ -48,7 +48,7 @@ def _select_checker(
     primary: str, makers: set[str], stages: list[int], completed: tuple[str, ...]
 ) -> str | None:
     if any(CATALOG["reviewers"][maker]["status"] == "PROVISIONAL" for maker in makers):
-        raise GovernanceError("Reika's checker mapping is PROVISIONAL and requires the owner's decision.")
+        raise GovernanceError("Checker mapping is PROVISIONAL and requires the owner's decision.")
     required = [
         persona for stage in (2, 3) if stage in stages for persona in CATALOG["stage_roles"][str(stage)]
     ]

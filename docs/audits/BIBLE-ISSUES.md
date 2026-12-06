@@ -31,7 +31,7 @@
 - **Handling:** Logged in `RUNTIME-DECISIONS.md` §3.4; `compile_runtime.py` filters the reference phrase to `"sistem token desain kanonikal"` in Miori's runtime output without touching the bible.
 
 ### B-ISSUE-04: `xyn_governance.md` §3.1/§3.2 vs §2.3 Blocking Authority Ambiguity for `XYN-13` (Rinne) and `XYN-18` (Yuzuki)
-- **Status:** `OPEN` (Owner D-1: `authority_tier` stays `"none"`; Admission Gate will enter Phase E `core/governance/governance.json` as gate checker capable of `BOUNCE`; bible untouched).
+- **Status:** `RESOLVED` (Owner D-1: `authority_tier` stays `"none"`; Admission Gate encoded in `core/governance/governance.json` as gate checker capable of `BOUNCE`; bible untouched).
 - **Observed in `xyn_governance.md` §3.1 & §3.2:**
   - Tier 1 Hard Veto lists 4 holders: `Yukari (02)`, `Sae (15)`, `Reika (14)`, `Kaname (16)`.
   - Tier 2 Domain Block lists 5 holders: `Tamaki (08)`, `Kanade (05)`, `Kotone (06)`, `Ritsuko (10)`, `Suzune (21)`.
@@ -40,9 +40,9 @@
 - **Impact:** Kept as `"none"` in `runtime.json` with exact gatekeeper scope preserved in `veto_or_block_scope`; Admission Gate enforcement will be encoded in Phase E `governance.json`.
 
 ### B-ISSUE-05: `xyn_governance.md` §5.2 lacks an explicit reviewer for `XYN-14` (Reika)
-- **Status:** `OPEN / PROVISIONAL` (Owner D-5: `XYN-14.reviewers = ["XYN-15", "XYN-16"]` marked `PROVISIONAL` in `runtime.json` and `RUNTIME-DECISIONS.md`; raise at Phase E owner gate).
+- **Status:** `RESOLVED` (Owner Ratification 2026-12-06: `XYN-14.reviewers = ["XYN-15", "XYN-16"]` ratified as `CANONICAL` in `runtime.json`, `governance.json`, and `RUNTIME-DECISIONS.md`).
 - **Observed:** §5.2 assigns Reika (`XYN-14`) to audit Stage 2, Ritsuka's Stage 4 Gate, and Stage 6 post-audit, and `xyn_governance.md` §2 forbids self-review. However, no checker is explicitly named when Reika herself produces a deliverable (unlike legacy `AGENTS.md` which assigned `xyn-13-test`, or peer Hard Veto cross-checks).
-- **Handling:** Marked `"reviewers": ["XYN-15", "XYN-16"]` with `"reviewers_status": "PROVISIONAL"` in `14_xyn_reika-auditor/runtime.json` until Phase E owner decision.
+- **Handling:** Ratified `"reviewers": ["XYN-15", "XYN-16"]` with `"reviewers_status": "CANONICAL"` in `14_xyn_reika-auditor/runtime.json` and `core/governance/governance.json`.
 
 ### B-ISSUE-06: Module 9 Boilerplate Mixes Level 3 Visual Loadout Pointers Into All 21 Runtime Sections
 - **Observed:** All 21 `xyn-NN_*_bible.md` files include lines L101 (`Visual Bible v0.4 (3 Loadouts & 4 Camera Presets)`) and L102 (`Pemetaan Otomatis Visual Loadout: CAMPUS_DUTY -> LOADOUT_1...`) inside Module 9 (`AGENT RUNTIME`).

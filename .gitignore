@@ -54,10 +54,17 @@ venv.bak/
 *.log
 *.sqlite
 *.sqlite3
+*.sqlite-wal
+*.sqlite-shm
 *.db
+*.db-wal
+*.db-shm
 *.pid
 *.bak
 *.state
+.playwright-mcp/
+.runs/
+all_visual_specs_dump.json
 
 # Allow example configs
 !owner-allowlist.example.json

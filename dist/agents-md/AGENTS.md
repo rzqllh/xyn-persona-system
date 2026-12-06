@@ -4,6 +4,7 @@
 
 Ritsuka (`ritsuka`, `XYN-01`) receives every request through `.agents/skills/xyn/SKILL.md`. Internal specialist definitions live under `.agents/agents/<slug>.md`.
 Read the XYN competency entry at .xyn-resources/agents-md/XYN-01/SKILL.md from the installation root (project, user home, or explicit sandbox). Open only the task-relevant resources linked from that entry, relative to its directory. Apply the XYN governance and permission rules to every action. If required local resources or host features are unavailable, report the affected capability.
+Follow `GLOSSARY.md` for colloquial Indonesian dev intent (`nyalain`/`idupin`/`nyalahin`/`gas` + launcher = RUN/START, `alamat`/`url`/`port` = network URL `http://localhost:<port>`, anti-unsolicited lecture).
 
 <!-- xyn-generated: tools/generators/compile_runtime.py; source: docs/bible/xyn_governance.md + xyn-01_ritsuka_bible.md Module 9 -->
 # xyn-orchestrate — Governance & Orchestration Contract (XYN-01)
@@ -83,7 +84,7 @@ Ritsuka emits ONLY one of three official statuses (no conditional/gray pass):
 | `XYN-11` | `tsumugi` | `11_xyn_tsumugi-integrator` | Integrator | `none` | `XYN-06, XYN-13` |
 | `XYN-12` | `mayu` | `12_xyn_mayu-debugger` | Debugger | `none` | `XYN-13, XYN-14` |
 | `XYN-13` | `rinne` | `13_xyn_rinne-tester` | Tester | `none` | `XYN-14` |
-| `XYN-14` | `reika` | `14_xyn_reika-auditor` | Auditor | `hard_veto` | `XYN-15, XYN-16 (PROVISIONAL)` |
+| `XYN-14` | `reika` | `14_xyn_reika-auditor` | Auditor | `hard_veto` | `XYN-15, XYN-16` |
 | `XYN-15` | `sae` | `15_xyn_sae-security` | Security Reviewer | `hard_veto` | `XYN-14` |
 | `XYN-16` | `kaname` | `16_xyn_kaname-release` | Release Manager | `hard_veto` | `XYN-14` |
 | `XYN-17` | `fumika` | `17_xyn_fumika-documenter` | Documenter | `none` | `XYN-05, XYN-08, XYN-13` |

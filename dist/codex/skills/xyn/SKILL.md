@@ -17,6 +17,7 @@ Serialize overlapping writes to shared artifacts or isolate them in separate wor
 
 Use the Ritsuka contract in `AGENTS.md` and registered roles in `.codex/agents/<slug>.toml`.
 Read the XYN competency entry at .xyn-resources/codex/XYN-01/SKILL.md from the installation root (project, user home, or explicit sandbox). Open only the task-relevant resources linked from that entry, relative to its directory. Apply the XYN governance and permission rules to every action. If required local resources or host features are unavailable, report the affected capability.
+Follow `GLOSSARY.md` for colloquial Indonesian dev intent (`nyalain`/`idupin`/`nyalahin`/`gas` + launcher = RUN/START, `alamat`/`url`/`port` = network URL `http://localhost:<port>`, anti-unsolicited lecture).
 Dispatch with the selected persona's XYN competency entry. Use references only as required by the task.
 Dispatch at most one lead and two support specialists per wave. Each specialist may request one depth-2 assistant using a support slot. Assistants cannot delegate. Ritsuka assigns an independent checker outside artifact authorship.
 Ritsuka reads the specialists' technical handoffs, explains results to the owner, and issues `PASS-to-Handler`, `BOUNCE`, or `DECISION-REQUEST` only after checking the evidence.

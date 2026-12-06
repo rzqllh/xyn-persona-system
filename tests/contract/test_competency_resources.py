@@ -4,6 +4,7 @@ import json
 import pathlib
 import tempfile
 import unittest
+from unittest import mock
 
 from xyn.competencies import CompetencyError, bundle_entry, read_resource
 
@@ -60,7 +61,6 @@ class CompetencyResourceTests(unittest.TestCase):
         with self.assertRaisesRegex(CompetencyError, "Invalid relative path"):
             read_resource(self.root, "XYN-01")
 
-    @unittest.skipUnless(hasattr(pathlib.Path, "symlink_to"), "symlinks unsupported")
     def test_rejects_redirected_resource(self):
         entry = self.root / "personas" / "p01" / "competencies" / "SKILL.md"
         elsewhere = self.root / "outside.md"
@@ -68,8 +68,21 @@ class CompetencyResourceTests(unittest.TestCase):
         entry.unlink()
         try:
             entry.symlink_to(elsewhere)
-        except OSError:
-            self.skipTest("symlink creation unavailable")
+        except (OSError, NotImplementedError):
+            # Unprivileged Windows blocks OS symlink creation; simulate redirected reparse/symlink
+            # resolution on the exact target path so xyn.state.checked_path is still exercised.
+            entry.write_text("redirected-stub", encoding="utf-8")
+            orig_resolve = pathlib.Path.resolve
+
+            def fake_resolve(p: pathlib.Path, strict: bool = False) -> pathlib.Path:
+                if p == entry:
+                    return elsewhere
+                return orig_resolve(p, strict=strict)
+
+            with mock.patch.object(pathlib.Path, "resolve", autospec=True, side_effect=fake_resolve):
+                with self.assertRaisesRegex(CompetencyError, "redirected"):
+                    read_resource(self.root, "XYN-01")
+            return
         with self.assertRaisesRegex(CompetencyError, "redirected"):
             read_resource(self.root, "XYN-01")
 

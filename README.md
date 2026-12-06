@@ -66,8 +66,11 @@ The CLI records installed paths and SHA-256 hashes in `.xyn/installed.json` at t
 persona-agent-project/
 ├── pyproject.toml                       # Python project configuration & pytest settings
 ├── README.md                            # Main project overview & developer documentation
+├── USAGE.md                             # Portable installer & competency CLI usage guide
+├── xyn.py                               # CLI entrypoint wrapper
 ├── .github/
 │   └── workflows/ci.yml                 # Automated CI matrix workflow
+├── xyn/                                 # Portable installer, competency reader, gate & dispatch CLI
 ├── personas/
 │   ├── registry.json                    # Canonical 21-persona registry
 │   └── <persona>/                       # Canonical persona directories
@@ -76,36 +79,49 @@ persona-agent-project/
 │       ├── ROLE.md                      # Domain scope & acceptance criteria
 │       ├── PERSONA.json                 # DNA, kanji, kana, semantic signals
 │       └── competencies/                # Local entry, procedures, and provenance
+├── character_bibles/                    # XYN Academy v1.1.0 Golden Master character bibles
 ├── core/                                # Consolidated, modular Python core engine
 │   ├── routing/                         # Controller routing, prompt builder, JSON repair
 │   ├── orchestration/                   # Runner interface, parallel workers, relay, recovery
 │   ├── qa/                              # Independent QA, verdict parser, maker-checker
 │   ├── governance/                      # Execution modes, approval store, allowlist policies
-│   └── evidence/                        # SQLite ledger, run reports, overclaim detector
+│   ├── evidence/                        # SQLite ledger, run reports, overclaim detector
+│   ├── memory/                          # Simulation memory store
+│   ├── privacy/                         # Privacy-B gateway, classifier, Mock/Live Gemini transport
+│   ├── simulation/                      # Deterministic simulation helpers
+│   ├── social/                          # Intent engine & relationship graph
+│   └── world/                           # Headless WorldEngine & room topology
+├── apps/
+│   └── academy/                         # XYN Living Academy bridge, server, and static UI
 ├── adapters/                            # Deterministic compiled multi-runtime adapters
-│   ├── hermes/                          # Dedicated profiles & canonical SOUL docs
+│   ├── hermes/                          # Dedicated profiles, extensions, & canonical SOUL docs
 │   ├── antigravity-cli/                 # XYN entry and specialist agent files
 │   ├── antigravity-ide/                 # Governance rules & subagent mapping
-│   └── codex/                           # 21 agent TOML files
+│   └── codex/                           # 21 agent TOML files & config
+├── dist/                                # 8-target portable distribution bundles (with GLOSSARY.md)
 ├── integrations/
 │   └── hermes/
 │       ├── plugin/xyn-orchestrator/     # Self-contained Hermes user plugin (v0.3.4)
 │       ├── installers/                  # Offline evidence auditor
 │       └── legacy/                      # Historical PowerShell gateway scripts
 ├── tools/
-│   ├── generators/                      # build_adapters.py, make_manifest.py
-│   └── validators/                      # verify_personas.py, audit_evidence.py, scan_public_release.py
+│   ├── generators/                      # build_adapters.py, compile_runtime.py, compile_governance.py, make_manifest.py
+│   └── validators/                      # verify_personas.py, verify_portable.py, verify_runtime.py, scan_public_release.py
 ├── tests/
 │   ├── unit/                            # Unit tests for core components
 │   ├── integration/                     # Integration tests for plugins, pipelines, recovery
 │   ├── contract/                        # Parity and multi-runtime contract tests
+│   ├── governance/                      # Governance engine & hardening tests
 │   └── regression/                      # Regression tests for previously resolved defects
 ├── docs/
+│   ├── GLOSSARY.md                      # Canonical Indonesian/English dev intent disambiguation
 │   ├── architecture/                    # SYSTEM-ARCHITECTURE.md
 │   ├── decisions/                       # Architecture Decision Records (ADRs)
 │   ├── migration/                       # SOURCE-INVENTORY, CONSOLIDATION-MAP, CLEANUP-PLAN
-│   ├── audits/                          # ACCEPTANCE-MATRIX.md
+│   ├── audits/                          # ACCEPTANCE-MATRIX.md, RUNTIME-DECISIONS.md, etc.
 │   └── handoff/                         # CURRENT.md (latest project milestone handoff)
+├── upstream/                            # Pinned upstream reference snapshots & manifest
+├── XYN_Upgrade_Execution_Pack_v1.0/     # Historical upgrade pack & OWNER_CANON_21.json
 └── manifests/
     └── MANIFEST.json                    # Full SHA-256 integrity manifest
 ```

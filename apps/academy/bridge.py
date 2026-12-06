@@ -6,6 +6,7 @@ and Operational Ledger for web observability.
 from __future__ import annotations
 
 import json
+import os
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
@@ -14,7 +15,7 @@ from core.evidence.report import get_default_runs_dir
 from core.governance.catalog import RoleCatalog
 from core.memory.store import MemoryStore
 from core.privacy.gateway import PrivacyGateway
-from core.privacy.transport import MockGeminiTransport
+from core.privacy.transport import LiveGeminiTransport, MockGeminiTransport, SocialTransport
 from core.routing.roster import ROSTER, get_profile_slug, normalize_profile_id
 from core.social.intent_engine import IntentEngine
 from core.social.models import RelationshipGraph
@@ -34,13 +35,35 @@ class AcademyBridge:
         ledger_db_path: str = ":memory:",
         relationship_graph: Optional[RelationshipGraph] = None,
         rel_db_path: str = ":memory:",
+        *,
+        owner_consent_active: Optional[bool] = None,
+        transport_mode: Optional[str] = None,
     ):
         self.world = world_engine or WorldEngine()
         self.memory = memory_store or MemoryStore()
-        self.privacy = privacy_gateway or PrivacyGateway(
-            transport=MockGeminiTransport(),
-            owner_consent_active=True,
-        )
+        if privacy_gateway is not None:
+            self.privacy = privacy_gateway
+        else:
+            if owner_consent_active is None:
+                env_consent = os.environ.get("XYN_ACADEMY_OWNER_CONSENT", "").strip().lower()
+                consent = env_consent in {"1", "true", "yes", "on"}
+            else:
+                consent = bool(owner_consent_active)
+            mode = (
+                transport_mode
+                if transport_mode is not None
+                else os.environ.get("XYN_ACADEMY_TRANSPORT", "mock")
+            ).strip().lower()
+            if mode == "mock":
+                transport: SocialTransport = MockGeminiTransport()
+            elif mode == "live":
+                transport = LiveGeminiTransport()
+            else:
+                raise ValueError(f"Unsupported academy transport mode: {mode!r}")
+            self.privacy = PrivacyGateway(
+                transport=transport,
+                owner_consent_active=consent,
+            )
         self.rel_graph = relationship_graph or RelationshipGraph(rel_db_path)
         self.intent_engine = IntentEngine(relationship_graph=self.rel_graph)
         self.ledger = ledger or Ledger(ledger_db_path)

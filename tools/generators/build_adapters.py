@@ -49,6 +49,19 @@ CLAUDE_TOOL_MAP: dict[str, list[str]] = {
 
 AGY_REFERENCE_FILES = ("PROCEDURE.md", "RUNTIME.md", "runtime.json")
 STALE_AGY_SKILL_FILES = ("SKILL.md", "RUNTIME.md", "runtime.json", "SOUL.md", "STYLE.md", "ROLE.md")
+GLOSSARY_DIRECTIVE = (
+    "Follow `GLOSSARY.md` for colloquial Indonesian dev intent "
+    "(`nyalain`/`idupin`/`nyalahin`/`gas` + launcher = RUN/START, "
+    "`alamat`/`url`/`port` = network URL `http://localhost:<port>`, anti-unsolicited lecture)."
+)
+SINGLE_FILE_GLOSSARY = "\n".join(
+    [
+        "## Colloquial Dev Intent (`GLOSSARY.md`)",
+        "- **Action-Object Pairing:** Executable/launcher (`.bat`, `.sh`, `.cmd`, `run.py`, `server`) + `nyalain`/`idupin`/`nyalahin`/`gas` = **RUN/START**, never audit/review unless explicitly asked.",
+        "- **Network vs. Filesystem:** `alamat`, `url`, `port` in app/server context = network address (`http://localhost:<port>`), not OS path.",
+        "- **Anti-Unsolicited Lecture:** Execute or report process state first; do not lecture on script portability/Docker/guards when only asked to run.",
+    ]
+)
 
 
 class BuildError(RuntimeError):
@@ -94,7 +107,8 @@ def _load_inputs(root: pathlib.Path = ROOT) -> dict[str, Any]:
     rp_path = r_dir / "ritsuka.persona.md"
     xc_path = r_dir / "xyn-orchestrate.contract.md"
     hermes_ext_path = root / "adapters" / "hermes" / "main" / "RITSUKA-HERMES-EXTENSIONS.md"
-    for req in (rp_path, xc_path, hermes_ext_path):
+    glossary_path = root / "docs" / "GLOSSARY.md"
+    for req in (rp_path, xc_path, hermes_ext_path, glossary_path):
         if not req.is_file():
             raise BuildError(f"Missing required runtime artifact: {req}")
 
@@ -104,6 +118,7 @@ def _load_inputs(root: pathlib.Path = ROOT) -> dict[str, Any]:
     if not front_door:
         raise BuildError(f"Missing XYN Front Door section: {xc_path}")
     hermes_ext = hermes_ext_path.read_text(encoding="utf-8").strip()
+    glossary_doc = glossary_path.read_text(encoding="utf-8").strip() + "\n"
 
     records: list[dict[str, Any]] = []
     for reg in registry:
@@ -134,6 +149,7 @@ def _load_inputs(root: pathlib.Path = ROOT) -> dict[str, Any]:
         "xyn_contract": xyn_contract,
         "front_door": front_door,
         "hermes_ext": hermes_ext,
+        "glossary_doc": glossary_doc,
     }
 
 
@@ -497,6 +513,7 @@ def build_single_file_xyn_md(inputs: dict[str, Any], target: str = "single-file"
         _competency_hint(records[0], target),
         inputs["ritsuka_persona"],
         inputs["xyn_contract"],
+        SINGLE_FILE_GLOSSARY,
         "## Roster (21 Personas)\n" + "\n".join(roster_lines),
         "## Specialist Stance Cards (20 Specialists)\n\n" + "\n\n".join(cards),
     ]
@@ -510,6 +527,7 @@ def _build_agents_md_doc(inputs: dict[str, Any], agents_path: str, target: str) 
         "",
         f"Ritsuka (`ritsuka`, `XYN-01`) receives every request through `.agents/skills/xyn/SKILL.md`. Internal specialist definitions live under `{agents_path}`.",
         _competency_hint(inputs["records"][0], target),
+        GLOSSARY_DIRECTIVE,
         "",
         inputs["xyn_contract"],
         "",
@@ -542,6 +560,7 @@ def _build_portable_xyn_skill(inputs: dict[str, Any], entry_hint: str, target: s
             "",
             entry_hint,
             _competency_hint(inputs["records"][0], target),
+            GLOSSARY_DIRECTIVE,
             "Dispatch with the selected persona's XYN competency entry. Use references only as required by the task.",
             "Dispatch at most one lead and two support specialists per wave. Each specialist may request one depth-2 assistant using a support slot. Assistants cannot delegate. Ritsuka assigns an independent checker outside artifact authorship.",
             "Ritsuka reads the specialists' technical handoffs, explains results to the owner, and issues `PASS-to-Handler`, `BOUNCE`, or `DECISION-REQUEST` only after checking the evidence.",
@@ -583,6 +602,7 @@ def _build_hermes_role_md(rec: dict[str, Any], target: str | None = None) -> str
             "",
             "## Native Local Competency",
             _competency_hint(rec, target),
+            *( [GLOSSARY_DIRECTIVE] if rt["id"] == "XYN-01" else [] ),
             f"- **forbidden:** {', '.join(skills['forbidden'])}",
             "",
             "## Evidence & Fallback",
@@ -627,6 +647,8 @@ def collect_expected_files(root: pathlib.Path = ROOT) -> dict[pathlib.Path, str 
         [
             "<!-- xyn-generated: tools/generators/build_adapters.py -->",
             "# XYN Governance Rules",
+            "",
+            GLOSSARY_DIRECTIVE,
             "",
             inputs["xyn_contract"],
             "",
@@ -716,6 +738,7 @@ def collect_expected_files(root: pathlib.Path = ROOT) -> dict[pathlib.Path, str 
         "",
         "- Subagent definitions: `.claude/agents/<slug>.md` (21 personas, verbatim `slug` filenames)",
         "- Capabilities & honest status matrix: `CAPABILITIES.md`",
+        f"- {GLOSSARY_DIRECTIVE}",
         "- Governance contract: Stage 0 (Yukari AC + Yuzuki ADR check) -> Build Chains -> Stage 2 verification (Rinne -> Sae -> Reika) -> Stage 4 Final Gate (`PASS-to-Handler`, `BOUNCE`, `DECISION-REQUEST`).",
         "",
         "## Agent Roster",
@@ -746,6 +769,7 @@ def collect_expected_files(root: pathlib.Path = ROOT) -> dict[pathlib.Path, str 
             "",
             "Start at **Ritsuka (`ritsuka`, `XYN-01`)** through the `xyn` skill and the portable contract below.",
             "All tool capabilities in Gemini CLI default to `ADVISORY` — see `CAPABILITIES.md`.",
+            GLOSSARY_DIRECTIVE,
             "",
             "@./XYN.md",
             "",
@@ -757,6 +781,18 @@ def collect_expected_files(root: pathlib.Path = ROOT) -> dict[pathlib.Path, str 
         inputs, "Read the Ritsuka contract and specialist stance cards in `XYN.md` linked from `GEMINI.md`.", "gemini-cli"
     )
     out[pathlib.Path("dist/gemini-cli/CAPABILITIES.md")] = render_capabilities_md("gemini-cli", records)
+
+    # Ecosystem GLOSSARY.md distribution across all 8 portable targets and runtime adapters
+    glossary_doc = inputs["glossary_doc"]
+    for target in TARGETS:
+        out[pathlib.Path("dist", target, "GLOSSARY.md")] = glossary_doc
+    for adapter_dir in (
+        pathlib.Path("adapters/hermes/main"),
+        pathlib.Path("adapters/codex"),
+        pathlib.Path("adapters/antigravity-cli"),
+        pathlib.Path("adapters/antigravity-ide"),
+    ):
+        out[adapter_dir / "GLOSSARY.md"] = glossary_doc
 
     # Per-persona outputs across targets
     for rec in records:

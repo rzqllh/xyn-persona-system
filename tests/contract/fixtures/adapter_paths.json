@@ -24,7 +24,8 @@
     "dist/agents-md/.agents/rules/xyn-governance.md",
     "dist/agents-md/.agents/skills/xyn/SKILL.md",
     "dist/agents-md/AGENTS.md",
-    "dist/agents-md/CAPABILITIES.md"
+    "dist/agents-md/CAPABILITIES.md",
+    "dist/agents-md/GLOSSARY.md"
   ],
   "antigravity-cli": [
     ".agents/agents/01_xyn_ritsuka-orchestrator.md",
@@ -48,6 +49,7 @@
     ".agents/agents/19_xyn_kiyora-cleanup.md",
     ".agents/agents/20_xyn_ayumi-mobile.md",
     ".agents/agents/21_xyn_suzune-performance.md",
+    "adapters/antigravity-cli/GLOSSARY.md",
     "adapters/antigravity-cli/agents/01_xyn_ritsuka-orchestrator.md",
     "adapters/antigravity-cli/agents/02_xyn_yukari-requirements.md",
     "adapters/antigravity-cli/agents/03_xyn_fuyuka-researcher.md",
@@ -134,6 +136,7 @@
     "adapters/antigravity-cli/skills/xyn/references/persona-21_xyn_suzune-performance/RUNTIME.md",
     "adapters/antigravity-cli/skills/xyn/references/persona-21_xyn_suzune-performance/runtime.json",
     "dist/antigravity-cli/CAPABILITIES.md",
+    "dist/antigravity-cli/GLOSSARY.md",
     "dist/antigravity-cli/agents/01_xyn_ritsuka-orchestrator.md",
     "dist/antigravity-cli/agents/02_xyn_yukari-requirements.md",
     "dist/antigravity-cli/agents/03_xyn_fuyuka-researcher.md",
@@ -221,10 +224,12 @@
     "dist/antigravity-cli/skills/xyn/references/persona-21_xyn_suzune-performance/runtime.json"
   ],
   "antigravity-ide": [
+    "adapters/antigravity-ide/GLOSSARY.md",
     "adapters/antigravity-ide/README.md",
     "adapters/antigravity-ide/rules/xyn-governance.md",
     "adapters/antigravity-ide/skills/xyn/SKILL.md",
     "dist/antigravity-ide/CAPABILITIES.md",
+    "dist/antigravity-ide/GLOSSARY.md",
     "dist/antigravity-ide/README.md",
     "dist/antigravity-ide/rules/xyn-governance.md",
     "dist/antigravity-ide/skills/xyn/SKILL.md"
@@ -254,7 +259,8 @@
     "dist/claude-code/.claude/settings.json",
     "dist/claude-code/.claude/skills/xyn/SKILL.md",
     "dist/claude-code/CAPABILITIES.md",
-    "dist/claude-code/CLAUDE.md"
+    "dist/claude-code/CLAUDE.md",
+    "dist/claude-code/GLOSSARY.md"
   ],
   "codex": [
     ".codex/agents/01_xyn_ritsuka-orchestrator.toml",
@@ -279,6 +285,7 @@
     ".codex/agents/20_xyn_ayumi-mobile.toml",
     ".codex/agents/21_xyn_suzune-performance.toml",
     ".codex/config.toml",
+    "adapters/codex/GLOSSARY.md",
     "adapters/codex/agents/01_xyn_ritsuka-orchestrator.toml",
     "adapters/codex/agents/02_xyn_yukari-requirements.toml",
     "adapters/codex/agents/03_xyn_fuyuka-researcher.toml",
@@ -303,6 +310,7 @@
     "adapters/codex/config.toml",
     "dist/codex/AGENTS.md",
     "dist/codex/CAPABILITIES.md",
+    "dist/codex/GLOSSARY.md",
     "dist/codex/agents/01_xyn_ritsuka-orchestrator.toml",
     "dist/codex/agents/02_xyn_yukari-requirements.toml",
     "dist/codex/agents/03_xyn_fuyuka-researcher.toml",
@@ -330,10 +338,12 @@
   "gemini-cli": [
     "dist/gemini-cli/CAPABILITIES.md",
     "dist/gemini-cli/GEMINI.md",
+    "dist/gemini-cli/GLOSSARY.md",
     "dist/gemini-cli/XYN.md",
     "dist/gemini-cli/skills/xyn/SKILL.md"
   ],
   "hermes": [
+    "adapters/hermes/main/GLOSSARY.md",
     "adapters/hermes/profiles/01_xyn_ritsuka-orchestrator/ROLE.md",
     "adapters/hermes/profiles/01_xyn_ritsuka-orchestrator/SOUL.md",
     "adapters/hermes/profiles/01_xyn_ritsuka-orchestrator/STYLE.md",
@@ -419,6 +429,7 @@
     "adapters/hermes/profiles/21_xyn_suzune-performance/STYLE.md",
     "adapters/hermes/profiles/21_xyn_suzune-performance/runtime.json",
     "dist/hermes/CAPABILITIES.md",
+    "dist/hermes/GLOSSARY.md",
     "dist/hermes/main/RITSUKA-HERMES-EXTENSIONS.md",
     "dist/hermes/profiles/01_xyn_ritsuka-orchestrator/ROLE.md",
     "dist/hermes/profiles/01_xyn_ritsuka-orchestrator/SOUL.md",
@@ -507,6 +518,7 @@
   ],
   "single-file": [
     "dist/single-file/CAPABILITIES.md",
+    "dist/single-file/GLOSSARY.md",
     "dist/single-file/XYN.md"
   ]
 }

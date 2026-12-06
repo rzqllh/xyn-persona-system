@@ -15,6 +15,7 @@
 
 ## Native Local Competency
 Read the XYN competency entry at .xyn-resources/hermes/XYN-01/SKILL.md from the installation root (project, user home, or explicit sandbox). Open only the task-relevant resources linked from that entry, relative to its directory. Apply the XYN governance and permission rules to every action. If required local resources or host features are unavailable, report the affected capability.
+Follow `GLOSSARY.md` for colloquial Indonesian dev intent (`nyalain`/`idupin`/`nyalahin`/`gas` + launcher = RUN/START, `alamat`/`url`/`port` = network URL `http://localhost:<port>`, anti-unsolicited lecture).
 - **forbidden:** writing-plans (saat aktif di Stage 4 Final Gate), using-superpowers, caveman, self-review plan tanpa verifikasi Yukari
 
 ## Evidence & Fallback

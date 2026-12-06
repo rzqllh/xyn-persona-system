@@ -1,6 +1,8 @@
 <!-- xyn-generated: tools/generators/build_adapters.py -->
 # XYN Governance Rules
 
+Follow `GLOSSARY.md` for colloquial Indonesian dev intent (`nyalain`/`idupin`/`nyalahin`/`gas` + launcher = RUN/START, `alamat`/`url`/`port` = network URL `http://localhost:<port>`, anti-unsolicited lecture).
+
 <!-- xyn-generated: tools/generators/compile_runtime.py; source: docs/bible/xyn_governance.md + xyn-01_ritsuka_bible.md Module 9 -->
 # xyn-orchestrate — Governance & Orchestration Contract (XYN-01)
 

@@ -6,6 +6,7 @@ Route every task through **Ritsuka (`ritsuka`, `XYN-01`)** via `.claude/skills/x
 
 - Subagent definitions: `.claude/agents/<slug>.md` (21 personas, verbatim `slug` filenames)
 - Capabilities & honest status matrix: `CAPABILITIES.md`
+- Follow `GLOSSARY.md` for colloquial Indonesian dev intent (`nyalain`/`idupin`/`nyalahin`/`gas` + launcher = RUN/START, `alamat`/`url`/`port` = network URL `http://localhost:<port>`, anti-unsolicited lecture).
 - Governance contract: Stage 0 (Yukari AC + Yuzuki ADR check) -> Build Chains -> Stage 2 verification (Rinne -> Sae -> Reika) -> Stage 4 Final Gate (`PASS-to-Handler`, `BOUNCE`, `DECISION-REQUEST`).
 
 ## Agent Roster

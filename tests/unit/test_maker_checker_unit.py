@@ -49,3 +49,19 @@ def test_severity_blocking():
     ])
     assert blocked is False
     assert len(blockers) == 0
+
+
+def test_unified_governance_catalog_agreement_across_all_21_personas():
+    from core.governance.engine import CATALOG, reviewer_chain
+    from core.routing.roster import ID_TO_SLUG, get_reviewer_for, normalize_profile_id
+
+    for pid, meta in CATALOG["reviewers"].items():
+        assert meta["status"] == "CANONICAL"
+        stable_id = normalize_profile_id(pid)
+        slug = ID_TO_SLUG[stable_id]
+        assert MakerCheckerRegistry.assign_checker(stable_id) == get_reviewer_for(stable_id)
+        assert MakerCheckerRegistry.assign_checker(slug) == ID_TO_SLUG[get_reviewer_for(stable_id)]
+        expected_peers = tuple(normalize_profile_id(c) for c in meta["candidates"])
+        assert MakerCheckerRegistry.assign_peer_reviewers(stable_id) == expected_peers
+        assert reviewer_chain((stable_id,), "TIER_1_PATCH") == (expected_peers[0],)
+    assert MakerCheckerRegistry.assign_peer_reviewers("XYN-14") == ("xyn-15-sec", "xyn-16-rel")

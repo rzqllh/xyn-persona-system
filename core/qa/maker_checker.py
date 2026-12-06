@@ -9,6 +9,7 @@ from __future__ import annotations
 from typing import Dict, List, Optional, Set, Tuple
 
 from ..routing.roster import (
+    _GOVERNANCE,
     QA_AUDITOR,
     QA_PRIMARY,
     ROSTER,
@@ -46,6 +47,18 @@ class MakerCheckerRegistry:
         if norm_m == norm_c:
             raise MakerCheckerViolation(f"Maker cannot be their own checker: {maker}")
         return checker
+
+    @staticmethod
+    def assign_peer_reviewers(maker: str) -> Tuple[str, ...]:
+        """Return ordered peer reviewer IDs from governance.json for the given maker."""
+        stable_id = normalize_profile_id(maker)
+        if stable_id is None:
+            raise MakerCheckerViolation(f"Unknown maker profile: {maker!r}")
+        key = stable_id[:6].upper()
+        entry = _GOVERNANCE["reviewers"][key]
+        if entry["status"] == "PROVISIONAL":
+            raise MakerCheckerViolation(f"Checker mapping for {key} is PROVISIONAL.")
+        return tuple(normalize_profile_id(c) or c for c in entry["candidates"])
 
     @staticmethod
     def validate_independence(maker: str, checker: str) -> None:
