@@ -53,6 +53,10 @@ def stage_plugin(repository: Path, destination: Path) -> None:
         entry = bundle_entry("hermes", f"XYN-{number:02d}")
         if entry not in files:
             raise InstallError(f"Missing generated Hermes competency entry: {entry}; build adapters first")
+    glossary_rel = "dist/hermes/GLOSSARY.md"
+    if not checked_path(repository, glossary_rel).is_file():
+        raise InstallError(f"Missing generated Hermes glossary: {glossary_rel}; build adapters first")
+    files["GLOSSARY.md"] = glossary_rel
 
     payload = {}
     for name, source in files.items():

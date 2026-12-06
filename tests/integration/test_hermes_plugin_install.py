@@ -109,6 +109,13 @@ class TestDetachedHermesPlugin(unittest.TestCase):
             root = Path(directory) / "plugins" / "xyn-orchestrator"
             root.parent.mkdir()
             stage_plugin(REPOSITORY, root)
+            glossary_bytes = (REPOSITORY / "dist/hermes/GLOSSARY.md").read_bytes()
+            self.assertEqual((root / "GLOSSARY.md").read_bytes(), glossary_bytes)
+            canonical_glossary = (REPOSITORY / "docs/GLOSSARY.md").read_text(encoding="utf-8")
+            self.assertEqual(
+                (root / "GLOSSARY.md").read_text(encoding="utf-8").removeprefix("<!-- xyn-managed -->\n"),
+                canonical_glossary,
+            )
             source_bytes = (REPOSITORY / "dist/hermes" / MIORI_REFERENCE).read_bytes()
             self.assertEqual((root / MIORI_REFERENCE).read_bytes(), source_bytes)
             # Exercise exact-byte hashes on Windows-style line endings, too.

@@ -26,8 +26,20 @@ jobs:
         python -m pip install --upgrade pip
         pip install pytest pytest-subtests
 
+    - name: Verify runtime compilation
+      run: python tools/generators/compile_runtime.py --check
+
+    - name: Verify governance compilation
+      run: python tools/generators/compile_governance.py --check
+
     - name: Validate personas
       run: python tools/validators/verify_personas.py
+
+    - name: Validate portable targets
+      run: python tools/validators/verify_portable.py
+
+    - name: Validate runtime artifacts
+      run: python tools/validators/verify_runtime.py
 
     - name: Verify adapter parity
       run: python tools/generators/build_adapters.py --check
@@ -35,5 +47,14 @@ jobs:
     - name: Security preflight scan
       run: python tools/validators/scan_public_release.py
 
-    - name: Run test suite
-      run: pytest
+    - name: Verify SHA-256 manifest
+      run: python tools/generators/make_manifest.py --check
+
+    - name: Run test suite (0 failed, 0 skipped)
+      run: |
+        pytest -rs | tee pytest.log
+        if grep -qE "SKIPPED|skipped" pytest.log; then
+          echo "ERROR: Skipped tests are forbidden"
+          exit 1
+        fi
+        rm -f pytest.log

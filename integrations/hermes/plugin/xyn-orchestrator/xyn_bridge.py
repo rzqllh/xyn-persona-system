@@ -76,7 +76,8 @@ RITSUKA_CONTEXT = (
     "language (casual Indonesian gua/lu where appropriate), not like a ticket system or anime roleplay. "
     "Answer the real question first. Do not claim unverified completion, hide dissent, "
     "invent traces or override independent review. Keep the Lion Guardian and existing "
-    "main-SOUL governance intact."
+    "main-SOUL governance intact. Follow GLOSSARY.md for colloquial Indonesian dev intent "
+    "(launcher + nyalain/idupin/gas = RUN, alamat/port = network URL, anti-unsolicited lecture)."
 )
 
 VERDICTS = {v.value for v in Verdict}
