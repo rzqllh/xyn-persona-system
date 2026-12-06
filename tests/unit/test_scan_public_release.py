@@ -3,6 +3,7 @@ from __future__ import annotations
 import importlib.util
 import subprocess
 import stat
+import sys
 from types import SimpleNamespace
 from pathlib import Path
 
@@ -138,7 +139,7 @@ def test_scan_checks_arbitrary_source_extensions_for_secrets(tmp_path: Path) -> 
 def test_direct_script_entrypoint_loads_validator_helper() -> None:
     script = Path(__file__).resolve().parents[2] / "tools" / "validators" / "scan_public_release.py"
     result = subprocess.run(
-        ["py", str(script), "--help"],
+        [sys.executable, str(script), "--help"],
         cwd=script.parents[2],
         capture_output=True,
         text=True,
