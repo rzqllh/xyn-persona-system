@@ -64,6 +64,9 @@ venv.bak/
 *.state
 .playwright-mcp/
 .runs/
+docs/screenshots/
+docs/EXECUTOR_APPLY_AND_RINNE_QA_v3.md
+XYN_Upgrade_Execution_Pack_v1.0/evidence/AGY_*_RAW.txt
 all_visual_specs_dump.json
 
 # Allow example configs
