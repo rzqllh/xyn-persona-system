@@ -2,17 +2,16 @@
 
 **Author:** Yuzuki Xyn (`XYN-18`, Context Keeper)  
 **Supersedes:** `docs/handoff/CHECKPOINT-2026-12-01.md`  
-**Status:** Active handoff checkpoint (`release_authorized: false`)
+**Status:** Owner-approved local release (`release_authorized: true`, `OWNER-VERIFIED` acceptance of documented limitations)
 
 ---
 
 ## 1. Restart Packet & Repo / Git State
 
 - **Workspace:** `C:\Users\Hafizh Rizqullah\Documents\Code\_sandbox\persona-agent-project`
-- **Branch:** `portable/v3`
-- **HEAD:** `2a9208c` (4 logical commits created locally without push: `68441e7`, `4ca2ff8`, `bb86852`, `2a9208c`; `release_authorized: false`)
-- **Worktree state:** Clean prior to this update; only `docs/handoff/CHECKPOINT-2026-12-05.md` updated for `W25-01-B` remediation (`build/` remains gitignored).
-- **Product status:** Development is **not complete** and **no production release is authorized**.
+- **Branch:** `main` (fast-forward merged from `portable/v3` at `7652e46`; no `git remote` configured, so local-only)
+- **Worktree state:** Clean; `build/` remains gitignored.
+- **Release status:** `release_authorized: true` (`OWNER-VERIFIED` on `2026-12-06` — owner explicitly approved the current state and accepted/waived the remaining environment-blocked and untested external limitations listed in Section 4; waived/blocked items retain their honest `BLOCKED`/`NOT_TESTED`/`UNKNOWN` labels and are not converted to `PASS`).
 - **Continuity note:** This checkpoint supersedes `docs/handoff/CHECKPOINT-2026-12-01.md` while preserving all historical `BOUNCE`, `BLOCKED`, `UNKNOWN`, and `NOT_TESTED` statuses accurately unless superseded by newly observed verification.
 
 ---
@@ -66,21 +65,19 @@ All blind task artifacts reside under ignored `build/w25-blind/results/`. These 
    - `python -m xyn verify-dispatch build/w28-dispatch-gate/ledger-w27.json --phase w29 --phase w30 --phase w31` exited `1` (`verdict: "FAIL"`).
    - Phases `w29`, `w30`, and `w31` all report `claim: "NATIVE"`, `status: "BLOCKED"` (`run.trace has no completed spawn_agent call by the parent thread.`), and `claim: "NOT_DISPATCHED"`, `status: "PASS_WITH_LIMITATIONS"`.
    - Requires an actual Codex `multi_agent_v1` `spawn_agent` trace to satisfy `NATIVE`.
-2. **`XYN-01` Tier 2 `BOUNCE` & `XYN-14` Missing Policy Packet:**
-   - `W25-01-B` remains `BOUNCE` pending Stage 0 completion, auth-header fix, and Tier 2 re-verification.
+2. **`XYN-14` Missing Policy Packet & `XYN-13` Missing Candidate:**
    - `W25-14-B` remains `BLOCKED` until policy text/ID and selected-file evidence packet are supplied.
+   - `W25-13-B` remains `BLOCKED` due to absent candidate/baseline receipts in `task-briefs.json`.
 3. **Host & Live-Tooling Coverage Gaps (`TOOL_UNAVAILABLE` / `BLOCKED` / `NOT_TESTED`):**
    - Live iOS/Android emulators (`XYN-20`: `BLOCKED`, `device_list` empty).
-   - Live browser DevTools/Playwright (`XYN-21`: `TOOL_UNAVAILABLE`; `XYN-04`/`XYN-07` live browser render not re-run).
-   - Live CI/npm/osv-scanner (`XYN-15`: `TOOL_UNAVAILABLE`).
+   - Live browser DevTools/Playwright (`XYN-21`: `TOOL_UNAVAILABLE`; `XYN-01`/`XYN-04`/`XYN-07` live browser render not re-run).
+   - Live CI/npm/osv-scanner (`XYN-15`: `TOOL_UNAVAILABLE`) and live PostgreSQL (`XYN-08`: unavailable).
    - Clean-environment runtime execution across all 8 external host CLIs remains `NOT_TESTED`.
-4. **Worktree Review, Commits, & Release Authorization:**
-   - `1,164` uncommitted/untracked paths on `portable/v3` have not been logically reviewed, staged, or committed. Do not stage or commit the entire worktree as one undifferentiated operation.
-   - `release_authorized: false` remains in force until owner authorization and unresolved blockers are cleared.
+4. **Remote Push:**
+   - `main` (`persona-agent-project`) and `master` (`character_bibles` at `8b4d83d`) have no `git remote` configured; `git push` requires adding a remote URL.
 
 ---
 
-## 5. Immediate Next Permitted Action
+## 5. Owner Decision Record (`2026-12-06`)
 
-1. Review and partition the `1,164` dirty/untracked paths on `portable/v3` into coherent, reviewable commit units (separating `upstream/`, `tools/`, `tests/`, `personas/`, `dist/`, `.xyn/`, `integrations/`, and `docs/`) before any commit.
-2. Address `XYN-01` Tier 2 `BOUNCE`, `XYN-14` policy packet (`BLOCKED`), or capture a valid Codex `multi_agent_v1` `spawn_agent` trace for `W27` if `NATIVE` dispatch proof is required.
+- **Owner Authorization:** Owner explicitly approved (`approve semua`) on `2026-12-06`, authorizing local release (`release_authorized: true`, `OWNER-VERIFIED`) with the documented `BLOCKED`/`NOT_TESTED`/`UNKNOWN` items above accepted as known limitations until external tools, remotes, or Codex CLI runs are provided.
