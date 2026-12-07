@@ -23,22 +23,22 @@ Override the task tier with `xyn --tier TIER_2_FEATURE Add CSV export with a set
 
 Ritsuka can assign one lead and up to two support slots per wave. Each specialist can use one assistant at depth 2 if a support slot is available and the host supports it. Ritsuka passes the assigned persona's local competency entry and assigns an independent checker separately. Native delegation requires a host that can perform and record it.
 
-`python -m xyn` (or `npx github:rzqllh/xyn-persona-system`) manages adapter files with `install`, `detect`, `list`, `doctor` and `uninstall`. See [installation](README.md#portable-installation) and the chosen target's `CAPABILITIES.md`.
+`python -m xyn` (or `npx xyn-personas`, with `npx github:rzqllh/xyn-persona-system` as direct-from-GitHub fallback) manages adapter files with `install`, `detect`, `list`, `doctor` and `uninstall`. See [installation](README.md#portable-installation) and the chosen target's `CAPABILITIES.md`.
 
 ## Universal `npx` installer (Node.js `>=18`)
 
-Install across official AI platforms without a manual Python setup:
+Install across official AI platforms without a manual Python setup (or use `npx github:rzqllh/xyn-persona-system` directly from GitHub):
 
 ```text
-npx github:rzqllh/xyn-persona-system                  # Interactive auto-detect & install wizard
-npx github:rzqllh/xyn-persona-system --yes            # Install detected platforms (--scope user default; pass --scope project for project cwd)
-npx github:rzqllh/xyn-persona-system --all            # Install all conflict-free official targets (--scope user: 8 home targets; --scope project: 5 universal adapters)
-npx github:rzqllh/xyn-persona-system detect [--json]  # Strictly detect installed CLIs / non-empty configs
-npx github:rzqllh/xyn-persona-system list             # Show all 12 Layer 1 (Native) & Layer 2 (Universal) targets
-npx github:rzqllh/xyn-persona-system install -t codex,cursor --scope user [--dry-run] [--force]
-npx github:rzqllh/xyn-persona-system install -t single-file --clipboard
-npx github:rzqllh/xyn-persona-system doctor [--json]  # Verify SHA-256 hashes, GLOSSARY.md parity, zero PROVISIONAL
-npx github:rzqllh/xyn-persona-system uninstall -t cursor --scope project
+npx xyn-personas                  # Interactive auto-detect & install wizard
+npx xyn-personas --yes            # Install detected platforms (--scope user default; pass --scope project for project cwd)
+npx xyn-personas --all            # Install all conflict-free official targets (--scope user: 8 home targets; --scope project: 5 universal adapters)
+npx xyn-personas detect [--json]  # Strictly detect installed CLIs / non-empty configs
+npx xyn-personas list             # Show all 12 Layer 1 (Native) & Layer 2 (Universal) targets
+npx xyn-personas install -t codex,cursor --scope user [--dry-run] [--force]
+npx xyn-personas install -t single-file --clipboard
+npx xyn-personas doctor [--json]  # Verify SHA-256 hashes, GLOSSARY.md parity, zero PROVISIONAL
+npx xyn-personas uninstall -t cursor --scope project
 ```
 
 - **Targets (12 official platforms, atomic 21 personas):** Layer 1 native (`codex`, `claude-code`, `gemini-cli`, `antigravity-cli`, `antigravity-ide`, `hermes`) and Layer 2 universal/thin adapters (`agents-md`, `cursor`, `copilot`, `windsurf`, `opencode`, `single-file`).

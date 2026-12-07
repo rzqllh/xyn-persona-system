@@ -1,6 +1,6 @@
 {
   "name": "xyn-personas",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": false,
   "type": "module",
   "description": "Universal zero-dependency installer for the XYN 21-persona governance system across official AI platforms.",
@@ -40,8 +40,9 @@
     "!**/owner-allowlist.json"
   ],
   "keywords": [
+    "ai-agents",
+    "personas",
     "xyn",
-    "agents",
     "codex",
     "claude-code",
     "gemini-cli",
@@ -50,11 +51,20 @@
     "copilot",
     "opencode",
     "hermes",
-    "agents-md"
+    "antigravity",
+    "agents-md",
+    "cli"
   ],
   "license": "MIT",
+  "homepage": "https://github.com/rzqllh/xyn-persona-system#readme",
+  "bugs": {
+    "url": "https://github.com/rzqllh/xyn-persona-system/issues"
+  },
   "repository": {
     "type": "git",
     "url": "https://github.com/rzqllh/xyn-persona-system.git"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }

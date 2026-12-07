@@ -28,22 +28,25 @@ Install the atomic 21-persona pack on any supported AI coding platform without c
 
 ```sh
 # Interactive platform auto-detection & multi-select wizard
-npx github:rzqllh/xyn-persona-system
+npx xyn-personas
 
 # Non-interactive install onto auto-detected official platforms (--scope user default; fallback: agents-md)
-npx github:rzqllh/xyn-persona-system --yes
+npx xyn-personas --yes
 
 # Conflict-free install across all user-home platforms (8) or project universal adapters (5)
-npx github:rzqllh/xyn-persona-system --all
-npx github:rzqllh/xyn-persona-system --all --scope project
+npx xyn-personas --all
+npx xyn-personas --all --scope project
 
 # Explicit target(s), read-only detection, integrity doctor, or clean uninstall
-npx github:rzqllh/xyn-persona-system detect
-npx github:rzqllh/xyn-persona-system list
-npx github:rzqllh/xyn-persona-system install -t codex,cursor,hermes --scope user
-npx github:rzqllh/xyn-persona-system install -t cursor,copilot --scope project
-npx github:rzqllh/xyn-persona-system doctor
-npx github:rzqllh/xyn-persona-system uninstall -t cursor
+npx xyn-personas detect
+npx xyn-personas list
+npx xyn-personas install -t codex,cursor,hermes --scope user
+npx xyn-personas install -t cursor,copilot --scope project
+npx xyn-personas doctor
+npx xyn-personas uninstall -t cursor
+
+# Direct-from-GitHub fallback (no npm registry required)
+npx github:rzqllh/xyn-persona-system
 ```
 
 Supported official platforms cover two layers (all 21 personas atomic + `GLOSSARY.md`):
