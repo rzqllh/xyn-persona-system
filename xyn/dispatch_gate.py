@@ -119,12 +119,25 @@ def _command_outputs(item: dict[str, Any]) -> list[tuple[str, str, bool]]:
 
 
 def _rollout_outputs(events: Iterable[Any]) -> list[tuple[str, Any]]:
+    event_list = list(events)
+    outputs_by_call_id: dict[str, Any] = {}
+    for event in event_list:
+        if isinstance(event, dict) and event.get("type") == "response_item":
+            item = event.get("payload")
+            if isinstance(item, dict) and item.get("type") in ("custom_tool_call_output", "function_call_output"):
+                call_id = item.get("call_id")
+                if isinstance(call_id, str) and call_id:
+                    outputs_by_call_id[call_id] = item.get("output")
+
     outputs: list[tuple[str, Any]] = []
-    for event in events:
+    for event in event_list:
         if isinstance(event, dict) and event.get("type") == "response_item":
             item = event.get("payload")
             if isinstance(item, dict) and item.get("type") == "custom_tool_call" and isinstance(item.get("input"), str):
-                outputs.append((item["input"], item.get("output")))
+                out = item.get("output")
+                if out is None and isinstance(item.get("call_id"), str):
+                    out = outputs_by_call_id.get(item["call_id"])
+                outputs.append((item["input"], out))
             continue
         item = event.get("item") if isinstance(event, dict) else None
         if isinstance(item, dict) and item.get("type") == "command_execution" and isinstance(item.get("command"), str):
@@ -175,7 +188,7 @@ def _check_child(base: Path, child: dict[str, Any], allowed: set[str], where: st
     elif not _command_reading(events, f"personas/{role}/competencies/SKILL.md"):
         return f"{where} recorded no completed read of personas/{role}/competencies/SKILL.md."
     turn = child.get("completed_turn")
-    return {"thread_id": thread_id, "role": role, "turn": _mapping(turn, f"{where}.completed_turn") if turn is not None else None}
+    return {"thread_id": thread_id, "role": role, "outputs": outputs, "turn": _mapping(turn, f"{where}.completed_turn") if turn is not None else None}
 
 
 def _check_qa(base: Path, record: dict[str, Any]) -> Finding | str:
@@ -184,7 +197,8 @@ def _check_qa(base: Path, record: dict[str, Any]) -> Finding | str:
         return f"qa.claim {claim!r} is not a QA verdict."
     maker = _text(record.get("maker"), "qa.maker")
     reviewer = _mapping(record.get("reviewer_thread"), "qa.reviewer_thread")
-    expected = ID_TO_SLUG[get_reviewer_for(maker)]
+    raw_expected = get_reviewer_for(maker)
+    expected = ID_TO_SLUG.get(raw_expected, raw_expected)
     if reviewer.get("thread_role") != expected:
         return f"qa reviewer {reviewer.get('thread_role')!r} is not the canonical reviewer {expected} for {maker}."
     checked = _check_child(base, reviewer, {expected}, "qa.reviewer_thread")
@@ -216,14 +230,40 @@ def _check_run(base: Path, result: dict[str, Any], allowed: set[str], phase: str
         events: list[Any] = []
     else:
         events = _read_events(_resolve(base, _text(run.get("trace"), "run.trace"), "run.trace"), "run.trace")
+    parent_meta_match = False
+    fn_outputs_by_call_id: dict[str, Any] = {}
     for event in events:
         if isinstance(event, dict) and event.get("type") == "thread.started" and event.get("thread_id") != parent_id:
             return "run.trace belongs to a different parent thread."
+        if isinstance(event, dict) and event.get("type") == "session_meta":
+            meta_id = str(event.get("payload", {}).get("id", "")).lower()
+            if meta_id:
+                if meta_id != parent_id:
+                    return "run.trace belongs to a different parent thread."
+                parent_meta_match = True
+        if isinstance(event, dict) and event.get("type") == "response_item":
+            payload_item = event.get("payload")
+            if isinstance(payload_item, dict) and payload_item.get("type") == "function_call_output":
+                cid = payload_item.get("call_id")
+                if isinstance(cid, str) and cid:
+                    fn_outputs_by_call_id[cid] = payload_item.get("output")
     spawns = [
         item for item in _items(events, "collab_tool_call")
         if item.get("tool") == "spawn_agent" and item.get("status") == "completed"
         and str(item.get("sender_thread_id", "")).lower() == parent_id
     ]
+    if not spawns and parent_meta_match:
+        for event in events:
+            if isinstance(event, dict) and event.get("type") == "response_item":
+                payload_item = event.get("payload")
+                if (
+                    isinstance(payload_item, dict)
+                    and payload_item.get("type") == "function_call"
+                    and payload_item.get("name") == "spawn_agent"
+                ):
+                    cid = payload_item.get("call_id")
+                    if isinstance(cid, str) and cid in fn_outputs_by_call_id:
+                        spawns.append(payload_item)
     children = [_check_child(base, _mapping(child, "child"), allowed, f"children[{index}]") for index, child in enumerate(_list(result.get("children", []), "children"))]
     problems = [child for child in children if isinstance(child, str)]
     if problems:
@@ -238,8 +278,10 @@ def _check_run(base: Path, result: dict[str, Any], allowed: set[str], phase: str
         return "run.trace has no completed spawn_agent call by the parent thread."
     scripts = [_text(item, "run.files.script") for item in _list(files.get("scripts", []), "run.files.scripts")]
     outputs = _rollout_outputs(events)
+    child_outputs = [out for child in children if isinstance(child, dict) for out in child.get("outputs", [])]
+    all_outputs = outputs + child_outputs
     commands = [part for item in _items(events, "command_execution") for part, _, success in _command_outputs(item) if success]
-    missing = [script for script in scripts if not any(script.lower() in part.lower() for part in commands) and not _rollout_command(outputs, script)]
+    missing = [script for script in scripts if not any(script.lower() in part.lower() for part in commands) and not _rollout_command(all_outputs, script)]
     if missing:
         return f"run.trace has no completed run of the bound command {missing[0]}."
     if record is not None:
@@ -267,6 +309,10 @@ def _tool_payload(text: str) -> Any:
 
 def _exec_output(content: Any) -> tuple[str, int] | None:
     """Return the recorded command output and exit status of an exec_command call."""
+    if isinstance(content, list):
+        parts = [str(block.get("text", "")) for block in content if isinstance(block, dict) and block.get("type") == "input_text"]
+        joined = "\n".join(parts)
+        return (joined, 0) if joined.strip() else None
     payload = _tool_payload(content) if isinstance(content, str) else None
     if isinstance(payload, dict) and payload.get("status") == "fulfilled" and isinstance(payload.get("value"), dict):
         return str(payload["value"].get("output", "")), int(payload["value"].get("exit_code", 0))

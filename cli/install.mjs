@@ -177,12 +177,14 @@ export function planInstall(root, ledger, payload, { force = false } = {}) {
     }
   }
 
-  const records = { ...existing };
+  const records = {};
   const changes = [];
   const notices = [];
   const timestamp = stampUtc();
+  const nextKeys = new Set();
 
   for (const [name, rawContent] of payload.files.entries()) {
+    nextKeys.add(normKey(name));
     let content = rawContent;
     const isInternal = name.startsWith(".env") || name.startsWith("credential");
     const targetPath = safeResolve(root, name, { internal: isInternal });
@@ -193,8 +195,8 @@ export function planInstall(root, ledger, payload, { force = false } = {}) {
 
     if (isProtectedUserFile(name) && current !== null) {
       if (!record || sha256(current) !== record.sha256) {
-        delete records[name];
         const exampleName = exampleSibling(name);
+        nextKeys.add(normKey(exampleName));
         const exPath = safeResolve(root, exampleName);
         const exOther = otherOwners.get(normKey(exampleName));
         if (exOther && exOther.record.sha256 !== sha256(content)) {

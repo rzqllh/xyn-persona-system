@@ -32,7 +32,7 @@ Install across official AI platforms without a manual Python setup:
 ```text
 npx github:rzqllh/xyn-persona-system                  # Interactive auto-detect & install wizard
 npx github:rzqllh/xyn-persona-system --yes            # Install detected platforms (--scope user default; pass --scope project for project cwd)
-npx github:rzqllh/xyn-persona-system --all            # Install all conflict-free official targets (--scope user: 7 home targets; --scope project: 5 universal adapters)
+npx github:rzqllh/xyn-persona-system --all            # Install all conflict-free official targets (--scope user: 8 home targets; --scope project: 5 universal adapters)
 npx github:rzqllh/xyn-persona-system detect [--json]  # Strictly detect installed CLIs / non-empty configs
 npx github:rzqllh/xyn-persona-system list             # Show all 12 Layer 1 (Native) & Layer 2 (Universal) targets
 npx github:rzqllh/xyn-persona-system install -t codex,cursor --scope user [--dry-run] [--force]

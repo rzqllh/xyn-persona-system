@@ -31,7 +31,7 @@ def installed_path(target: str, scope: str, path: Path) -> Path:
     top = path.parts[0]
     if top == ".xyn-resources":
         return path
-    if target == "codex" and top == "skills":
+    if target == "codex" and scope != "user" and top == "skills":
         return Path(".agents") / path
     if target == "codex" and (scope == "user" or top in {"agents", "config.toml"}):
         return Path(".codex") / path

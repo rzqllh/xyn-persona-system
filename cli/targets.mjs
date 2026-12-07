@@ -113,7 +113,7 @@ function mapDistDestination(target, scope, relPath, env = process.env) {
     if (scope === "user" && env.CODEX_HOME && env.CODEX_HOME.trim()) {
       return relPath;
     }
-    if (first === "skills") return `.agents/${relPath}`;
+    if (scope === "project" && first === "skills") return `.agents/${relPath}`;
     if (scope === "user" || first === "agents" || first === "config.toml") {
       return `.codex/${relPath}`;
     }

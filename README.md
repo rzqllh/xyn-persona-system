@@ -33,7 +33,7 @@ npx github:rzqllh/xyn-persona-system
 # Non-interactive install onto auto-detected official platforms (--scope user default; fallback: agents-md)
 npx github:rzqllh/xyn-persona-system --yes
 
-# Conflict-free install across all user-home platforms (7) or project universal adapters (5)
+# Conflict-free install across all user-home platforms (8) or project universal adapters (5)
 npx github:rzqllh/xyn-persona-system --all
 npx github:rzqllh/xyn-persona-system --all --scope project
 
@@ -71,7 +71,7 @@ The installer reads `dist/` next to the XYN CLI. Pass `--dist /path/to/dist` to 
 |---|---|---|
 | `single-file` | Copy the target tree as laid out. | Copy the target tree as laid out. |
 | `agents-md` | Copy the target tree as laid out. | Copy the target tree as laid out. |
-| `codex` | Put `agents/` and `config.toml` in `.codex/` and `skills/` in `.agents/`. Keep `AGENTS.md` and `CAPABILITIES.md` at the root. | Put `skills/` in `.agents/` and all other files in `.codex/`. |
+| `codex` | Put `agents/` and `config.toml` in `.codex/` and `skills/` in `.agents/`. Keep `AGENTS.md` and `CAPABILITIES.md` at the root. | Put all files (including `skills/`) in `.codex/`. |
 | `antigravity-cli` | Put `agents/` and `skills/` in `.agents/`. Keep `CAPABILITIES.md` at the root. | Same layout relative to home. |
 | `antigravity-ide` | Put `rules/`, `skills/`, and `README.md` in `.agents/`. Keep `CAPABILITIES.md` at the root. | Same layout relative to home. |
 | `hermes` | Copy the target tree as laid out into the explicit staging destination. | Use an explicit staging destination. |

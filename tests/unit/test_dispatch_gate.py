@@ -140,6 +140,67 @@ class DispatchGateTests(unittest.TestCase):
             self.assertEqual(output["exit"], 1)
             self.assertIn("not authorized", output["results"][0]["reasons"][0])
 
+    def test_codex_0173_session_meta_and_call_id_linked_outputs_pass_and_fail_closed(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            base = Path(temporary)
+            sessions = base / "sessions"
+            sessions.mkdir()
+            script = base / "verify.py"
+            script.write_text("print('ok')\n", encoding="utf-8")
+
+            def write_0173_child(role: str, thread_id: str, extra_cmd: str | None = None) -> dict:
+                rollout = sessions / f"rollout-{thread_id}.jsonl"
+                events = [
+                    {"type": "session_meta", "payload": {"id": thread_id, "agent_role": role}},
+                    {"type": "response_item", "payload": {"type": "custom_tool_call", "call_id": "call_skill", "input": f"Get-Content 'personas/{role}/competencies/SKILL.md'"}},
+                    {"type": "response_item", "payload": {"type": "custom_tool_call_output", "call_id": "call_skill", "output": [{"type": "input_text", "text": "# skill content\n"}]}},
+                ]
+                if extra_cmd:
+                    events.extend([
+                        {"type": "response_item", "payload": {"type": "custom_tool_call", "call_id": "call_script", "input": extra_cmd}},
+                        {"type": "response_item", "payload": {"type": "custom_tool_call_output", "call_id": "call_script", "output": [{"type": "input_text", "text": "ok\n"}]}},
+                    ])
+                rollout.write_text("".join(json.dumps(e) + "\n" for e in events), encoding="utf-8")
+                return {
+                    "thread_id": thread_id,
+                    "thread_role": role,
+                    "source": {"base": "codex_home_sessions", "relative_path": f"sessions/{rollout.name}", "sha256": hashlib.sha256(rollout.read_bytes()).hexdigest()},
+                    "completed_turn": {"body": "| Criterion | Result |\n|---|---|\n| QA | PASS |", "body_sha256": "0" * 64},
+                }
+
+            yukari = write_0173_child(YUKARI, "01a24e56-f9b7-7612-930c-5bc477d49b9f", f"python {script}")
+            rinne = write_0173_child(RINNE, "01a24e5a-4b5d-79d1-be90-857d47c67cd9")
+
+            parent_trace = base / "parent-rollout.jsonl"
+            parent_events = [
+                {"type": "session_meta", "payload": {"id": PARENT}},
+                {"type": "response_item", "payload": {"type": "function_call", "name": "spawn_agent", "call_id": "call_sp1", "arguments": "{}"}},
+                {"type": "response_item", "payload": {"type": "function_call_output", "call_id": "call_sp1", "output": "{\"task_name\":\"/root/yukari\"}"}},
+            ]
+            parent_trace.write_text("".join(json.dumps(e) + "\n" for e in parent_events), encoding="utf-8")
+
+            run_ledger = base / "run-ledger.json"
+            run_ledger.write_text(json.dumps({"schema": 1, "results": {"case": {
+                "claim": "NATIVE",
+                "run": {"parent_thread_id": PARENT, "trace": str(parent_trace), "files": {"scripts": [str(script)]}},
+                "children": [yukari],
+                "qa": {"claim": "PASS", "maker": YUKARI, "reviewer_thread": rinne},
+            }}}), encoding="utf-8")
+            output = self.verify_with_phase(run_ledger)
+            self.assertEqual(output["exit"], 0, output)
+            self.assertEqual(output["verdict"], "PASS")
+
+            # Child rollout impersonating parent must fail closed ("different parent thread")
+            bad_ledger = base / "bad-run-ledger.json"
+            bad_ledger.write_text(json.dumps({"schema": 1, "results": {"case": {
+                "claim": "NATIVE",
+                "run": {"parent_thread_id": PARENT, "trace": str(sessions / f"rollout-{yukari['thread_id']}.jsonl")},
+                "children": [yukari],
+            }}}), encoding="utf-8")
+            bad_out = self.verify_with_phase(bad_ledger)
+            self.assertEqual(bad_out["exit"], 1)
+            self.assertIn("different parent thread", bad_out["results"][0]["reasons"][0])
+
 
 class W27EvidenceTests(unittest.TestCase):
     @unittest.skipUnless(W27.joinpath("trace.jsonl").is_file(), "W27 evidence is not in this checkout")

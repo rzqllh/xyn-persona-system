@@ -63,7 +63,7 @@ def _destination(target: str, scope: str, name: str) -> str:
     first = name.split("/", 1)[0]
     if first == RESOURCE_DIR:
         return name
-    if target == "codex" and first == "skills":
+    if target == "codex" and scope != "user" and first == "skills":
         return f".agents/{name}"
     if target == "codex" and (scope == "user" or first in {"agents", "config.toml"}):
         return f".codex/{name}"

@@ -606,16 +606,17 @@ test("env overrides (CODEX_HOME, CLAUDE_CONFIG_DIR, GEMINI_CLI_HOME, HERMES_HOME
 });
 
 test("CLI --all (user & project), --yes with overlapping binaries, and explicit conflict preflight behave cleanly", () => {
-  // 1) --all --scope user installs 7 disjoint targets cleanly and passes doctor
+  // 1) --all --scope user installs 8 disjoint targets cleanly (codex + antigravity-cli no longer collide) and passes doctor
   {
     const sb = makeSandbox("xyn-all-user-");
     try {
       const env = cleanEnv(sb);
       const res = runCli(["install", "--all", "--scope", "user"], { cwd: sb.cwd, env });
       assert.equal(res.status, 0, `${res.stdout}\n${res.stderr}`);
-      assert.match(res.stdout, /Skipped antigravity-cli/);
+      assert.match(res.stdout, /Skipped antigravity-ide/);
       assert.match(res.stdout, /Skipped copilot/);
       assert.match(res.stdout, /INSTALLED codex/);
+      assert.match(res.stdout, /INSTALLED antigravity-cli/);
       assert.match(res.stdout, /INSTALLED opencode/);
 
       const doc = runCli(["doctor", "--scope", "user", "--json"], { cwd: sb.cwd, env });
@@ -624,6 +625,7 @@ test("CLI --all (user & project), --yes with overlapping binaries, and explicit 
       assert.equal(docJson.valid, true);
       const installedNames = docJson.reports.flatMap((r) => Object.keys(r.targets)).sort();
       assert.deepEqual(installedNames, [
+        "antigravity-cli",
         "claude-code",
         "codex",
         "cursor",
@@ -660,33 +662,101 @@ test("CLI --all (user & project), --yes with overlapping binaries, and explicit 
     }
   }
 
-  // 3) --yes when codex + agy both exist installs compatible target without crashing
+  // 3) --yes when codex + agy + antigravity-ide exist installs codex + antigravity-cli cleanly and skips conflicting antigravity-ide
   {
     const sb = makeSandbox("xyn-yes-overlap-");
     try {
       makeFakeExecutable(sb.binDir, "codex");
       makeFakeExecutable(sb.binDir, "agy");
+      fs.mkdirSync(path.join(sb.home, ".gemini", "antigravity-ide"), { recursive: true });
+      fs.writeFileSync(path.join(sb.home, ".gemini", "antigravity-ide", "browserOnboardingStatus.txt"), "done\n", "utf8");
       const env = cleanEnv(sb);
       const res = runCli(["install", "--yes"], { cwd: sb.cwd, env });
       assert.equal(res.status, 0, `${res.stdout}\n${res.stderr}`);
-      assert.match(res.stdout, /Skipped antigravity-cli/);
       assert.match(res.stdout, /INSTALLED codex/);
+      assert.match(res.stdout, /INSTALLED antigravity-cli/);
+      assert.match(res.stdout, /Skipped antigravity-ide/);
     } finally {
       sb.cleanup();
     }
   }
 
-  // 4) Explicit conflicting -t codex,antigravity-cli --scope user fails closed before writing ANY file
+  // 4) Explicit conflicting -t antigravity-cli,antigravity-ide --scope user fails closed before writing ANY file
   {
     const sb = makeSandbox("xyn-explicit-conflict-");
     try {
       const env = cleanEnv(sb);
-      const res = runCli(["install", "-t", "codex,antigravity-cli", "--scope", "user"], { cwd: sb.cwd, env });
+      const res = runCli(["install", "-t", "antigravity-cli,antigravity-ide", "--scope", "user"], { cwd: sb.cwd, env });
       assert.equal(res.status, 1);
       assert.match(res.stderr, /Conflicting targets/);
       assert.deepEqual(fs.readdirSync(sb.home), []);
     } finally {
       sb.cleanup();
     }
+  }
+});
+
+test("re-installing migrates legacy protected-file ledger entries and isolates codex vs antigravity-cli user skills", () => {
+  const sb = makeSandbox("xyn-legacy-migrate-");
+  try {
+    const env = cleanEnv(sb);
+    // Simulate pre-8ce18ca user home with user-edited config.toml / settings.json tracked in legacy ledger
+    // AND legacy codex .agents/skills/xyn/SKILL.md overwritten on disk
+    fs.mkdirSync(path.join(sb.home, ".codex"), { recursive: true });
+    fs.mkdirSync(path.join(sb.home, ".claude"), { recursive: true });
+    fs.mkdirSync(path.join(sb.home, ".agents", "skills", "xyn"), { recursive: true });
+    fs.mkdirSync(path.join(sb.home, ".xyn"), { recursive: true });
+
+    const cfgBytes = Buffer.from('model = "user-kept"\n', "utf8");
+    const settingsBytes = Buffer.from('{"hasCompletedOnboarding":true}\n', "utf8");
+    fs.writeFileSync(path.join(sb.home, ".codex", "config.toml"), cfgBytes);
+    fs.writeFileSync(path.join(sb.home, ".claude", "settings.json"), settingsBytes);
+    fs.writeFileSync(path.join(sb.home, ".agents", "skills", "xyn", "SKILL.md"), "legacy-content\n", "utf8");
+
+    const legacyLedger = {
+      version: 1,
+      owns_state_directory: true,
+      targets: {
+        codex: {
+          capabilities: ".codex/CAPABILITIES.md",
+          files: {
+            ".codex/config.toml": { sha256: "0".repeat(64), marker: "xyn-managed" },
+            ".agents/skills/xyn/SKILL.md": { sha256: "1".repeat(64), marker: "xyn-managed" },
+          },
+        },
+        "claude-code": {
+          capabilities: ".claude/CAPABILITIES.md",
+          files: {
+            ".claude/settings.json": { sha256: "2".repeat(64), marker: "xyn-managed" },
+          },
+        },
+      },
+    };
+    fs.writeFileSync(path.join(sb.home, ".xyn", "installed.json"), JSON.stringify(legacyLedger, null, 2), "utf8");
+
+    // Co-install codex, antigravity-cli, gemini-cli, claude-code in user scope
+    const res = runCli(
+      ["install", "-t", "codex,antigravity-cli,gemini-cli,claude-code", "--scope", "user", "--force"],
+      { cwd: sb.cwd, env },
+    );
+    assert.equal(res.status, 0, `${res.stdout}\n${res.stderr}`);
+    assert.deepEqual(fs.readFileSync(path.join(sb.home, ".codex", "config.toml")), cfgBytes);
+    assert.deepEqual(fs.readFileSync(path.join(sb.home, ".claude", "settings.json")), settingsBytes);
+    assert.ok(fs.existsSync(path.join(sb.home, ".codex", "config.xyn-example.toml")));
+    assert.ok(fs.existsSync(path.join(sb.home, ".claude", "settings.xyn-example.json")));
+    assert.ok(fs.existsSync(path.join(sb.home, ".codex", "skills", "xyn", "SKILL.md")));
+    assert.ok(fs.existsSync(path.join(sb.home, ".agents", "skills", "xyn", "SKILL.md")));
+
+    // doctor --scope user must pass cleanly with zero hash mismatches
+    const doc = runCli(["doctor", "--scope", "user", "--json"], { cwd: sb.cwd, env });
+    assert.equal(doc.status, 0, `${doc.stdout}\n${doc.stderr}`);
+    const docJson = JSON.parse(doc.stdout);
+    assert.equal(docJson.valid, true, JSON.stringify(docJson.reports));
+    const ledgerAfter = JSON.parse(fs.readFileSync(path.join(sb.home, ".xyn", "installed.json"), "utf8"));
+    assert.equal(ledgerAfter.targets.codex.files[".codex/config.toml"], undefined);
+    assert.equal(ledgerAfter.targets.codex.files[".agents/skills/xyn/SKILL.md"], undefined);
+    assert.equal(ledgerAfter.targets["claude-code"].files[".claude/settings.json"], undefined);
+  } finally {
+    sb.cleanup();
   }
 });
