@@ -52,3 +52,28 @@ jobs:
 
     - name: Run test suite
       run: pytest -rs
+
+  validate-node:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node-version: ["20", "22"]
+
+    steps:
+    - uses: actions/checkout@v4
+
+    - name: Set up Node.js ${{ matrix.node-version }}
+      uses: actions/setup-node@v4
+      with:
+        node-version: ${{ matrix.node-version }}
+
+    - name: Run npx installer test suite
+      run: node --test tests/cli/test_npx_installer.mjs
+
+    - name: Verify npm package tarball
+      run: npm pack --dry-run
+
+    - name: Verify CLI list & detect
+      run: |
+        node bin/xyn.mjs list
+        node bin/xyn.mjs detect --json

@@ -83,3 +83,7 @@ all_visual_specs_dump.json
 .DS_Store
 Thumbs.db
 Desktop.ini
+
+# Node.js / npm package artifacts
+node_modules/
+*.tgz

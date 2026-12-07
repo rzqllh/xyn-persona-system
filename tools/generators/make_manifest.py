@@ -19,18 +19,18 @@ def build_manifest_dict() -> dict[str, str]:
         if not f.is_file():
             continue
         p = f.relative_to(ROOT).as_posix()
-        # Skip manifests, git, caches, build/runtime temp outputs, and SQLite WAL/SHM files
+        # Skip manifests, git, caches, Node artifacts, build/runtime temp outputs, and SQLite WAL/SHM files
         if (
             p in ("manifests/MANIFEST.json", "all_visual_specs_dump.json", "docs/EXECUTOR_APPLY_AND_RINNE_QA_v3.md")
             or p.startswith("docs/screenshots/")
             or (p.startswith("XYN_Upgrade_Execution_Pack_v1.0/evidence/AGY_") and p.endswith("_RAW.txt"))
             or any(
                 part in f.parts
-                for part in (".git", "__pycache__", ".pytest_cache", "build", ".playwright-mcp", ".runs", ".venv", "venv")
+                for part in (".git", "__pycache__", ".pytest_cache", "build", ".playwright-mcp", ".runs", ".venv", "venv", "node_modules")
             )
             or f.name == ".coverage"
             or f.name.startswith(".coverage.")
-            or f.suffix in (".pyc", ".db", ".db-wal", ".db-shm", ".sqlite-wal", ".sqlite-shm", ".bak", ".log")
+            or f.suffix in (".pyc", ".db", ".db-wal", ".db-shm", ".sqlite-wal", ".sqlite-shm", ".bak", ".log", ".tgz")
         ):
             continue
         manifest[p] = hashlib.sha256(f.read_bytes()).hexdigest()

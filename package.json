@@ -1,0 +1,60 @@
+{
+  "name": "xyn-personas",
+  "version": "1.0.0",
+  "private": false,
+  "type": "module",
+  "description": "Universal zero-dependency installer for the XYN 21-persona governance system across official AI platforms.",
+  "engines": {
+    "node": ">=18"
+  },
+  "bin": {
+    "xyn-personas": "./bin/xyn.mjs",
+    "xyn": "./bin/xyn.mjs"
+  },
+  "scripts": {
+    "test": "node --test tests/cli/test_npx_installer.mjs"
+  },
+  "files": [
+    "bin/xyn.mjs",
+    "cli/**/*.mjs",
+    "dist/**/*",
+    "docs/GLOSSARY.md",
+    "integrations/hermes/plugin/xyn-orchestrator/**/*",
+    "core/__init__.py",
+    "core/hermes_transport.py",
+    "core/evidence/*.py",
+    "core/governance/*.py",
+    "core/governance/governance.json",
+    "core/qa/*.py",
+    "core/routing/*.py",
+    "personas/registry.json",
+    "xyn/__init__.py",
+    "xyn/competencies.py",
+    "xyn/state.py",
+    "README.md",
+    "USAGE.md",
+    "!**/__pycache__/**",
+    "!**/*.pyc",
+    "!**/.env*",
+    "!**/config.yaml",
+    "!**/owner-allowlist.json"
+  ],
+  "keywords": [
+    "xyn",
+    "agents",
+    "codex",
+    "claude-code",
+    "gemini-cli",
+    "cursor",
+    "windsurf",
+    "copilot",
+    "opencode",
+    "hermes",
+    "agents-md"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/rzqllh/xyn-persona-system.git"
+  }
+}

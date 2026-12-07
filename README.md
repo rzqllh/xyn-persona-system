@@ -22,7 +22,39 @@ Eight prebuilt targets provide the XYN prompts, adapter files, and competency bu
 
 ### Portable installation
 
-Run `python -m xyn list` from the XYN checkout to see the eight targets. The Python CLI requires Python 3.10 or newer and uses the standard library. Use `python -m xyn competency XYN-04` to read Miori's entry, or add a resource name to read one file from the kit. See [competency commands](USAGE.md#read-a-local-competency) and [governance commands](USAGE.md#governance-commands). The install example runs `xyn.py` from the destination project while the XYN checkout stays elsewhere.
+#### Quickstart via `npx` (Universal, Zero-Dependency Node.js `>=18`)
+
+Install the atomic 21-persona pack on any supported AI coding platform without cloning the repository first:
+
+```sh
+# Interactive platform auto-detection & multi-select wizard
+npx github:rzqllh/xyn-persona-system
+
+# Non-interactive install onto auto-detected official platforms (--scope user default; fallback: agents-md)
+npx github:rzqllh/xyn-persona-system --yes
+
+# Conflict-free install across all user-home platforms (7) or project universal adapters (5)
+npx github:rzqllh/xyn-persona-system --all
+npx github:rzqllh/xyn-persona-system --all --scope project
+
+# Explicit target(s), read-only detection, integrity doctor, or clean uninstall
+npx github:rzqllh/xyn-persona-system detect
+npx github:rzqllh/xyn-persona-system list
+npx github:rzqllh/xyn-persona-system install -t codex,cursor,hermes --scope user
+npx github:rzqllh/xyn-persona-system install -t cursor,copilot --scope project
+npx github:rzqllh/xyn-persona-system doctor
+npx github:rzqllh/xyn-persona-system uninstall -t cursor
+```
+
+Supported official platforms cover two layers (all 21 personas atomic + `GLOSSARY.md`):
+- **Layer 1 (Native Specialized):** `codex`, `claude-code`, `gemini-cli`, `antigravity-cli`, `antigravity-ide`, `hermes`
+- **Layer 2 (Universal / Thin Adapters):** `agents-md`, `cursor`, `copilot`, `windsurf`, `opencode`, `single-file`
+
+Pre-existing user configs and credentials (`auth.json`, `config.toml`, `settings.json`, `.env`, `.env.local`, `config.yaml`, `oauth_creds.json`, `google_accounts.json`, `jetski-standalone-oauth-token`, `credentials.json`, `.credentials.json`) are **hard-protected** and never overwritten—even with `--force` (templates are written alongside as `*.xyn-example.*`).
+
+#### Python CLI (`xyn.py`)
+
+Run `python -m xyn list` from the XYN checkout to see the eight native/universal bundles. The Python CLI requires Python 3.10 or newer and uses the standard library. Use `python -m xyn competency XYN-04` to read Miori's entry, or add a resource name to read one file from the kit. See [competency commands](USAGE.md#read-a-local-competency) and [governance commands](USAGE.md#governance-commands). The install example runs `xyn.py` from the destination project while the XYN checkout stays elsewhere.
 
 ```sh
 python /path/to/xyn.py install --target agents-md --dry-run
@@ -64,10 +96,14 @@ The CLI records installed paths and SHA-256 hashes in `.xyn/installed.json` at t
 
 ```text
 persona-agent-project/
+├── package.json                         # Zero-dependency ESM package definition (xyn / xyn-personas)
+├── bin/
+│   └── xyn.mjs                          # Universal npx CLI entrypoint
+├── cli/                                 # Platform detection, Layer 1/2 adapters, Hermes safe-install & TUI
 ├── pyproject.toml                       # Python project configuration & pytest settings
 ├── README.md                            # Main project overview & developer documentation
-├── USAGE.md                             # Portable installer & competency CLI usage guide
-├── xyn.py                               # CLI entrypoint wrapper
+├── USAGE.md                             # Portable & npx installer & competency CLI usage guide
+├── xyn.py                               # Python CLI entrypoint wrapper
 ├── .github/
 │   └── workflows/ci.yml                 # Automated CI matrix workflow
 ├── xyn/                                 # Portable installer, competency reader, gate & dispatch CLI

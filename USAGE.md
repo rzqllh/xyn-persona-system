@@ -23,7 +23,27 @@ Override the task tier with `xyn --tier TIER_2_FEATURE Add CSV export with a set
 
 Ritsuka can assign one lead and up to two support slots per wave. Each specialist can use one assistant at depth 2 if a support slot is available and the host supports it. Ritsuka passes the assigned persona's local competency entry and assigns an independent checker separately. Native delegation requires a host that can perform and record it.
 
-`python -m xyn` manages adapter files with `install`, `doctor`, `uninstall` and `list`. See [installation](README.md#portable-installation) and the chosen target's `CAPABILITIES.md`.
+`python -m xyn` (or `npx github:rzqllh/xyn-persona-system`) manages adapter files with `install`, `detect`, `list`, `doctor` and `uninstall`. See [installation](README.md#portable-installation) and the chosen target's `CAPABILITIES.md`.
+
+## Universal `npx` installer (Node.js `>=18`)
+
+Install across official AI platforms without a manual Python setup:
+
+```text
+npx github:rzqllh/xyn-persona-system                  # Interactive auto-detect & install wizard
+npx github:rzqllh/xyn-persona-system --yes            # Install detected platforms (--scope user default; pass --scope project for project cwd)
+npx github:rzqllh/xyn-persona-system --all            # Install all conflict-free official targets (--scope user: 7 home targets; --scope project: 5 universal adapters)
+npx github:rzqllh/xyn-persona-system detect [--json]  # Strictly detect installed CLIs / non-empty configs
+npx github:rzqllh/xyn-persona-system list             # Show all 12 Layer 1 (Native) & Layer 2 (Universal) targets
+npx github:rzqllh/xyn-persona-system install -t codex,cursor --scope user [--dry-run] [--force]
+npx github:rzqllh/xyn-persona-system install -t single-file --clipboard
+npx github:rzqllh/xyn-persona-system doctor [--json]  # Verify SHA-256 hashes, GLOSSARY.md parity, zero PROVISIONAL
+npx github:rzqllh/xyn-persona-system uninstall -t cursor --scope project
+```
+
+- **Targets (12 official platforms, atomic 21 personas):** Layer 1 native (`codex`, `claude-code`, `gemini-cli`, `antigravity-cli`, `antigravity-ide`, `hermes`) and Layer 2 universal/thin adapters (`agents-md`, `cursor`, `copilot`, `windsurf`, `opencode`, `single-file`).
+- **Environment overrides:** Respects `$CODEX_HOME`, `$CLAUDE_CONFIG_DIR`, `$GEMINI_CLI_HOME`, and `$HERMES_HOME` (with Hermes defaulting safely to `$HERMES_HOME` or `~/.hermes` while skipping `.env`, `.env.local`, and `config.yaml`).
+- **Protected user configs:** Pre-existing user configs and credentials (`auth.json`, `config.toml`, `settings.json`, `.env`, `.env.local`, `config.yaml`, `oauth_creds.json`, `google_accounts.json`, `jetski-standalone-oauth-token`, `credentials.json`, `.credentials.json`) are never overwritten even when `--force` is passed; instead the bundled reference is written alongside as `<stem>.xyn-example<ext>`.
 
 ## Read a local competency
 

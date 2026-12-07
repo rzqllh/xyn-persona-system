@@ -386,6 +386,51 @@ class PortableInstallMatrix(unittest.TestCase):
             self.invoke(label, project, env, "uninstall", "--target", "single-file", "--dist", str(custom))
             self.assertEqual(state(project), {})
 
+    def test_protected_user_configs_never_overwritten_even_with_force(self):
+        with sandbox("protected-codex") as (_, project, home, _, env):
+            codex_dir = home / ".codex"
+            codex_dir.mkdir(parents=True)
+            cfg = codex_dir / "config.toml"
+            auth = codex_dir / "auth.json"
+            cfg_bytes = b'model = "user-custom"\n[windows]\nsandbox = "elevated"\n'
+            auth_bytes = b'{"auth_mode":"user-test"}\n'
+            cfg.write_bytes(cfg_bytes)
+            auth.write_bytes(auth_bytes)
+
+            out = self.invoke("codex-prot", project, env, "install", "--target", "codex", "--scope", "user", "--force")
+            self.assertIn("Protected user file preserved", out)
+            self.assertEqual(cfg.read_bytes(), cfg_bytes)
+            self.assertEqual(auth.read_bytes(), auth_bytes)
+            example_cfg = codex_dir / "config.xyn-example.toml"
+            self.assertTrue(example_cfg.is_file())
+            self.assertEqual(example_cfg.read_bytes(), (DIST / "codex" / "config.toml").read_bytes())
+            self.assertFalse((home / ".xyn-backup").exists())
+            doc_out = self.invoke("codex-prot-doc", project, env, "doctor", "--scope", "user")
+            self.assertIn("user codex: integrity OK", doc_out)
+            self.invoke("codex-prot-un", project, env, "uninstall", "--target", "codex", "--scope", "user")
+            self.assertEqual(cfg.read_bytes(), cfg_bytes)
+            self.assertEqual(auth.read_bytes(), auth_bytes)
+            self.assertFalse(example_cfg.exists())
+
+        with sandbox("protected-claude") as (_, project, home, _, env):
+            claude_dir = home / ".claude"
+            claude_dir.mkdir(parents=True)
+            settings = claude_dir / "settings.json"
+            settings_bytes = b'{"statusLine":{"type":"command"},"hasCompletedOnboarding":true}\n'
+            settings.write_bytes(settings_bytes)
+
+            out = self.invoke("claude-prot", project, env, "install", "--target", "claude-code", "--scope", "user", "--force")
+            self.assertIn("Protected user file preserved", out)
+            self.assertEqual(settings.read_bytes(), settings_bytes)
+            example_settings = claude_dir / "settings.xyn-example.json"
+            self.assertTrue(example_settings.is_file())
+            self.assertEqual(example_settings.read_bytes(), (DIST / "claude-code" / ".claude" / "settings.json").read_bytes())
+            doc_out = self.invoke("claude-prot-doc", project, env, "doctor", "--scope", "user")
+            self.assertIn("user claude-code: integrity OK", doc_out)
+            self.invoke("claude-prot-un", project, env, "uninstall", "--target", "claude-code", "--scope", "user")
+            self.assertEqual(settings.read_bytes(), settings_bytes)
+            self.assertFalse(example_settings.exists())
+
 
 if __name__ == "__main__":
     unittest.main()

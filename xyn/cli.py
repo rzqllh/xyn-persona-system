@@ -5,7 +5,7 @@ import argparse
 import os
 import sys
 from datetime import datetime, timezone
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 
 from . import dispatch_gate
 from .competencies import RESOURCE_DIR, TARGETS, CompetencyError, read_resource
@@ -34,6 +34,29 @@ BLOCK_START = b"<!-- xyn-managed:start -->"
 BLOCK_END = b"<!-- xyn-managed:end -->"
 SKILL_DIRS = (".agents/skills", ".claude/skills", ".codex/skills")
 STATUSES = ("ENFORCED", "ADVISORY", "UNSUPPORTED")
+PROTECTED_USER_FILES = frozenset({
+    "auth.json",
+    "config.toml",
+    "settings.json",
+    ".env",
+    ".env.local",
+    "config.yaml",
+    "oauth_creds.json",
+    "google_accounts.json",
+    "jetski-standalone-oauth-token",
+    "credentials.json",
+    ".credentials.json",
+})
+
+
+def _is_protected_user_file(name: str) -> bool:
+    return PurePosixPath(name).name.lower() in PROTECTED_USER_FILES
+
+
+def _example_sibling(name: str) -> str:
+    p = PurePosixPath(name)
+    example_name = f"{p.stem}.xyn-example{p.suffix}" if p.suffix else f"{p.name}.xyn-example"
+    return str(p.with_name(example_name)) if p.parent != PurePosixPath(".") else example_name
 
 
 def _destination(target: str, scope: str, name: str) -> str:
@@ -148,7 +171,7 @@ def _plan_install(
     ledger: dict,
     args: argparse.Namespace,
     payload: tuple[dict[str, bytes], str],
-) -> tuple[list[Change], dict]:
+) -> tuple[list[Change], dict, list[str]]:
     incoming, capabilities = payload
     existing = ledger["targets"].get(args.target, {"files": {}})["files"]
     other_paths = {
@@ -158,6 +181,7 @@ def _plan_install(
     }
     records = dict(existing)
     changes = []
+    notices = []
     if args.target == "antigravity-cli" and ".agents/skills/xyn/SKILL.md" in incoming:
         for name, record in existing.items():
             if name in incoming or not _obsolete_agy_wrapper(name, incoming):
@@ -179,6 +203,20 @@ def _plan_install(
         backup = None
         if os.path.normcase(name) in other_paths:
             raise InstallError(f"File is owned by another installed target: {path}")
+
+        if _is_protected_user_file(name) and current is not None:
+            if record is None or digest(current) != record["sha256"]:
+                records.pop(name, None)
+                example_name = _example_sibling(name)
+                if os.path.normcase(example_name) in other_paths:
+                    raise InstallError(f"File is owned by another installed target: {checked_path(root, example_name)}")
+                example_path = checked_path(root, example_name)
+                example_current = file_bytes(example_path)
+                records[example_name] = {"sha256": digest(content), "marker": MARKER}
+                if example_current != content:
+                    changes.append(Change(example_name, example_current, content))
+                notices.append(f"Protected user file preserved: {name} -> wrote {example_name}")
+                continue
 
         if record:
             prefix = record.get("pointer_prefix")
@@ -206,16 +244,18 @@ def _plan_install(
         records[name] = new_record
         if current != content or backup:
             changes.append(Change(name, current, content, backup))
-    return changes, {"files": records, "capabilities": capabilities}
+    return changes, {"files": records, "capabilities": capabilities}, notices
 
 
 def install(args: argparse.Namespace) -> int:
     root = _operation_root(args)
     payload = _payload(args.dist, args.target, args.scope, root)
     ledger = read_ledger(root, TARGETS)
-    changes, entry = _plan_install(root, ledger, args, payload)
+    changes, entry, notices = _plan_install(root, ledger, args, payload)
     if args.dry_run:
         print(f"Dry run: {args.target} -> {root} ({len(entry['files'])} files, {len(changes)} changes)")
+        for notice in notices:
+            print(f"  {notice}")
         for change in changes:
             details = " (remove legacy wrapper)" if change.after is None else ""
             if change.backup:
@@ -223,6 +263,8 @@ def install(args: argparse.Namespace) -> int:
             print(f"  {change.name}{details}")
         return 0
     if not changes and entry == ledger["targets"].get(args.target):
+        for notice in notices:
+            print(notice)
         print(f"Already installed {args.target} in {root}")
         return 0
 
@@ -234,8 +276,10 @@ def install(args: argparse.Namespace) -> int:
     try:
         with state_lock(root) as created_state:
             ledger = read_ledger(root, TARGETS)
-            changes, entry = _plan_install(root, ledger, args, payload)
+            changes, entry, notices = _plan_install(root, ledger, args, payload)
             if not changes and entry == ledger["targets"].get(args.target):
+                for notice in notices:
+                    print(notice)
                 print(f"Already installed {args.target} in {root}")
                 return 0
             ledger["targets"][args.target] = entry
@@ -245,6 +289,8 @@ def install(args: argparse.Namespace) -> int:
         if created_root:
             remove_empty(root)
         raise
+    for notice in notices:
+        print(notice)
     for change in changes:
         if change.backup:
             print(f"Backup: {root / change.backup}")
@@ -278,7 +324,8 @@ def uninstall(args: argparse.Namespace) -> int:
             if current is None:
                 continue
             if digest(current) != record["sha256"]:
-                print(f"Retained edited file: {root / name}")
+                label = "Preserved protected user file" if _is_protected_user_file(name) else "Retained edited file"
+                print(f"{label}: {root / name}")
                 retained[name] = record
                 continue
             prefix = record.get("pointer_prefix")
